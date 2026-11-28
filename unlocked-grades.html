@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Grade - PEPLink JA</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
+  .header{background:#0A2A4D;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
+  .header h1{margin:0;font-size:26px}
+  .header p{opacity:.85;margin:8px 0 0}
+  .wrap{padding:16px;max-width:700px;margin:0 auto}
+  .card{background:white;padding:20px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .card h2{color:#0a2a4d;margin:0 0 8px;font-size:20px}
+  .card p, .card li{line-height:1.6;font-size:15.5px}
+  .badge{display:inline-block;background:#f5b301;color:#0a2a4d;font-weight:bold;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:10px}
+  .device-box{background:#eef2f7;border:2px dashed #0a2a4d;padding:14px;border-radius:12px;text-align:center;margin:12px 0}
+  .device-id{font-size:22px;font-weight:bold;color:#0a2a4d;letter-spacing:1px}
+  input{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:14px;font-size:16px;margin-bottom:10px;box-sizing:border-box;text-transform:uppercase;text-align:center;font-weight:bold}
+  .btn{background:#2E8B3A;color:white;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+  .btn-wa{background:#25D366;color:white;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .btn-grey{background:#0a2a4d;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .success{background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:12px;display:none}
+  .error{background:#fde8e8;border-left:4px solid #c00;padding:14px;border-radius:10px;margin-top:12px;display:none}
+  .unlocked{font-weight:bold;color:#2E8B3A}
+  .locked{color:#888}
+  .back{display:block;text-align:center;background:#0a2a4d;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0}
+  .small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Unlock A Grade</h1>
+  <p>One-time purchase • All 3 Terms • One Tablet Only</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <span class="badge">PEPLINK JA • ACCESS CODES</span>
+    <h2>Your Tablet ID</h2>
+    <p>Send this ID to us on WhatsApp when you buy a code. Each code works ONLY on this tablet.</p>
+    <div class="device-box">
+      <div class="small">TABLET ID</div>
+      <div class="device-id" id="deviceIdDisplay">Loading...</div>
+    </div>
+    <button class="btn-wa" onclick="buyCode()">Buy A Code on WhatsApp → 876-595-1650</button>
+    <p class="small" style="text-align:center">Tap to send us your Tablet ID automatically.</p>
+  </div>
+
+  <div class="card">
+    <h2>Enter Your Access Code</h2>
+    <p>Example: <b>PEP5-2026-001</b></p>
+    <input type="text" id="codeInput" placeholder="PEP_-____-___">
+    <button class="btn" onclick="unlockGrade()">Unlock Grade →</button>
+    <div class="success" id="successMsg"></div>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Grades On This Tablet</h2>
+    <p id="grade4Status">Grade 4: <span class="locked">🔒 Locked</span></p>
+    <p id="grade5Status">Grade 5: <span class="locked">🔒 Locked</span></p>
+    <p id="grade6Status">Grade 6: <span class="locked">🔒 Locked</span></p>
+    <p class="small">Your first grade was included with your tablet. Extra grades are unlocked with a one-time code. You never pay for the same grade twice.</p>
+  </div>
+
+  <div class="card">
+    <h2>How It Works</h2>
+    <ul>
+      <li><b>1.</b> Buy a code on WhatsApp - <b>876-595-1650</b></li>
+      <li><b>2.</b> Type the code above</li>
+      <li><b>3.</b> That grade unlocks forever on THIS tablet - all 3 Terms</li>
+      <li><b>4.</b> If you give the code to a friend, it will NOT work on their tablet</li>
+      <li><b>5.</b> Tablet broken? WhatsApp us and we will reset your code</li>
+    </ul>
+  </div>
+
+  <a href="menu.html" class="back">← Back to Main Menu</a>
+</div>
+
+<script>
+// ===== PEPLINK JA - ONE CODE = ONE TABLET =====
+// WhatsApp number
+const WA_NUMBER = '18765951650';
+
+// 1. Create Tablet ID - stays on this tablet
+let deviceId = localStorage.getItem('peplink_device_id');
+if(!deviceId){
+  deviceId = 'TAB-' + Math.random().toString(36).slice(2,10).toUpperCase();
+  localStorage.setItem('peplink_device_id', deviceId);
+}
+document.getElementById('deviceIdDisplay').textContent = deviceId;
+
+// 2. YOUR CODES - Add new codes here as you sell them
+// Format: "CODE": "grade4" / "grade5" / "grade6"
+const VALID_CODES = {
+  "PEP4-2026-001": "grade4",
+  "PEP4-2026-002": "grade4",
+  "PEP5-2026-001": "grade5",
+  "PEP5-2026-002": "grade5",
+  "PEP6-2026-001": "grade6",
+  "PEP6-2026-002": "grade6"
+  // Add more: "PEP4-2026-003": "grade4",
+};
+
+// 3. Remember which codes were used and on which tablet
+let usedCodes = JSON.parse(localStorage.getItem('peplink_used_codes') || '{}');
+let unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
+
+function showMsg(type, text){
+  document.getElementById('successMsg').style.display = 'none';
+  document.getElementById('errorMsg').style.display = 'none';
+  if(type === 'success'){
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('successMsg').innerHTML = text;
+  } else {
+    document.getElementById('errorMsg').style.display = 'block';
+    document.getElementById('errorMsg').innerHTML = text;
+  }
+}
+
+function updateGrades(){
+  document.getElementById('grade4Status').innerHTML = 'Grade 4: ' + (unlocked.includes('grade4') ? '<span class="unlocked">✅ Unlocked - All 3 Terms</span>' : '<span class="locked">🔒 Locked</span>');
+  document.getElementById('grade5Status').innerHTML = 'Grade 5: ' + (unlocked.includes('grade5') ? '<span class="unlocked">✅ Unlocked - All 3 Terms</span>' : '<span class="locked">🔒 Locked</span>');
+  document.getElementById('grade6Status').innerHTML = 'Grade 6: ' + (unlocked.includes('grade6') ? '<span class="unlocked">✅ Unlocked - All 3 Terms</span>' : '<span class="locked">🔒 Locked</span>');
+}
+
+function unlockGrade(){
+  let code = document.getElementById('codeInput').value.trim().toUpperCase();
+  if(!code){ showMsg('error','Please type your access code first.'); return; }
+
+  // Already unlocked on THIS tablet?
+  if(usedCodes[code] === deviceId){
+    showMsg('success','✅ This grade is already unlocked on this tablet.');
+    updateGrades();
+    return;
+  }
+
+  // Used on ANOTHER tablet? BLOCK IT - this stops sharing
+  if(usedCodes[code] && usedCodes[code] !== deviceId){
+    showMsg('error','❌ This code is already used on another tablet.<br>Codes cannot be shared. WhatsApp PEPlink JA on 876-595-1650 for help.');
+    return;
+  }
+
+  // Check if code is valid
+  if(VALID_CODES[code]){
+    let grade = VALID_CODES[code];
+    usedCodes[code] = deviceId; // LOCK code to this tablet
+    localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
+    if(!unlocked.includes(grade)){
+      unlocked.push(grade);
+      localStorage.setItem('peplink_unlocked', JSON.stringify(unlocked));
+    }
+    document.getElementById('codeInput').value = '';
+    showMsg('success','🎉 ' + grade.toUpperCase() + ' Unlocked! All 3 Terms included. Pay once, done. This code is now locked to THIS tablet only.');
+    updateGrades();
+  } else {
+    showMsg('error','❌ Invalid code. Check the code and try again. Or WhatsApp us on 876-595-1650.');
+  }
+}
+
+function buyCode(){
+  let msg = encodeURIComponent(`Hello PEPLink JA! I want to buy an extra grade code.\n\nMy Tablet ID is: ${deviceId}\n\nPlease tell me the price and how to pay.`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+}
+
+updateGrades();
+</script>
+</body>
+</html>
