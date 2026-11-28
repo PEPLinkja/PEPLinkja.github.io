@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parent Information Desk - PEPLink JA</title>
 <style>
-  * { box-sizing: border-box; }
+    * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #EDEDED; margin: 0; padding: 14px; padding-bottom: 30px; }
   .container { max-width: 540px; margin: 0 auto; }
   .top { background: #0A2A4D; color: #fff; border-radius: 16px; padding: 26px 18px; text-align: center; }
@@ -48,13 +48,13 @@
     <div class="arrow">&gt;</div>
   </a>
 
-  <a href="pep-subjects.html" class="card">
+  <a href="pep-subjects-assessments.html" class="card">
     <div class="num">03</div>
     <div><h3>PEP Subjects &amp; Assessments</h3><p>Mathematics, Language Arts, Science, Social Studies, Ability Test &amp; Performance Tasks.</p></div>
     <div class="arrow">&gt;</div>
   </a>
 
-  <a href="exam-info.html" class="card">
+  <a href="examination-information.html" class="card">
     <div class="num">04</div>
     <div><h3>Examination Information</h3><p>Examination dates, format and assessment procedures.</p></div>
     <div class="arrow">&gt;</div>
@@ -101,7 +101,7 @@
     // Replace 18760000000 with your official PEPLink JA WhatsApp number
     const waNumber = '18760000000';
     const message = encodeURIComponent(`Hello PEPLink JA Parent Desk! My name is ${name}.\n\nPEP Question: ${question}`);
-    window.open(`https://wa.me{waNumber}?text=${message}`, '_blank');
+    window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
   }
 </script>
 </body>
