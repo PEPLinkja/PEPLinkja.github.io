@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Child's Progress Report - Parent Information Desk</title>
+<title>My Child's Progress Report - PEPLink JA</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
   .header{background:#2E8B3A;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
@@ -21,16 +21,19 @@
   .fill{height:100%;border-radius:10px}
   .tip{background:#fff7e0;border-left:4px solid #f5b301;padding:14px;border-radius:10px;margin-top:14px}
   .green{background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:14px}
-  input{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+  input,select{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
   .btn{background:#2E8B3A;color:white;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+  .btn2{background:#0a2a4d;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .small{font-size:13px;color:#666}
   .back{display:block;text-align:center;background:#0a2a4d;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0}
+  .history{font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>My Child's Progress Report</h1>
-  <p>View live quiz scores, weak topics & study time</p>
+  <p>Live quiz scores, weak topics & study time</p>
 </div>
 
 <div class="wrap">
@@ -38,55 +41,134 @@
   <div class="card">
     <span class="badge">07 • PROGRESS REPORT</span>
     <h2>Find Your Child's Report</h2>
-    <p>Enter your child's name or student code as given by the school / teacher.</p>
+    <p>Enter your child's name. It will remember them on this phone.</p>
     <input type="text" id="childName" placeholder="e.g. Jayden Brown - Grade 5">
     <button class="btn" onclick="showReport()">View Progress →</button>
-    <p style="font-size:13px;color:#666;margin-top:10px">This is a demo view. Connect your quiz system later to show live scores automatically.</p>
+    <p class="small" id="statusMsg"></p>
   </div>
 
   <div id="report" style="display:none">
     <div class="card">
-      <h2 id="reportTitle">Progress for Jayden</h2>
-      <p>Last updated: Today • Grade 5 • PEPLink JA Practice</p>
-      <div class="green"><strong>Overall Score: 72%</strong> - Good progress! Keep it up.</div>
+      <h2 id="reportTitle">Progress</h2>
+      <p id="lastUpdated">Last updated: Today</p>
+      <div class="green" id="overallBox"><strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!</div>
     </div>
 
     <div class="card">
       <h2>Quiz Scores by Subject</h2>
-      <div class="score-row"><div style="flex:1"><strong>Mathematics</strong><div class="bar"><div class="fill" style="width:68%;background:#f5b301"></div></div></div><div class="score">68%</div></div>
-      <div class="score-row"><div style="flex:1"><strong>Language Arts</strong><div class="bar"><div class="fill" style="width:82%;background:#2E8B3A"></div></div></div><div class="score">82%</div></div>
-      <div class="score-row"><div style="flex:1"><strong>Science</strong><div class="bar"><div class="fill" style="width:74%;background:#2E8B3A"></div></div></div><div class="score">74%</div></div>
-      <div class="score-row"><div style="flex:1"><strong>Social Studies</strong><div class="bar"><div class="fill" style="width:65%;background:#f5b301"></div></div></div><div class="score">65%</div></div>
+      <div id="subjectScores"></div>
     </div>
 
     <div class="card">
       <h2>Weak Topics To Practise</h2>
-      <ul>
-        <li><strong>Maths:</strong> Fractions & Word Problems</li>
-        <li><strong>Social Studies:</strong> Jamaica's History Timeline</li>
-        <li><strong>Science:</strong> Energy & Forces</li>
-      </ul>
-      <div class="tip"><strong>Parent tip:</strong> Practise just 15 minutes a day on ONE weak topic. Small, steady practice works better than long cramming.</div>
+      <div id="weakTopics"><p>No data yet. Once your child does quizzes, weak topics will show here automatically.</p></div>
+      <div class="tip"><strong>Parent tip:</strong> Practise just 15 minutes a day on ONE weak topic.</div>
     </div>
 
     <div class="card">
-      <h2>Study Time This Week</h2>
-      <p><strong>3 hrs 20 mins</strong> total practice</p>
-      <p>Mon: 25 mins • Tue: 40 mins • Wed: 30 mins • Thu: 45 mins • Fri: 60 mins</p>
-      <p>Quizzes completed: <strong>12</strong> • Best streak: <strong>4 days in a row 🎉</strong></p>
+      <h2>Add A Quiz Result</h2>
+      <p>Teacher / Parent can add a score after a quiz:</p>
+      <select id="qSubject">
+        <option>Mathematics</option>
+        <option>Language Arts</option>
+        <option>Science</option>
+        <option>Social Studies</option>
+        <option>Ability Test</option>
+      </select>
+      <input type="text" id="qTopic" placeholder="Topic e.g. Fractions">
+      <input type="number" id="qScore" placeholder="Score % e.g. 75" min="0" max="100">
+      <input type="number" id="qMinutes" placeholder="Minutes studied e.g. 20" min="0">
+      <button class="btn2" onclick="addQuiz()">Save Quiz Result</button>
+    </div>
+
+    <div class="card">
+      <h2>Study Time & History</h2>
+      <div id="studyInfo"></div>
+      <div class="history" id="historyList"></div>
+      <button class="btn2" style="background:#c00" onclick="clearData()">Clear This Child's Data</button>
     </div>
   </div>
 
   <a href="parents-information-desk.html" class="back">← Back to List of Questions</a>
-
 </div>
 
 <script>
+let currentChild = "";
+let data = JSON.parse(localStorage.getItem('peplink_progress') || '{}');
+
+function getChildData(name){
+  if(!data[name]) data[name] = { quizzes: [], minutes: 0 };
+  return data[name];
+}
+function save(){ localStorage.setItem('peplink_progress', JSON.stringify(data)); }
+
 function showReport(){
-  var name = document.getElementById('childName').value.trim() || 'Your Child';
-  document.getElementById('reportTitle').textContent = 'Progress for ' + name;
+  let name = document.getElementById('childName').value.trim();
+  if(!name){ alert('Please enter your child\'s name first.'); return; }
+  currentChild = name;
+  localStorage.setItem('peplink_last_child', name);
   document.getElementById('report').style.display = 'block';
+  render();
   document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+
+function addQuiz(){
+  if(!currentChild){ alert('Enter child name and tap View Progress first.'); return; }
+  let subj = document.getElementById('qSubject').value;
+  let topic = document.getElementById('qTopic').value.trim() || subj;
+  let score = parseInt(document.getElementById('qScore').value);
+  let mins = parseInt(document.getElementById('qMinutes').value) || 0;
+  if(isNaN(score)){ alert('Please enter a score 0-100'); return; }
+  let cd = getChildData(currentChild);
+  cd.quizzes.push({subject:subj, topic:topic, score:score, minutes:mins, date:new Date().toLocaleDateString()});
+  cd.minutes += mins;
+  save(); render();
+  document.getElementById('qTopic').value=''; document.getElementById('qScore').value=''; document.getElementById('qMinutes').value='';
+  document.getElementById('statusMsg').textContent = 'Saved! ✅';
+}
+
+function render(){
+  let cd = getChildData(currentChild);
+  document.getElementById('reportTitle').textContent = 'Progress for ' + currentChild;
+  document.getElementById('lastUpdated').textContent = 'Quizzes done: ' + cd.quizzes.length + ' • Total study time: ' + cd.minutes + ' mins';
+
+  let subjects = ["Mathematics","Language Arts","Science","Social Studies","Ability Test"];
+  let html = "";
+  let total = 0;
+  let weak = [];
+  subjects.forEach(s=>{
+    let list = cd.quizzes.filter(q=>q.subject===s);
+    let avg = list.length ? Math.round(list.reduce((a,b)=>a+b.score,0)/list.length) : 0;
+    if(list.length) total += avg;
+    let color = avg >= 75 ? '#2E8B3A' : avg >= 50 ? '#f5b301' : '#d33';
+    html += `<div class="score-row"><div style="flex:1"><strong>${s}</strong> ${list.length? '('+list.length+' quiz)':'(no quiz yet)'}<div class="bar"><div class="fill" style="width:${avg}%;background:${color}"></div></div></div><div class="score">${avg}%</div></div>`;
+    if(list.length && avg < 70){
+      let worst = list.slice().sort((a,b)=>a.score-b.score)[0];
+      weak.push(`<li><strong>${s}:</strong> ${worst.topic} (${worst.score}%)</li>`);
+    }
+  });
+  document.getElementById('subjectScores').innerHTML = html;
+
+  let counted = subjects.filter(s=>cd.quizzes.some(q=>q.subject===s)).length;
+  let overall = counted ? Math.round(total/counted) : 0;
+  document.getElementById('overallBox').innerHTML = counted ? `<strong>Overall: ${overall}%</strong> - ${overall>=75?'Excellent! Keep it up 🎉':overall>=50?'Good progress! Keep practising.':'Needs practice - focus on weak topics below.'}` : `<strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!`;
+
+  document.getElementById('weakTopics').innerHTML = weak.length ? `<ul>${weak.join('')}</ul>` : `<p>No weak topics yet - ${cd.quizzes.length? 'All subjects above 70%! Great job.':'Do a quiz to see weak topics.'}</p>`;
+
+  document.getElementById('studyInfo').innerHTML = `<p><strong>${cd.minutes} mins</strong> total • <strong>${cd.quizzes.length}</strong> quizzes completed</p>`;
+  document.getElementById('historyList').innerHTML = cd.quizzes.length ? cd.quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong> (${q.minutes} mins)`).join('<br>') : 'No history yet.';
+}
+
+function clearData(){
+  if(!currentChild) return;
+  if(!confirm('Clear all data for '+currentChild+'?')) return;
+  delete data[currentChild]; save(); render();
+}
+
+// Auto-fill last child
+window.onload = function(){
+  let last = localStorage.getItem('peplink_last_child');
+  if(last) document.getElementById('childName').value = last;
 }
 </script>
 </body>
