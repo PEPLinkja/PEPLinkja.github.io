@@ -20,6 +20,8 @@
   .ok{background:#eaf7ec;color:#1a6b2e}
   .err{background:#fde8e8;color:#a00}
   .small{font-size:13px;color:#666;text-align:center;margin-top:12px;line-height:1.5}
+  .already{display:none;background:#eaf7ec;border:2px solid #2E8B3A;border-radius:14px;padding:16px;margin-top:12px;text-align:center}
+  .continue-btn{background:#2E8B3A;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -33,6 +35,14 @@
       <label>Grade Access Code</label>
       <input id="codeInput" placeholder="PEP4-001-404-BF">
       <button class="btn" onclick="enterCode()">ENTER & START GRADE →</button>
+
+      <!-- NEW: Already unlocked box - shows only if you already have a grade -->
+      <div class="already" id="alreadyBox">
+        <b style="color:#1a6b2e;font-size:18px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
+        <p style="margin:8px 0 12px;color:#444;">No need to type code again.</p>
+        <button class="continue-btn" onclick="goToLanding()">Continue to My Grade →</button>
+      </div>
+
       <div class="msg ok" id="okMsg"></div>
       <div class="msg err" id="errMsg"></div>
       <button class="back" onclick="location.href='index.html'">← Back to Home</button>
@@ -57,6 +67,16 @@ if(!deviceId){
 let usedCodes = JSON.parse(localStorage.getItem('peplink_used_codes') || '{}');
 let unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
 
+// NEW: If already unlocked, show Continue box
+if(unlocked.length > 0){
+  document.getElementById('alreadyBox').style.display = 'block';
+  let label = unlocked.map(g => g.replace('grade','Grade ')).join(' + ');
+  document.getElementById('alreadyGrade').textContent = label;
+}
+function goToLanding(){
+  window.location.href = 'grades-4-5-6.html';
+}
+
 function enterCode(){
   let code = document.getElementById('codeInput').value.trim().toUpperCase();
   document.getElementById('okMsg').style.display='none';
@@ -64,8 +84,8 @@ function enterCode(){
   if(!code){ showErr('Please type your Grade Code first.'); return; }
 
   if(usedCodes[code] === deviceId){
-    showOk('Already unlocked on this tablet. Opening Grade...');
-    goTo(VALID_CODES[code]);
+    showOk('Already unlocked on this tablet. Opening Grades...');
+    goToLanding();
     return;
   }
   if(usedCodes[code] && usedCodes[code] !== deviceId){
@@ -78,20 +98,13 @@ function enterCode(){
     localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
     if(!unlocked.includes(grade)){ unlocked.push(grade); localStorage.setItem('peplink_unlocked', JSON.stringify(unlocked)); }
     showOk('Grade unlocked! Opening...');
-    goTo(grade);
+    setTimeout(()=>{ goToLanding(); },800);
   } else {
     showErr('Invalid code. Try PEP4-001-404-BF for demo.');
   }
 }
 function showOk(t){ let e=document.getElementById('okMsg'); e.textContent=t; e.style.display='block'; }
 function showErr(t){ let e=document.getElementById('errMsg'); e.textContent=t; e.style.display='block'; }
-function goTo(grade){
-  setTimeout(()=>{
-    if(grade==='grade4') location.href='grade4.html';
-    if(grade==='grade5') location.href='grade5.html';
-    if(grade==='grade6') location.href='grade6.html';
-  },800);
-}
 </script>
 </body>
 </html>
