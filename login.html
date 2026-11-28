@@ -36,7 +36,6 @@
       <input id="codeInput" placeholder="PEP4-001-404-BF">
       <button class="btn" onclick="enterCode()">ENTER & START GRADE →</button>
 
-      <!-- NEW: Already unlocked box - shows only if you already have a grade -->
       <div class="already" id="alreadyBox">
         <b style="color:#1a6b2e;font-size:18px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
         <p style="margin:8px 0 12px;color:#444;">No need to type code again.</p>
@@ -67,14 +66,13 @@ if(!deviceId){
 let usedCodes = JSON.parse(localStorage.getItem('peplink_used_codes') || '{}');
 let unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
 
-// NEW: If already unlocked, show Continue box
 if(unlocked.length > 0){
   document.getElementById('alreadyBox').style.display = 'block';
   let label = unlocked.map(g => g.replace('grade','Grade ')).join(' + ');
   document.getElementById('alreadyGrade').textContent = label;
 }
 function goToLanding(){
-  window.location.href = 'grades-4-5-6.html';
+  window.location.href = 'menu.html';
 }
 
 function enterCode(){
