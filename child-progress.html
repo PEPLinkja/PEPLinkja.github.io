@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Child's Progress Report - Parent Information Desk</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
+  .header{background:#2E8B3A;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
+  .header h1{margin:0;font-size:26px}
+  .header p{opacity:.9;margin:8px 0 0}
+  .wrap{padding:16px;max-width:700px;margin:0 auto}
+  .card{background:white;padding:20px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .card h2{color:#0a2a4d;margin:0 0 8px;font-size:20px}
+  .card p, .card li{line-height:1.6;font-size:15.5px}
+  .badge{display:inline-block;background:#f5b301;color:#0a2a4d;font-weight:bold;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:10px}
+  .score-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e2e8f0}
+  .score-row:last-child{border-bottom:none}
+  .score{font-weight:bold;font-size:18px;color:#0a2a4d}
+  .bar{background:#e2e8f0;height:10px;border-radius:10px;margin-top:6px;overflow:hidden}
+  .fill{height:100%;border-radius:10px}
+  .tip{background:#fff7e0;border-left:4px solid #f5b301;padding:14px;border-radius:10px;margin-top:14px}
+  .green{background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:14px}
+  input{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+  .btn{background:#2E8B3A;color:white;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+  .back{display:block;text-align:center;background:#0a2a4d;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>My Child's Progress Report</h1>
+  <p>View live quiz scores, weak topics & study time</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <span class="badge">07 • PROGRESS REPORT</span>
+    <h2>Find Your Child's Report</h2>
+    <p>Enter your child's name or student code as given by the school / teacher.</p>
+    <input type="text" id="childName" placeholder="e.g. Jayden Brown - Grade 5">
+    <button class="btn" onclick="showReport()">View Progress →</button>
+    <p style="font-size:13px;color:#666;margin-top:10px">This is a demo view. Connect your quiz system later to show live scores automatically.</p>
+  </div>
+
+  <div id="report" style="display:none">
+    <div class="card">
+      <h2 id="reportTitle">Progress for Jayden</h2>
+      <p>Last updated: Today • Grade 5 • PEPLink JA Practice</p>
+      <div class="green"><strong>Overall Score: 72%</strong> - Good progress! Keep it up.</div>
+    </div>
+
+    <div class="card">
+      <h2>Quiz Scores by Subject</h2>
+      <div class="score-row"><div style="flex:1"><strong>Mathematics</strong><div class="bar"><div class="fill" style="width:68%;background:#f5b301"></div></div></div><div class="score">68%</div></div>
+      <div class="score-row"><div style="flex:1"><strong>Language Arts</strong><div class="bar"><div class="fill" style="width:82%;background:#2E8B3A"></div></div></div><div class="score">82%</div></div>
+      <div class="score-row"><div style="flex:1"><strong>Science</strong><div class="bar"><div class="fill" style="width:74%;background:#2E8B3A"></div></div></div><div class="score">74%</div></div>
+      <div class="score-row"><div style="flex:1"><strong>Social Studies</strong><div class="bar"><div class="fill" style="width:65%;background:#f5b301"></div></div></div><div class="score">65%</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Weak Topics To Practise</h2>
+      <ul>
+        <li><strong>Maths:</strong> Fractions & Word Problems</li>
+        <li><strong>Social Studies:</strong> Jamaica's History Timeline</li>
+        <li><strong>Science:</strong> Energy & Forces</li>
+      </ul>
+      <div class="tip"><strong>Parent tip:</strong> Practise just 15 minutes a day on ONE weak topic. Small, steady practice works better than long cramming.</div>
+    </div>
+
+    <div class="card">
+      <h2>Study Time This Week</h2>
+      <p><strong>3 hrs 20 mins</strong> total practice</p>
+      <p>Mon: 25 mins • Tue: 40 mins • Wed: 30 mins • Thu: 45 mins • Fri: 60 mins</p>
+      <p>Quizzes completed: <strong>12</strong> • Best streak: <strong>4 days in a row 🎉</strong></p>
+    </div>
+  </div>
+
+  <a href="parents-information-desk.html" class="back">← Back to List of Questions</a>
+
+</div>
+
+<script>
+function showReport(){
+  var name = document.getElementById('childName').value.trim() || 'Your Child';
+  document.getElementById('reportTitle').textContent = 'Progress for ' + name;
+  document.getElementById('report').style.display = 'block';
+  document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
