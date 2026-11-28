@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PEPLink JA - Main Menu</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   html, body { background: #0A2A5E; }
   body { padding: 16px; padding-bottom: 30px; }
   .container { max-width: 540px; margin: 0 auto; }
@@ -48,6 +48,8 @@
     border-radius: 14px;
   }
   .footer { text-align: center; color: white; font-size: 12px; margin: 18px 0 10px; opacity: 0.7; }
+  .lock-badge { font-size: 13px; font-weight: 800; margin-top: 8px; }
+  .card.locked { opacity: 0.75; }
 </style>
 </head>
 <body>
@@ -59,17 +61,17 @@
   <span class="status-pill">Term 1 • Offline Ready ✓</span>
 </div>
 
-<a href="grade4.html" class="card blue">
+<a href="grade4.html" id="grade4-link" class="card blue">
   <h2>GRADE 4</h2>
   <p>Building Strong Foundations<br>Numeracy, Literacy &amp; Integrated Studies</p>
 </a>
 
-<a href="grade5.html" class="card blue">
+<a href="grade5.html" id="grade5-link" class="card blue">
   <h2>GRADE 5</h2>
   <p>Developing Knowledge &amp; Skills<br>Practise harder questions and build confidence</p>
 </a>
 
-<a href="grade6.html" class="card blue">
+<a href="grade6.html" id="grade6-link" class="card blue">
   <h2>GRADE 6</h2>
   <p>Final PEP Preparation<br>Full PEP practice, mock exams and test skills</p>
 </a>
@@ -89,5 +91,30 @@
 <p class="footer">PEPLink JA - Jamaica's Digital PEP Learning Platform</p>
 
 </div>
+
+<script>
+  // MENU = LANDING PAGE - User only has access to their paid grade
+  const unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
+
+  function lockGrade(id, grade){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const badge = document.createElement('div');
+    badge.className = 'lock-badge';
+    if(!unlocked.includes(grade)){
+      el.classList.add('locked');
+      el.href = 'login.html';
+      badge.textContent = '🔒 Locked - Tap to Unlock';
+      el.appendChild(badge);
+    } else {
+      badge.textContent = '✅ Unlocked - Tap to Open';
+      el.appendChild(badge);
+    }
+  }
+
+  lockGrade('grade4-link','grade4');
+  lockGrade('grade5-link','grade5');
+  lockGrade('grade6-link','grade6');
+</script>
 </body>
 </html>
