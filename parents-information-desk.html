@@ -89,7 +89,6 @@
   <a href="menu.html" class="back">← Back to Main Menu</a>
 
 </div>
-
 <script>
   function sendToWhatsApp() {
     const name = document.getElementById('parentName').value.trim() || 'Parent';
@@ -98,11 +97,12 @@
       alert('Please type your PEP question first.');
       return;
     }
-    // Replace 18760000000 with your official PEPLink JA WhatsApp number
-    const waNumber = '18760000000';
+    // FIXED PEPlink JA WhatsApp number - 876 595 1650
+    const waNumber = '18765951650';
     const message = encodeURIComponent(`Hello PEPLink JA Parent Desk! My name is ${name}.\n\nPEP Question: ${question}`);
     window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
   }
 </script>
+
 </body>
 </html>
