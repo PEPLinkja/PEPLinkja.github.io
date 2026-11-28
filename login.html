@@ -75,15 +75,22 @@ function goToLanding(){
   window.location.href = 'menu.html';
 }
 
+function saveUnlock(grade){
+  if(!unlocked.includes(grade)){ unlocked.push(grade); localStorage.setItem('peplink_unlocked', JSON.stringify(unlocked)); }
+}
+
 function enterCode(){
   let code = document.getElementById('codeInput').value.trim().toUpperCase();
   document.getElementById('okMsg').style.display='none';
   document.getElementById('errMsg').style.display='none';
   if(!code){ showErr('Please type your Grade Code first.'); return; }
 
+  // FIXED: After Log Out, put grade back
   if(usedCodes[code] === deviceId){
-    showOk('Already unlocked on this tablet. Opening Grades...');
-    goToLanding();
+    let grade = VALID_CODES[code];
+    if(grade){ saveUnlock(grade); }
+    showOk('Welcome back! Opening Grades...');
+    setTimeout(()=>{ goToLanding(); },500);
     return;
   }
   if(usedCodes[code] && usedCodes[code] !== deviceId){
@@ -94,7 +101,7 @@ function enterCode(){
     let grade = VALID_CODES[code];
     usedCodes[code] = deviceId;
     localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
-    if(!unlocked.includes(grade)){ unlocked.push(grade); localStorage.setItem('peplink_unlocked', JSON.stringify(unlocked)); }
+    saveUnlock(grade);
     showOk('Grade unlocked! Opening...');
     setTimeout(()=>{ goToLanding(); },800);
   } else {
