@@ -16,12 +16,15 @@
   input{width:100%;padding:16px;border:2px solid #d0d7e3;border-radius:14px;font-size:20px;font-weight:bold;text-align:center;text-transform:uppercase;box-sizing:border-box;margin:12px 0;color:#0A2A4D}
   .btn{background:#F5B301;color:#0A2A4D;border:none;width:100%;padding:16px;border-radius:14px;font-size:20px;font-weight:800;cursor:pointer}
   .back{background:#eef2f7;color:#333;border:none;width:100%;padding:14px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px}
-  .msg{display:none;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold;text-align:center}
+  .msg{display:none;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold;text-align:center;line-height:1.4}
   .ok{background:#eaf7ec;color:#1a6b2e}
   .err{background:#fde8e8;color:#a00}
-  .small{font-size:13px;color:#666;text-align:center;margin-top:12px;line-height:1.5}
-  .already{display:none;background:#eaf7ec;border:2px solid #2E8B3A;border-radius:14px;padding:16px;margin-top:12px;text-align:center}
-  .continue-btn{background:#2E8B3A;color:#fff;border:none;width:100%;padding:14px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+  .small{font-size:13px;color:#666;text-align:center;margin-top:14px;line-height:1.5}
+  .wa-link{color:#1a6b2e;font-weight:bold;text-decoration:underline}
+  .already{display:none;background:#eaf7ec;border:2px solid #2E8B3A;border-radius:14px;padding:16px;margin-bottom:20px;text-align:center}
+  .continue-btn{background:#2E8B3A;color:#fff;border:none;width:100%;padding:16px;border-radius:12px;font-size:19px;font-weight:800;cursor:pointer}
+  .divider{display:none;text-align:center;color:#777;font-size:13px;margin:16px 0 12px;border-bottom:1px solid #e0e6ed;line-height:0.1em}
+  .divider span{background:#fff;padding:0 10px}
 </style>
 </head>
 <body>
@@ -32,26 +35,27 @@
       <p>Enter Your Grade Access Code to Start</p>
     </div>
     <div class="body">
+      <div class="already" id="alreadyBox">
+        <b style="color:#1a6b2e;font-size:19px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
+        <p style="margin:8px 0 14px;color:#444;">No need to type your code again.</p>
+        <button class="continue-btn" onclick="goToLanding()">Continue to My Grade →</button>
+      </div>
+
+      <div class="divider" id="codeDivider"><span>OR ADD ANOTHER GRADE</span></div>
+
       <label>Grade Access Code</label>
       <input id="codeInput" placeholder="PEP4-001-404-BF">
       <button class="btn" onclick="enterCode()">ENTER & START GRADE →</button>
 
-      <div class="already" id="alreadyBox">
-        <b style="color:#1a6b2e;font-size:18px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
-        <p style="margin:8px 0 12px;color:#444;">No need to type code again.</p>
-        <button class="continue-btn" onclick="goToLanding()">Continue to My Grade →</button>
-      </div>
-
       <div class="msg ok" id="okMsg"></div>
       <div class="msg err" id="errMsg"></div>
       <button class="back" onclick="location.href='index.html'">← Back to Home</button>
-      <p class="small">One code = One Grade = All 3 Terms.<br>Pay once, never pay for that grade again.<br>Need a code? WhatsApp 876-595-1650</p>
+      <p class="small">One code = One Grade = All 3 Terms.<br>Pay once, never pay for that grade again.<br>Need a code? <a class="wa-link" href="https://wa.me" target="_blank">WhatsApp 876-595-1650</a></p>
     </div>
   </div>
 </div>
 
 <script>
-// login.html - GRADE CODES ONLY - Old PEP00126 removed
 const VALID_CODES = {
   "PEP4-001-404-BF": "grade4",
   "PEP5-001-505-AX": "grade5",
@@ -68,9 +72,11 @@ let unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
 
 if(unlocked.length > 0){
   document.getElementById('alreadyBox').style.display = 'block';
+  document.getElementById('codeDivider').style.display = 'block';
   let label = unlocked.map(g => g.replace('grade','Grade ')).join(' + ');
   document.getElementById('alreadyGrade').textContent = label;
 }
+
 function goToLanding(){
   window.location.href = 'menu.html';
 }
@@ -85,7 +91,6 @@ function enterCode(){
   document.getElementById('errMsg').style.display='none';
   if(!code){ showErr('Please type your Grade Code first.'); return; }
 
-  // FIXED: After Log Out, put grade back
   if(usedCodes[code] === deviceId){
     let grade = VALID_CODES[code];
     if(grade){ saveUnlock(grade); }
@@ -94,7 +99,7 @@ function enterCode(){
     return;
   }
   if(usedCodes[code] && usedCodes[code] !== deviceId){
-    showErr('This code is already used on another tablet. WhatsApp 876-595-1650');
+    showErr('This code is already used on another tablet. <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>');
     return;
   }
   if(VALID_CODES[code]){
@@ -105,11 +110,12 @@ function enterCode(){
     showOk('Grade unlocked! Opening...');
     setTimeout(()=>{ goToLanding(); },800);
   } else {
-    showErr('Invalid code. Try PEP4-001-404-BF for demo.');
+    showErr('Code not recognized. Check your code or <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>.');
   }
 }
+
 function showOk(t){ let e=document.getElementById('okMsg'); e.textContent=t; e.style.display='block'; }
-function showErr(t){ let e=document.getElementById('errMsg'); e.textContent=t; e.style.display='block'; }
+function showErr(t){ let e=document.getElementById('errMsg'); e.innerHTML=t; e.style.display='block'; }
 </script>
 </body>
 </html>
