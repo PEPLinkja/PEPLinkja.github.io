@@ -20,7 +20,10 @@ body{margin:0;font-family:Arial,sans-serif;background:#eef2ff;padding:12px}
 .btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;font-size:19px;font-weight:800;color:#fff;margin-top:14px;cursor:pointer}
 .blue{background:#1e3a5f}.green{background:#25D366}.grey{background:#888}
 .back-btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;font-size:17px;font-weight:700;background:#eef2f7;color:#1e3a5f;margin-top:14px;cursor:pointer}
-input{width:100%;padding:16px;border:2px solid #ddd;border-radius:12px;font-size:17px;box-sizing:border-box;margin-top:14px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.role-btn{padding:12px 8px;border:2px solid #d0d7e3;border-radius:12px;background:#f8fafc;font-size:15px;font-weight:800;color:#1e3a5f;cursor:pointer}
+.role-btn.active{border-color:#25D366;background:#eafaf1;color:#155724}
+input{width:100%;padding:16px;border:2px solid #ddd;border-radius:12px;font-size:17px;box-sizing:border-box;margin-top:12px;text-align:center}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
 .popup.show{display:flex}.popbox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:22px;text-align:center}
 </style></head><body><div class="wrap">
@@ -29,7 +32,22 @@ input{width:100%;padding:16px;border:2px solid #ddd;border-radius:12px;font-size
 <div id="quiz"><div class="qhead" id="qh"></div><div class="q" id="qq"></div><div id="opts"></div><button class="btn blue" onclick="nxt()">Next →</button></div>
 <div id="res" style="display:none;text-align:center;padding:20px;background:#e8f5e9;border-radius:12px;font-size:20px;font-weight:800;margin-top:14px"></div>
 <a href="grade4-pep-practice.html" style="text-decoration:none"><button class="back-btn">← Back to PEP Practice Centre</button></a></div>
-<div class="popup" id="pop"><div class="popbox"><h2>🎉 Test Finished!</h2><p id="ps"></p><p>Send this score to parent on WhatsApp?</p><input id="wn" placeholder="Parent WhatsApp e.g. 1876..."><button class="btn green" onclick="sendWA()">Send on WhatsApp 📲</button><button class="btn grey" onclick="closeP()">Close / Next Test →</button></div></div>
+
+<div class="popup" id="pop"><div class="popbox">
+  <h2>🎉 Test Finished!</h2>
+  <p id="ps"></p>
+  <p style="margin-bottom:4px;font-weight:700;color:#1e3a5f">Send score on WhatsApp to:</p>
+  <div class="roles" id="roleBtns">
+    <button type="button" class="role-btn active" onclick="pickRole('Mom',this)">👩 Mom</button>
+    <button type="button" class="role-btn" onclick="pickRole('Dad',this)">👨 Dad</button>
+    <button type="button" class="role-btn" onclick="pickRole('Teacher',this)">👩‍🏫 Teacher</button>
+    <button type="button" class="role-btn" onclick="pickRole('Aunt',this)">👩‍👧 Aunt</button>
+  </div>
+  <input id="wn" type="tel" placeholder="Enter Mom's WhatsApp e.g. 876...">
+  <button class="btn green" onclick="sendWA()">Send on WhatsApp 📲</button>
+  <button class="btn grey" onclick="closeP()">Close / Next Test →</button>
+</div></div>
+
 <script>
 let raw=[
 "Value of 5 in 3,542?|5|50|500|5,000|2~456+237?|683|693|703|613|1~800-365?|435|445|465|535|0~7x8?|54|56|48|64|1~72÷9?|6|7|8|9|2~Equal to 1/2?|2/4|3/5|1/3|4/6|0~Hexagon sides?|5|6|7|8|1~Perimeter square side 6cm?|12cm|18cm|24cm|36cm|2~1 hour in minutes?|30|45|60|90|2~$5.50+$2.25?|$7.25|$7.75|$7.50|$8.00|1~Which is odd?|24|36|47|58|2~Round 347 to nearest 10|340|350|300|400|1~1/4 of 20?|4|5|6|10|1~Cm in 2 metres?|20|100|200|2000|2~9x6?|48|54|56|63|1~Largest?|0.5|0.25|0.75|0.1|2~Next: 5,10,15,20,?|22|25|30|24|1~24 mangoes shared by 4?|4|5|6|8|2~1000-250?|650|750|850|700|1~No corners?|Triangle|Square|Circle|Rectangle|2",
@@ -40,14 +58,21 @@ let raw=[
 ];
 const LETTERS=['A','B','C','D'];
 let tests=raw.map(r=>r.split("~").map(q=>{let p=q.split("|");return{q:p[0],o:p.slice(1,5),a:+p[5]}}));
-let ct=0,cq=0,sel=-1,ans=[[],[],[],[],[]],last=0;
+let ct=0,cq=0,sel=-1,ans=[[],[],[],[],[]],last=0,curRole='Mom';
 let done=JSON.parse(localStorage.getItem('peplink_g4_math_done')||'[]');
+let savedContacts=JSON.parse(localStorage.getItem('peplink_contacts')||'{}');
+
+function pickRole(role,btn){
+  curRole=role;
+  [...document.querySelectorAll('.role-btn')].forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  let inp=document.getElementById('wn');
+  inp.placeholder=`Enter ${role}'s WhatsApp e.g. 876...`;
+  inp.value=savedContacts[role]||'';
+}
+
 let tabs=document.getElementById('tabs');
 tests.forEach((t,i)=>{let b=document.createElement('button');b.className='tab';b.onclick=()=>{ct=i;cq=0;sel=-1;document.getElementById('res').style.display='none';document.getElementById('quiz').style.display='block';upd();show();};tabs.appendChild(b);});
 function upd(){[...tabs.children].forEach((c,i)=>{let isDone=done.includes(i);c.textContent='Test '+(i+1)+(isDone?' ✓':'');c.className='tab'+(isDone?' done':'')+(i==ct?' active':'');});}
 function show(){let q=tests[ct][cq];document.getElementById('qh').textContent=`Test ${ct+1} - Question ${cq+1} of 20`;document.getElementById('qq').textContent=q.q;let d=document.getElementById('opts');d.innerHTML='';q.o.forEach((o,i)=>{let b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="ltr">${LETTERS[i]}</span><span>${o}</span>`;b.onclick=()=>{sel=i;[...d.children].forEach((c,j)=>c.className='opt'+(j==i?' sel':''));};d.appendChild(b);});}
-function nxt(){if(sel==-1){alert('Pick an answer first!');return;}ans[ct][cq]=sel;sel=-1;if(cq<19){cq++;show();}else{let s=0;tests[ct].forEach((q,i)=>{if(ans[ct][i]==q.a)s++;});last=s;if(!done.includes(ct)){done.push(ct);localStorage.setItem('peplink_g4_math_done',JSON.stringify(done));}upd();document.getElementById('quiz').style.display='none';let r=document.getElementById('res');r.style.display='block';r.innerHTML=`✅ Test ${ct+1} Finished!<br>Score: ${s} / 20`;document.getElementById('ps').innerHTML=`Your score for <b>Test ${ct+1}</b> is<br><span style="font-size:32px">${s} / 20</span>`;document.getElementById('pop').classList.add('show');}}
-function sendWA(){let n=document.getElementById('wn').value.replace(/[^0-9]/g,'');if(!n){alert('Type parent number first');return;}let m=`Hello! My child finished Grade 4 PEP Mathematics Test ${ct+1} on PEPLINK JA. Score: ${last} / 20`;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(m),'_blank');}
-function closeP(){document.getElementById('pop').classList.remove('show');if(ct<4){ct++;cq=0;sel=-1;document.getElementById('res').style.display='none';document.getElementById('quiz').style.display='block';upd();show();}}
-upd();show();
-</script></body></html>
+function nxt(){if(sel==-1){alert('Pick an answer first!');return;}ans[ct][cq]=sel;sel=-1;if(cq<19){cq++;show();}else{let s=0;tests[ct].forEach((q,i)=>{if(ans[ct][i]==q.a)s++;});last=s;if(!done.includes(ct)){done.push(ct);localStorage.setItem('peplink_g4_math_done',JSON.stringify(done));}upd();document.getElementById('quiz').style.display='none';let r=document.getElementById('res');r.style.display='block';r.innerHTML=`✅ Test ${ct+1} Finished!<br>Score: ${s} / 20`;document.getElementById('ps').innerHTML=`Your score for <b>Test ${ct+1}</b> is<br><span style="font-size:32px">${s} / 20</span>`;pickRole(curRole,document.querySelector('.role-btn.active'));document.getElementById('pop').classList.add('show');}}
