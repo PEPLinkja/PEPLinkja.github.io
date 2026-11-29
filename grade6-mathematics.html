@@ -48,8 +48,10 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-to
 </div>
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
-<input type="text" id="parentNum" placeholder="Optional: Type parent WhatsApp number e.g. 18765432100">
+<<div id="waBox" style="display:none">
+  input type="text" id="parentNum" placeholder="Optional: Type parent WhatsApp number e.g. 18765432100">
 <button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button>
+</div>
 <div class="small">Leave number blank to pick any parent/contact in WhatsApp</div>
 <a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
@@ -172,10 +174,12 @@ function renderQ(){renderTabs();let q=tests[curTest].qs[curQ];document.getElemen
 function pick(i){ if(locked) return; answers[curQ]=i; renderQ(); }
 function nextQ(){ if(curQ<19){curQ++; renderQ();} }
 function prevQ(){ if(curQ>0){curQ--; renderQ();} }
-function switchTest(i){ curTest=i; curQ=0; answers=[]; locked=false; finalScore=0; document.getElementById('result').innerText=''; document.getElementById('waBtn').style.display='none'; renderQ(); }
-function submitTest(){if(answers.length<20 || answers.includes(undefined)){ alert('Please answer all 20 questions'); return; }finalScore=0; tests[curTest].qs.forEach((q,i)=>{ if(answers[i]===q[2]) finalScore++; });locked=true; renderQ();}
-function sendWA(){let msg=`Grade 6 PEP Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20 - MOE Aligned`;let num=document.getElementById('parentNum').value.replace(/[^0-9]/g,'');let url=num?`https://wa.me/${num}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;window.open(url,'_blank');}
+function switchTest(i){ curTest=i; curQ=0; answers=[]; locked=false; finalScore=0; document.getElementById('result').innerHTML=''; document.getElementById('waBox').style.display='none'; renderQ(); }
+function submitTest(){if(answers.length<20 || answers.includes(undefined)){ alert('Please answer all 20 questions!'); return; } locked=true; finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i]).length; document.getElementById('result').innerHTML=`🎉 Score: ${finalScore} / 20`; document.getElementById('waBox').style.display='block'; }
+function sendWA(){let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,''); if(num) localStorage.setItem('pep_parent_num', raw); let msg=`PEPLink JA - Grade 6 PEP - Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20`; window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`); }
+document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
 switchTest(0);
+
 </script>
 </body>
 </html>
