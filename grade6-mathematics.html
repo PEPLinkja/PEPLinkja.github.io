@@ -6,8 +6,10 @@
 <title>Grade 6 PEP - Mathematics</title>
 <style>
 body{font-family:Arial,sans-serif;background:#eef2ff;margin:0;padding:12px}
-.card{max-width:650px;margin:auto;background:#fff;padding:20px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-h1{text-align:center;font-size:22px;margin:0}
+.card{max-width:650px;margin:auto;background:#fff;padding:20px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.1);overflow:hidden}
+.top{background:#132f4c;color:#fff;padding:24px 20px 20px 20px;margin:-20px -20px 20px -20px;text-align:center}
+.top h1{font-size:22px;margin:0;font-weight:800}
+.top p{margin:10px 0 0 0;font-size:14px;color:#D6E4FF;font-weight:600}
 .sub{text-align:center;color:#555;margin:10px 0 15px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:15px}
 .tab{padding:10px 18px;border:0;border-radius:25px;background:#e5e7eb;font-weight:bold;cursor:pointer;font-size:15px}
@@ -17,6 +19,9 @@ h1{text-align:center;font-size:22px;margin:0}
 .opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:1.5px solid #ddd;border-radius:12px;background:#fff;font-size:17px;cursor:pointer;box-sizing:border-box}
 .opt.selected{border-color:#2563eb;background:#dbeafe}
 .btn{width:100%;padding:14px;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+.nav{display:flex;gap:10px;margin-top:10px}
+.nav .btn{margin-top:0}
+#backBtn{background:#e5e7eb;color:#1e3a5f}
 #nextBtn{background:#1e3a5f;color:#fff}
 #submitBtn{background:#2563eb;color:#fff;display:none}
 #waBtn{background:#25D366;color:#fff;display:none}
@@ -28,19 +33,25 @@ input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-to
 </head>
 <body>
 <div class="card">
-<h1>🇯🇲 Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</h1>
+<div class="top">
+<h1>PEPLink JA</h1>
+<p>Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</p>
+</div>
 <div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
 <div class="tabs" id="tabs"></div>
 <div class="qhead" id="qhead"></div>
 <div class="qtext" id="qtext"></div>
 <div id="opts"></div>
-<button class="btn" id="nextBtn" onclick="nextQ()">Next ➡️</button>
+<div class="nav">
+<button class="btn" id="backBtn" onclick="prevQ()">← Back</button>
+<button class="btn" id="nextBtn" onclick="nextQ()">Next →</button>
+</div>
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
 <input type="text" id="parentNum" placeholder="Optional: Type parent WhatsApp number e.g. 18765432100">
-<button class="btn" id="waBtn" onclick="sendWA()">📱 Send Report to WhatsApp</button>
+<button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button>
 <div class="small">Leave number blank to pick any parent/contact in WhatsApp</div>
-<a href="javascript:history.back()" class="homeBtn">⬅️ Go back to PEP Centre</a>
+<a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
 <script>
 const T1=[
@@ -155,10 +166,12 @@ const T5=[
 ];
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
 let curTest=0, curQ=0, answers=[], locked=false, finalScore=0;
+const letters=["A","B","C","D"];
 function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
-function renderQ(){renderTabs();let q=tests[curTest].qs[curQ];document.getElementById('qhead').innerText=`📘 ${tests[curTest].name} - Question ${curQ+1} of 20`;document.getElementById('qtext').innerText=q[0];document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${o}</button>`).join('');document.getElementById('nextBtn').style.display=curQ===19?'none':'block';document.getElementById('submitBtn').style.display=curQ===19?'block':'none';document.getElementById('result').innerText=locked?`Score: ${finalScore}/20 - Locked`:'';document.getElementById('waBtn').style.display=locked?'block':'none';}
+function renderQ(){renderTabs();let q=tests[curTest].qs[curQ];document.getElementById('qhead').innerText=`${tests[curTest].name} - Question ${curQ+1} of 20`;document.getElementById('qtext').innerText=q[0];document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');document.getElementById('backBtn').style.display=curQ===0?'none':'block';document.getElementById('nextBtn').style.display=curQ===19?'none':'block';document.getElementById('submitBtn').style.display=curQ===19?'block':'none';document.getElementById('result').innerText=locked?`Score: ${finalScore}/20 - Locked`:'';document.getElementById('waBtn').style.display=locked?'block':'none';}
 function pick(i){ if(locked) return; answers[curQ]=i; renderQ(); }
 function nextQ(){ if(curQ<19){curQ++; renderQ();} }
+function prevQ(){ if(curQ>0){curQ--; renderQ();} }
 function switchTest(i){ curTest=i; curQ=0; answers=[]; locked=false; finalScore=0; document.getElementById('result').innerText=''; document.getElementById('waBtn').style.display='none'; renderQ(); }
 function submitTest(){if(answers.length<20 || answers.includes(undefined)){ alert('Please answer all 20 questions'); return; }finalScore=0; tests[curTest].qs.forEach((q,i)=>{ if(answers[i]===q[2]) finalScore++; });locked=true; renderQ();}
 function sendWA(){let msg=`Grade 6 PEP Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20 - MOE Aligned`;let num=document.getElementById('parentNum').value.replace(/[^0-9]/g,'');let url=num?`https://wa.me/${num}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;window.open(url,'_blank');}
