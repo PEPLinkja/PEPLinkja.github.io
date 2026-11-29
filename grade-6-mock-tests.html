@@ -1,66 +1,111 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade 6 Mock Tests</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#eef2f7}
-.header{background:#1a365d;color:white;text-align:center;padding:28px 15px}.header h1{margin:0;font-size:28px}.header p{margin:8px 0 0;font-size:18px}
-.wrap{padding:15px}.btn{display:block;background:#28a745;color:white;text-align:center;padding:18px;border-radius:18px;font-weight:bold;font-size:20px;margin:10px 0;text-decoration:none;cursor:pointer;border:none;width:100%}.btn.blue{background:#007bff}.back{background:#1a365d}
-.card{background:white;border-radius:18px;padding:18px;margin:10px 0}.opt{display:block;width:100%;text-align:left;background:#f1f1f1;border:2px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;font-size:17px;cursor:pointer}.opt.correct{background:#d4edda;border-color:#28a745}.opt.wrong{background:#f8d7da;border-color:#dc3545}.exp{background:#fff3cd;padding:12px;border-radius:12px;margin-top:10px;display:none}
-</style></head><body>
-<div class="header"><h1>🇯🇲 Grade 6 Mock Tests</h1><p>Mathematics & Language Arts • MOE Style</p></div>
-<div class="wrap" id="main">
-<button class="btn" onclick="showBatches('maths')">Mathematics - 10 Batches</button>
-<button class="btn blue" onclick="showBatches('language')">Language Arts - 10 Batches</button>
-<a class="btn back" href="grade6.html">Back to Grade 6</a>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.header{background:#1a365d;color:#fff;text-align:center;padding:22px 15px;border-bottom-left-radius:22px;border-bottom-right-radius:22px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;font-size:15px;color:#cbd5e1}
+.star-pill{display:inline-block;background:#fed100;color:#1a365d;font-weight:800;font-size:13px;padding:4px 12px;border-radius:20px;margin-top:10px}
+.wrap{padding:16px;max-width:520px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:space-between;background:#219653;color:#fff;padding:18px 20px;border-radius:16px;font-weight:700;font-size:18px;margin:12px 0;text-decoration:none;cursor:pointer;border:none;border-bottom:4px solid #166534;width:100%;text-align:left}
+.btn:active{transform:translateY(2px)}
+.btn.blue{background:#007bff;border-bottom-color:#0056b3}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.back-pill{background:#1a365d;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.batch-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-left:6px solid #219653;padding:15px 16px;border-radius:14px;margin:10px 0;font-size:16px;font-weight:700;color:#1e293b;cursor:pointer;border-top:none;border-right:none;border-bottom:2px solid #cbd5e1;width:100%;text-align:left}
+.batch-row.blue{border-left-color:#007bff}
+.badge{background:#e2e8f0;color:#475569;font-size:13px;padding:4px 10px;border-radius:12px;white-space:nowrap;margin-left:8px}
+.badge.done{background:#d4edda;color:#155724}
+.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.q-num{font-size:13px;font-weight:700;color:#64748b;margin-bottom:6px;text-transform:uppercase}
+.q-text{font-size:18px;font-weight:700;margin-bottom:12px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer;font-weight:500}
+.opt.correct{background:#d4edda;border-color:#28a745;font-weight:700}
+.opt.wrong{background:#f8d7da;border-color:#dc3545}
+.exp{background:#fff3cd;border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;margin-top:10px;font-size:14px;display:none}
+.score-box{background:#1a365d;color:#fff;text-align:center;padding:20px;border-radius:16px;margin-top:16px;display:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🇯🇲 Grade 6 Mock Tests</h1>
+  <p>Mathematics & Language Arts • MOE Style</p>
+  <div class="star-pill" id="totalStars">⭐ 0 / 20 Batches Done</div>
 </div>
+<div class="wrap" id="main"></div>
+
 <script>
 var DATA={
 maths:{title:"Mathematics",batches:[
 {name:"Batch 1 - Numbers to 1,000,000",qs:[{q:"What is the value of 8 in 685,421?",o:["80,000","8,000","800","80"],a:0,e:"8 is in ten-thousands = 80,000."},{q:"Which is 100,000 more than 342,500?",o:["442,500","432,500","342,600","452,500"],a:0,e:"342,500 + 100,000 = 442,500."},{q:"Round 764,832 to nearest ten thousand.",o:["760,000","770,000","765,000","800,000"],a:0,e:"4,832 rounds down = 760,000."},{q:"What is 999,999 + 1?",o:["1,000,000","999,998","1,000,001","1,000,100"],a:0,e:"999,999 + 1 = 1,000,000."},{q:"Which number has 6 in the hundred-thousands place?",o:["634,210","364,210","163,420","36,421"],a:0,e:"634,210 has 6 in hundred-thousands."},{q:"Prime number?",o:["17","21","27","33"],a:0,e:"17 only divisible by 1 and itself."}]},
-{name:"Batch 2 - Operations",qs:[{q:"456,789 + 234,567 = ?",o:["691,356","691,256","690,356","691,456"],a:0,e:"456,789 + 234,567 = 691,356."},{q:"800,000 - 356,789 = ?",o:["443,211","443,111","442,211","443,221"],a:0,e:"800,000 - 356,789 = 443,211."},{q:"3,456 x 23 = ?",o:["79,488","79,388","78,488","79,588"],a:0,e:"3,456 x 23 = 79,488."},{q:"12,600 / 25 = ?",o:["504","500","510","502"],a:0,e:"12,600 / 25 = 504."},{q:"Estimate 48,912 x 9 to nearest thousand.",o:["441,000","440,000","450,000","439,000"],a:0,e:"49,000 x 9 = 441,000."},{q:"What is 125 x 16?",o:["2,000","1,900","2,100","1,800"],a:0,e:"125 x 16 = 2,000."}]},
-{name:"Batch 3 - Fractions & Decimals",qs:[{q:"What is 3/5 + 1/5?",o:["4/5","4/10","3/10","2/5"],a:0,e:"3/5 + 1/5 = 4/5."},{q:"What is 5/6 - 1/3?",o:["1/2","1/3","2/3","1/6"],a:0,e:"1/3 = 2/6, 5/6 - 2/6 = 3/6 = 1/2."},{q:"Convert 0.75 to fraction.",o:["3/4","1/4","2/4","3/5"],a:0,e:"0.75 = 75/100 = 3/4."},{q:"What is 2.5 x 4?",o:["10","9","8","10.5"],a:0,e:"2.5 x 4 = 10."},{q:"What is 7.2 / 0.6?",o:["12","10","14","11"],a:0,e:"72 / 6 = 12."},{q:"Order: 0.6, 0.65, 0.56",o:["0.56, 0.6, 0.65","0.65, 0.6, 0.56","0.6, 0.56, 0.65","0.56, 0.65, 0.6"],a:0,e:"0.56 < 0.60 < 0.65."}]},
-{name:"Batch 4 - Percentages & Ratio",qs:[{q:"What is 60% of 350?",o:["210","200","220","190"],a:0,e:"350 x 0.6 = 210."},{q:"Express 3/4 as percent.",o:["75%","60%","70%","80%"],a:0,e:"3/4 = 75%."},{q:"A jacket $4,000, 20% discount. New price?",o:["$3,200","$3,000","$3,400","$3,600"],a:0,e:"4,000 - 800 = 3,200."},{q:"Ratio 3:5. Total 40. Smaller part?",o:["15","25","20","10"],a:0,e:"40 / 8 x 3 = 15."},{q:"If 30% of a class of 40 passed, how many passed?",o:["12","10","14","15"],a:0,e:"40 x 0.3 = 12."},{q:"Increase 500 by 10%.",o:["550","500","600","510"],a:0,e:"500 + 50 = 550."}]},
-{name:"Batch 5 - Algebra Basics",qs:[{q:"If x + 12 = 30, x = ?",o:["18","20","16","42"],a:0,e:"30 - 12 = 18."},{q:"If 3y = 45, y = ?",o:["15","12","18","14"],a:0,e:"45 / 3 = 15."},{q:"What is 2n + 5 when n = 6?",o:["17","16","15","18"],a:0,e:"12 + 5 = 17."},{q:"If a - 7 = 15, a = ?",o:["22","21","23","8"],a:0,e:"15 + 7 = 22."},{q:"Simplify: 4x + 3x = ?",o:["7x","7","12x","x"],a:0,e:"4x + 3x = 7x."},{q:"Next: 2, 6, 18, 54, ?",o:["162","108","72","162"],a:0,e:"Multiply by 3."}]},
-{name:"Batch 6 - Measurement & Area / Volume",qs:[{q:"Area of triangle base 12 cm height 8 cm?",o:["48 sq cm","96 sq cm","40 sq cm","20 sq cm"],a:0,e:"1/2 x 12 x 8 = 48."},{q:"Volume of cuboid 6 cm x 4 cm x 5 cm?",o:["120 cu cm","60 cu cm","15 cu cm","100 cu cm"],a:0,e:"6 x 4 x 5 = 120."},{q:"How many m in 3,500 cm?",o:["35 m","350 m","3.5 m","35.5 m"],a:0,e:"3,500 / 100 = 35."},{q:"A tank holds 4 litres. How many 500 ml cups?",o:["8","4","6","10"],a:0,e:"4,000 / 500 = 8."},{q:"Perimeter of square area 144 sq cm?",o:["48 cm","36 cm","12 cm","24 cm"],a:0,e:"Side 12, perimeter 48."},{q:"How many grams in 4.25 kg?",o:["4,250 g","425 g","42,500 g","4,025 g"],a:0,e:"4.25 x 1000 = 4,250."}]},
+{name:"Batch 2 - Operations",qs:[{q:"456,789 + 234,567 = ?",o:["691,356","691,256","690,356","691,456"],a:0,e:"456,789 + 234,567 = 691,356."},{q:"800,000 - 356,789 = ?",o:["443,211","443,111","442,211","443,221"],a:0,e:"800,000 - 356,789 = 443,211."},{q:"3,456 x 23 = ?",o:["79,488","79,388","78,488","79,588"],a:0,e:"3,456 x 23 = 79,488."},{q:"12,600 ÷ 25 = ?",o:["504","500","510","502"],a:0,e:"12,600 ÷ 25 = 504."},{q:"Estimate 48,912 x 9 to nearest thousand.",o:["441,000","440,000","450,000","439,000"],a:0,e:"49,000 x 9 = 441,000."},{q:"What is 125 x 16?",o:["2,000","1,900","2,100","1,800"],a:0,e:"125 x 16 = 2,000."}]},
+{name:"Batch 3 - Fractions & Decimals",qs:[{q:"What is 3/5 + 1/5?",o:["4/5","4/10","3/10","2/5"],a:0,e:"3/5 + 1/5 = 4/5."},{q:"What is 5/6 - 1/3?",o:["1/2","1/3","2/3","1/6"],a:0,e:"1/3 = 2/6, 5/6 - 2/6 = 3/6 = 1/2."},{q:"Convert 0.75 to fraction.",o:["3/4","1/4","2/4","3/5"],a:0,e:"0.75 = 75/100 = 3/4."},{q:"What is 2.5 x 4?",o:["10","9","8","10.5"],a:0,e:"2.5 x 4 = 10."},{q:"What is 7.2 ÷ 0.6?",o:["12","10","14","11"],a:0,e:"72 ÷ 6 = 12."},{q:"Order: 0.6, 0.65, 0.56",o:["0.56, 0.6, 0.65","0.65, 0.6, 0.56","0.6, 0.56, 0.65","0.56, 0.65, 0.6"],a:0,e:"0.56 < 0.60 < 0.65."}]},
+{name:"Batch 4 - Percentages & Ratio",qs:[{q:"What is 60% of 350?",o:["210","200","220","190"],a:0,e:"350 x 0.6 = 210."},{q:"Express 3/4 as percent.",o:["75%","60%","70%","80%"],a:0,e:"3/4 = 75%."},{q:"A jacket $4,000, 20% discount. New price?",o:["$3,200","$3,000","$3,400","$3,600"],a:0,e:"4,000 - 800 = 3,200."},{q:"Ratio 3:5. Total 40. Smaller part?",o:["15","25","20","10"],a:0,e:"40 ÷ 8 x 3 = 15."},{q:"If 30% of a class of 40 passed, how many passed?",o:["12","10","14","15"],a:0,e:"40 x 0.3 = 12."},{q:"Increase 500 by 10%.",o:["550","500","600","510"],a:0,e:"500 + 50 = 550."}]},
+{name:"Batch 5 - Algebra Basics",qs:[{q:"If x + 12 = 30, x = ?",o:["18","20","16","42"],a:0,e:"30 - 12 = 18."},{q:"If 3y = 45, y = ?",o:["15","12","18","14"],a:0,e:"45 ÷ 3 = 15."},{q:"What is 2n + 5 when n = 6?",o:["17","16","15","18"],a:0,e:"12 + 5 = 17."},{q:"If a - 7 = 15, a = ?",o:["22","21","23","8"],a:0,e:"15 + 7 = 22."},{q:"Simplify: 4x + 3x = ?",o:["7x","7","12x","x"],a:0,e:"4x + 3x = 7x."},{q:"Next: 2, 6, 18, 54, ?",o:["162","108","72","216"],a:0,e:"Multiply by 3."}]},
+{name:"Batch 6 - Measurement & Volume",qs:[{q:"Area of triangle base 12 cm height 8 cm?",o:["48 sq cm","96 sq cm","40 sq cm","20 sq cm"],a:0,e:"1/2 x 12 x 8 = 48."},{q:"Volume of cuboid 6 cm x 4 cm x 5 cm?",o:["120 cu cm","60 cu cm","15 cu cm","100 cu cm"],a:0,e:"6 x 4 x 5 = 120."},{q:"How many m in 3,500 cm?",o:["35 m","350 m","3.5 m","35.5 m"],a:0,e:"3,500 ÷ 100 = 35."},{q:"A tank holds 4 litres. How many 500 ml cups?",o:["8","4","6","10"],a:0,e:"4,000 ÷ 500 = 8."},{q:"Perimeter of square area 144 sq cm?",o:["48 cm","36 cm","12 cm","24 cm"],a:0,e:"Side 12, perimeter 48."},{q:"How many grams in 4.25 kg?",o:["4,250 g","425 g","42,500 g","4,025 g"],a:0,e:"4.25 x 1000 = 4,250."}]},
 {name:"Batch 7 - Geometry & Angles",qs:[{q:"If one angle in triangle is 90 and another 45, third is?",o:["45","50","40","60"],a:0,e:"180 - 135 = 45."},{q:"Sum of angles in quadrilateral?",o:["360","180","270","90"],a:0,e:"Quadrilateral = 360."},{q:"Which is reflex angle?",o:["280 degrees","90 degrees","120 degrees","45 degrees"],a:0,e:"Reflex > 180."},{q:"How many lines of symmetry in a square?",o:["4","2","3","6"],a:0,e:"Square has 4."},{q:"How many faces does a triangular prism have?",o:["5","6","4","3"],a:0,e:"Triangular prism has 5 faces."},{q:"Which shape has all sides equal and all angles 60?",o:["Equilateral triangle","Square","Rectangle","Isosceles triangle"],a:0,e:"Equilateral = 60 each."}]},
-{name:"Batch 8 - Time, Speed & Data",qs:[{q:"Car travels 120 km in 2 hours. Speed?",o:["60 km/h","50 km/h","70 km/h","120 km/h"],a:0,e:"120 / 2 = 60."},{q:"Train leaves 10:15 a.m. arrives 2:45 p.m. Time?",o:["4 hrs 30 min","4 hrs","3 hrs 30 min","5 hrs"],a:0,e:"10:15 to 2:45 = 4 hrs 30 min."},{q:"Mean of 15, 20, 25, 30, 35?",o:["25","20","30","35"],a:0,e:"125 / 5 = 25."},{q:"Median of 4, 9, 12, 18, 22?",o:["12","9","18","14"],a:0,e:"Middle is 12."},{q:"Range of 25, 40, 15, 60?",o:["45","60","15","35"],a:0,e:"60 - 15 = 45."},{q:"Probability of picking red ball if 3 red, 7 blue?",o:["3/10","7/10","1/3","3/7"],a:0,e:"3 out of 10 = 3/10."}]},
+{name:"Batch 8 - Time, Speed & Data",qs:[{q:"Car travels 120 km in 2 hours. Speed?",o:["60 km/h","50 km/h","70 km/h","120 km/h"],a:0,e:"120 ÷ 2 = 60."},{q:"Train leaves 10:15 a.m. arrives 2:45 p.m. Time?",o:["4 hrs 30 min","4 hrs","3 hrs 30 min","5 hrs"],a:0,e:"10:15 to 2:45 = 4 hrs 30 min."},{q:"Mean of 15, 20, 25, 30, 35?",o:["25","20","30","35"],a:0,e:"125 ÷ 5 = 25."},{q:"Median of 4, 9, 12, 18, 22?",o:["12","9","18","14"],a:0,e:"Middle is 12."},{q:"Range of 25, 40, 15, 60?",o:["45","60","15","35"],a:0,e:"60 - 15 = 45."},{q:"Probability of picking red ball if 3 red, 7 blue?",o:["3/10","7/10","1/3","3/7"],a:0,e:"3 out of 10 = 3/10."}]},
 {name:"Batch 9 - Integers & Negative Numbers",qs:[{q:"What is -5 + 8?",o:["3","-3","13","-13"],a:0,e:"-5 + 8 = 3."},{q:"What is 4 - 9?",o:["-5","5","-13","13"],a:0,e:"4 - 9 = -5."},{q:"Which is smallest?",o:["-7","-3","0","2"],a:0,e:"-7 is smallest."},{q:"What is -3 x 4?",o:["-12","12","-7","7"],a:0,e:"-3 x 4 = -12."},{q:"Temperature drops from 5 to -2. Drop?",o:["7 degrees","3 degrees","2 degrees","5 degrees"],a:0,e:"5 to -2 = 7 drop."},{q:"What is |-8|?",o:["8","-8","0","16"],a:0,e:"Absolute value = 8."}]},
-{name:"Batch 10 - Mixed Review Maths",qs:[{q:"A shop sells 12 boxes with 48 pens each. Total pens?",o:["576","556","586","600"],a:0,e:"12 x 48 = 576."},{q:"Jada saves $250 per week for 12 weeks, spends $1,800. Left?",o:["$1,200","$1,000","$1,400","$1,100"],a:0,e:"3,000 - 1,800 = 1,200."},{q:"What is 2/3 of 90 + 25% of 80?",o:["80","70","90","60"],a:0,e:"60 + 20 = 80."},{q:"Rectangle perimeter 36 cm, length 12 cm. Width?",o:["6 cm","8 cm","10 cm","12 cm"],a:0,e:"36/2 - 12 = 6."},{q:"If 5x - 3 = 22, x = ?",o:["5","4","6","3"],a:0,e:"5x = 25, x = 5."},{q:"A car travels 240 km at 60 km/h. Time?",o:["4 hours","3 hours","5 hours","2 hours"],a:0,e:"240 / 60 = 4."}]}
+{name:"Batch 10 - Mixed Review Maths",qs:[{q:"A shop sells 12 boxes with 48 pens each. Total pens?",o:["576","556","586","600"],a:0,e:"12 x 48 = 576."},{q:"Jada saves $250 per week for 12 weeks, spends $1,800. Left?",o:["$1,200","$1,000","$1,400","$1,100"],a:0,e:"3,000 - 1,800 = 1,200."},{q:"What is 2/3 of 90 + 25% of 80?",o:["80","70","90","60"],a:0,e:"60 + 20 = 80."},{q:"Rectangle perimeter 36 cm, length 12 cm. Width?",o:["6 cm","8 cm","10 cm","12 cm"],a:0,e:"36/2 - 12 = 6."},{q:"If 5x - 3 = 22, x = ?",o:["5","4","6","3"],a:0,e:"5x = 25, x = 5."},{q:"A car travels 240 km at 60 km/h. Time?",o:["4 hours","3 hours","5 hours","2 hours"],a:0,e:"240 ÷ 60 = 4."}]}
 ]},
 language:{title:"Language Arts",batches:[
 {name:"Batch 1 - Comprehension 1",qs:[{q:"The old lighthouse stood alone. Ships relied on its light. Why was the lighthouse important?",o:["It guided ships","It was old","It was tall","It was alone"],a:0,e:"Ships relied on its light."},{q:"What does relied mean?",o:["Depended on","Ignored","Feared","Built"],a:0,e:"Relied = depended on."},{q:"What is the mood of the passage?",o:["Lonely but important","Funny","Angry","Scary"],a:0,e:"Alone but important."},{q:"What can you infer?",o:["Without light, ships would be lost","Ships hate light","Lighthouse is new","Ships are fast"],a:0,e:"Ships need light to navigate."},{q:"Which is the main idea?",o:["The lighthouse guides ships","The lighthouse is old","Ships are big","The sea is blue"],a:0,e:"Guides ships."},{q:"Best title?",o:["The Guiding Light","The Old Boat","The Blue Sea","The Tall Tree"],a:0,e:"Title about guiding light."}]},
 {name:"Batch 2 - Grammar",qs:[{q:"Which is a preposition?",o:["Under","Run","Happy","They"],a:0,e:"Under shows place."},{q:"Choose correct: Each of the boys ___ present.",o:["was","were","are","have"],a:0,e:"Each = singular."},{q:"Which is a conjunction?",o:["Although","Quickly","Dog","Red"],a:0,e:"Although joins ideas."},{q:"Identify the verb: The children have been playing.",o:["have been playing","children","have","playing"],a:0,e:"Verb phrase."},{q:"Which is correct passive?",o:["The ball was kicked by Jada.","Jada kicked the ball.","Jada kicks ball.","Ball kicked Jada."],a:0,e:"Was kicked = passive."},{q:"Which is a collective noun?",o:["Team","Boy","Table","Run"],a:0,e:"Team = group."}]},
 {name:"Batch 3 - Vocabulary",qs:[{q:"Meaning of reluctant?",o:["Unwilling","Eager","Happy","Brave"],a:0,e:"Reluctant = unwilling."},{q:"Synonym for abandon?",o:["Leave","Keep","Hold","Stay"],a:0,e:"Abandon = leave."},{q:"Antonym for scarce?",o:["Plentiful","Rare","Few","Little"],a:0,e:"Scarce opposite plentiful."},{q:"Meaning of devastated?",o:["Deeply upset","Slightly happy","Bored","Tired"],a:0,e:"Devastated = deeply upset."},{q:"Synonym for observe?",o:["Watch","Ignore","Hide","Forget"],a:0,e:"Observe = watch."},{q:"Antonym for ancient?",o:["Modern","Old","Historic","Aged"],a:0,e:"Ancient opposite modern."}]},
-{name:"Batch 4 - Punctuation & Speech",qs:[{q:"Choose correct:",o:["Jada asked, Where are you going?","Jada asked Where are you going?","Jada asked, where are you going?","Jada asked where are you going."],a:0,e:"Direct question needs quotes + capital."},{q:"Which uses apostrophe correctly?",o:["The boys' books","The boy's books are","The boys books","The boys' book's"],a:0,e:"Boys' = plural possessive."},{q:"Where does colon go?",o:["Bring these: pencil, book, ruler.","Bring these pencil, book, ruler:","Bring: these pencil","Bring these pencil: book"],a:0,e:"Colon introduces list."},{q:"Choose correct:",o:["It's a beautiful day, isn't it?","Its a beautiful day, isnt it?","Its a beautiful day isn't it.","It's a beautiful day isnt it"],a:0,e:"It's + isn't need apostrophes."},{q:"Which is correct?",o:["Mr. Brown, who lives next door, is kind.","Mr Brown who lives next door is kind.","Mr. Brown who lives next door is kind","Mr. Brown, who lives next door is kind."],a:0,e:"Non-essential clause needs commas."},{q:"Which is correct?",o:["She said, I am coming.","She said I am coming.","She said, i am coming.","She said I am coming"],a:0,e:"Direct speech needs quotes."}]},
-{name:"Batch 5 - Spelling",qs:[{q:"Which is correct?",o:["Accommodation","Accomodation","Accomodation","Acommodation"],a:0,e:"Accommodation is correct."},{q:"Which is correct?",o:["Embarrass","Embarass","Embarras","Embarras"],a:0,e:"Embarrass is correct."},{q:"Which is correct?",o:["Conscious","Concious","Conscious","Consious"],a:0,e:"Conscious is correct."},{q:"Which is correct?",o:["Occurrence","Occurence","Occurrance","Occurance"],a:0,e:"Occurrence is correct."},{q:"Which is correct?",o:["Discipline","Disipline","Disciplin","Descipline"],a:0,e:"Discipline is correct."},{q:"Which is correct?",o:["Recommend","Recomend","Reccomend","Recommmend"],a:0,e:"Recommend is correct."}]},
+{name:"Batch 4 - Punctuation & Speech",qs:[{q:"Choose correct:",o:['Jada asked, "Where are you going?"',"Jada asked Where are you going?","Jada asked, where are you going?","Jada asked where are you going."],a:0,e:"Direct question needs quotes + capital."},{q:"Which uses apostrophe correctly?",o:["The boys' books","The boy's books are","The boys books","The boys' book's"],a:0,e:"Boys' = plural possessive."},{q:"Where does colon go?",o:["Bring these: pencil, book, ruler.","Bring these pencil, book, ruler:","Bring: these pencil","Bring these pencil: book"],a:0,e:"Colon introduces list."},{q:"Choose correct:",o:["It's a beautiful day, isn't it?","Its a beautiful day, isnt it?","Its a beautiful day isn't it.","It's a beautiful day isnt it"],a:0,e:"It's + isn't need apostrophes."},{q:"Which is correct?",o:["Mr. Brown, who lives next door, is kind.","Mr Brown who lives next door is kind.","Mr. Brown who lives next door is kind","Mr. Brown, who lives next door is kind."],a:0,e:"Non-essential clause needs commas."},{q:"Which is correct?",o:['She said, "I am coming."',"She said I am coming.","She said, i am coming.","She said I am coming"],a:0,e:"Direct speech needs quotes."}]},
+{name:"Batch 5 - Spelling",qs:[{q:"Which is correct?",o:["Accommodation","Accomodation","Acommodation","Accommodashun"],a:0,e:"Accommodation is correct."},{q:"Which is correct?",o:["Embarrass","Embarass","Embarras","Embarrasss"],a:0,e:"Embarrass is correct."},{q:"Which is correct?",o:["Conscious","Concious","Consious","Conshus"],a:0,e:"Conscious is correct."},{q:"Which is correct?",o:["Occurrence","Occurence","Occurrance","Occurance"],a:0,e:"Occurrence is correct."},{q:"Which is correct?",o:["Discipline","Disipline","Disciplin","Descipline"],a:0,e:"Discipline is correct."},{q:"Which is correct?",o:["Recommend","Recomend","Reccomend","Recommmend"],a:0,e:"Recommend is correct."}]},
 {name:"Batch 6 - Synonyms & Antonyms",qs:[{q:"Synonym for diligent?",o:["Hardworking","Lazy","Careless","Slow"],a:0,e:"Diligent = hardworking."},{q:"Antonym for arrogant?",o:["Humble","Proud","Rude","Bold"],a:0,e:"Arrogant opposite humble."},{q:"Synonym for vivid?",o:["Bright","Dull","Dark","Faint"],a:0,e:"Vivid = bright."},{q:"Antonym for expand?",o:["Contract","Grow","Increase","Stretch"],a:0,e:"Expand opposite contract."},{q:"Synonym for immense?",o:["Huge","Tiny","Small","Little"],a:0,e:"Immense = huge."},{q:"Antonym for victory?",o:["Defeat","Win","Success","Triumph"],a:0,e:"Victory opposite defeat."}]},
 {name:"Batch 7 - Tenses & Verbs",qs:[{q:"By 2027, she ___ graduated.",o:["will have","has","have","had"],a:0,e:"Future perfect."},{q:"They ___ since morning.",o:["have been working","work","worked","working"],a:0,e:"Since = have been working."},{q:"If it rains, we ___ inside.",o:["will stay","stayed","stay","stays"],a:0,e:"First conditional = will stay."},{q:"Past perfect of go?",o:["Had gone","Has gone","Went","Gone"],a:0,e:"Had gone."},{q:"Choose correct: Neither the teacher nor the students ___ ready.",o:["were","was","is","has"],a:0,e:"Nearest subject students = were."},{q:"She ___ to Jamaica twice.",o:["has been","have been","is","was"],a:0,e:"She has been."}]},
 {name:"Batch 8 - Sentences & Paragraphs",qs:[{q:"Which is a compound-complex sentence?",o:["Although it rained, we played, and we won.","We played.","It rained.","We played and won."],a:0,e:"Has dependent + 2 independent."},{q:"Best topic sentence?",o:["Pollution harms our rivers and health.","Rivers are blue.","Fish swim.","I like water."],a:0,e:"Topic about pollution."},{q:"Which is a fragment?",o:["Because she was tired.","She was tired.","She slept.","She was tired and slept."],a:0,e:"Because clause incomplete."},{q:"Which uses correct parallel structure?",o:["She likes reading, singing, and dancing.","She likes reading, sing, and dancing.","She likes to read, singing, and dance.","She likes reading, singing, and dance."],a:0,e:"All -ing forms."},{q:"Which is best concluding sentence?",o:["Therefore, we must protect our environment.","It is Monday.","The dog barked.","She went home."],a:0,e:"Conclusion sums up."},{q:"Which is a run-on?",o:["She ran she fell she cried.","She ran. She fell. She cried.","She ran and fell.","She ran, fell, and cried."],a:0,e:"Run-on joins without punctuation."}]},
 {name:"Batch 9 - Comprehension 2",qs:[{q:"Plastic clogs drains. Floods follow. Fish die. What is the cause?",o:["Plastic","Floods","Fish","Drains"],a:0,e:"Plastic causes problems."},{q:"What is the effect of plastic?",o:["Clogged drains and floods","Clean water","More fish","Less rain"],a:0,e:"Clogs drains."},{q:"What does clog mean?",o:["Block","Clean","Open","Wash"],a:0,e:"Clog = block."},{q:"Author's purpose?",o:["To warn about plastic","To sell plastic","To tell a joke","To describe fish"],a:0,e:"Warn about plastic."},{q:"What can you conclude?",o:["We should reduce plastic","Plastic is good","Floods are good","Fish like plastic"],a:0,e:"Reduce plastic."},{q:"Which is a fact?",o:["Plastic clogs drains.","Plastic is ugly.","Plastic is bad.","Plastic is scary."],a:0,e:"Fact can be proven."}]},
-{name:"Batch 10 - Mixed Review Language Arts",qs:[{q:"Which is personification?",o:["The wind whispered through trees.","The wind was strong.","Trees are tall.","Wind blows."],a:0,e:"Wind whispered = human quality."},{q:"Which is hyperbole?",o:["I have told you a million times.","I told you twice.","He spoke softly.","She ran fast."],a:0,e:"Million times = exaggeration."},{q:"Choose correct: The committee ___ decided.",o:["has","have","are","were"],a:0,e:"Committee singular has."},{q:"Which is spelled correctly?",o:["Pronunciation","Pronounciation","Pronunciaton","Pronounciation"],a:0,e:"Pronunciation is correct."},{q:"What is the theme of a story about sharing?",o:["Sharing brings joy","Sharing is hard","Friends are funny","School is fun"],a:0,e:"Theme = sharing brings joy."},{q:"Best summary?",o:["Boy learns honesty after lying and apologising.","Boy is tall.","Boy likes school.","Boy plays football."],a:0,e:"Summary covers main events."}]}
+{name:"Batch 10 - Mixed Review Language",qs:[{q:"Which is personification?",o:["The wind whispered through trees.","The wind was strong.","Trees are tall.","Wind blows."],a:0,e:"Wind whispered = human quality."},{q:"Which is hyperbole?",o:["I have told you a million times.","I told you twice.","He spoke softly.","She ran fast."],a:0,e:"Million times = exaggeration."},{q:"Choose correct: The committee ___ decided.",o:["has","have","are","were"],a:0,e:"Committee singular has."},{q:"Which is spelled correctly?",o:["Pronunciation","Pronounciation","Pronunciaton","Pronunsiation"],a:0,e:"Pronunciation is correct."},{q:"What is the theme of a story about sharing?",o:["Sharing brings joy","Sharing is hard","Friends are funny","School is fun"],a:0,e:"Theme = sharing brings joy."},{q:"Best summary?",o:["Boy learns honesty after lying and facing consequences.","A boy walked home from school.","It rained all afternoon.","The dog ran down the street."],a:0,e:"Summary captures the main lesson."}]}
 ]}
 };
-function showHome(){location.reload();}
+
+var scores = JSON.parse(localStorage.getItem("g6_scores") || "{}");
+
+function updateStarPill(){
+  var done = Object.keys(scores).length;
+  document.getElementById("totalStars").textContent = "⭐ " + done + " / 20 Batches Done";
+}
+
+function showHome(){
+  updateStarPill();
+  var main = document.getElementById("main");
+  var mDone = DATA.maths.batches.filter((_,i)=>scores["maths_"+i]!==undefined).length;
+  var lDone = DATA.language.batches.filter((_,i)=>scores["language_"+i]!==undefined).length;
+  main.innerHTML = `
+    <div class="top-nav"><a class="back-pill" href="grade6.html">← Grade 6</a></div>
+    <button class="btn" onclick="showBatches('maths')">
+      <span>🧮 Mathematics (10 Batches)</span><span>${mDone}/10 ➔</span>
+    </button>
+    <button class="btn blue" onclick="showBatches('language')">
+      <span>📚 Language Arts (10 Batches)</span><span>${lDone}/10 ➔</span>
+    </button>
+  `;
+}
+
 function showBatches(sub){
-var main=document.getElementById("main");main.innerHTML="";
-var h=document.createElement("h2");h.style.textAlign="center";h.textContent=DATA[sub].title;main.appendChild(h);
-DATA[sub].batches.forEach(function(b,i){
-var btn=document.createElement("button");btn.className="btn";btn.textContent=b.name;
-btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);});
-var back=document.createElement("button");back.className="btn back";back.textContent="Back to Subjects";back.onclick=showHome;main.appendChild(back);window.scrollTo(0,0);
+  var main = document.getElementById("main");
+  main.innerHTML = `
+    <div class="top-nav">
+      <button class="back-pill" onclick="showHome()">← Subjects</button>
+      <strong>${DATA[sub].title}</strong>
+    </div>
+  `;
+  DATA[sub].batches.forEach(function(b, i){
+    var key = sub + "_" + i;
+    var saved = scores[key];
+    var btn = document.createElement("button");
+    btn.className = "batch-row" + (sub === "language" ? " blue" : "");
+    btn.innerHTML = `<span>${b.name}</span><span class="badge ${saved!==undefined?'done':''}">${saved!==undefined ? '✅ '+saved+'/6' : 'Start'}</span>`;
+    btn.onclick = function(){ startQuiz(sub, i); };
+    main.appendChild(btn);
+  });
 }
-function openBatch(sub,i){
-var main=document.getElementById("main");main.innerHTML="";
-var b=DATA[sub].batches[i];
-var h=document.createElement("h2");h.style.textAlign="center";h.textContent=b.name;main.appendChild(h);
-b.qs.forEach(function(q,qi){
-var card=document.createElement("div");card.className="card";
-var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
-q.o.forEach(function(opt,oi){
-var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
-ob.onclick=function(){var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});ob.className="opt "+(oi===q.a?"correct":"wrong");exp.style.display="block"};card.appendChild(ob);});
-var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
-main.appendChild(card);});
-var back=document.createElement("button");back.className="btn back";back.textContent="Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);window.scrollTo(0,0);
-}
-</script></body></html>
+
