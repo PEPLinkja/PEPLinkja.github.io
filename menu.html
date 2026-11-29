@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PEPLink JA - Main Menu</title>
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   html, body { background: #0A2A5E; }
   body { padding: 16px; padding-bottom: 30px; }
   .container { max-width: 540px; margin: 0 auto; }
@@ -29,6 +29,7 @@
     padding: 16px;
     margin-bottom: 12px;
     text-align: center;
+    transition: transform 0.15s ease;
   }
   .card h2 { font-size: 21px; line-height: 1.2; font-weight: 800; }
   .card p { font-size: 13.5px; margin-top: 6px; line-height: 1.4; }
@@ -61,7 +62,21 @@
   }
   .footer { text-align: center; color: white; font-size: 12px; margin: 18px 0 10px; opacity: 0.7; }
   .lock-badge { font-size: 13px; font-weight: 800; margin-top: 8px; }
-  .card.locked { opacity: 0.75; }
+  .card.locked { opacity: 0.65; }
+  .card.unlocked {
+    background: #2E8B3A;
+    border: 3px solid #A7F3D0;
+    box-shadow: 0 6px 18px rgba(46, 139, 58, 0.45);
+    opacity: 1;
+  }
+  .card.unlocked .lock-badge {
+    display: inline-block;
+    background: #ffffff;
+    color: #1A6B2E;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
 </style>
 </head>
 <body>
@@ -70,7 +85,7 @@
 <div class="header">
   <h1>PEPLink JA</h1>
   <p>Jamaica's Digital PEP Learning Platform</p>
-  <span class="status-pill">Term 1 • Offline Ready ✓</span>
+  <span class="status-pill">All 3 Terms • Offline Ready ✓</span>
 </div>
 
 <a href="grade4.html" id="grade4-link" class="card blue">
@@ -94,7 +109,7 @@
 </a>
 
 <a href="notice-board.html" class="card notice">
-  <h2>📌 Ministry & School Notice Board</h2>
+  <h2>📌 Ministry &amp; School Notice Board</h2>
   <p>Announcements, Updates, Dates &amp; Notes</p>
 </a>
 
@@ -107,7 +122,6 @@
 </div>
 
 <script>
-  // MENU = LANDING PAGE - User only has access to their paid grade
   const unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
 
   function lockGrade(id, grade){
@@ -121,6 +135,7 @@
       badge.textContent = '🔒 Locked - Tap to Unlock';
       el.appendChild(badge);
     } else {
+      el.classList.add('unlocked');
       badge.textContent = '✅ Unlocked - Tap to Open';
       el.appendChild(badge);
     }
