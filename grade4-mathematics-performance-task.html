@@ -1,88 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 4 Performance Tasks | PEPLink JA</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 4 Language Arts - PEPLink JA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#26364a;line-height:1.55}
-header{background:#102b55;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0 0 8px;font-size:28px;letter-spacing:0.5px}
-header h2{margin:0 0 8px;font-size:18px;font-weight:bold}
-header p{margin:0;color:#dce8fa;font-size:14px}
-.container{max-width:650px;margin:22px auto;padding:0 15px}
-.prompt{text-align:center;font-weight:bold;font-size:16px;margin:0 0 16px;color:#1e293b}
-.subject-label{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:0.8px;color:#475569;margin:22px 0 10px 4px}
-.card{display:block;text-decoration:none;background:white;border-radius:14px;padding:20px;margin:12px 0;box-shadow:0 3px 10px rgba(16,43,85,0.07);color:#26364a}
-.card-num{font-size:13px;font-weight:bold;color:#64748b;margin-bottom:6px}
-.card-title{font-size:18px;font-weight:bold;color:#102b55;margin:0 0 6px}
-.card-sub{font-size:14px;color:#475569;margin:0}
-.border-blue{border-left:7px solid #2463bd}
-.border-green{border-left:7px solid #16a34a}
-.border-purple{border-left:7px solid #7c3aed}
-.border-orange{border-left:7px solid #ea580c}
-.border-teal{border-left:7px solid #0d9488}
-.border-indigo{border-left:7px solid #4f46e5}
-.btn-back{display:block;text-align:center;text-decoration:none;background:#334155;color:white;padding:15px;border-radius:12px;font-weight:bold;margin:26px 0 10px;font-size:15px}
-footer{text-align:center;padding:18px;font-size:12px;color:#63748a}
-</style>
-</head>
+body{font-family:Arial,sans-serif;background:#eef2ff;margin:0;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;max-width:600px;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.header{background:#1e3a5f;color:#fff;text-align:center;padding:28px 16px;border-radius:18px}
+.header h1{margin:0;font-size:24px;line-height:1.3;font-weight:900}
+.header p{margin:12px 0 0;font-size:16px;opacity:.9}
+#menu{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+#menu button{padding:10px 16px;border-radius:20px;background:#e2e8f0;border:none;font-weight:bold;cursor:pointer;font-size:14px}
+#menu button.done{background:#d4edda;color:#155724}
+#menu button.active{background:#1e3a5f;color:#fff}
+#quiz button.opt{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #ddd;background:white;text-align:left;cursor:pointer;font-size:16px}
+#quiz button.opt.correct{background:#dcfce7;border-color:green}
+#quiz button.opt.wrong{background:#fee2e2;border-color:red}
+#next{width:100%;padding:14px;border:none;border-radius:10px;background:#1a365d;color:#fff;font-weight:bold;font-size:17px;cursor:pointer;margin-top:10px}
+.back{display:block;background:#1a365d;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:14px}
+#score{font-weight:bold;text-align:center;margin:10px 0}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.role-btn{padding:12px 8px;border:2px solid #d0d7e3;border-radius:12px;background:#f8fafc;font-size:15px;font-weight:800;color:#1e3a5f;cursor:pointer}
+.role-btn.active{border-color:#25D366;background:#eafaf1;color:#155724}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+.popup.show{display:flex}.popbox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:22px;text-align:center}
+.popbox input{width:100%;padding:16px;border:2px solid #ddd;border-radius:12px;font-size:16px;box-sizing:border-box;margin-top:12px;text-align:center}
+.popbox .green{background:#25D366;color:#fff;border:0;padding:16px;width:100%;border-radius:14px;font-size:18px;font-weight:800;margin-top:14px;cursor:pointer}
+.popbox .grey{background:#888;color:#fff;border:0;padding:16px;width:100%;border-radius:14px;font-size:18px;font-weight:800;margin-top:14px;cursor:pointer}
+</style></head>
 <body>
+<div class="card">
+<div class="header">
+<h1>🇯🇲 Grade 4 PEP - Language Arts<br>100 Questions - 10 Batches</h1>
+<p>Batch 1-10 • 10 questions each • Instant score tracking</p>
+</div>
+<div id="menu"></div>
+<div id="quiz"></div>
+<div id="score"></div>
+<button id="next" onclick="nextQ()">Next →</button>
+<a class="back" href="grade4-pep-practice.html">← Go back to PEP Centre</a>
+</div>
 
-<header>
-  <h1>GRADE 4</h1>
-  <h2>PERFORMANCE TASK PREPARATION</h2>
-  <p>MOEY Standard • Mathematics Reasoning &amp; Multi-Source Language Arts</p>
-</header>
+<div class="popup" id="pop"><div class="popbox">
+  <h2>🎉 Batch Finished!</h2>
+  <p id="ps"></p>
+  <p style="margin-bottom:4px;font-weight:700;color:#1e3a5f">Send score on WhatsApp to:</p>
+  <div class="roles" id="roleBtns">
+    <button type="button" class="role-btn active" onclick="pickRole('Mom',this)">👩 Mom</button>
+    <button type="button" class="role-btn" onclick="pickRole('Dad',this)">👨 Dad</button>
+    <button type="button" class="role-btn" onclick="pickRole('Teacher',this)">👩‍🏫 Teacher</button>
+    <button type="button" class="role-btn" onclick="pickRole('Aunt',this)">👩‍👧 Aunt</button>
+  </div>
+  <input id="wa" type="tel" placeholder="Enter Mom's WhatsApp e.g. 876...">
+  <button class="green" onclick="sendWA()">Send on WhatsApp 📲</button>
+  <button class="grey" onclick="closeP()">Close / Next Batch →</button>
+</div></div>
 
-<main class="container">
-  <p class="prompt">Choose a subject &amp; task type:</p>
+<script>
+const batches=[
+{name:"Batch 1 - Nouns",qs:[
+["Which word is a noun?","run","happy","dog","quickly",2],
+["Which is a proper noun?","city","Kingston","boy","school",1],
+["Which is a common noun?","Jamaica","Maria","river","Monday",2],
+["Which word names a place?","teacher","beach","sing","blue",1],
+["Which is a collective noun?","flock","bird","fly","nest",0],
+["Which noun names a thing?","table","jump","soft","they",0],
+["Which is a plural noun?","box","boxes","boxs","boxe",1],
+["Which word is a noun?","kindness","kindly","kind","kinder",0],
+["The ___ is barking.","dog","run","fast","they",0],
+["Which is a person noun?","doctor","swim","red","there",0]]},
+{name:"Batch 2 - Verbs",qs:[
+["Which word is a verb?","jump","happy","book","blue",0],
+["She ___ to school every day.","go","goes","going","gone",1],
+["They ___ playing now.","is","are","am","was",1],
+["Past tense of 'eat'?","eated","ate","eating","eats",1],
+["Which is an action verb?","think","table","soft","green",0],
+["He ___ a letter yesterday.","write","writes","wrote","writing",2],
+["We ___ finished our work.","has","have","is","was",1],
+["Choose the verb: The bird flies high.","bird","flies","high","the",1],
+["I ___ my homework now.","do","does","doing","am doing",3],
+["Past tense of 'go'?","goed","went","gone to","going",1]]},
+{name:"Batch 3 - Adjectives",qs:[
+["Which word is an adjective?","happy","run","dog","quickly",0],
+["The ___ dress is pretty.","red","run","sing","they",0],
+["Which describes size?","big","quickly","sing","book",0],
+["A ___ day.","sunny","sun","sunning","suns",0],
+["Which is an adjective?","soft","jump","they","and",0],
+["The tall man is ___ .","tall","run","quick","they",0],
+["Choose adjective: She has a kind heart.","kind","has","she","heart",0],
+["Which means very happy?","joyful","sad","angry","tired",0],
+["The soup is ___ .","hot","eat","spoon","table",0],
+["Which describes colour?","blue","fast","loud","soft",0]]},
+{name:"Batch 4 - Punctuation",qs:[
+["Which sentence is correct?","Where are you?","Where are you","where are you?","Where are you!",0],
+["We need a ___ at the end of a question.","?",".","!"," ,",0],
+["Which has a capital letter correctly?","jamaica is beautiful.","Jamaica is beautiful.","jamaica Is beautiful.","Jamaica is Beautiful.",1],
+["Choose the correct: ___ is my birthday.","Monday","monday","MONDAY","monday.",0],
+["Use ___ for excitement.","!","?",".",",",0],
+["Which is correct?","I like apples, oranges and mangoes.","I like apples oranges and mangoes","i like apples...","I like apples oranges, and mangoes.",0],
+["'Don't' has an ___.","apostrophe","comma","full stop","question mark",0],
+["Which sentence needs a full stop?","I went home","I went home.","I went home?","I went home!",1],
+["My name is ___ .","John","john","JOHN?","john.",0],
+["Which is a statement?","I am happy.","Are you happy?","Wow!","Help!",0]]},
+{name:"Batch 5 - Pronouns",qs:[
+["Which is a pronoun?","he","John","table","run",0],
+["___ is my friend.","She","Book","Run","Happy",0],
+["Mary and ___ went to school.","I","me","my","mine",0],
+["This book is ___ .","mine","I","me","my",0],
+["They are playing. ___ are happy.","They","Them","Their","They're",0],
+["Give the book to ___ .","me","I","my","mine",0],
+["___ is raining.","It","He","She","They",0],
+["We did it by ___ .","ourselves","we","us","our",0],
+["Who is a pronoun?","you","Kingston","dog","run",0],
+["___ are my shoes.","These","This is","That are","Those is",0]]},
+{name:"Batch 6 - Tenses",qs:[
+["She ___ now.","is singing","sang","sings yesterday","sing yesterday",0],
+["Yesterday, we ___ to the park.","went","go","going","goes",0],
+["Tomorrow, I ___ visit grandma.","will","went","going","goed",0],
+["He ___ every morning.","runs","run","running","ran yesterday",0],
+["They ___ playing yesterday.","were","are","will","is",0],
+["I ___ my book now.","am reading","read yesterday","will read yesterday","reads yesterday",0],
+["She ___ already finished.","has","have","is","was",0],
+["Past of 'see'?","saw","seed","seened","sees",0],
+["We ___ tomorrow.","will go","went yesterday","go yesterday","going yesterday",0],
+["He ___ to school yesterday.","walked","walks","walking","will walk",0]]},
+{name:"Batch 7 - Comprehension 1",qs:[
+["Read: Tom has a red ball. What colour is the ball?","Red","Blue","Green","Yellow",0],
+["Tom has a ball. What does Tom have?","A ball","A cat","A book","A car",0],
+["If Tom lost his ball, he would feel...","Sad","Happy","Angry at ball","Hungry",0],
+["The word 'red' describes...","Colour","Size","Sound","Taste",0],
+["Tom plays with his ball...","Outside","In water","In class","At night only",0],
+["Which is true?","Tom owns a ball","Tom owns a cat","Tom hates ball","Tom sold ball",0],
+["The main character is...","Tom","Ball","Red","Play",0],
+["A ball is a...","Toy","Animal","Food","Place",0],
+["Tom's ball is...","Red","Big house","Small cat","Blue dog",0],
+["Best title?","Tom and His Ball","Tom and His Cat","A Blue Car","School Day",0]]},
+{name:"Batch 8 - Synonyms / Antonyms",qs:[
+["Synonym for happy?","Joyful","Sad","Angry","Tired",0],
+["Antonym for hot?","Cold","Warm","Burning","Spicy",0],
+["Synonym for big?","Large","Small","Tiny","Little",0],
+["Antonym for fast?","Slow","Quick","Rapid","Swift",0],
+["Synonym for smart?","Clever","Dull","Slow","Sad",0],
+["Antonym for rich?","Poor","Wealthy","Happy","Kind",0],
+["Synonym for begin?","Start","End","Stop","Finish",0],
+["Antonym for brave?","Cowardly","Bold","Strong","Kind",0],
+["Synonym for quick?","Fast","Slow","Late","Tired",0],
+["Antonym for easy?","Hard","Simple","Soft","Light",0]]},
+{name:"Batch 9 - Plurals / Spelling",qs:[
+["Plural of 'box'?","Boxes","Boxs","Boxies","Boxen",0],
+["Plural of 'baby'?","Babies","Babys","Baby","Babyes",0],
+["Plural of 'child'?","Children","Childs","Childes","Childrens",0],
+["Correct spelling?","Beautiful","Beautifel","Beautifull","Beutiful",0],
+["Correct spelling?","School","Scool","Schol","Skool",0],
+["Plural of 'man'?","Men","Mans","Manses","Mens",0],
+["Plural of 'tooth'?","Teeth","Tooths","Toothes","Teeths",0],
+["Correct spelling?","Friend","Frend","Freind","Frind",0],
+["Plural of 'book'?","Books","Bookes","Bookies","Book",0],
+["Correct spelling?","Because","Becaus","Becuase","Becausee",0]]},
+{name:"Batch 10 - Mixed PEP",qs:[
+["Which is a verb?","Dance","Happy","Table","Blue",0],
+["Choose correct: ___ apple a day...","An","A","The","Some",0],
+["Which sentence is correct?","She is happy.","She are happy.","She is happy?","she is happy.",0],
+["Which is a noun?","Kindness","Quickly","Run","Very",0],
+["Past of 'buy'?","Bought","Buyed","Buying","Buys",0],
+["Synonym for 'said'?","Told","Ran","Ate","Slept",0],
+["Which is plural?","Girls","Girl","Girles","Girly",0],
+["Choose adjective: The ___ flower smells sweet.","beautiful","run","eat","they",0],
+["Which needs '?'","Where are you","I am here","She is here","It is hot",0],
+["Best ending: The boy helped his mother because he is...","Kind","Rude","Lazy","Mean",0]]}
+];
+let bi=0, qi=0, score=0, answered=false, lastScore=0, curRole='Mom';
+let done=JSON.parse(localStorage.getItem('peplink_g4_la_done')||'[]');
+let savedContacts=JSON.parse(localStorage.getItem('peplink_contacts')||'{}');
+const menu=document.getElementById('menu'), quiz=document.getElementById('quiz'), scoreEl=document.getElementById('score');
 
-  <div class="subject-label">Mathematics Performance Tasks</div>
+function pickRole(role,btn){
+  curRole=role;
+  [...document.querySelectorAll('.role-btn')].forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  let inp=document.getElementById('wa');
+  inp.placeholder=`Enter ${role}'s WhatsApp e.g. 876...`;
+  inp.value=savedContacts[role]||'';
+}
 
-  <a class="card border-blue" href="grade4-math-practice.html">
-    <div class="card-num">01</div>
-    <div class="card-title">MATHEMATICS PERFORMANCE TASK</div>
-    <p class="card-sub">3 Big Real-Life Tasks → Tap to open</p>
-  </a>
+function renderMenu(){
+  menu.innerHTML='';
+  batches.forEach((b,i)=>{
+    let btn=document.createElement('button');
+    let isDone=done.includes(i);
+    btn.textContent=b.name+(isDone?' ✓':'');
+    btn.className=(isDone?'done ':'')+(i===bi?'active':'');
+    btn.onclick=()=>{bi=i;qi=0;score=0;renderMenu();renderQ();};
+    menu.appendChild(btn);
+  });
+}
 
-  <a class="card border-green" href="grade4-math-practice.html">
-    <div class="card-num">02</div>
-    <div class="card-title">MATH PRACTICE ACTIVITIES</div>
-    <p class="card-sub">18 Activities - Batch 1, 2, 3 → Tap to open</p>
-  </a>
+function renderQ(){
+  answered=false; let b=batches.at(bi), q=b.qs.at(qi);
+  quiz.innerHTML=`<p><b>📖 ${b.name} - Question ${qi+1} of 10</b></p><h2 style="font-size:20px">${q.at(0)}</h2>`;
+  q.slice(1,5).forEach((opt,idx)=>{
+    let btn=document.createElement('button'); btn.className='opt'; btn.textContent=["A. ","B. ","C. ","D. "].at(idx)+opt;
+    btn.onclick=()=>{
+      if(answered) return; answered=true;
+      if(idx===q.at(5)){btn.classList.add('correct'); score++;}
+      else {btn.classList.add('wrong'); [...quiz.querySelectorAll('.opt')].at(q.at(5)).classList.add('correct');}
+      scoreEl.textContent=`Score: ${score} / ${qi+1} in this batch`;
+    };
+    quiz.appendChild(btn);
+  });
+  scoreEl.textContent=`Score: ${score} / ${qi} in this batch`;
+}
 
-  <a class="card border-purple" href="grade4-sample-task-answers.html">
-    <div class="card-num">03</div>
-    <div class="card-title">MATH SAMPLE TASKS &amp; ANSWERS</div>
-    <p class="card-sub">9 Sample Tasks - Batch 1, 2, 3 → Tap to open</p>
-  </a>
+function nextQ(){
+  if(!answered){alert('Pick an answer first!');return;}
+  if(qi<9){qi++; renderQ();} else {
+    lastScore=score;
+    if(!done.includes(bi)){done.push(bi);localStorage.setItem('peplink_g4_la_done',JSON.stringify(done));}
+    renderMenu();
+    document.getElementById('ps').innerHTML=`Your score for <b>${batches.at(bi).name}</b> is<br><span style="font-size:32px">${score} / 10</span>`;
+    pickRole(curRole,document.querySelector('.role-btn.active'));
+    document.getElementById('pop').classList.add('show');
+  }
+}
 
-  <div class="subject-label">Language Arts Performance Tasks</div>
+function sendWA(){
+  let n=document.getElementById('wa').value.replace(/[^0-9]/g,'');
+  if(!n){alert('Type '+curRole+"'s WhatsApp number first");return;}
+  if(n.length===10 && n.startsWith('876')){n='1'+n;}
+  savedContacts[curRole]=n;
+  localStorage.setItem('peplink_contacts',JSON.stringify(savedContacts));
+  let m=`Hello ${curRole}! I just finished Grade 4 PEP Language Arts ${batches.at(bi).name} on PEPLink JA. Score: ${lastScore} / 10`;
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(m),'_blank');
+}
 
-  <a class="card border-orange" href="grade4-la-performance-task-01.html">
-    <div class="card-num">04</div>
-    <div class="card-title">LANGUAGE ARTS PERFORMANCE TASK</div>
-    <p class="card-sub">3 Multi-Source Reading &amp; Writing Tasks → Tap to open</p>
-  </a>
-
-  <a class="card border-teal" href="grade4-la-performance-task-02.html">
-    <div class="card-num">05</div>
-    <div class="card-title">SOURCE &amp; EVIDENCE ACTIVITIES</div>
-    <p class="card-sub">18 Skill Drills - Batch 1, 2, 3 → Tap to open</p>
-  </a>
-
-  <a class="card border-indigo" href="grade4-la-performance-task-03.html">
-    <div class="card-num">06</div>
-    <div class="card-title">LA SAMPLE TASKS &amp; MODEL ESSAYS</div>
-    <p class="card-sub">9 Sample Tasks &amp; Rubrics - Batch 1, 2, 3 → Tap to open</p>
-  </a>
-
-  <a class="btn-back" href="grade4-pep-practice.html">← Back to PEP Practice Centre</a>
-</main>
-
-<footer>PEPLink JA • Grade 4 PEP Performance Task Hub</footer>
-
-</body>
-</html>
+function closeP(){
+  document.getElementById('pop').classList.remove('show');
+  if(bi<9){bi++; qi=0; score=0; renderMenu(); renderQ();}
+}
+renderMenu(); renderQ();
+</script>
+</body></html>
