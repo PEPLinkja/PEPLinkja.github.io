@@ -2,69 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade 6 PEP - Language Arts</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f3f6fb}
-.top{background:#2563eb;color:#fff;padding:18px 14px;text-align:center}
-.top h1{margin:0;font-size:22px}
-.top p{margin:6px 0 0;opacity:.9}
-.wrap{max-width:800px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pill{border:1px solid #dbe2ef;background:#eef2f7;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700}
-.pill.active{background:#2563eb;color:#fff;border-color:#2563eb}
-.q{font-size:18px;font-weight:700;margin:10px 0 14px}
-.opt{border:1px solid #dbe2ef;border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}
-.opt:hover{border-color:#2563eb}
-.opt.sel{background:#dbeafe;border-color:#2563eb}
-.opt.correct{background:#dcfce7;border-color:#16a34a}
-.opt.wrong{background:#fee2e2;border-color:#dc2626}
-.btn{width:100%;padding:14px;border:0;border-radius:10px;background:#1e2a4a;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-.btn:disabled{opacity:.5}
-.wa{width:100%;padding:14px;margin-top:12px;border:2px solid #0f766e;border-radius:10px;background:#d1fae5;font-weight:700;font-size:15px;text-align:center}
-.back{display:block;text-align:center;margin-top:12px;padding:12px;border-radius:10px;text-decoration:none;color:#fff;background:#1e2a4a;font-weight:700}
-.meta{display:flex;justify-content:space-between;font-weight:700;color:#334155;margin-bottom:10px}
-.feedback{margin-top:10px;font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.top{background:#0b5ed7;color:#fff;text-align:center;padding:24px 15px}
+.top h1{margin:0;font-size:24px}
+.top p{margin:6px 0 0;font-size:15px;opacity:.9}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:14px}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pill{background:#f1f5f9;text-align:center;padding:10px 6px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer}
+.pill:last-child{grid-column:2}
+.pill.active{background:#0b5ed7;color:#fff}
+.q{font-size:19px;font-weight:700;margin:8px 0 14px;line-height:1.35}
+.opt{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer}
+.opt.sel{border-color:#0b5ed7;background:#eff6ff}
+.opt.correct{background:#d4edda;border-color:#28a745;font-weight:700}
+.opt.wrong{background:#f8d7da;border-color:#dc3545}
+#fb{font-weight:700;margin:10px 0;font-size:15px}
+.nextBtn{width:100%;background:#0b5ed7;color:#fff;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px}
+.nextBtn:disabled{background:#94a3b8;cursor:not-allowed}
+#waBox{display:none;margin-top:12px}
+#parentNum{width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px;outline:none}
+.waBtn{width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
+.homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px}
 </style>
 </head>
 <body>
-<div class="top"><h1>Grade 6 PEP - Language Arts</h1><p>100 Questions - 10 Batches</p></div>
-<div class="wrap">
-<div class="card"><div class="meta"><span id="batchLabel">Batch 1</span><span id="scoreLabel">Score: 0 / 0 in this batch</span></div><div class="pills" id="pills"></div></div>
-<div class="card"><div id="quiz"></div><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button><input class="wa" placeholder="Optional: Type parent WhatsApp number"><div class="feedback" id="fb"></div></div>
-<a class="back" href="grade6.html">← Go back to PEP Centre</a>
+<div class="top">
+  <h1>Grade 6 PEP - Language Arts</h1>
+  <p>100 Questions - 10 Batches</p>
 </div>
+<div class="wrap">
+  <div class="card">
+    <div class="meta">
+      <span id="batchLabel">Batch 1: Nouns & Pronouns</span>
+      <span id="scoreLabel">Score: 0 / 0 in this batch</span>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+  <div class="card">
+    <div id="quiz"></div>
+    <div id="fb"></div>
+    <button class="nextBtn" id="nextBtn" onclick="nextQ()" disabled>Next →</button>
+    <div id="waBox">
+      <input type="text" id="parentNum" placeholder="Optional: Type parent WhatsApp number e.g. 1876...">
+      <button class="waBtn" onclick="sendWA()">Send Score on WhatsApp</button>
+    </div>
+  </div>
+  <a href="javascript:history.back()" class="homeBtn">← Go back to PEP Centre</a>
+</div>
+
 <script>
 const batches=[
 {title:"Batch 1: Nouns & Pronouns",qs:[
 ["Which word is an abstract noun?","Happiness","Table","Dog","Jamaica","Happiness"],
-["Choose the correct pronoun: ___ went to the library.","They","Them","Their","Theirs","They"],
-["Which is a collective noun?","Flock","Run","Happy","Quickly","Flock"],
-["The plural of 'child' is:","Children","Childs","Childes","Childrens","Children"],
-["Choose the possessive pronoun: That book is ___.","Mine","Me","I","My","Mine"],
-["Which noun is a proper noun?","Kingston","City","River","School","Kingston"],
-["___ is responsible for this project.","She","Her","Him","Them","She"],
-["Which is a common noun?","Teacher","Miss Brown","Jamaica","Monday","Teacher"],
-["The teacher gave ___ extra time.","Us","We","I","He","Us"],
-["Which word is a pronoun?","They","Beautiful","Run","Quickly","They"]
+["Which is a proper noun?","Kingston","City","River","School","Kingston"],
+["Identify the collective noun: A ___ of lions.","Pride","Flock","Herd","School","Pride"],
+["Which pronoun replaces 'Maria and I'?","We","They","Us","Them","We"],
+["Plural of 'child' is:","Children","Childs","Childrens","Childes","Children"],
+["Which is a possessive pronoun?","Mine","Me","I","Myself","Mine"],
+["Identify the common noun:","Teacher","Mr. Brown","Montego Bay","Monday","Teacher"],
+["Choose correct pronoun: Give the book to ___.","Him","He","His","Himself","Him"],
+["Plural of 'leaf' is:","Leaves","Leafs","Leafes","Leavs","Leaves"],
+["Which noun is uncountable?","Water","Apple","Chair","Book","Water"]
 ]},
 {title:"Batch 2: Verbs & Tenses",qs:[
-["She ___ to school every day.","Goes","Go","Going","Gone","Goes"],
-["They ___ finished their homework by 5 p.m.","Had","Has","Have","Is","Had"],
-["Choose past tense: Yesterday, we ___ a test.","Wrote","Write","Writes","Writing","Wrote"],
-["She ___ reading when I called.","Was","Is","Are","Be","Was"],
-["By next year, I ___ completed Grade 6.","Will have","Has","Have","Had","Will have"],
-["Which is a verb?","Explain","Happy","Blue","Table","Explain"],
-["He ___ not like spicy food.","Does","Do","Did","Done","Does"],
-["Choose future tense: Tomorrow, we ___ visit the museum.","Will","Went","Goes","Gone","Will"],
-["The dog ___ loudly all night.","Barked","Bark","Barks","Barking","Barked"],
-["She has ___ her lunch already.","Eaten","Eat","Ate","Eating","Eaten"]
+["Past tense of 'go' is:","Went","Goed","Gone","Going","Went"],
+["Which sentence is in future tense?","She will sing tomorrow.","She sang yesterday.","She sings well.","She is singing.","She will sing tomorrow."],
+["Past participle of 'write' is:","Written","Wrote","Writed","Writing","Written"],
+["Choose the linking verb: The soup ___ delicious.","Tastes","Runs","Jumps","Kicks","Tastes"],
+["Past tense of 'catch' is:","Caught","Catched","Catching","Catches","Caught"],
+["They ___ playing football now.","Are","Is","Was","Be","Are"],
+["Yesterday, he ___ his homework.","Finished","Finish","Finishes","Finishing","Finished"],
+["Which is an irregular verb?","Swim","Walk","Play","Jump","Swim"],
+["By next week, we ___ finished the project.","Will have","Have","Has","Had","Will have"],
+["She ___ to school every day.","Walks","Walk","Walked","Walking","Walks"]
 ]},
 {title:"Batch 3: Adjectives & Adverbs",qs:[
-["Which word is an adjective?","Brave","Bravely","Run","Quick","Brave"],
-["She sang ___.","Beautifully","Beautiful","Beauty","Beautify","Beautifully"],
+["Which word is an adjective?","Sparkling","Quickly","Run","Happily","Sparkling"],
+["Identify the adverb: She sang ___.","Sweetly","Sweet","Sweeter","Sweetness","Sweetly"],
 ["Which is a comparative adjective?","Taller","Tall","Tallest","Tallness","Taller"],
 ["He is the ___ student in the class.","Smartest","Smarter","Smart","Smartly","Smartest"],
 ["Which adverb describes HOW?","Quickly","Yesterday","There","Now","Quickly"],
@@ -146,7 +166,7 @@ const batches=[
 ["'She was curious about the result.' Curious means:","Eager to know","Bored","Angry","Sleepy","Eager to know"],
 ["'The crowd cheered loudly.' Cheered means:","Shouted with joy","Cried","Slept","Left","Shouted with joy"]
 ]},
-{title:"Batch 10: Editing & Mixed Review",qs:[
+{title:"Batch 10: Mixed PEP Language Review",qs:[
 ["Choose correct sentence:","Their house is big.","There house is big.","Their house is big","Their house is Big.","Their house is big."],
 ["Choose correct: She ___ to the store yesterday.","Went","Go","Goes","Going","Went"],
 ["Which word is spelled correctly?","Necessary","Necesary","Necessarry","Necesery","Necessary"],
@@ -159,32 +179,76 @@ const batches=[
 ["Best ending: If you study hard, ___","You will succeed.","You will fail.","You will sleep.","You will cry.","You will succeed."]
 ]}
 ];
-let batch=0,qi=0,score=0,answered=0,selected=null;
-function renderPills(){document.getElementById('pills').innerHTML=batches.map((b,i)=>`<div class="pill ${i===batch?'active':''}" onclick="goBatch(${i})">Batch ${i+1}</div>`).join('')}
+
+let batch=0,qi=0,score=0,answered=0,selected=null,curOpts=[];
+const letters=["A","B","C","D"];
+
+function renderPills(){
+  document.getElementById('pills').innerHTML=batches.map((b,i)=>`<div class="pill ${i===batch?'active':''}" onclick="goBatch(${i})">Batch ${i+1}</div>`).join('');
+}
+
 function renderQ(){
   document.getElementById('batchLabel').innerText=batches[batch].title;
   document.getElementById('scoreLabel').innerText=`Score: ${score} / ${answered} in this batch`;
-  const q=batches[batch].qs[qi]; selected=null; document.getElementById('fb').innerText='';
+  const q=batches[batch].qs[qi];
+  selected=null;
+  document.getElementById('fb').innerText='';
   document.getElementById('nextBtn').disabled=true;
-  document.getElementById('quiz').innerHTML=`<div>Question ${qi+1} / 10</div><div class="q">${q[0]}</div>`+q.slice(1,5).map((o,idx)=>`<div class="opt" onclick="pick(this,${idx})">${o}</div>`).join('');
+  curOpts=q.slice(1,5).slice().sort(()=>Math.random()-0.5);
+  document.getElementById('quiz').innerHTML=`<div>Question ${qi+1} / 10</div><div class="q">${q[0]}</div>`+curOpts.map((o,idx)=>`<div class="opt" onclick="pick(this,${idx})"><strong>${letters[idx]}.</strong> ${o}</div>`).join('');
 }
+
 function pick(el,idx){
-  if(selected!==null) return; selected=idx;
-  const q=batches[batch].qs[qi]; const opts=document.querySelectorAll('.opt');
-  opts.forEach(o=>o.classList.remove('sel')); el.classList.add('sel');
+  if(selected!==null) return;
+  selected=idx;
+  const q=batches[batch].qs[qi];
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
   answered++;
-  if(q.slice(1,5)[idx]===q[5]){el.classList.add('correct'); score++; document.getElementById('fb').innerText='✅ Correct!';}
-  else{el.classList.add('wrong'); opts.forEach(o=>{if(o.innerText===q[5]) o.classList.add('correct')}); document.getElementById('fb').innerText='❌ Correct answer: '+q[5];}
+  if(curOpts[idx]===q[5]){
+    el.classList.add('correct');
+    score++;
+    document.getElementById('fb').innerText='✅ Correct!';
+  } else {
+    el.classList.add('wrong');
+    opts.forEach((o,k)=>{if(curOpts[k]===q[5]) o.classList.add('correct');});
+    document.getElementById('fb').innerText='❌ Correct answer: '+q[5];
+  }
   document.getElementById('scoreLabel').innerText=`Score: ${score} / ${answered} in this batch`;
   document.getElementById('nextBtn').disabled=false;
+  if(qi===9){
+    document.getElementById('waBox').style.display='block';
+  }
 }
+
 function nextQ(){
   if(qi<9){qi++; renderQ();}
-  else if(batch<9){batch++; qi=0; renderPills(); renderQ();}
-  else{document.getElementById('quiz').innerHTML=`<h2>🎉 Finished!</h2><p>Your final score: ${score} / 100</p><p>Tap a Batch above to try again.</p>`; document.getElementById('nextBtn').disabled=true;}
+  else if(batch<9){batch++; qi=0; document.getElementById('waBox').style.display='none'; renderPills(); renderQ();}
+  else{
+    document.getElementById('quiz').innerHTML=`<h2>🎉 Finished!</h2><p>Your final score: ${score} / 100</p><p>Tap a Batch above to try again.</p>`;
+    document.getElementById('nextBtn').disabled=true;
+    document.getElementById('waBox').style.display='block';
+  }
 }
-function goBatch(i){batch=i; qi=0; renderPills(); renderQ();}
-renderPills(); renderQ();
+
+function goBatch(i){
+  batch=i; qi=0;
+  document.getElementById('waBox').style.display='none';
+  renderPills(); renderQ();
+}
+
+function sendWA(){
+  let raw=document.getElementById('parentNum').value;
+  let num=raw.replace(/\D/g,'');
+  if(num) localStorage.setItem('pep_parent_num', raw);
+  let msg=`PEPLink JA - Grade 6 PEP Language Arts - ${batches[batch].title} - Score: ${score}/${answered}`;
+  window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`);
+}
+
+document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
+renderPills();
+renderQ();
 </script>
 </body>
 </html>
