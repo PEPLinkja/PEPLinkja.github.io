@@ -29,6 +29,9 @@
   .opt.correct { background: #d4edda; border-color: #28a745; }
   .opt.wrong { background: #f8d7da; border-color: #dc3545; }
   .exp { background: #fff3cd; padding: 12px; border-radius: 12px; margin-top: 10px; display: none; }
+  #studentName{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;margin:0 0 14px;outline:none}
+  .progressBtn{display:flex;align-items:center;justify-content:center;background:#e67e22;color:#fff;text-decoration:none;padding:16px;border-radius:16px;font-weight:700;font-size:16px;margin-top:14px;min-height:auto}
+  .savedMsg{background:#d4edda;color:#155724;padding:12px;border-radius:12px;font-weight:700;text-align:center;margin:12px 0;display:none}
 </style>
 </head>
 <body>
@@ -38,12 +41,14 @@
   <p>PEP Style • Verbal • Quantitative • Non-Verbal</p>
 </div>
 <div class="wrap" id="main">
+  <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
   <div class="subject-grid">
     <button class="btn" onclick="showBatches('verbal')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button>
     <button class="btn blue" onclick="showBatches('quant')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button>
     <button class="btn orange" onclick="showBatches('nonverbal')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button>
     <button class="btn purple" onclick="showBatches('mixed')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>
   </div>
+  <a href="progress-report.html" class="progressBtn">📊 View My Progress Report →</a>
 </div>
 <script>
 var DATA={
@@ -76,18 +81,57 @@ mixed:{title:"Mixed Ability",batches:[
 {name:"Batch 5 - Mixed 5",qs:[{q:"Jada is 10. In 5 years she will be ?",o:["15","12","20","5"],a:0,e:"10 + 5 = 15."},{q:"Antonym of EARLY?",o:["Late","Soon","Quick","First"],a:0,e:"Early opposite late."},{q:"If 2 books cost $400, 5 books cost ?",o:["$1,000","$800","$600","$1,200"],a:0,e:"200 x 5 = 1000."},{q:"Which is different? Run, Jump, Swim, Table",o:["Table","Run","Jump","Swim"],a:0,e:"Table not action."},{q:"Next: 2, 4, 8, 16, ?",o:["32","20","24","18"],a:0,e:"Double."},{q:"Best title for story about helping others?",o:["Kindness Matters","The Red Car","My Dog","Going Home"],a:0,e:"Title matches kindness."}]}
 ]}
 };
+
+// --- PEPLink Progress Link ---
+var curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub:'', batchName:'' };
+function getStudentName(){
+  var el = document.getElementById('studentName');
+  var name = el ? (el.value||'').trim() : '';
+  if(!name) name = localStorage.getItem('peplink_student_name') || '';
+  if(!name){
+    name = prompt("Enter student full name for Progress Report:");
+    if(!name) return null;
+    if(el) el.value = name;
+  }
+  localStorage.setItem('peplink_student_name', name);
+  return name;
+}
+function saveBatchToProgress(){
+  if(curBatchState.saved) return;
+  var name = getStudentName();
+  if(!name) return;
+  curBatchState.saved = true;
+  var all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
+  all.push({
+    name: name.toLowerCase(),
+    displayName: name,
+    grade: "Grade 6",
+    subject: "Ability Test - " + curBatchState.sub,
+    test: curBatchState.batchName,
+    score: curBatchState.correct,
+    total: curBatchState.answered,
+    weak: curBatchState.wrong.slice(0,5),
+    date: new Date().toLocaleDateString()
+  });
+  localStorage.setItem('peplink_progress', JSON.stringify(all));
+  var msg = document.getElementById('savedMsg');
+  if(msg){ msg.style.display='block'; msg.textContent = '✅ Saved to Progress! Score: ' + curBatchState.correct + ' / ' + curBatchState.answered + ' - ' + curBatchState.batchName; }
+}
+
 function showHome(){location.reload();}
 function showBatches(sub){
 var colors={verbal:"#28a745",quant:"#007bff",nonverbal:"#ff7a00",mixed:"#6f42c1"};
 var hb=document.querySelector(".header-back");
 hb.textContent="← Subjects";hb.href="#";hb.onclick=function(e){e.preventDefault();showHome();};
 var main=document.getElementById("main");main.innerHTML="";
+var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
 var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.style.marginTop="4px";h.textContent=DATA[sub].title;main.appendChild(h);
 DATA[sub].batches.forEach(function(b,i){
 var title=b.name.replace(/^Batch \d+\s*-\s*/,"");
 var btn=document.createElement("button");btn.className="batch-card";btn.style.borderLeftColor=colors[sub];
 btn.innerHTML='<div class="batch-left"><span class="batch-num">'+(i+1)+'</span><span>'+title+'</span></div><span class="batch-go">Start →</span>';
 btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);});
+var prog=document.createElement("a");prog.href="progress-report.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
 window.scrollTo(0,0);
 }
 function openBatch(sub,i){
@@ -95,17 +139,34 @@ var hb=document.querySelector(".header-back");
 hb.textContent="← Batches";hb.href="#";hb.onclick=function(e){e.preventDefault();showBatches(sub);};
 var main=document.getElementById("main");main.innerHTML="";
 var b=DATA[sub].batches[i];
+curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub: DATA[sub].title, batchName: b.name };
+var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
 var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.textContent=b.name;main.appendChild(h);
+var savedDiv=document.createElement("div");savedDiv.id="savedMsg";savedDiv.className="savedMsg";main.appendChild(savedDiv);
 b.qs.forEach(function(q,qi){
 var card=document.createElement("div");card.className="card";
 var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
 q.o.forEach(function(opt,oi){
 var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
-ob.onclick=function(){var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});ob.className="opt "+(oi===q.a?"correct":"wrong");exp.style.display="block"};card.appendChild(ob);});
+ob.onclick=function(){
+  var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});
+  var isCorrect = (oi===q.a);
+  ob.className="opt "+(isCorrect?"correct":"wrong");
+  exp.style.display="block";
+  curBatchState.answered++;
+  if(isCorrect) curBatchState.correct++; else curBatchState.wrong.push(q.q);
+  if(curBatchState.answered >= b.qs.length){ saveBatchToProgress(); }
+};card.appendChild(ob);});
 var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
 main.appendChild(card);});
-var back=document.createElement("button");back.className="btn back";back.textContent="Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);window.scrollTo(0,0);
+var back=document.createElement("button");back.className="btn back";back.textContent="Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);
+var prog=document.createElement("a");prog.href="progress-report.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
+window.scrollTo(0,0);
 }
+document.addEventListener('DOMContentLoaded', function(){
+  var el=document.getElementById('studentName');
+  if(el) el.value = localStorage.getItem('peplink_student_name') || '';
+});
 </script>
 </body>
- </html>
+</html>
