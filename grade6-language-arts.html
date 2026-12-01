@@ -29,6 +29,8 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 #parentNum{width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px;outline:none}
 .waBtn{width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
 .homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px}
+#studentName{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
+.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -38,6 +40,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 </div>
 <div class="wrap">
   <div class="card">
+    <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
     <div class="meta">
       <span id="batchLabel">Batch 1: Nouns & Pronouns</span>
       <span id="scoreLabel">Score: 0 / 0 in this batch</span>
@@ -53,6 +56,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
       <button class="waBtn" onclick="sendWA()">Send Score on WhatsApp</button>
     </div>
   </div>
+  <a href="progress-report.html" class="progressBtn">📊 View My Progress Report →</a>
   <a href="javascript:history.back()" class="homeBtn">← Go back to PEP Centre</a>
 </div>
 
@@ -181,7 +185,38 @@ const batches=[
 ];
 
 let batch=0,qi=0,score=0,answered=0,selected=null,curOpts=[];
+let batchStartScore=0, batchStartAnswered=0, batchWrong=[];
 const letters=["A","B","C","D"];
+
+// --- PEPLink Progress Link ---
+function saveBatchToProgress(){
+  let nameEl = document.getElementById('studentName');
+  let name = (nameEl.value || '').trim() || localStorage.getItem('peplink_student_name') || '';
+  if(!name){
+    name = prompt("Enter student full name for Progress Report:");
+    if(!name) return;
+    nameEl.value = name;
+  }
+  localStorage.setItem('peplink_student_name', name);
+  let batchScore = score - batchStartScore;
+  let batchTotal = answered - batchStartAnswered;
+  let all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
+  all.push({
+    name: name.toLowerCase(),
+    displayName: name,
+    grade: "Grade 6",
+    subject: "Language Arts",
+    test: batches[batch].title,
+    score: batchScore,
+    total: batchTotal,
+    weak: batchWrong.slice(0,5),
+    date: new Date().toLocaleDateString()
+  });
+  localStorage.setItem('peplink_progress', JSON.stringify(all));
+  batchStartScore = score;
+  batchStartAnswered = answered;
+  batchWrong = [];
+}
 
 function renderPills(){
   document.getElementById('pills').innerHTML=batches.map((b,i)=>`<div class="pill ${i===batch?'active':''}" onclick="goBatch(${i})">Batch ${i+1}</div>`).join('');
@@ -212,6 +247,7 @@ function pick(el,idx){
     document.getElementById('fb').innerText='✅ Correct!';
   } else {
     el.classList.add('wrong');
+    batchWrong.push(q[0]);
     opts.forEach((o,k)=>{if(curOpts[k]===q[5]) o.classList.add('correct');});
     document.getElementById('fb').innerText='❌ Correct answer: '+q[5];
   }
@@ -219,6 +255,8 @@ function pick(el,idx){
   document.getElementById('nextBtn').disabled=false;
   if(qi===9){
     document.getElementById('waBox').style.display='block';
+    saveBatchToProgress();
+    document.getElementById('fb').innerText += '  ✅ Saved to Progress!';
   }
 }
 
@@ -234,6 +272,9 @@ function nextQ(){
 
 function goBatch(i){
   batch=i; qi=0;
+  batchStartScore = score;
+  batchStartAnswered = answered;
+  batchWrong = [];
   document.getElementById('waBox').style.display='none';
   renderPills(); renderQ();
 }
@@ -243,10 +284,11 @@ function sendWA(){
   let num=raw.replace(/\D/g,'');
   if(num) localStorage.setItem('pep_parent_num', raw);
   let msg=`PEPLink JA - Grade 6 PEP Language Arts - ${batches[batch].title} - Score: ${score}/${answered}`;
-  window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`);
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
 }
 
 document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
+document.getElementById('studentName').value = localStorage.getItem('peplink_student_name') || '';
 renderPills();
 renderQ();
 </script>
