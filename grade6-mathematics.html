@@ -30,6 +30,8 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 #waBtn{background:#25d366}
 .small{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
 .homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+.nameBox{padding:0 18px}
+.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
 </style>
 </head>
 <body>
@@ -39,6 +41,11 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
     <p>Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</p>
   </div>
   <div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
+
+  <div class="nameBox">
+    <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
+  </div>
+
   <div class="tabs" id="tabs"></div>
   <div class="qhead" id="qhead"></div>
   <div class="qtext" id="qtext"></div>
@@ -54,6 +61,7 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
     <button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button>
     <div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div>
   </div>
+  <a href="progress-report.html" class="progressBtn">📊 View My Progress Report →</a>
   <a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
 
@@ -173,6 +181,38 @@ const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{
 let curTest=0, curQ=0, answers=[], locked=false, finalScore=0;
 const letters=["A","B","C","D"];
 
+// --- PEPLink Progress Link ---
+function saveToProgress(){
+  let nameEl = document.getElementById('studentName');
+  let name = (nameEl.value || '').trim();
+  if(!name){
+    name = localStorage.getItem('peplink_student_name') || '';
+  }
+  if(!name){
+    name = prompt("Enter student full name for Progress Report:");
+    if(!name) return;
+    nameEl.value = name;
+  }
+  localStorage.setItem('peplink_student_name', name);
+  let weak = [];
+  tests[curTest].qs.forEach((q,i)=>{
+    if(answers[i] !== q[2]) weak.push(q[0]);
+  });
+  let all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
+  all.push({
+    name: name.toLowerCase(),
+    displayName: name,
+    grade: "Grade 6",
+    subject: "Mathematics",
+    test: tests[curTest].name,
+    score: finalScore,
+    total: 20,
+    weak: weak.slice(0,5),
+    date: new Date().toLocaleDateString()
+  });
+  localStorage.setItem('peplink_progress', JSON.stringify(all));
+}
+
 function renderTabs(){
   document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
 }
@@ -186,7 +226,7 @@ function renderQ(){
   document.getElementById('backBtn').style.display=curQ===0?'none':'block';
   document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
   document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-  document.getElementById('result').innerText=locked?`🎉 Score: ${finalScore} / 20 - Locked`:'';
+  document.getElementById('result').innerText=locked?`🎉 Score: ${finalScore} / 20 - Locked - Saved to Progress ✅`:'';
   document.getElementById('waBox').style.display=locked?'block':'none';
 }
 
@@ -206,6 +246,7 @@ function submitTest(){
   }
   locked=true;
   finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+  saveToProgress();
   renderQ();
 }
 
@@ -214,10 +255,11 @@ function sendWA(){
   let num=raw.replace(/\D/g,'');
   if(num) localStorage.setItem('pep_parent_num', raw);
   let msg=`PEPLink JA - Grade 6 PEP Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20`;
-  window.open(`https://wa.me{num}?text=${encodeURIComponent(msg)}`);
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
 }
 
 document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
+document.getElementById('studentName').value = localStorage.getItem('peplink_student_name') || '';
 switchTest(0);
 </script>
 </body>
