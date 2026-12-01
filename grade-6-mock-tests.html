@@ -163,6 +163,16 @@ function startQuiz(sub, idx){
   scoreBox.id = "scoreBox";
   scoreBox.className = "score-box";
   main.appendChild(scoreBox);
+  var waDiv=document.createElement("div");
+waDiv.style.marginTop="14px";
+waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
+main.appendChild(waDiv);
+document.getElementById('waBtn').onclick=function(){
+var num=document.getElementById('waNum').value.replace(/\D/g,'');
+if(!num){alert("Please type WhatsApp number first");return;}
+var msg="PEPLink JA - Grade 6 Mock Test - "+batch.name+" - Score: "+correctCount+"/"+batch.qs.length;
+window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
+};
 }
 showHome();
 </script>
