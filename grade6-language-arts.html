@@ -2,40 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" 
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade 6 PEP - Language Arts</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
 .top{background:#1E365E;color:#fff;text-align:center;padding:28px 15px 32px;border-radius:0 0 22px 22px}
 .top h1{margin:0;font-size:24px}
-.top p{margin:6px 0 0;font-size:15px;opacity:.9}
+.top p{margin:6px 0 0;font-size:15px;color:#C9D6E8}
 .wrap{max-width:480px;margin:0 auto;padding:14px}
 .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
 .meta{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:14px}
 .pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pill{background:#f1f5f9;text-align:center;padding:10px 6px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer}
 .pill:last-child{grid-column:2}
-.pill.active{background:#0b5ed7;color:#fff}
+.pill.active{background:#1E365E;color:#fff}
 .q{font-size:19px;font-weight:700;margin:8px 0 14px;line-height:1.35}
 .opt{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer}
-.opt.sel{border-color:#0b5ed7;background:#eff6ff}
+.opt.sel{border-color:#1E365E;background:#eff6ff}
 .opt.correct{background:#d4edda;border-color:#28a745;font-weight:700}
 .opt.wrong{background:#f8d7da;border-color:#dc3545}
 #fb{font-weight:700;margin:10px 0;font-size:15px}
-.nextBtn{width:100%;background:#0b5ed7;color:#fff;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px}
+.nextBtn{width:100%;background:#1E365E;color:#fff;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px}
 .nextBtn:disabled{background:#94a3b8;cursor:not-allowed}
 #waBox{display:none;margin-top:12px}
 #parentNum{width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px;outline:none}
 .waBtn{width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
-.homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px}
+.homeBtn{display:block;text-align:center;background:#1E365E;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px}
 #studentName{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;margin-bottom:12px;outline:none}
 .progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:16px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<!
 <div class="top">
   <h1>Grade 6 PEP - Language Arts</h1>
   <p>100 Questions - 10 Batches</p>
@@ -190,7 +188,6 @@ let batch=0,qi=0,score=0,answered=0,selected=null,curOpts=[];
 let batchStartScore=0, batchStartAnswered=0, batchWrong=[];
 const letters=["A","B","C","D"];
 
-// --- PEPLink Progress Link ---
 function saveBatchToProgress(){
   let nameEl = document.getElementById('studentName');
   let name = (nameEl.value || '').trim() || localStorage.getItem('peplink_student_name') || '';
