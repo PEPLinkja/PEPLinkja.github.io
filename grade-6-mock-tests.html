@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grade 6 Mock Tests</title>
+<title>Grade 6 Mock Tests</t8itle>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
@@ -135,4 +135,93 @@ function showProgress(){
   var totalScore=0, totalQ=0;
   mine.forEach(function(r){ totalScore+=r.score; totalQ+=r.total; });
   var avg=mine.length?Math.round(totalScore/totalQ*100):0;
-  var html='
+  
+  var html='<div class="top-nav"><button class="back-pill" onclick="showHome()">← Home</button><strong>📊 Progress Report</strong></div>';
+  html+='<div class="card" style="text-align:center"><h2 style="margin:0">'+(localStorage.getItem('peplink_student_name')||'Student')+'</h2><p class="small">Grade 6 • Mock Tests</p><h1 style="margin:8px 0">'+avg+'% Average</h1><p>'+mine.length+' tests done • '+totalScore+' / '+totalQ+' correct • ⭐ '+Object.keys(scores).length+' / 20 Batches</p>';
+  html+='<input id="waNum2" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:12px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin:10px 0 8px"><button id="waBtn2" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:13px;font-size:16px;font-weight:700">Send Full Report on WhatsApp</button></div>';
+  if(!mine.length){ html+='<div class="card"><p>No scores yet. Do a Batch first, then come back here.</p></div>'; }
+  else{
+    mine.slice().reverse().forEach(function(r){
+      html+='<div class="report-card"><b>'+r.subject+'</b><br><span class="small">'+r.test+' • '+r.date+'</span><br><b style="font-size:20px">'+r.score+' / '+r.total+'</b> • '+Math.round(r.score/r.total*100)+'%';
+      if(r.weak && r.weak.length){ html+='<div class="weak"><b>⚠️ To Review:</b><br>'+r.weak.join('<br>• ')+'</div>'; }
+      html+='</div>';
+    });
+  }
+  html+='<button class="clearBtn" onclick="if(confirm(\'Clear all progress? This cannot be undone.\')){localStorage.removeItem(\'peplink_progress\');localStorage.removeItem(\'g6_scores\');scores={};showProgress();}">🗑️ Clear My Progress</button>';
+  main.innerHTML=html;
+  var btn=document.getElementById('waBtn2');
+  if(btn){ btn.onclick=function(){
+    var num=document.getElementById('waNum2').value.replace(/\D/g,'');
+    if(!num){alert("Please type WhatsApp number first");return;}
+    var msg="PEPLink JA - Progress Report - "+(localStorage.getItem('peplink_student_name')||'Student')+" - Average: "+avg+"% - Tests: "+mine.length+" - Total: "+totalScore+"/"+totalQ;
+    mine.slice(-5).forEach(function(r){ msg+="\n• "+r.test+": "+r.score+"/"+r.total; });
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
+  };}
+}
+function startQuiz(sub, idx){
+  var batch = DATA[sub].batches[idx];
+  var main = document.getElementById("main");
+  var answered = 0, correctCount = 0, wrongList=[];
+  main.innerHTML = `
+    <input type="text" id="studentName" placeholder="Enter Student Full Name" value="${localStorage.getItem('peplink_student_name')||''}">
+    <div class="top-nav">
+      <button class="back-pill" onclick="showBatches('${sub}')">← Batches</button>
+      <strong>${batch.name}</strong>
+    </div>
+  `;
+  batch.qs.forEach(function(item, qIdx){
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<div class="q-num">Question ${qIdx+1} of ${batch.qs.length}</div><div class="q-text">${item.q}</div>`;
+    var opts = item.o.map((txt, oIdx)=>({txt: txt, isRight: oIdx === item.a}));
+    opts.sort(()=>Math.random() - 0.5);
+    var expDiv = document.createElement("div");
+    expDiv.className = "exp";
+    expDiv.textContent = "💡 " + item.e;
+    var locked = false;
+    opts.forEach(function(opt){
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = opt.txt;
+      b.onclick = function(){
+        if(locked) return;
+        locked = true;
+        answered++;
+        if(opt.isRight){ b.classList.add("correct"); correctCount++; }
+        else { b.classList.add("wrong"); wrongList.push(item.q); Array.from(card.querySelectorAll(".opt")).forEach((el, k)=>{ if(opts[k].isRight) el.classList.add("correct"); }); }
+        expDiv.style.display = "block";
+        if(answered === batch.qs.length){
+          scores[sub + "_" + idx] = correctCount;
+          localStorage.setItem("g6_scores", JSON.stringify(scores));
+          saveToProgress(sub, batch.name, correctCount, batch.qs.length, wrongList);
+          updateStarPill();
+          var sb = document.getElementById("scoreBox");
+          sb.style.display = "block";
+          sb.innerHTML = `<h2>🎉 Score: ${correctCount} / ${batch.qs.length}</h2><p>${correctCount>=5?'Awesome job, PEP Star!':'Good practice! Try again anytime.'}</p><p>✅ Saved to Progress</p><button class="btn" style="margin-top:12px;justify-content:center" onclick="showBatches('${sub}')">Back to ${DATA[sub].title}</button><button class="progressBtn" style="margin-top:10px" onclick="showProgress()">📊 View Progress Report</button>`;
+          sb.scrollIntoView({behavior:"smooth"});
+        }
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(expDiv);
+    main.appendChild(card);
+  });
+  var scoreBox = document.createElement("div");
+  scoreBox.id = "scoreBox";
+  scoreBox.className = "score-box";
+  main.appendChild(scoreBox);
+  var waDiv=document.createElement("div");
+  waDiv.style.marginTop="14px";
+  waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
+  main.appendChild(waDiv);
+  document.getElementById('waBtn').onclick=function(){
+    var num=document.getElementById('waNum').value.replace(/\D/g,'');
+    if(!num){alert("Please type WhatsApp number first");return;}
+    var msg="PEPLink JA - Grade 6 Mock Test - "+batch.name+" - Score: "+correctCount+"/"+batch.qs.length;
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
+  };
+}
+showHome();
+</script>
+</body>
+</html>
