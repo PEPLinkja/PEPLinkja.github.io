@@ -1,4 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 6 Language Arts | PEPLink JA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
+.header{background:#1a324f;color:white;text-align:center;padding:27px 15px;border-radius:0 0 22px 22px}
+.header h1{font-size:25px;margin:0}
+.header p{margin:9px 0 0}
+.container{max-width:650px;margin:auto;padding:18px 14px}
+.panel,.question,.result{background:white;padding:17px;border-radius:15px;margin-bottom:15px}
+.panel{text-align:center}
+.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#2d873f}
+.batches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.batch{border:0;border-radius:9px;padding:12px 3px;background:#dce5f0;color:#1a324f;font-weight:bold}
+.batch.active{background:#315b9b;color:white}
+.batch.done{background:#2d873f;color:white}
+.question h3{font-size:17px;line-height:1.5}
+.number{font-size:14px;color:#315b9b;font-weight:bold}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:2px solid #dce3ec;border-radius:10px;background:white;font-size:15px;cursor:pointer}
+.option.selected{border-color:#315b9b;background:#edf3fc}
+.option.correct{border-color:#21843b;background:#e5f5e9}
+.option.wrong{border-color:#c62828;background:#ffeded}
+.option:disabled{opacity:1}
+.feedback{display:none;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
+.feedback.show{display:block}
+.good{background:#e5f5e9;color:#155b27}
+.bad{background:#ffeded;color:#9c2020}
+button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.primary{background:#315b9b;color:white}
+.green{background:#20a94b;color:white}
+.dark{background:#363636;color:white}
+button:disabled{opacity:.45}
+.result{text-align:center;display:none}
+.score{font-size:35px;font-weight:bold;color:#21843b}
+.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
+.small{font-size:13px;color:#667085}
+/* FIX 2 - make link look like a button */
+a.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
 
+<div class="header">
+<h1>Grade 6 - Language Arts</h1>
+<p>Performance Task Preparation</p>
+</div>
+
+<div class="container">
+
+<div class="panel">
+<strong>PEPLink JA Language Arts Practice</strong>
+<p>Reading, Grammar, Vocabulary, Research, Writing & Communication</p>
+<strong>10 Batches | 10 Questions Each</strong>
+<div id="progressText">Questions completed: 0 of 100</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="batches" id="batchButtons"></div>
+
+<div class="question" id="quiz">
+<div class="number" id="number"></div>
+<h3 id="questionText"></h3>
+<div id="options"></div>
+<div class="feedback" id="feedback"></div>
+<!-- FIX 1: Removed disabled, changed to Next -->
+<button class="action primary" id="next" onclick="nextQuestion()">Next ➜</button>
+</div>
+
+<div class="result" id="result">
+<h2 id="resultTitle">Batch Complete!</h2>
+<div class="score" id="score"></div>
+<p id="message"></p>
+<p id="total"></p>
+<button class="action primary" onclick="nextBatch()">Next Batch ➜</button>
+<button class="action green" onclick="shareScore()">🟢 Send Score to Parent on WhatsApp</button>
+</div>
+
+<!-- FIX 2: Back button now action primary, dark navy, active -->
+<a class="action primary" href="grade6-pep-practice.html">⬅ Back to PEP Centre</a>
+<p class="small" style="text-align:center">PEPLink JA | Grade 6</p>
+</div>
+
+<script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,37 +139,7 @@ button:disabled{opacity:.45}
 <div class="container">
 
 <div class="panel">
-<strong>PEPLink JA Language Arts Practice</strong>
-<p>Reading, Grammar, Vocabulary, Research, Writing & Communication</p>
-<strong>10 Batches | 10 Questions Each</strong>
-<div id="progressText">Questions completed: 0 of 100</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-</div>
 
-<div class="batches" id="batchButtons"></div>
-
-<div class="question" id="quiz">
-<div class="number" id="number"></div>
-<h3 id="questionText"></h3>
-<div id="options"></div>
-<div class="feedback" id="feedback"></div>
-<button class="action primary" id="next" disabled onclick="nextQuestion()">Next Question ➜</button>
-</div>
-
-<div class="result" id="result">
-<h2 id="resultTitle">Batch Complete!</h2>
-<div class="score" id="score"></div>
-<p id="message"></p>
-<p id="total"></p>
-<button class="action primary" onclick="nextBatch()">Next Batch ➜</button>
-<button class="action green" onclick="shareScore()">🟢 Send Score to Parent on WhatsApp</button>
-</div>
-
-<a class="back" href="grade6-pep-practice.html">⬅ Back to PEP Practice</a>
-<p class="small" style="text-align:center">PEPLink JA | Grade 6</p>
-</div>
-
-<script>
 const batches = [
 [
 ["What caused the river to overflow? Heavy rainfall caused the river to overflow, forcing residents to leave their homes.",["A shortage of food","Heavy rainfall","A school meeting","Road repairs"],1,"The heavy rainfall caused the river to overflow."],
