@@ -33,21 +33,20 @@
 
 <div class="header">
   <h1>My Child's Progress Report</h1>
-  <p>Live quiz scores, weak topics & study time</p>
+  <p>Live quiz scores, weak topics &amp; study time</p>
 </div>
 
 <div class="wrap">
 
   <div class="card">
-    <span class="badge">07 • PROGRESS REPORT</span>
+    <span class="badge">📊 PROGRESS REPORT</span>
     <h2>Find Your Child's Report</h2>
     <p>Enter your child's name. It will remember them on this phone.</p>
     <input type="text" id="childName" placeholder="e.g. Jayden Brown - Grade 5">
     <button class="btn" onclick="showReport()">View Progress →</button>
     <p class="small" id="statusMsg"></p>
   </div>
-
-  <div id="report" style="display:none">
+    <div id="report" style="display:none">
     <div class="card">
       <h2 id="reportTitle">Progress</h2>
       <p id="lastUpdated">Last updated: Today</p>
@@ -82,14 +81,13 @@
     </div>
 
     <div class="card">
-      <h2>Study Time & History</h2>
+      <h2>Study Time &amp; History</h2>
       <div id="studyInfo"></div>
       <div class="history" id="historyList"></div>
       <button class="btn2" style="background:#c00" onclick="clearData()">Clear This Child's Data</button>
     </div>
   </div>
-
-  <a href="parents-information-desk.html" class="back">← Back to List of Questions</a>
+  <a href="menu.html" class="back" onclick="if (history.length > 1) { history.back(); return false; }">← Go Back</a>
 </div>
 
 <script>
@@ -101,7 +99,6 @@ function getChildData(name){
   return data[name];
 }
 function save(){ localStorage.setItem('peplink_progress', JSON.stringify(data)); }
-
 function showReport(){
   let name = document.getElementById('childName').value.trim();
   if(!name){ alert('Please enter your child\'s name first.'); return; }
@@ -158,7 +155,6 @@ function render(){
   document.getElementById('studyInfo').innerHTML = `<p><strong>${cd.minutes} mins</strong> total • <strong>${cd.quizzes.length}</strong> quizzes completed</p>`;
   document.getElementById('historyList').innerHTML = cd.quizzes.length ? cd.quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong> (${q.minutes} mins)`).join('<br>') : 'No history yet.';
 }
-
 function clearData(){
   if(!currentChild) return;
   if(!confirm('Clear all data for '+currentChild+'?')) return;
