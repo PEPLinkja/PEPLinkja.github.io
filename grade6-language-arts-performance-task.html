@@ -31,10 +31,10 @@ body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
 .good{background:#e5f5e9;color:#155b27}
 .bad{background:#ffeded;color:#9c2020}
 button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary{background:#1a324f;color:white}
+.primary,#next{background:#1a324f !important;color:white !important;opacity:1 !important}
 .green{background:#20a94b;color:white}
 .dark{background:#363636;color:white}
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.45}
 .result{text-align:center;display:none}
 .score{font-size:35px;font-weight:bold;color:#21843b}
 .back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
@@ -86,6 +86,59 @@ a.action{display:block;text-align:center;text-decoration:none;padding:15px;borde
 </div>
 
 <script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 6 Language Arts | PEPLink JA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
+.header{background:#1a324f;color:white;text-align:center;padding:27px 15px;border-radius:0 0 22px 22px}
+.header h1{font-size:25px;margin:0}
+.header p{margin:9px 0 0}
+.container{max-width:650px;margin:auto;padding:18px 14px}
+.panel,.question,.result{background:white;padding:17px;border-radius:15px;margin-bottom:15px}
+.panel{text-align:center}
+.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#2d873f}
+.batches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.batch{border:0;border-radius:9px;padding:12px 3px;background:#dce5f0;color:#1a324f;font-weight:bold}
+.batch.active{background:#315b9b;color:white}
+.batch.done{background:#2d873f;color:white}
+.question h3{font-size:17px;line-height:1.5}
+.number{font-size:14px;color:#315b9b;font-weight:bold}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:2px solid #dce3ec;border-radius:10px;background:white;font-size:15px;cursor:pointer}
+.option.selected{border-color:#315b9b;background:#edf3fc}
+.option.correct{border-color:#21843b;background:#e5f5e9}
+.option.wrong{border-color:#c62828;background:#ffeded}
+.option:disabled{opacity:1}
+.feedback{display:none;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
+.feedback.show{display:block}
+.good{background:#e5f5e9;color:#155b27}
+.bad{background:#ffeded;color:#9c2020}
+button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.primary{background:#1a324f;color:white}
+.green{background:#20a94b;color:white}
+.dark{background:#363636;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;display:none}
+.score{font-size:35px;font-weight:bold;color:#21843b}
+.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
+.small{font-size:13px;color:#667085}
+/* FIX 2 - make link look like a button */
+a.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Grade 6 - Language Arts</h1>
+<p>Performance Task Preparation</p>
+</div>
+
 
 <!DOCTYPE html>
 <html lang="en">
