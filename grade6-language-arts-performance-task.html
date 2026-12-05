@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+³<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -423,7 +423,7 @@ btn.className="option";
 btn.textContent=String.fromCharCode(65+i)+". "+option;
 btn.onclick=()=>selectAnswer(i);
 $("options").appendChild(btn);
-});
+});ù
 
 let saved=batchAnswers[currentBatch][currentQuestion];
 if(saved!==null) showSavedAnswer(saved);
@@ -514,5 +514,12 @@ showQuestion();
 $("next").style.backgroundColor = "#1a324f";
 $("next").style.opacity = "1";
 </script>
+
+<div style="padding:20px; text-align:center;">
+  <a href="child-progress.html" style="display:block; background:#2E8B3A; color:white; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold;">📊 View My Progress Report</a>
+  <br>
+  <a href="menu.html" style="display:block; background:#0a2a4d; color:white; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold;">← Go Back</a>
+</div>
+
 </body>
 </html>
