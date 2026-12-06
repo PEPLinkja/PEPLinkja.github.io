@@ -31,28 +31,23 @@ body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
 .good{background:#e5f5e9;color:#155b27}
 .bad{background:#ffeded;color:#9c2020}
 button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary,#next{background:#1a324f !important;color:white !important;opacity:1 !important}
+.primary{background:#1a324f;color:white}
 .green{background:#20a94b;color:white}
 .dark{background:#363636;color:white}
-button:disabled{opacity:.45}
 .result{text-align:center;display:none}
 .score{font-size:35px;font-weight:bold;color:#21843b}
-.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
 .small{font-size:13px;color:#667085}
-/* FIX 2 - make link look like a button */
 a.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px}
-  #next:disabled{opacity:1 !important; background:#1a324f !important; background-color:#1a324f !important; color:white !important;}
+#next{background:#1a324f !important;color:white !important;opacity:1 !important}
+#next:disabled{background:#1a324f !important;color:white !important;opacity:1 !important;cursor:pointer}
 </style>
 </head>
 <body>
-
 <div class="header">
 <h1>Grade 6 - Language Arts</h1>
 <p>Performance Task Preparation</p>
 </div>
-
 <div class="container">
-
 <div class="panel">
 <strong>PEPLink JA Language Arts Practice</strong>
 <p>Reading, Grammar, Vocabulary, Research, Writing & Communication</p>
@@ -60,18 +55,14 @@ a.action{display:block;text-align:center;text-decoration:none;padding:15px;borde
 <div id="progressText">Questions completed: 0 of 100</div>
 <div class="progress"><div class="bar" id="bar"></div></div>
 </div>
-
 <div class="batches" id="batchButtons"></div>
-
 <div class="question" id="quiz">
 <div class="number" id="number"></div>
 <h3 id="questionText"></h3>
 <div id="options"></div>
 <div class="feedback" id="feedback"></div>
-<!-- FIX 1: Removed disabled, changed to Next -->
 <button class="action primary" id="next" onclick="nextQuestion()">Next ➜</button>
 </div>
-
 <div class="result" id="result">
 <h2 id="resultTitle">Batch Complete!</h2>
 <div class="score" id="score"></div>
@@ -80,176 +71,10 @@ a.action{display:block;text-align:center;text-decoration:none;padding:15px;borde
 <button class="action primary" onclick="nextBatch()">Next Batch ➜</button>
 <button class="action green" onclick="shareScore()">🟢 Send Score to Parent on WhatsApp</button>
 </div>
-
-<!-- FIX 2: Back button now action primary, dark navy, active -->
 <a class="action primary" href="grade6-pep-practice.html">⬅ Back to PEP Centre</a>
 <p class="small" style="text-align:center">PEPLink JA | Grade 6</p>
 </div>
-
 <script>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 6 Language Arts | PEPLink JA</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
-.header{background:#1a324f;color:white;text-align:center;padding:27px 15px;border-radius:0 0 22px 22px}
-.header h1{font-size:25px;margin:0}
-.header p{margin:9px 0 0}
-.container{max-width:650px;margin:auto;padding:18px 14px}
-.panel,.question,.result{background:white;padding:17px;border-radius:15px;margin-bottom:15px}
-.panel{text-align:center}
-.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0;background:#2d873f}
-.batches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
-.batch{border:0;border-radius:9px;padding:12px 3px;background:#dce5f0;color:#1a324f;font-weight:bold}
-.batch.active{background:#315b9b;color:white}
-.batch.done{background:#2d873f;color:white}
-.question h3{font-size:17px;line-height:1.5}
-.number{font-size:14px;color:#315b9b;font-weight:bold}
-.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:2px solid #dce3ec;border-radius:10px;background:white;font-size:15px;cursor:pointer}
-.option.selected{border-color:#315b9b;background:#edf3fc}
-.option.correct{border-color:#21843b;background:#e5f5e9}
-.option.wrong{border-color:#c62828;background:#ffeded}
-.option:disabled{opacity:1}
-.feedback{display:none;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
-.feedback.show{display:block}
-.good{background:#e5f5e9;color:#155b27}
-.bad{background:#ffeded;color:#9c2020}
-button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary{background:#1a324f;color:white}
-.green{background:#20a94b;color:white}
-.dark{background:#363636;color:white}
-button:disabled{opacity:.45;cursor:not-allowed}
-.result{text-align:center;display:none}
-.score{font-size:35px;font-weight:bold;color:#21843b}
-.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
-.small{font-size:13px;color:#667085}
-/* FIX 2 - make link look like a button */
-a.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px}
-</style>
-</head>
-<body>
-
-<div class="header">
-<h1>Grade 6 - Language Arts</h1>
-<p>Performance Task Preparation</p>
-</div>
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 6 Language Arts | PEPLink JA</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
-.header{background:#1a324f;color:white;text-align:center;padding:27px 15px;border-radius:0 0 22px 22px}
-.header h1{font-size:25px;margin:0}
-.header p{margin:9px 0 0}
-.container{max-width:650px;margin:auto;padding:18px 14px}
-.panel,.question,.result{background:white;padding:17px;border-radius:15px;margin-bottom:15px}
-.panel{text-align:center}
-.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0;background:#2d873f}
-.batches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
-.batch{border:0;border-radius:9px;padding:12px 3px;background:#dce5f0;color:#1a324f;font-weight:bold}
-.batch.active{background:#315b9b;color:white}
-.batch.done{background:#2d873f;color:white}
-.question h3{font-size:17px;line-height:1.5}
-.number{font-size:14px;color:#315b9b;font-weight:bold}
-.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:2px solid #dce3ec;border-radius:10px;background:white;font-size:15px;cursor:pointer}
-.option.selected{border-color:#315b9b;background:#edf3fc}
-.option.correct{border-color:#21843b;background:#e5f5e9}
-.option.wrong{border-color:#c62828;background:#ffeded}
-.option:disabled{opacity:1}.feedback.show{display:block}
-.good{background:#e5f5e9;color:#155b27}
-.bad{background:#ffeded;color:#9c2020}
-button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary{background:#0a2540;color:white}
-.green{background:#20a94b;color:white}
-.dark{background:#363636;color:white}
-button.action.primary:disabled{opacity:1 !important;background:#0a2540 !important;color:white !important}
-.result{text-align:center;display:none}
-.score{font-size:35px;font-weight:bold;color:#21843b}
-.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
-.small{font-size:13px;color:#667085}
-/* FIX 2 - make link look like a button */
-a.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px}
-</style>
-</head>
-<body>
-
-<div class="header">
-<h1>Grade 6 - Language Arts</h1>
-<p>Performance Task Preparation</p>
-</div>
-
-<div class="container">
-
-.feedback{display:none;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 6 Language Arts | PEPLink JA</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243247}
-.header{background:#1a324f;color:white;text-align:center;padding:27px 15px;border-radius:0 0 22px 22px}
-.header h1{font-size:25px;margin:0}
-.header p{margin:9px 0 0}
-.container{max-width:650px;margin:auto;padding:18px 14px}
-.panel,.question,.result{background:white;padding:17px;border-radius:15px;margin-bottom:15px}
-.panel{text-align:center}
-.progress{height:10px;background:#ddd;border-radius:10px;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0;background:#2d873f}
-.batches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
-.batch{border:0;border-radius:9px;padding:12px 3px;background:#dce5f0;color:#1a324f;font-weight:bold}
-.batch.active{background:#315b9b;color:white}
-.batch.done{background:#2d873f;color:white}
-.question h3{font-size:17px;line-height:1.5}
-.number{font-size:14px;color:#315b9b;font-weight:bold}
-.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:2px solid #dce3ec;border-radius:10px;background:white;font-size:15px;cursor:pointer}
-.option.selected{border-color:#315b9b;background:#edf3fc}
-.option.correct{border-color:#21843b;background:#e5f5e9}
-.option.wrong{border-color:#c62828;background:#ffeded}
-.option:disabled{opacity:1}
-.feedback{display:none;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
-.feedback.show{display:block}
-.good{background:#e5f5e9;color:#155b27}
-.bad{background:#ffeded;color:#9c2020}
-button.action{width:100%;padding:15px;border:0;border-radius:11px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary{background:#315b9b;color:white}
-.green{background:#20a94b;color:white}
-.dark{background:#363636;color:white}
-button:disabled{opacity:1}
-#next{background:#1a324f !important;opacity:1 !important}
-.result{text-align:center;display:none}
-.score{font-size:35px;font-weight:bold;color:#21843b}
-.back{display:block;text-align:center;text-decoration:none;background:#363636;color:white;padding:17px;border-radius:12px;font-weight:bold;margin-top:20px}
-.small{font-size:13px;color:#667085}
-</style>
-</head>
-<body>
-
-<div class="header">
-<h1>Grade 6 - Language Arts</h1>
-<p>Performance Task Preparation</p>
-</div>
-
-<div class="container">
-
-<div class="panel">
-
 const batches = [
 [
 ["What caused the river to overflow? Heavy rainfall caused the river to overflow, forcing residents to leave their homes.",["A shortage of food","Heavy rainfall","A school meeting","Road repairs"],1,"The heavy rainfall caused the river to overflow."],
@@ -276,8 +101,6 @@ const batches = [
 ["What should a good summary include?",["Every small detail","Personal opinions only","The main ideas","Unrelated information"],2,"A summary presents the main ideas briefly."]
 ],
 [
-["Janelle saved part of her allowance each week until she could buy a dictionary. What does this show?",["Carelessness","Planning and patience","Dislike of reading","Wastefulness"],1,"Saving regularly shows planning and patience."],
-["Which word is a conjunction?",["Quickly","Because","Beautiful","Garden"],1,"Because connects ideas and gives a reason."],
 ["The boys _____ football every Saturday.",["Plays","Playing","Play","Has played"],2,"The plural subject boys takes play."],
 ["What does the prefix 'un-' mean in unhappy?",["Again","Not","Before","Under"],1,"The prefix un- means not."],
 ["Choose the correct sentence.",["The girls bag is red.","The girl's bag is red.","The girls's bag is red.","The girl bag's is red."],1,"The apostrophe shows possession by one girl."],
@@ -285,7 +108,9 @@ const batches = [
 ["Choose the best topic sentence for a paragraph about exercise.",["Yesterday was Monday.","Exercise helps people stay healthy.","My shoes are blue.","The shop closes at six."],1,"It introduces the main topic."],
 ["Choose the correct spelling.",["Necessary","Neccessary","Necesary","Neccesary"],0,"Necessary is the correct spelling."],
 ["Which word is an adverb in 'The girl spoke softly'?",["Girl","Spoke","Softly","The"],2,"Softly describes how the girl spoke."],
-["What is the purpose of a heading in an information text?",["To confuse readers","To identify a section","To replace paragraphs","To show the author's age"],1,"A heading identifies the section's topic."]
+["What is the purpose of a heading in an information text?",["To confuse readers","To identify a section","To replace paragraphs","To show the author's age"],1,"A heading identifies the section's topic."],
+["Which word is a verb in 'The children quickly finished their work'?",["Children","Quickly","Finished","Their"],2,"Finished is the action word."],
+["What is the main idea of a paragraph?",["The first word","The most important point","The last punctuation mark","The author's name"],1,"The main idea is the most important point."]
 ],
 [
 ["Which sentence is written in the past tense?",["She walks home.","She will walk home.","She is walking home.","She walked home."],3,"Walked shows an action completed in the past."],
@@ -310,8 +135,8 @@ const batches = [
 ["Which question is open-ended?",["Is the sky blue?","Did you attend?","What changes would improve the school garden?","Are you twelve?"],2,"It invites a detailed response."],
 ["Why do writers use headings in reports?",["To hide information","To organize information","To make facts incorrect","To remove paragraphs"],1,"Headings organize information into sections."],
 ["Which is the best way to take research notes?",["Copy an entire book","Record key points in your own words","Write without checking sources","Ignore important facts"],1,"Notes should capture important ideas in your own words."]
-],
-[
+]
+  [
 ["Which sentence is the clearest way to make a request?",["Give me that now!","Could you please lend me your ruler?","You must do it.","Ruler, now."],1,"Polite language makes a request clear and respectful."],
 ["What is the purpose of a persuasive paragraph?",["To entertain only","To convince the reader","To list random words","To tell a fairy tale"],1,"Persuasive writing aims to convince."],
 ["Which detail best supports the claim that exercise is beneficial?",["Exercise improves fitness and strengthens the heart.","Some people own shoes.","The park has trees.","Monday comes after Sunday."],0,"This detail gives a relevant reason."],
@@ -336,28 +161,16 @@ const batches = [
 ["Which sentence is written in the future tense?",["We visited the museum.","We visit the museum.","We are visiting the museum.","We will visit the museum."],3,"Will visit describes a future action."]
 ],
 [
-["A paragraph describes a community cleaning a beach together. What is the likely theme?",["Cooperation","Jealousy","Dishonesty","Competition"],0,"The community works together toward a shared goal."],
-["Which detail is most relevant to a report about road safety?",["Road signs help drivers and pedestrians.","The school has a new library.","Many children enjoy music.","The market sells fruit."],0,"Road signs directly relate to road safety."],
-["What is the best way to arrange instructions?",["Randomly","In the order they should be completed","Alphabetically by every word","By paragraph length"],1,"Instructions should follow a logical sequence."],
-["Which word signals a result?",["However","Although","Therefore","Meanwhile"],2,"Therefore introduces a result or conclusion."],
-["What does the phrase 'once in a blue moon' mean?",["Every day","Very rarely","At night only","Very quickly"],1,"The expression means something happens rarely."],
-["Which sentence is an opinion?",["Jamaica is an island.","Kingston is the capital of Jamaica.","The school has 500 students.","Reading is the most enjoyable subject."],3,"Enjoyment is a personal judgement."],
-["What should a writer do before submitting a report?",["Ignore spelling","Check grammar, spelling and punctuation","Remove the title","Delete the conclusion"],1,"Proofreading helps correct errors."],
-["Which is the best title for a passage about reducing plastic waste?",["A Day at School","Keeping Our Environment Free of Plastic","My Favourite Sport","The History of Football"],1,"The title reflects the passage's main subject."],
-["What does 'sequence' mean?",["The order in which events happen","A list of opinions","A type of punctuation","The meaning of a word"],0,"Sequence refers to the order of events."],
-["Which sentence best summarizes a story about students planting trees to improve their community?",["The students wore uniforms.","The students worked together to make their community greener.","The school has several classrooms.","One student brought a shovel."],1,"It captures the main event and purpose."]
-],
-[
-["Which is the best way to begin a formal email to a teacher?",["Yo!","Dear Mrs Brown,","Hey you,","What's happening?"],1,"A respectful greeting is appropriate."],
-["What is the purpose of a bibliography?",["To list sources used","To introduce characters","To give directions","To summarize a story"],0,"A bibliography lists the sources consulted."],
-["Which sentence is grammatically correct?",["Each of the pupils have a book.","Each of the pupils has a book.","Each pupils has books.","Each of pupils have book."],1,"Each is singular and takes has."],
+["A paragraph describes how a boy saved money to buy a book. Which sentence is grammatically correct?",["Each of the pupils have a book.","Each of the pupils has a book.","Each pupils has books.","Each of pupils have book."],1,"Each is singular and takes has."],
 ["What should you do if two sources give different information?",["Choose the first one automatically","Ignore both","Check reliable evidence before deciding","Make up an answer"],2,"Check the reliability and evidence behind each source."],
 ["Which word best completes the sentence: The instructions were clear; _____, everyone understood the task.",["however","therefore","although","instead"],1,"Therefore introduces the result."],
 ["Which sentence uses a semicolon correctly?",["I enjoy reading; it helps me learn.","I; enjoy reading it helps me.","I enjoy; reading it helps me.","I enjoy reading it; helps me."],0,"The semicolon joins two closely related independent clauses."],
 ["What is the main purpose of an interview?",["To gather information from a person","To copy a dictionary","To write a poem","To list spelling words"],0,"An interview gathers information through questions."],
 ["Which question would best help evaluate a website?",["Is it colourful?","Who created it and what evidence supports its information?","Does it have many pictures?","Is the title short?"],1,"The creator and supporting evidence help assess reliability."],
 ["Which is the most appropriate closing for a formal letter?",["Later!","Bye-bye!","Yours sincerely,","See ya!"],2,"Yours sincerely is a suitable formal closing."],
-["Why is editing important?",["It makes writing longer","It improves clarity and corrects mistakes","It removes the main idea","It changes every word"],1,"Editing improves the quality of writing."]
+["Why is editing important?",["It makes writing longer","It improves clarity and corrects mistakes","It removes the main idea","It changes every word"],1,"Editing improves the quality of writing."],
+["Which sentence uses a comma correctly?",["I bought, apples and bananas.","I bought apples, and bananas.","I bought apples and, bananas.","I, bought apples and bananas."],1,"The comma separates items correctly."],
+["What is the purpose of a draft?",["To produce a final perfect copy at once","To plan and improve ideas before the final copy","To avoid writing","To copy another person"],1,"A draft helps plan and improve writing."]
 ],
 [
 ["Read: 'The school introduced a reading programme. Within six months, more pupils were borrowing books and discussing stories.' What changed?",["The library closed","Pupils became more involved in reading","The school stopped teaching","Books were removed"],1,"More pupils borrowed books and discussed stories."],
@@ -370,17 +183,26 @@ const batches = [
 ["Which is the best way to avoid plagiarism?",["Copy without naming the source","Present another person's work as your own","Use your own words and acknowledge sources","Remove the author's name"],2,"Use your own words and credit the source."],
 ["Which sentence is most suitable for a school report?",["The event was awesome!","The event was held on Friday and attended by 120 students.","It was kinda fun.","Everybody had a blast."],1,"It gives clear, factual and formal information."],
 ["What is the main purpose of proofreading?",["To check for errors","To add unrelated stories","To remove all headings","To change the topic"],0,"Proofreading checks spelling, grammar and punctuation."]
+],
+[
+["Which sentence is grammatically correct?",["The team are winning.","The team is winning.","The team be winning.","The team wins every day yesterday."],1,"Team is treated as singular here."],
+["What does 'therefore' mean?",["At the same time","For that reason","On the other hand","In the beginning"],1,"Therefore means for that reason."],
+["Choose the best summary sentence for a passage about healthy eating.",["Healthy eating helps the body stay strong.","Some foods are yellow.","My lunch box is new.","Shops sell food."],0,"It captures the main idea."],
+["Which word is an antonym for 'ancient'?",["Old","Modern","Historic","Elderly"],1,"Modern is the opposite of ancient."],
+["What is a heading used for?",["To show the page number","To tell the topic of a section","To list the author's friends","To end a story"],1,"A heading tells the topic of a section."],
+["Which sentence uses 'their' correctly?",["Their going home.","Their book is on the desk.","Their is a dog.","Their happy today."],1,"Their shows possession."],
+["What is the purpose of a bibliography?",["To list sources used","To show pictures","To write a story","To count pages"],0,"A bibliography lists the sources used."],
+["Which is an example of a fact?",["Jamaica is an island in the Caribbean.","Jamaica is the best place ever.","Blue is the nicest colour.","Football is boring."],0,"It can be verified."],
+["Which sentence is in the present tense?",["She danced yesterday.","She dances every day.","She will dance tomorrow.","She has danced yesterday."],1,"Dances shows a present habit."],
+["What should you do before submitting your final writing?",["Read it again and check for mistakes","Change the topic","Remove the title","Add random words"],0,"Checking helps catch errors."]
 ]
 ];
-
 let currentBatch=0;
 let currentQuestion=0;
 let batchScores=Array(10).fill(null);
 let batchAnswers=Array.from({length:10},()=>Array(10).fill(null));
 let lastScore=0;
-
 const $=id=>document.getElementById(id);
-
 function renderBatchButtons(){
 $("batchButtons").innerHTML="";
 batches.forEach((b,i)=>{
@@ -392,13 +214,11 @@ $("batchButtons").appendChild(btn);
 });
 updateProgress();
 }
-
 function updateProgress(){
 let completed=batchAnswers.reduce((n,a)=>n+a.filter(x=>x!==null).length,0);
 $("progressText").textContent="Questions completed: "+completed+" of 100";
 $("bar").style.width=(completed)+"%";
 }
-
 function openBatch(i){
 currentBatch=i;
 currentQuestion=0;
@@ -407,7 +227,6 @@ $("quiz").style.display="block";
 renderBatchButtons();
 showQuestion();
 }
-
 function showQuestion(){
 let q=batches[currentBatch][currentQuestion];
 $("number").textContent="Batch "+(currentBatch+1)+" - Question "+(currentQuestion+1)+" of 10";
@@ -417,19 +236,16 @@ $("feedback").className="feedback";
 $("feedback").textContent="";
 $("next").disabled=true;
 $("next").textContent=currentQuestion===9?"Finish Batch":"Next Question ➜";
-
 q[1].forEach((option,i)=>{
 let btn=document.createElement("button");
 btn.className="option";
 btn.textContent=String.fromCharCode(65+i)+". "+option;
 btn.onclick=()=>selectAnswer(i);
 $("options").appendChild(btn);
-});ù
-
+});
 let saved=batchAnswers[currentBatch][currentQuestion];
 if(saved!==null) showSavedAnswer(saved);
 }
-
 function showSavedAnswer(selected){
 let q=batches[currentBatch][currentQuestion];
 let buttons=$("options").querySelectorAll("button");
@@ -443,7 +259,6 @@ $("feedback").className="feedback show "+(right?"good":"bad");
 $("feedback").textContent=(right?"Correct! ":"Not quite. Correct answer: "+String.fromCharCode(65+q[2])+". ")+q[3];
 $("next").disabled=false;
 }
-
 function selectAnswer(i){
 if(batchAnswers[currentBatch][currentQuestion]!==null)return;
 batchAnswers[currentBatch][currentQuestion]=i;
@@ -460,7 +275,6 @@ $("feedback").textContent=(right?"Correct! ":"Incorrect. Correct answer: "+Strin
 $("next").disabled=false;
 updateProgress();
 }
-
 function nextQuestion(){
 if(batchAnswers[currentBatch][currentQuestion]===null)return;
 if(currentQuestion<9){
@@ -470,7 +284,6 @@ showQuestion();
 finishBatch();
 }
 }
-
 function finishBatch(){
 let answers=batchAnswers[currentBatch];
 lastScore=answers.reduce((score,answer,i)=>score+(answer===batches[currentBatch][i][2]?1:0),0);
@@ -486,7 +299,6 @@ $("total").textContent="Overall score: "+total+" / "+(done*10)+" across "+done+"
 $("next").disabled=false;
 renderBatchButtons();
 }
-
 function nextBatch(){
 let next=batches.findIndex((b,i)=>batchScores[i]===null);
 if(next===-1){
@@ -498,7 +310,6 @@ return;
 }
 openBatch(next);
 }
-
 function shareScore(){
 let total=batchScores.reduce((n,s)=>n+(s===null?0:s),0);
 let done=batchScores.filter(s=>s!==null).length;
@@ -509,25 +320,8 @@ let message="PEPLink JA - Grade 6 Language Arts Performance Task Practice%0A"+
 "Keep practising!";
 window.open("https://wa.me/?text="+message,"_blank");
 }
-
 renderBatchButtons();
 showQuestion();
 </script>
-
-<style>
-  #next {
-    background-color: #0a2540 !important;
-    color: #ffffff !important;
-    opacity: 1 !important;
-  }
-</style>
-
-<div style="padding:20px; text-align:center;">
-  <a href="child-progress.html" style="display:block; background:#2E8B3A; color:white; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold;">📊 View My Progress Report</a>
-  <br>
-  <a href="menu.html" style="display:block; background:#0a2a4d; color:white; padding:14px; border-radius:12px; text-decoration:none; font-weight:bold;">← Go Back</a>
-</div>
-
 </body>
 </html>
-
