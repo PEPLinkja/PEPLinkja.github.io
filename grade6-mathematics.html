@@ -41,11 +41,9 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
     <p>Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</p>
   </div>
   <div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
-
   <div class="nameBox">
     <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
   </div>
-
   <div class="tabs" id="tabs"></div>
   <div class="qhead" id="qhead"></div>
   <div class="qtext" id="qtext"></div>
@@ -64,7 +62,6 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
   <a href="progress-report.html" class="progressBtn">📊 View My Progress Report →</a>
   <a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
-
 <script>
 const T1=[
 ["What is the value of 7 in 47,532?",["7,000","700","70","7"],0],
@@ -176,47 +173,29 @@ const T5=[
 ["What is 5/10 in simplest form?",["1/2","5/2","2/5","1/5"],0],
 ["A shop sells 12 mangoes for $240. Cost of 1?",["$12","$20","$24","$200"],1]
 ];
-
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
-let curTest=0, curQ=0, answers=[], locked=false, finalScore=0;
+let curTest=0, curQ=0, answers=[], locked=false, finalScore=0, alreadySaved=false;
 const letters=["A","B","C","D"];
-
-// --- PEPLink Progress Link ---
 function saveToProgress(){
   let nameEl = document.getElementById('studentName');
-  let name = (nameEl.value || '').trim();
-  if(!name){
-    name = localStorage.getItem('peplink_student_name') || '';
-  }
+  let name = (nameEl.value || '').trim().replace(/\s+/g," ");
+  if(!name){ name = localStorage.getItem('peplink_student_name') || ''; }
   if(!name){
     name = prompt("Enter student full name for Progress Report:");
     if(!name) return;
+    name = name.trim().replace(/\s+/g," ");
     nameEl.value = name;
   }
   localStorage.setItem('peplink_student_name', name);
+  localStorage.setItem('peplink_last_child', name);
+  localStorage.setItem('peplink_last_grade', "Grade 6");
   let weak = [];
-  tests[curTest].qs.forEach((q,i)=>{
-    if(answers[i] !== q[2]) weak.push(q[0]);
-  });
+  tests[curTest].qs.forEach((q,i)=>{ if(answers[i] !== q[2]) weak.push(q[0]); });
   let all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
-  all.push({
-    name: name.toLowerCase(),
-    displayName: name,
-    grade: "Grade 6",
-    subject: "Mathematics",
-    test: tests[curTest].name,
-    score: finalScore,
-    total: 20,
-    weak: weak.slice(0,5),
-    date: new Date().toLocaleDateString()
-  });
+  all.push({ name: name.toLowerCase(), displayName: name, grade: "Grade 6", subject: "Mathematics", test: tests[curTest].name, score: finalScore, total: 20, weak: weak.slice(0,5), date: new Date().toLocaleDateString() });
   localStorage.setItem('peplink_progress', JSON.stringify(all));
 }
-
-function renderTabs(){
-  document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
-}
-
+function renderTabs(){ document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join(''); }
 function renderQ(){
   renderTabs();
   let q=tests[curTest].qs[curQ];
@@ -229,27 +208,18 @@ function renderQ(){
   document.getElementById('result').innerText=locked?`🎉 Score: ${finalScore} / 20 - Locked - Saved to Progress ✅`:'';
   document.getElementById('waBox').style.display=locked?'block':'none';
 }
-
 function pick(i){ if(locked) return; answers[curQ]=i; renderQ(); }
 function nextQ(){ if(curQ<19){curQ++; renderQ();} }
 function prevQ(){ if(curQ>0){curQ--; renderQ();} }
-
-function switchTest(i){
-  curTest=i; curQ=0; answers=[]; locked=false; finalScore=0;
-  renderQ();
-}
-
+function switchTest(i){ curTest=i; curQ=0; answers=[]; locked=false; finalScore=0; alreadySaved=false; renderQ(); }
 function submitTest(){
-  if(answers.length<20 || answers.includes(undefined)){
-    alert('Please answer all 20 questions!');
-    return;
-  }
+  if(answers.length<20 || answers.includes(undefined)){ alert('Please answer all 20 questions!'); return; }
+  if(locked && alreadySaved){ alert('Already saved to Progress ✅'); return; }
   locked=true;
   finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
-  saveToProgress();
+  if(!alreadySaved){ saveToProgress(); alreadySaved=true; }
   renderQ();
 }
-
 function sendWA(){
   let raw=document.getElementById('parentNum').value;
   let num=raw.replace(/\D/g,'');
@@ -257,7 +227,6 @@ function sendWA(){
   let msg=`PEPLink JA - Grade 6 PEP Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20`;
   window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
 }
-
 document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
 document.getElementById('studentName').value = localStorage.getItem('peplink_student_name') || '';
 switchTest(0);
