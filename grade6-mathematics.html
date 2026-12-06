@@ -36,34 +36,22 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 </head>
 <body>
 <div class="card">
-  <div class="top">
-    <h1>PEPLink JA</h1>
-    <p>Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</p>
-  </div>
-  <div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
-  <div class="nameBox">
-    <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="qhead" id="qhead"></div>
-  <div class="qtext" id="qtext"></div>
-  <div id="opts"></div>
-  <div class="nav">
-    <button class="btn" id="backBtn" onclick="prevQ()">← Back</button>
-    <button class="btn" id="nextBtn" onclick="nextQ()">Next →</button>
-  </div>
-  <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
-  <div id="result"></div>
-  <div id="waBox" style="display:none">
-    <input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 18765432100">
-    <button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button>
-    <div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div>
-  </div>
-  <a href="child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
-  <a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
+<div class="top"><h1>PEPLink JA</h1><p>Grade 6 PEP - Mathematics<br>100 Questions - 5 Tests</p></div>
+<div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
+<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown"></div>
+<div class="tabs" id="tabs"></div>
+<div class="qhead" id="qhead"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
+<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 18765432100"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<a href="child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
+<a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
 <script>
-const T1=[o
+const T1=[
 ["What is the value of 7 in 47,532?",["7,000","700","70","7"],0],
 ["What is 45,678 rounded to nearest thousand?",["45,000","46,000","45,600","46,700"],1],
 ["Next in pattern: 3, 9, 27, 81, ...?",["108","162","243","324"],2],
@@ -77,7 +65,7 @@ const T1=[o
 ["0.75 as simplest fraction?",["7/5","3/4","75/10","1/2"],1],
 ["Which is largest? 0.6, 3/4, 1/2, 0.8",["0.6","3/4","1/2","0.8"],3],
 ["What is 12 x 8?",["86","96","106","88"],1],
-["What is 144 ÷ 12?",["11","12","14","16"],1],
+["What is 144 divided by 12?",["11","12","14","16"],1],
 ["LCM of 4 and 6?",["10","12","18","24"],1],
 ["HCF of 12 and 18?",["3","6","9","12"],1],
 ["Cake cut in 8, John eats 3. Fraction left?",["3/8","5/8","8/3","1/8"],1],
@@ -95,38 +83,38 @@ const T2=[
 ["100 cm = ?",["1 m","10 m","100 m","0.1 m"],0],
 ["1 kg = ?",["100 g","1000 g","10 g","10000 g"],1],
 ["Perimeter of square side 6 cm?",["12 cm","18 cm","24 cm","36 cm"],2],
-["Area of rectangle 8 cm x 5 cm?",["13 cm²","40 cm²","26 cm²","80 cm²"],1],
+["Area of rectangle 8 cm x 5 cm?",["13 cm2","40 cm2","26 cm2","80 cm2"],1],
 ["What is 2.5 L in mL?",["25 mL","250 mL","2500 mL","25000 mL"],2],
 ["What is 1 hour 30 mins in mins?",["60","90","130","150"],1],
 ["What is 0.9 as %?",["9%","90%","0.9%","900%"],1],
 ["What is 4.2 - 1.8?",["2.4","2.6","3.4","2.0"],0],
 ["Which is 0.05?",["5%","50%","0.5%","500%"],0],
-["Volume of cube side 3 cm?",["9 cm³","18 cm³","27 cm³","12 cm³"],2],
+["Volume of cube side 3 cm?",["9 cm3","18 cm3","27 cm3","12 cm3"],2],
 ["What is 3/10 as decimal?",["0.3","3.0","0.03","0.33"],0],
 ["What is 20% of 150?",["20","30","40","50"],1],
 ["How many mm in 5 cm?",["5","50","500","5000"],1],
-["What is 7.5 ÷ 5?",["1.5","15","0.15","75"],0]
+["What is 7.5 divided by 5?",["1.5","15","0.15","75"],0]
 ];
 const T3=[
 ["How many sides does a hexagon have?",["5","6","7","8"],1],
-["Sum of angles in a triangle?",["90°","180°","270°","360°"],1],
-["What is a right angle?",["45°","90°","180°","360°"],1],
+["Sum of angles in a triangle?",["90","180","270","360"],1],
+["What is a right angle?",["45","90","180","360"],1],
 ["How many lines of symmetry in a square?",["1","2","3","4"],3],
 ["What is 3 x n if n=7?",["10","21","24","17"],1],
 ["If x + 5 = 12, x = ?",["5","7","12","17"],1],
 ["What is next: 5, 10, 15, 20, ...?",["22","25","30","24"],1],
 ["Which is a quadrilateral?",["Triangle","Pentagon","Rectangle","Circle"],2],
 ["How many vertices in a cube?",["6","8","12","4"],1],
-["What is 2³ ?",["6","8","9","12"],1],
+["What is 2 to the power 3?",["6","8","9","12"],1],
 ["If 4a = 20, a = ?",["4","5","6","80"],1],
 ["What is the order: 3 + 2 x 4 = ?",["20","11","14","10"],1],
-["An angle >90° and <180° is?",["Acute","Right","Obtuse","Reflex"],2],
+["An angle more than 90 and less than 180 is?",["Acute","Right","Obtuse","Reflex"],2],
 ["How many faces on a triangular prism?",["3","4","5","6"],2],
 ["What is 5 + 5 x 2?",["20","15","12","10"],1],
 ["Perimeter of triangle 5,6,7 cm?",["18 cm","16 cm","17 cm","12 cm"],0],
 ["Which shape has all sides equal and 4 right angles?",["Rectangle","Square","Rhombus","Trapezium"],1],
 ["What is the value of 10 - 2 x 3?",["24","4","16","14"],1],
-["How many degrees in a full turn?",["90°","180°","270°","360°"],3],
+["How many degrees in a full turn?",["90","180","270","360"],3],
 ["If y = 3, 2y + 4 = ?",["10","9","8","7"],0]
 ];
 const T4=[
@@ -135,18 +123,18 @@ const T4=[
 ["What is range of 5, 10, 15, 20?",["5","10","15","20"],2],
 ["How many minutes in 2.5 hours?",["120","150","180","250"],1],
 ["1 m 50 cm in cm?",["150 cm","105 cm","15 cm","1500 cm"],0],
-["What is area of square side 9 cm?",["18 cm²","36 cm²","81 cm²","90 cm²"],2],
+["What is area of square side 9 cm?",["18 cm2","36 cm2","81 cm2","90 cm2"],2],
 ["What is 1 km in m?",["100","1000","10000","10"],1],
 ["A bar graph shows?",["Time","Data with bars","Shapes","Angles"],1],
 ["What is probability of heads on a coin?",["1/4","1/2","1","0"],1],
 ["What is 500 g as kg?",["5 kg","0.5 kg","50 kg","500 kg"],1],
-["If temp is 28°C, is it hot or cold?",["Hot","Cold","Freezing","0°"],0],
+["If temp is 28C, is it hot or cold?",["Hot","Cold","Freezing","0"],0],
 ["What is perimeter of rectangle 10 x 4?",["14 cm","28 cm","40 cm","44 cm"],1],
 ["How many seconds in 3 mins?",["60","120","180","300"],2],
 ["What is 1/2 hour in mins?",["15","30","45","60"],1],
 ["Mean of 10, 20, 30?",["15","20","25","30"],1],
 ["Which is heaviest? 1 kg, 500 g, 2 kg, 750 g",["1 kg","500 g","2 kg","750 g"],2],
-["Volume of box 4x3x2 cm?",["9 cm³","24 cm³","12 cm³","20 cm³"],1],
+["Volume of box 4x3x2 cm?",["9 cm3","24 cm3","12 cm3","20 cm3"],1],
 ["What is 3:30 pm in 24h time?",["15:30","13:30","3:30","03:30"],0],
 ["How many days in Feb in leap year?",["28","29","30","31"],1],
 ["A pictograph uses?",["Pictures","Numbers only","Lines","Angles"],0]
@@ -159,13 +147,13 @@ const T5=[
 ["What is perimeter of square side 10 cm?",["20 cm","30 cm","40 cm","100 cm"],2],
 ["What is 3/4 of 20?",["10","15","5","20"],1],
 ["What is 1000 - 456?",["544","554","644","444"],0],
-["What is angle in a square corner?",["45°","90°","180°","60°"],1],
+["What is angle in a square corner?",["45","90","180","60"],1],
 ["What is mean of 5, 10, 15?",["10","15","5","20"],0],
 ["What is 2.5 x 4?",["10","8","6","12"],0],
-["What is 7² ?",["14","49","21","77"],1],
+["What is 7 squared?",["14","49","21","77"],1],
 ["What is 1/5 as %?",["5%","15%","20%","50%"],2],
 ["How many edges in a cube?",["6","8","12","10"],2],
-["What is 48 ÷ 6?",["6","7","8","9"],2],
+["What is 48 divided by 6?",["6","7","8","9"],2],
 ["What is 3.25 rounded to nearest whole?",["3","4","3.2","3.3"],0],
 ["What is area of rectangle 6 x 4?",["10","20","24","18"],2],
 ["What is 1 kg - 250 g?",["750 g","250 g","500 g","1000 g"],0],
@@ -174,61 +162,53 @@ const T5=[
 ["A shop sells 12 mangoes for $240. Cost of 1?",["$12","$20","$24","$200"],1]
 ];
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
-let curTest=0, curQ=0, answers=[], locked=false, finalScore=0, alreadySaved=false;
+let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
 function saveToProgress(){
-  let nameEl = document.getElementById('studentName');
-  let name = (nameEl.value || '').trim().replace(/\s+/g," ");
-  if(!name){ name = localStorage.getItem('peplink_student_name') || ''; }
-  if(!name){
-    name = prompt("Enter student full name for Progress Report:");
-    if(!name) return;
-    name = name.trim().replace(/\s+/g," ");
-    nameEl.value = name;
-  }
-  localStorage.setItem('peplink_student_name', name);
-  localStorage.setItem('peplink_last_child', name);
-  localStorage.setItem('peplink_last_grade', "Grade 6");
-  let weak = [];
-  tests[curTest].qs.forEach((q,i)=>{ if(answers[i] !== q[2]) weak.push(q[0]); });
-  let all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
-  all.push({ name: name.toLowerCase(), displayName: name, grade: "Grade 6", subject: "Mathematics", test: tests[curTest].name, score: finalScore, total: 20, weak: weak.slice(0,5), date: new Date().toLocaleDateString() });
-  localStorage.setItem('peplink_progress', JSON.stringify(all));
+  let nameEl=document.getElementById('studentName');
+  let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+  if(!name){name=localStorage.getItem('peplink_student_name')||'';}
+  if(!name){name=prompt("Enter student full name for Progress Report:"); if(!name) return; name=name.trim().replace(/\s+/g," "); nameEl.value=name;}
+  localStorage.setItem('peplink_student_name',name);
+  localStorage.setItem('peplink_last_child',name);
+  localStorage.setItem('peplink_last_grade',"Grade 6");
+  let weak=[]; tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2]) weak.push(q[0]);});
+  let all=JSON.parse(localStorage.getItem('peplink_progress')||'[]');
+  all.push({name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
+  localStorage.setItem('peplink_progress',JSON.stringify(all));
 }
-function renderTabs(){ document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join(''); }
+function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
 function renderQ(){
   renderTabs();
   let q=tests[curTest].qs[curQ];
-  document.getElementById('qhead').innerText=`${tests[curTest].name} - Question ${curQ+1} of 20`;
+  document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
   document.getElementById('qtext').innerText=q[0];
   document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
   document.getElementById('backBtn').style.display=curQ===0?'none':'block';
   document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
   document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-  document.getElementById('result').innerText=locked?`🎉 Score: ${finalScore} / 20 - Locked - Saved to Progress ✅`:'';
+  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):''; 
   document.getElementById('waBox').style.display=locked?'block':'none';
 }
-function pick(i){ if(locked) return; answers[curQ]=i; renderQ(); }
-function nextQ(){ if(curQ<19){curQ++; renderQ();} }
-function prevQ(){ if(curQ>0){curQ--; renderQ();} }
-function switchTest(i){ curTest=i; curQ=0; answers=[]; locked=false; finalScore=0; alreadySaved=false; renderQ(); }
+function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
+function nextQ(){if(curQ<19){curQ++; renderQ();}}
+function prevQ(){if(curQ>0){curQ--; renderQ();}}
+function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
 function submitTest(){
-  if(answers.length<20 || answers.includes(undefined)){ alert('Please answer all 20 questions!'); return; }
-  if(locked && alreadySaved){ alert('Already saved to Progress ✅'); return; }
-  locked=true;
-  finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
-  if(!alreadySaved){ saveToProgress(); alreadySaved=true; }
+  if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
+  if(locked&&alreadySaved){alert('Already saved to Progress');return;}
+  locked=true; finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+  if(!alreadySaved){saveToProgress(); alreadySaved=true;}
   renderQ();
 }
 function sendWA(){
-  let raw=document.getElementById('parentNum').value;
-  let num=raw.replace(/\D/g,'');
-  if(num) localStorage.setItem('pep_parent_num', raw);
-  let msg=`PEPLink JA - Grade 6 PEP Mathematics - ${tests[curTest].name} - Score: ${finalScore}/20`;
-  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
+  let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,'');
+  if(num) localStorage.setItem('pep_parent_num',raw);
+  let msg="PEPLink JA - Grade 6 PEP Mathematics - "+tests[curTest].name+" - Score: "+finalScore+"/20";
+  window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
 }
-document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
-document.getElementById('studentName').value = localStorage.getItem('peplink_student_name') || '';
+document.getElementById('parentNum').value=localStorage.getItem('pep_parent_num')||'';
+document.getElementById('studentName').value=localStorage.getItem('peplink_student_name')||'';
 switchTest(0);
 </script>
 </body>
