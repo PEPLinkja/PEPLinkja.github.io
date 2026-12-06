@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 6 Mock Tests - Progress Report - PEPLink JA</title>
+<title>Progress Report - PEPLink JA</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
   .header{background:#0a2a4d;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
@@ -28,7 +28,7 @@
 </head>
 <body>
 <div class="header">
-  <h1>Grade 6 Mock Tests</h1>
+  <h1 id="mainHeader">Grade 6 Mock Tests</h1>
   <p>Progress Report</p>
 </div>
 <div class="wrap">
@@ -72,6 +72,13 @@
 </div>
 
 <script>
+// --- HEADER ONLY: changes with page tapped ---
+const pageSubject = new URLSearchParams(location.search).get('subject');
+if (pageSubject) {
+  document.getElementById('mainHeader').textContent = pageSubject;
+  document.title = pageSubject + ' - Progress Report - PEPLink JA';
+}
+
 let currentChild = "";
 let currentGrade = "Grade 6";
 let lastQuizzes = [];
@@ -92,7 +99,6 @@ function getChildQuizzes(name, grade){
   let out = [];
   raw.forEach(r=>{
     let rName = normName(r.name || r.displayName || r.student || "");
-    // If old data has no grade, match by name only so old scores still show
     let rGrade = r.grade || "";
     let gradeMatch = !rGrade || rGrade === grade || rGrade === grade.replace("Grade ","");
     if(rName === low && gradeMatch){
@@ -180,4 +186,4 @@ window.onload = function(){
 }
 </script>
 </body>
-</html>
+  </html>
