@@ -28,7 +28,7 @@
 </head>
 <body>
 <div class="header">
-  <h1 id="mainHeader">Grade 6 Mock Tests</h1>
+  <h1 id="mainHeader">PEPLink JA</h1>
   <p>Progress Report</p>
 </div>
 <div class="wrap">
@@ -68,15 +68,23 @@
       <div id="historyList" style="font-size:14px;line-height:1.6"></div>
     </div>
   </div>
-  <a href="menu.html" class="back">← Go Back</a>
+  <a href="javascript:history.back()" class="back">← Go Back</a>
 </div>
 
 <script>
 // --- HEADER ONLY: changes with page tapped ---
-const pageSubject = new URLSearchParams(location.search).get('subject');
+const params = new URLSearchParams(location.search);
+const pageSubject = params.get('subject');
 if (pageSubject) {
   document.getElementById('mainHeader').textContent = pageSubject;
   document.title = pageSubject + ' - Progress Report - PEPLink JA';
+}
+
+// Auto-fill student name if passed in URL or saved previously
+const urlName = params.get('name');
+const savedName = urlName || localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name') || "";
+if (savedName) {
+  document.getElementById('childName').value = savedName;
 }
 
 let currentChild = "";
@@ -157,33 +165,17 @@ function sendWhatsApp(){
   lines.push("*PEPLink JA - Progress for " + displayName() + "*");
   lines.push("Overall: " + lastOverall + "%");
   lines.push("Batches Done: " + lastQuizzes.length + " / 20");
-  lines.push("");
-  lines.push("*By Subject:*");
-  ["Mathematics","Language Arts","Science","Social Studies","Ability Test"].forEach(s=>{
-    let list = lastQuizzes.filter(q=>q.subject===s);
-    let avg = list.length ? Math.round(list.reduce((a,b)=>a+b.score,0)/list.length) : 0;
-    lines.push(s + ": " + avg + "% (" + list.length + " quiz)");
-  });
-  let msg = encodeURIComponent(lines.join("\n"));
-  window.open("https://wa.me/?text=" + msg, "_blank");
+  let text = encodeURIComponent(lines.join("\n"));
+  window.open("https://wa.me" + text, "_blank");
 }
 function clearData(){
-  if(!currentChild) return;
-  if(!confirm('Clear all data for ' + displayName() + '?')) return;
-  ['peplink_progress','peplink_mock_progress','peplink_grade6_mock'].forEach(key=>{
-    let raw = getAllFrom(key);
-    let low = normName(currentChild);
-    raw = raw.filter(r=> normName(r.name||r.displayName||r.student||"") !== low);
-    localStorage.setItem(key, JSON.stringify(raw));
-  });
-  render();
-}
-window.onload = function(){
-  let last = localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name');
-  let g = localStorage.getItem('peplink_last_grade');
-  if(last) document.getElementById('childName').value = last;
-  if(g) document.getElementById('childGrade').value = g;
+  if(confirm("Clear all saved progress for " + currentChild + "?")){
+    localStorage.removeItem('peplink_progress');
+    localStorage.removeItem('peplink_mock_progress');
+    localStorage.removeItem('peplink_grade6_mock');
+    render();
+  }
 }
 </script>
 </body>
-  </html>
+</html>
