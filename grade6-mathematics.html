@@ -47,7 +47,8 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
 <div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 18765432100"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
+<a href="child-progress.html?subject=Grade%206%20Mathematics" onclick="this.href='child-progress.html?subject=Grade%206%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+
 <a href="javascript:history.back()" class="homeBtn">← Back to PEP Centre</a>
 </div>
 <script>
