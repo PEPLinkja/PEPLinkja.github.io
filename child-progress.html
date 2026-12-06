@@ -3,51 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Child's Progress Report - PEPLink JA</title>
+<title>Grade 6 Mock Tests - Progress Report - PEPLink JA</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
-  .header{background:#2E8B3A;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
+  .header{background:#0a2a4d;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
   .header h1{margin:0;font-size:26px}
   .header p{opacity:.9;margin:8px 0 0}
   .wrap{padding:16px;max-width:700px;margin:0 auto}
   .card{background:white;padding:20px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .card h2{color:#0a2a4d;margin:0 0 8px;font-size:20px}
-  .card p, .card li{line-height:1.6;font-size:15.5px}
+  .card p{line-height:1.6;font-size:15.5px}
   .badge{display:inline-block;background:#f5b301;color:#0a2a4d;font-weight:bold;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:10px}
   .score-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e2e8f0}
   .score-row:last-child{border-bottom:none}
   .score{font-weight:bold;font-size:18px;color:#0a2a4d}
   .bar{background:#e2e8f0;height:10px;border-radius:10px;margin-top:6px;overflow:hidden}
   .fill{height:100%;border-radius:10px}
-  .tip{background:#fff7e0;border-left:4px solid #f5b301;padding:14px;border-radius:10px;margin-top:14px}
-  .green{background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:14px}
   input,select{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
   .btn{background:#2E8B3A;color:white;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
   .btn2{background:#0a2a4d;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
   .small{font-size:13px;color:#666}
   .back{display:block;text-align:center;background:#0a2a4d;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0}
-  .history{font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="header">
-  <h1>My Child's Progress Report</h1>
-  <p>Live quiz scores, weak topics &amp; study time</p>
+  <h1>Grade 6 Mock Tests</h1>
+  <p>Progress Report</p>
 </div>
 <div class="wrap">
   <div class="card">
     <span class="badge">📊 PROGRESS REPORT</span>
     <h2>Find Your Child's Report</h2>
-    <p>Enter your child's name. It will remember them on this phone.</p>
+    <p>Enter full name and grade. It will remember them on this phone.</p>
     <input type="text" id="childName" placeholder="e.g. Jayden Brown">
+    <select id="childGrade">
+      <option value="Grade 6">Grade 6</option>
+      <option value="Grade 5">Grade 5</option>
+    </select>
     <button class="btn" onclick="showReport()">View Progress →</button>
     <p class="small" id="statusMsg"></p>
   </div>
+
   <div id="report" style="display:none">
     <div class="card">
       <h2 id="reportTitle">Progress</h2>
-      <p id="lastUpdated">Last updated: Today</p>
-      <div class="green" id="overallBox"><strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!</div>
+      <p id="lastUpdated"></p>
+      <div id="overallBox" style="background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:14px"></div>
+      <p style="margin-top:12px"><strong id="batchText">0 / 20 Batches Done</strong></p>
+      <button class="btn" style="background:#25D366;color:#fff" onclick="sendWhatsApp()">Send Full Report on WhatsApp</button>
+      <button class="btn2" style="background:#c00" onclick="clearData()">Clear My Progress</button>
     </div>
     <div class="card">
       <h2>Quiz Scores by Subject</h2>
@@ -56,88 +61,68 @@
     <div class="card">
       <h2>Weak Topics To Practise</h2>
       <div id="weakTopics"><p>No data yet.</p></div>
-      <div class="tip"><strong>Parent tip:</strong> Practise just 15 minutes a day on ONE weak topic.</div>
     </div>
     <div class="card">
-      <h2>Add A Quiz Result</h2>
-      <p>Teacher / Parent can add a score after a quiz:</p>
-      <select id="qSubject">
-        <option>Mathematics</option>
-        <option>Language Arts</option>
-        <option>Science</option>
-        <option>Social Studies</option>
-        <option>Ability Test</option>
-      </select>
-      <input type="text" id="qTopic" placeholder="Topic e.g. Fractions">
-      <input type="number" id="qScore" placeholder="Score % e.g. 75" min="0" max="100">
-      <input type="number" id="qMinutes" placeholder="Minutes studied e.g. 20" min="0">
-      <button class="btn2" onclick="addQuiz()">Save Quiz Result</button>
-    </div>
-    <div class="card">
-      <h2>Study Time &amp; History</h2>
+      <h2>Study Time & History</h2>
       <div id="studyInfo"></div>
-      <div class="history" id="historyList"></div>
-      <button class="btn2" style="background:#c00" onclick="clearData()">Clear This Child's Data</button>
+      <div id="historyList" style="font-size:14px;line-height:1.6"></div>
     </div>
   </div>
   <a href="menu.html" class="back">← Go Back</a>
 </div>
+
 <script>
 let currentChild = "";
-function getAllRaw(){
-  try{ return JSON.parse(localStorage.getItem('peplink_progress') || '[]'); }catch(e){ return []; }
+let currentGrade = "Grade 6";
+let lastQuizzes = [];
+let lastOverall = 0;
+
+function normName(n){ return (n||"").trim().replace(/\s+/g," ").toLowerCase(); }
+function displayName(){ return currentChild + " - " + currentGrade; }
+
+function getAllFrom(key){
+  try{ let v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
 }
-function getChildQuizzes(name){
-  let raw = getAllRaw();
-  let low = name.trim().toLowerCase();
+function getChildQuizzes(name, grade){
+  let raw = [];
+  raw = raw.concat(getAllFrom('peplink_progress'));
+  raw = raw.concat(getAllFrom('peplink_mock_progress'));
+  raw = raw.concat(getAllFrom('peplink_grade6_mock'));
+  let low = normName(name);
   let out = [];
-  if(Array.isArray(raw)){
-    raw.forEach(r=>{
-      let rName = (r.name||r.displayName||"").toLowerCase();
-      if(rName===low){
-        let pct = r.total ? Math.round((r.score/r.total)*100) : (r.score||0);
-        out.push({subject:r.subject||"Language Arts", topic:r.test||r.topic||r.subject||"Quiz", score:pct, minutes:r.minutes||0, date:r.date||""});
-      }
-    });
-  } else if(typeof raw==="object"){
-    let cd = raw[name]||raw[low];
-    if(cd && cd.quizzes) out = cd.quizzes;
-  }
+  raw.forEach(r=>{
+    let rName = normName(r.name || r.displayName || r.student || "");
+    // If old data has no grade, match by name only so old scores still show
+    let rGrade = r.grade || "";
+    let gradeMatch = !rGrade || rGrade === grade || rGrade === grade.replace("Grade ","");
+    if(rName === low && gradeMatch){
+      let pct = r.total ? Math.round((r.score/r.total)*100) : (r.score||0);
+      out.push({subject: r.subject || "Language Arts", topic: r.test || r.topic || r.subject || "Quiz", score: pct, minutes: r.minutes||0, date: r.date||""});
+    }
+  });
   return out;
 }
-function saveManual(name, quiz){
-  let raw = getAllRaw();
-  if(!Array.isArray(raw)) raw = [];
-  raw.push({name:name.toLowerCase(), displayName:name, subject:quiz.subject, test:quiz.topic, score:quiz.score, total:100, minutes:quiz.minutes, date:quiz.date});
-  localStorage.setItem('peplink_progress', JSON.stringify(raw));
-}
 function showReport(){
-  let name = document.getElementById('childName').value.trim();
-  if(!name){ alert('Please enter your child\'s name first.'); return; }
+  let name = document.getElementById('childName').value.trim().replace(/\s+/g," ");
+  let grade = document.getElementById('childGrade').value;
+  if(!name){ alert('Please enter full name first. Example: Jayden Brown'); return; }
   currentChild = name;
+  currentGrade = grade;
   localStorage.setItem('peplink_last_child', name);
   localStorage.setItem('peplink_student_name', name);
+  localStorage.setItem('peplink_last_grade', grade);
   document.getElementById('report').style.display = 'block';
   render();
   document.getElementById('report').scrollIntoView({behavior:'smooth'});
 }
-function addQuiz(){
-  if(!currentChild){ alert('Enter child name and tap View Progress first.'); return; }
-  let subj = document.getElementById('qSubject').value;
-  let topic = document.getElementById('qTopic').value.trim() || subj;
-  let score = parseInt(document.getElementById('qScore').value);
-  let mins = parseInt(document.getElementById('qMinutes').value) || 0;
-  if(isNaN(score)){ alert('Please enter a score 0-100'); return; }
-  saveManual(currentChild, {subject:subj, topic:topic, score:score, minutes:mins, date:new Date().toLocaleDateString()});
-  render();
-  document.getElementById('qTopic').value=''; document.getElementById('qScore').value=''; document.getElementById('qMinutes').value='';
-  document.getElementById('statusMsg').textContent = 'Saved! ✅';
-}
 function render(){
-  let quizzes = getChildQuizzes(currentChild);
+  let quizzes = getChildQuizzes(currentChild, currentGrade);
+  lastQuizzes = quizzes;
   let minutes = quizzes.reduce((a,b)=>a+(b.minutes||0),0);
-  document.getElementById('reportTitle').textContent = 'Progress for ' + currentChild;
+  document.getElementById('reportTitle').textContent = 'Progress for ' + displayName();
   document.getElementById('lastUpdated').textContent = 'Quizzes done: ' + quizzes.length + ' • Total study time: ' + minutes + ' mins';
+  document.getElementById('batchText').textContent = quizzes.length + ' / 20 Batches Done';
+
   let subjects = ["Mathematics","Language Arts","Science","Social Studies","Ability Test"];
   let html = ""; let total = 0; let weak = [];
   subjects.forEach(s=>{
@@ -154,26 +139,45 @@ function render(){
   document.getElementById('subjectScores').innerHTML = html;
   let counted = subjects.filter(s=>quizzes.some(q=>q.subject===s)).length;
   let overall = counted ? Math.round(total/counted) : 0;
-  document.getElementById('overallBox').innerHTML = counted ? `<strong>Overall: ${overall}%</strong> - ${overall>=75?'Excellent! Keep it up 🎉':overall>=50?'Good progress! Keep practising.':'Needs practice - focus on weak topics below.'}` : `<strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!`;
-  document.getElementById('weakTopics').innerHTML = weak.length ? `<ul>${weak.join('')}</ul>` : `<p>No weak topics yet - ${quizzes.length? 'All subjects above 70%! Great job.':'Do a quiz to see weak topics.'}</p>`;
+  lastOverall = overall;
+  document.getElementById('overallBox').innerHTML = counted ? `<strong>Overall: ${overall}%</strong>` : `<strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!`;
+  document.getElementById('weakTopics').innerHTML = weak.length ? `<ul>${weak.join('')}</ul>` : `<p>No weak topics yet.</p>`;
   document.getElementById('studyInfo').innerHTML = `<p><strong>${minutes} mins</strong> total • <strong>${quizzes.length}</strong> quizzes completed</p>`;
-  document.getElementById('historyList').innerHTML = quizzes.length ? quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong> (${q.minutes} mins)`).join('<br>') : 'No history yet.';
+  document.getElementById('historyList').innerHTML = quizzes.length ? quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong>`).join('<br>') : 'No history yet.';
+}
+function sendWhatsApp(){
+  if(!currentChild){ alert('Enter name and tap View Progress first.'); return; }
+  let lines = [];
+  lines.push("*PEPLink JA - Progress for " + displayName() + "*");
+  lines.push("Overall: " + lastOverall + "%");
+  lines.push("Batches Done: " + lastQuizzes.length + " / 20");
+  lines.push("");
+  lines.push("*By Subject:*");
+  ["Mathematics","Language Arts","Science","Social Studies","Ability Test"].forEach(s=>{
+    let list = lastQuizzes.filter(q=>q.subject===s);
+    let avg = list.length ? Math.round(list.reduce((a,b)=>a+b.score,0)/list.length) : 0;
+    lines.push(s + ": " + avg + "% (" + list.length + " quiz)");
+  });
+  let msg = encodeURIComponent(lines.join("\n"));
+  window.open("https://wa.me/?text=" + msg, "_blank");
 }
 function clearData(){
   if(!currentChild) return;
-  if(!confirm('Clear all data for '+currentChild+'?')) return;
-  let raw = getAllRaw();
-  if(Array.isArray(raw)){
-    let low = currentChild.toLowerCase();
-    raw = raw.filter(r=> (r.name||r.displayName||"").toLowerCase()!==low);
-    localStorage.setItem('peplink_progress', JSON.stringify(raw));
-  }
+  if(!confirm('Clear all data for ' + displayName() + '?')) return;
+  ['peplink_progress','peplink_mock_progress','peplink_grade6_mock'].forEach(key=>{
+    let raw = getAllFrom(key);
+    let low = normName(currentChild);
+    raw = raw.filter(r=> normName(r.name||r.displayName||r.student||"") !== low);
+    localStorage.setItem(key, JSON.stringify(raw));
+  });
   render();
 }
 window.onload = function(){
   let last = localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name');
+  let g = localStorage.getItem('peplink_last_grade');
   if(last) document.getElementById('childName').value = last;
+  if(g) document.getElementById('childGrade').value = g;
 }
 </script>
 </body>
-  </html>
+</html>
