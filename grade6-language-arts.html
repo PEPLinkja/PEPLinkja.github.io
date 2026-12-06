@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+8<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -56,7 +56,8 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
       <button class="waBtn" onclick="sendWA()">Send Score on WhatsApp</button>
     </div>
   </div>
-  <a href="child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
+  <a href="child-progress.html?subject=Grade%206%20Mathematics" onclick="this.href='child-progress.html?subject=Grade%206%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+
   <a href="javascript:history.back()" class="homeBtn">← Go back to PEP Centre</a>
 </div>
 <script>
