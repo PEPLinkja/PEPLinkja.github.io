@@ -24,7 +24,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 .opt.wrong{background:#f8d7da;border-color:#dc3545}
 #fb{font-weight:700;margin:10px 0;font-size:15px}
 .nextBtn{width:100%;background:#1E365E;color:#fff;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px}
-.nextBtn:disabled{background:#94a3b8;cursor:not-allowed}
+.nextBtn:disabled{background:#1E365E !important;color:#fff !important;opacity:1 !important;cursor:pointer}
 #waBox{display:none;margin-top:12px}
 #parentNum{width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px;outline:none}
 .waBtn{width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
@@ -59,7 +59,6 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
   <a href="progress-report.html" class="progressBtn">📊 View My Progress Report →</a>
   <a href="javascript:history.back()" class="homeBtn">← Go back to PEP Centre</a>
 </div>
-
 <script>
 const batches=[
 {title:"Batch 1: Nouns & Pronouns",qs:[
@@ -122,7 +121,7 @@ const batches=[
 ["The dog ___ after its owner.","Runs","Run","Running","Runned","Runs"],
 ["Mathematics ___ my favourite subject.","Is","Are","Were","Be","Is"]
 ]},
-{title:"Batch 6: Punctuation & Capitalization",qs:[
+  {title:"Batch 6: Punctuation & Capitalization",qs:[
 ["Which sentence is punctuated correctly?","Wow, that was amazing!","Wow that was amazing","Wow that was amazing!","wow, that was amazing!","Wow, that was amazing!"],
 ["Choose correct: We visited Kingston, Jamaica ___","In May.","in may.","In may","In May","In May."],
 ["Which needs a capital letter?","Monday","Book","Happy","Run","Monday"],
@@ -183,11 +182,9 @@ const batches=[
 ["Best ending: If you study hard, ___","You will succeed.","You will fail.","You will sleep.","You will cry.","You will succeed."]
 ]}
 ];
-
 let batch=0,qi=0,score=0,answered=0,selected=null,curOpts=[];
 let batchStartScore=0, batchStartAnswered=0, batchWrong=[];
 const letters=["A","B","C","D"];
-
 function saveBatchToProgress(){
   let nameEl = document.getElementById('studentName');
   let name = (nameEl.value || '').trim() || localStorage.getItem('peplink_student_name') || '';
@@ -216,11 +213,9 @@ function saveBatchToProgress(){
   batchStartAnswered = answered;
   batchWrong = [];
 }
-
 function renderPills(){
   document.getElementById('pills').innerHTML=batches.map((b,i)=>`<div class="pill ${i===batch?'active':''}" onclick="goBatch(${i})">Batch ${i+1}</div>`).join('');
 }
-
 function renderQ(){
   document.getElementById('batchLabel').innerText=batches[batch].title;
   document.getElementById('scoreLabel').innerText=`Score: ${score} / ${answered} in this batch`;
@@ -231,7 +226,6 @@ function renderQ(){
   curOpts=q.slice(1,5).slice().sort(()=>Math.random()-0.5);
   document.getElementById('quiz').innerHTML=`<div>Question ${qi+1} / 10</div><div class="q">${q[0]}</div>`+curOpts.map((o,idx)=>`<div class="opt" onclick="pick(this,${idx})"><strong>${letters[idx]}.</strong> ${o}</div>`).join('');
 }
-
 function pick(el,idx){
   if(selected!==null) return;
   selected=idx;
@@ -258,7 +252,6 @@ function pick(el,idx){
     document.getElementById('fb').innerText += '  ✅ Saved to Progress!';
   }
 }
-
 function nextQ(){
   if(qi<9){qi++; renderQ();}
   else if(batch<9){batch++; qi=0; document.getElementById('waBox').style.display='none'; renderPills(); renderQ();}
@@ -268,7 +261,6 @@ function nextQ(){
     document.getElementById('waBox').style.display='block';
   }
 }
-
 function goBatch(i){
   batch=i; qi=0;
   batchStartScore = score;
@@ -277,7 +269,6 @@ function goBatch(i){
   document.getElementById('waBox').style.display='none';
   renderPills(); renderQ();
 }
-
 function sendWA(){
   let raw=document.getElementById('parentNum').value;
   let num=raw.replace(/\D/g,'');
@@ -285,7 +276,6 @@ function sendWA(){
   let msg=`PEPLink JA - Grade 6 PEP Language Arts - ${batches[batch].title} - Score: ${score}/${answered}`;
   window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`);
 }
-
 document.getElementById('parentNum').value = localStorage.getItem('pep_parent_num') || '';
 document.getElementById('studentName').value = localStorage.getItem('peplink_student_name') || '';
 renderPills();
