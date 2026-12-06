@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Progress Report - PEPLink JA</title>
+<title>Child Progress Report - PEPLink JA</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
   .header{background:#0a2a4d;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
@@ -29,7 +29,7 @@
 <body>
 <div class="header">
   <h1 id="mainHeader">PEPLink JA</h1>
-  <p>Progress Report</p>
+  <p>Child Progress Report</p>
 </div>
 <div class="wrap">
   <div class="card">
@@ -72,15 +72,7 @@
 </div>
 
 <script>
-// --- HEADER ONLY: changes with page tapped ---
 const params = new URLSearchParams(location.search);
-const pageSubject = params.get('subject');
-if (pageSubject) {
-  document.getElementById('mainHeader').textContent = pageSubject;
-  document.title = pageSubject + ' - Progress Report - PEPLink JA';
-}
-
-// Auto-fill student name if passed in URL or saved previously
 const urlName = params.get('name');
 const savedName = urlName || localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name') || "";
 if (savedName) {
