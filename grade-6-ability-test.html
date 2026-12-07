@@ -235,7 +235,7 @@ function showHome(){
   grid.innerHTML='<button class="btn" onclick="showBatches(\'verbal\')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button><button class="btn blue" onclick="showBatches(\'quant\')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button><button class="btn orange" onclick="showBatches(\'nonverbal\')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button><button class="btn purple" onclick="showBatches(\'mixed\')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>';
   document.getElementById('main').appendChild(grid);
   var a=document.createElement("a");a.href="/child-progress.html";a.className="progressBtn";a.textContent="📊 View My Progress Report →";document.getElementById('main').appendChild(a);
-  var back=document.createElement("a");back.href="grade6.html";back.className="btn back";back.style.textDecoration="none";back.style.textAlign="center";back.textContent="← Back to Grade 6";document.getElementById('main').appendChild(back);
+  var back=document.createElement("a");back.href="grade6.html";back.className="btn back";back.style.textDecoration="none";back.style.textAlign="center";back.style.display="block";back.style.width="calc(100% - 32px)";back.style.margin="12px 16px 0 16px";back.style.boxSizing="border-box";back.style.borderRadius="12px";back.textContent="← Back to Grade 6";document.getElementById('main').appendChild(back);
 }
 function showBatches(sub){
   var colors={verbal:"#28a745",quant:"#007bff",nonverbal:"#ff7a00",mixed:"#6f42c1"};
