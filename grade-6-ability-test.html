@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 6 Ability Test</title>
+<title>Grade 6 Ability Test - PEPLink JA</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #eef2f7; min-height: 100vh; }
@@ -38,22 +38,160 @@
   <h1>🇯🇲 Grade 6 Ability Test</h1>
   <p>PEP Style • Verbal • Quantitative • Non-Verbal</p>
 </div>
-<div class="wrap" id="main">
-  <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown">
-  <div class="subject-grid">
-    <button class="btn" onclick="showBatches('verbal')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button>
-    <button class="btn blue" onclick="showBatches('quant')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button>
-    <button class="btn orange" onclick="showBatches('nonverbal')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button>
-    <button class="btn purple" onclick="showBatches('mixed')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>
-  </div>
-  <a href="/child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
-  <a href="grade6.html" class="btn back">← Back to Grade 6</a>
-</div>
-<script>
+<div class="wrap" id="main"></div>
 
+<script>
 var DATA={
-// --- PEPLink Progress Link ---
+verbal:{title:"Verbal Reasoning",batches:[
+{name:"Batch 1 - Analogies",qs:[
+{q:"Book is to Read as Pencil is to ?",o:["Write","Draw","Paper","School"],a:0,e:"A book is used to read; a pencil is used to write."},
+{q:"Bird is to Nest as Bee is to ?",o:["Hive","Tree","Honey","Flower"],a:0,e:"A bird lives in a nest; a bee lives in a hive."},
+{q:"Hot is to Cold as Up is to ?",o:["Down","High","Sky","Jump"],a:0,e:"Hot and cold are opposites, just like up and down."},
+{q:"Doctor is to Hospital as Teacher is to ?",o:["School","Book","Student","Class"],a:0,e:"A doctor works in a hospital; a teacher works in a school."},
+{q:"Wheel is to Car as Wing is to ?",o:["Plane","Bird","Fly","Air"],a:0,e:"A wheel is part of a car; a wing is part of a plane."},
+{q:"Happy is to Joyful as Sad is to ?",o:["Unhappy","Angry","Tired","Calm"],a:0,e:"Happy and joyful mean the same thing; sad and unhappy mean the same thing."}
+]},
+{name:"Batch 2 - Odd One Out",qs:[
+{q:"Which is different?",o:["Mango","Banana","Potato","Orange"],a:2,e:"Potato is a vegetable; the others are fruits."},
+{q:"Which is different?",o:["Run","Jump","Swim","Happy"],a:3,e:"Happy is a feeling; the others are action verbs."},
+{q:"Which is different?",o:["Kingston","Montego Bay","Spanish Town","Jamaica"],a:3,e:"Jamaica is the country; the others are towns/cities in Jamaica."},
+{q:"Which is different?",o:["Pen","Pencil","Ruler","Chair"],a:3,e:"Chair is furniture; the others are school stationery."},
+{q:"Which is different?",o:["Square","Circle","Triangle","Rectangle"],a:1,e:"A circle has no straight sides or corners."},
+{q:"Which is different?",o:["Brave","Courageous","Fearless","Afraid"],a:3,e:"Afraid is the opposite of the other three words."}
+]},
+{name:"Batch 3 - Word Relationships",qs:[
+{q:"Which word means the same as BEGIN?",o:["Start","End","Stop","Finish"],a:0,e:"Begin and start are synonyms."},
+{q:"Which word means the opposite of GENEROUS?",o:["Selfish","Kind","Giving","Helpful"],a:0,e:"Generous means willing to give; selfish is the opposite."},
+{q:"Complete: Brave, Braver, ?",o:["Bravest","More brave","Most brave","Braverest"],a:0,e:"The superlative form of brave is bravest."},
+{q:"Which is a synonym for ANCIENT?",o:["Old","New","Modern","Young"],a:0,e:"Ancient means very old."},
+{q:"Which word does NOT belong: Fast, Quick, Rapid, Slow?",o:["Slow","Fast","Quick","Rapid"],a:0,e:"Slow is the opposite of fast, quick, and rapid."},
+{q:"Rearrange R-E-A-D to make a word meaning 'beloved or precious':",o:["DEAR","DARE","READ","REED"],a:0,e:"D-E-A-R uses the exact same letters."}
+]},
+{name:"Batch 4 - Logic Words",qs:[
+{q:"All dogs are animals. Rex is a dog. Therefore Rex is ?",o:["An animal","A cat","A bird","A fish"],a:0,e:"Since all dogs are animals, Rex must be an animal."},
+{q:"If today is Monday, yesterday was ?",o:["Sunday","Tuesday","Saturday","Friday"],a:0,e:"The day before Monday is Sunday."},
+{q:"Jada is taller than Mia. Mia is taller than Sara. Who is tallest?",o:["Jada","Mia","Sara","Cannot tell"],a:0,e:"Jada > Mia > Sara, so Jada is tallest."},
+{q:"If all red pens are in the box, and a pen is not in the box, the pen is ?",o:["Not red","Red","Blue","Black"],a:0,e:"If it were red, it would be inside the box."},
+{q:"Tom is older than Sam. Sam is older than Ann. Who is youngest?",o:["Ann","Sam","Tom","Same age"],a:0,e:"Tom > Sam > Ann, so Ann is youngest."},
+{q:"If 2 is to 4 as 3 is to ?",o:["6","5","9","7"],a:0,e:"4 is double 2, so double 3 is 6."}
+]},
+{name:"Batch 5 - Comprehension Logic",qs:[
+{q:"Farmers plant trees to stop soil from washing away. Why do they plant trees?",o:["To stop erosion","To sell wood","To block sunlight","To make paths"],a:0,e:"Stopping soil from washing away is preventing soil erosion."},
+{q:"Maria studies every night and got top marks. What helped her succeed?",o:["Studying regularly","Pure luck","Being tall","Skipping class"],a:0,e:"Consistent nightly studying led to her top marks."},
+{q:"Which statement is a fact?",o:["Water helps plants grow","Mango is the best fruit","Math is always hard","Blue is prettier than red"],a:0,e:"Water helping plants grow can be proven scientifically."},
+{q:"If you save $100 each week for 5 weeks, how much will you have?",o:["$500","$105","$400","$600"],a:0,e:"$100 × 5 weeks = $500."},
+{q:"A bus leaves at 8:00 AM and takes 45 minutes. When does it arrive?",o:["8:45 AM","8:30 AM","9:00 AM","9:15 AM"],a:0,e:"8:00 AM + 45 minutes = 8:45 AM."},
+{q:"All squares have 4 equal sides. Shape X has 3 sides. Shape X is:",o:["Not a square","A small square","A rectangle","A cube"],a:0,e:"A square must have 4 sides, so a 3-sided shape cannot be a square."}
+]}
+]},
+quant:{title:"Quantitative Reasoning",batches:[
+{name:"Batch 1 - Number Patterns",qs:[
+{q:"Find the next number: 4, 8, 12, 16, ?",o:["20","18","24","22"],a:0,e:"Add 4 each time: 16 + 4 = 20."},
+{q:"Find the next number: 5, 10, 20, 40, ?",o:["80","50","60","100"],a:0,e:"Multiply by 2 each time: 40 × 2 = 80."},
+{q:"Find the missing number: 3, 6, ?, 12, 15",o:["9","8","10","7"],a:0,e:"Counting by 3s: 6 + 3 = 9."},
+{q:"Find the next number: 100, 90, 80, 70, ?",o:["60","50","65","75"],a:0,e:"Subtract 10 each time: 70 - 10 = 60."},
+{q:"Find the next number: 1, 4, 9, 16, ?",o:["25","20","24","36"],a:0,e:"Square numbers: 1², 2², 3², 4², 5² = 25."},
+{q:"Find the next number: 2, 5, 11, 23, ?",o:["47","35","46","45"],a:0,e:"Double and add 1: (23 × 2) + 1 = 47."}
+]},
+{name:"Batch 2 - Number Machines",qs:[
+{q:"Rule: Multiply by 3, then add 2. Input = 4. Output = ?",o:["14","12","18","10"],a:0,e:"(4 × 3) + 2 = 12 + 2 = 14."},
+{q:"Rule: Add 7, then divide by 2. Input = 9. Output = ?",o:["8","16","7","9"],a:0,e:"(9 + 7) ÷ 2 = 16 ÷ 2 = 8."},
+{q:"Input 5 → Output 25; Input 6 → Output 30; Input 8 → Output ?",o:["40","35","45","48"],a:0,e:"The rule is multiply by 5: 8 × 5 = 40."},
+{q:"If 3 × ▲ = 21, what is ▲ + 4?",o:["11","7","10","12"],a:0,e:"▲ = 21 ÷ 3 = 7, so 7 + 4 = 11."},
+{q:"If ■ + ■ = 18 and ■ + ● = 15, what is ●?",o:["6","9","7","8"],a:0,e:"■ = 9, so 9 + ● = 15 → ● = 6."},
+{q:"Rule: Subtract 4, then multiply by 5. Input = 10. Output = ?",o:["30","46","50","25"],a:0,e:"(10 - 4) × 5 = 6 × 5 = 30."}
+]},
+{name:"Batch 3 - Word Problems",qs:[
+{q:"3 notebooks cost $450. How much does 1 notebook cost?",o:["$150","$135","$200","$125"],a:0,e:"$450 ÷ 3 = $150."},
+{q:"Devon has 24 marbles. He gives away 1/3 of them. How many are left?",o:["16","8","18","12"],a:0,e:"1/3 of 24 = 8 given away; 24 - 8 = 16 left."},
+nonverbal:{title:"Non-Verbal & Spatial",batches:[
+{name:"Batch 1 - Shape Patterns",qs:[
+{q:"Pattern: ● ▲ ■ ● ▲ ?",o:["■","●","▲","◆"],a:0,e:"The pattern repeats Circle, Triangle, Square."},
+{q:"Pattern: ⬆ ➡ ⬇ ⬅ ⬆ ?",o:["➡","⬇","⬅","⬆"],a:0,e:"The arrow rotates 90° clockwise each step."},
+{q:"Which 3D shape has 6 square faces?",o:["Cube","Sphere","Cone","Cylinder"],a:0,e:"A cube has 6 equal square faces."},
+{q:"How many sides do 2 triangles and 1 square have altogether?",o:["10","9","11","8"],a:0,e:"(2 × 3) + 4 = 6 + 4 = 10 sides."},
+{q:"Pattern: Small Circle, Big Circle, Small Square, ?",o:["Big Square","Small Triangle","Big Circle","Small Circle"],a:0,e:"Each shape appears small then big."},
+{q:"Which letter looks the exact same when flipped horizontally (mirror)?",o:["A","F","G","J"],a:0,e:"The letter A has vertical line symmetry."}
+]},
+{name:"Batch 2 - Symmetry & Rotation",qs:[
+{q:"How many lines of symmetry does a rectangle (not square) have?",o:["2","4","1","0"],a:0,e:"A rectangle has 1 vertical and 1 horizontal line of symmetry."},
+{q:"A clock hand moves from 12 to 3. What angle did it turn?",o:["90°","180°","45°","360°"],a:0,e:"From 12 to 3 is a quarter turn = 90°."},
+{q:"A clock hand moves from 12 to 6. What turn is that?",o:["Half turn (180°)","Quarter turn (90°)","Full turn (360°)","Three-quarter turn"],a:0,e:"From 12 to 6 is half of the clock = 180°."},
+{q:"Which shape has NO lines of symmetry?",o:["Scalene triangle","Square","Circle","Equilateral triangle"],a:0,e:"A scalene triangle has all unequal sides and no symmetry."},
+{q:"If you face North and turn 90° clockwise, which direction do you face?",o:["East","West","South","North"],a:0,e:"Turning clockwise from North leads to East."},
+{q:"Which 2D shape has 8 sides?",o:["Octagon","Hexagon","Pentagon","Heptagon"],a:0,e:"Octa- means 8 (octagon)."}
+]},
+{name:"Batch 3 - 3D Nets & Faces",qs:[
+{q:"How many edges does a cube have?",o:["12","6","8","10"],a:0,e:"A cube has 12 edges, 6 faces, and 8 vertices."},
+{q:"Which 3D shape has 2 circular flat faces and 1 curved surface?",o:["Cylinder","Cone","Sphere","Cube"],a:0,e:"A cylinder (like a tin can) has 2 circular ends."},
+{q:"How many vertices (corners) does a triangular pyramid have?",o:["4","3","5","6"],a:0,e:"3 at the base + 1 at the top = 4 vertices."},
+{q:"A net made of 6 identical squares folds into a:",o:["Cube","Cuboid","Pyramid","Prism"],a:0,e:"6 equal squares form a cube."},
+{q:"Which 3D shape rolls in any direction and has 0 edges?",o:["Sphere","Cylinder","Cone","Cube"],a:0,e:"A sphere (ball) has no flat faces or edges."},
+{q:"How many faces does a rectangular box (cuboid) have?",o:["6","4","8","12"],a:0,e:"Top, bottom, front, back, left, right = 6 faces."}
+]},
+{name:"Batch 4 - Visual Analogies",qs:[
+{q:"Triangle (3) is to Square (4) as Pentagon (5) is to ?",o:["Hexagon (6)","Octagon (8)","Circle (0)","Triangle (3)"],a:0,e:"Add 1 side: 3 → 4, so 5 → 6 (Hexagon)."},
+{q:"White Circle is to Black Circle as White Star is to ?",o:["Black Star","White Circle","Black Square","White Triangle"],a:0,e:"Keep the shape, change white to black."},
+{q:"1 dot is to 2 dots as 3 dots is to ?",o:["6 dots","4 dots","5 dots","9 dots"],a:0,e:"Double the dots: 3 × 2 = 6 dots."},
+{q:"Full Square is to Half Square as Full Circle is to ?",o:["Semicircle","Sphere","Triangle","Oval"],a:0,e:"Half of a circle is a semicircle."},
+{q:"Horizontal line (—) is to Vertical line (|) as ⬅ is to ?",o:["⬆","➡","⬇","↔"],a:0,e:"Rotating 90° clockwise turns horizontal to vertical, and ⬅ to ⬆."},
+{q:"Cube is to Square as Sphere is to ?",o:["Circle","Triangle","Oval","Cylinder"],a:0,e:"A square is the 2D flat version of a cube; a circle is the 2D version of a sphere."}
+]},
+{name:"Batch 5 - Grids & Spatial Logic",qs:[
+{q:"A 3 × 3 grid has how many small squares in total?",o:["9","6","12","8"],a:0,e:"3 rows × 3 columns = 9 squares."},
+{q:"If Row 1 has ★ ● ▲ and Row 2 has ● ▲ ★, what is missing in Row 3: ▲ ★ ?",o:["●","★","▲","■"],a:0,e:"Each row needs one ★, one ●, and one ▲."},
+{q:"How many small cubes make a 2 × 2 × 2 big cube?",o:["8","4","6","12"],a:0,e:"2 × 2 × 2 = 8 small cubes."},
+{q:"Top-left is A1, Bottom-right of a 3×3 grid is:",o:["C3","B2","A3","C1"],a:0,e:"Columns A, B, C and rows 1, 2, 3 → C3."},
+{q:"If you fold a square paper in half once, how many layers thick is it?",o:["2","4","1","3"],a:0,e:"Folding in half creates 2 layers."},
+{q:"If you fold a square paper in half twice, how many equal sections appear when opened?",o:["4","2","6","8"],a:0,e:"2 × 2 = 4 equal sections."}
+]}
+]},
+mixed:{title:"Mixed Ability",batches:[
+{name:"Batch 1 - PEP Mix 1",qs:[
+{q:"Clock is to Time as Thermometer is to ?",o:["Temperature","Weather","Heat","Rain"],a:0,e:"A clock measures time; a thermometer measures temperature."},
+{q:"Find the next number: 7, 14, 21, 28, ?",o:["35","32","36","42"],a:0,e:"Multiples of 7: 28 + 7 = 35."},
+{q:"Which word is the odd one out: Bus, Car, Bicycle, Airplane?",o:["Airplane","Bus","Car","Bicycle"],a:0,e:"Airplane travels in the air; the others travel on roads."},
+{q:"If 4 pencils cost $120, how much do 6 pencils cost?",o:["$180","$160","$240","$150"],a:0,e:"1 pencil = $30, so 6 pencils = 6 × $30 = $180."},
+{q:"How many sides does a pentagon have?",o:["5","6","7","8"],a:0,e:"Penta- means 5."},
+{q:"Complete: Fast, Faster, ?",o:["Fastest","More fast","Most fast","Fastly"],a:0,e:"Fast, faster, fastest."}
+]},
+{name:"Batch 2 - PEP Mix 2",qs:[
+{q:"All mangoes are fruits. Some fruits are sour. Which MUST be true?",o:["All mangoes are fruits","All mangoes are sour","No mangoes are sour","All fruits are mangoes"],a:0,e:"Only the first statement is guaranteed to be true."},
+{q:"What is 75% of 80?",o:["60","50","65","70"],a:0,e:"3/4 of 80 = 60."},
+{q:"Which shape has 4 equal sides and 4 right angles?",o:["Square","Rectangle","Rhombus","Trapezium"],a:0,e:"A square has both equal sides and 90° angles."},
+{q:"Antonym (opposite) of VICTORY is:",o:["Defeat","Win","Success","Trophy"],a:0,e:"Victory means winning; defeat means losing."},
+{q:"Rule: Multiply by 4, subtract 3. Input = 5. Output = ?",o:["17","20","14","23"],a:0,e:"(5 × 4) - 3 = 20 - 3 = 17."},
+{q:"Which parish is in western Jamaica?",o:["Westmoreland","Portland","St. Thomas","St. Mary"],a:0,e:"Westmoreland is on the western end of Jamaica."}
+]},
+{name:"Batch 3 - PEP Mix 3",qs:[
+{q:"Eye is to See as Ear is to ?",o:["Hear","Sound","Music","Head"],a:0,e:"Eyes are used to see; ears are used to hear."},
+{q:"Next number: 81, 27, 9, 3, ?",o:["1","0","2","6"],a:0,e:"Divide by 3 each time: 3 ÷ 3 = 1."},
+{q:"A movie starts at 2:15 PM and lasts 1 hour 50 minutes. When does it end?",o:["4:05 PM","3:55 PM","4:15 PM","3:65 PM"],a:0,e:"2:15 + 1 hr = 3:15; 3:15 + 50 mins = 4:05 PM."},
+{q:"Which word does NOT belong: Sad, Gloomy, Cheerful, Miserable?",o:["Cheerful","Sad","Gloomy","Miserable"],a:0,e:"Cheerful means happy; the others mean sad."},
+{q:"How many vertices does a cylinder have?",o:["0","2","1","4"],a:0,e:"A cylinder has no sharp corners (vertices)."},
+{q:"If A=1, B=2, C=3, what is the sum of C + A + B?",o:["6","5","7","4"],a:0,e:"3 + 1 + 2 = 6."}
+]},
+{name:"Batch 4 - PEP Mix 4",qs:[
+{q:"Chef is to Kitchen as Pilot is to ?",o:["Cockpit","Airport","Ticket","Cloud"],a:0,e:"A chef works in a kitchen; a pilot flies from the cockpit."},
+{q:"What is 1/5 + 2/5?",o:["3/5","3/10","2/5","4/5"],a:0,e:"Same denominator: 1 + 2 = 3, so 3/5."},
+{q:"Which is different: Inch, Centimetre, Kilogram, Metre?",o:["Kilogram","Inch","Centimetre","Metre"],a:0,e:"Kilogram measures mass/weight; the others measure length."},
+{q:"Paul is 12 years old. His sister is half his age. When Paul is 20, how old is his sister?",o:["14","10","16","18"],a:0,e:"She is 6 years younger (12 - 6 = 6), so 20 - 6 = 14."},
+{q:"How many degrees are in a straight line?",o:["180°","90°","360°","45°"],a:0,e:"A straight angle equals 180°."},
+{q:"Synonym for ASSIST:",o:["Help","Ignore","Block","Stop"],a:0,e:"Assist means to help."}
+]},
+{name:"Batch 5 - PEP Mix 5",qs:[
+{q:"Library is to Books as Bakery is to ?",o:["Bread","Flour","Oven","Money"],a:0,e:"A library holds books; a bakery makes bread."},
+{q:"Find the missing number: 12, 17, 22, ?, 32",o:["27","25","26","28"],a:0,e:"Add 5 each time: 22 + 5 = 27."},
+{q:"Which number is prime: 15, 21, 23, 25?",o:["23","15","21","25"],a:0,e:"23 only has factors 1 and 23."},
+{q:"If 5 bags of sugar weigh 10 kg, how much do 8 bags weigh?",o:["16 kg","15 kg","18 kg","20 kg"],a:0,e:"1 bag = 2 kg, so 8 bags = 8 × 2 = 16 kg."},
+{q:"Which word is spelled correctly?",o:["Necessary","Necesary","Neccessary","Nessasary"],a:0,e:"Necessary has one 'c' and two 's's."},
+{q:"What comes next: Z, X, V, T, ?",o:["R","S","U","Q"],a:0,e:"Skipping one letter backwards each time: T → (S) → R."}
+]}
+]}
+};
+
 var curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub:'', batchName:'' };
+
 function getStudentName(){
   var el = document.getElementById('studentName');
   var name = el ? (el.value||'').trim() : '';
@@ -67,6 +205,7 @@ function getStudentName(){
   localStorage.setItem('peplink_last_child', name);
   return name;
 }
+
 function saveBatchToProgress(){
   if(curBatchState.saved) return;
   var name = getStudentName();
@@ -85,70 +224,3 @@ function saveBatchToProgress(){
     date: new Date().toLocaleDateString()
   });
   localStorage.setItem('peplink_progress', JSON.stringify(all));
-  var msg = document.getElementById('savedMsg');
-  if(msg){ msg.style.display='block'; msg.textContent = '✅ Saved to Progress! Score: ' + curBatchState.correct + ' / ' + curBatchState.answered + ' - ' + curBatchState.batchName; }
-}
-
-function showHome(){location.reload();}
-function showBatches(sub){
-  var colors={verbal:"#28a745",quant:"#007bff",nonverbal:"#ff7a00",mixed:"#6f42c1"};
-  var main=document.getElementById("main");main.innerHTML="";
-  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
-  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.style.marginTop="4px";h.textContent=DATA[sub].title;main.appendChild(h);
-  DATA[sub].batches.forEach(function(b,i){
-    var title=b.name.replace(/^Batch \d+\s*-\s*/,"");
-    var btn=document.createElement("button");btn.className="batch-card";btn.style.borderLeftColor=colors[sub];
-    btn.innerHTML='<div class="batch-left"><span class="batch-num">'+(i+1)+'</span><span>'+title+'</span></div><span class="batch-go">Start →</span>';
-    btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);
-  });
-  // WhatsApp Box
-  var waDiv=document.createElement("div");
-  waDiv.style.marginTop="14px";
-  waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
-  main.appendChild(waDiv);
-  document.getElementById('waBtn').onclick=function(){
-    var num=document.getElementById('waNum').value.replace(/\D/g,'');
-    if(!num){ alert("Please type WhatsApp number first"); return; }
-    var msg="PEPLink JA - Grade 6 Ability Test - "+curBatchState.batchName+" - Score: "+curBatchState.correct+"/"+curBatchState.answered;
-    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
-  };
-  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
-  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Subjects";back.onclick=function(){showHome()};main.appendChild(back);
-  window.scrollTo(0,0);
-}
-function openBatch(sub,i){
-  var main=document.getElementById("main");main.innerHTML="";
-  var b=DATA[sub].batches[i];
-  curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub: DATA[sub].title, batchName: b.name };
-  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
-  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.textContent=b.name;main.appendChild(h);
-  var savedDiv=document.createElement("div");savedDiv.id="savedMsg";savedDiv.className="savedMsg";main.appendChild(savedDiv);
-  b.qs.forEach(function(q,qi){
-    var card=document.createElement("div");card.className="card";
-    var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
-    q.o.forEach(function(opt,oi){
-      var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
-      ob.onclick=function(){
-        var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});
-        var isCorrect = (oi===q.a);
-        ob.className="opt "+(isCorrect?"correct":"wrong");
-        exp.style.display="block";
-        curBatchState.answered++;
-        if(isCorrect) curBatchState.correct++; else curBatchState.wrong.push(q.q);
-        if(curBatchState.answered >= b.qs.length){ saveBatchToProgress(); }
-      };card.appendChild(ob);
-    });
-    var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
-    main.appendChild(card);
-  });
-  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
-  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);
-  window.scrollTo(0,0);
-}
-document.addEventListener('DOMContentLoaded', function(){
-  var el=document.getElementById('studentName');
-  if(el) el.value = localStorage.getItem('peplink_student_name') || '';
-});
-</script>
-</body>
-</html>
