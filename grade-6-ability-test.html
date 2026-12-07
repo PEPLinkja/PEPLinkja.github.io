@@ -286,8 +286,8 @@ function openBatch(sub,i){
     var msg="PEPLink JA - Grade 6 Ability Test - "+curBatchState.batchName+" - Score: "+curBatchState.correct+"/"+curBatchState.answered;
     window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
   };
-  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
-  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);
+    var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";prog.style.width="100%";prog.style.boxSizing="border-box";prog.style.display="block";prog.style.textAlign="center";main.appendChild(prog);
+  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.style.width="100%";back.style.boxSizing="border-box";back.onclick=function(){showBatches(sub)};main.appendChild(back);
   window.scrollTo(0,0);
 }
 showHome();
