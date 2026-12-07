@@ -223,4 +223,84 @@ function saveBatchToProgress(){
     weak: curBatchState.wrong.slice(0,5),
     date: new Date().toLocaleDateString()
   });
-  localStorage.setItem('peplink_progress', JSON.stringify(all));
+    localStorage.setItem('peplink_progress', JSON.stringify(all));
+  var msg = document.getElementById('savedMsg');
+  if(msg){ msg.style.display='block'; msg.textContent = '✅ Saved to Progress! Score: ' + curBatchState.correct + ' / ' + curBatchState.answered + ' - ' + curBatchState.batchName; }
+}
+
+function showHome(){
+  var saved = localStorage.getItem('peplink_student_name') || localStorage.getItem('peplink_last_child') || '';
+  document.getElementById('main').innerHTML = `
+    <input type="text" id="studentName" value="${saved}" placeholder="Enter Student Full Name e.g. Jayden Brown" oninput="localStorage.setItem('peplink_student_name',this.value.trim());localStorage.setItem('peplink_last_child',this.value.trim())">
+    <div class="subject-grid">
+      <button class="btn" onclick="showBatches('verbal')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button>
+      <button class="btn blue" onclick="showBatches('quant')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button>
+      <button class="btn orange" onclick="showBatches('nonverbal')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button>
+      <button class="btn purple" onclick="showBatches('mixed')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>
+    </div>
+    <a href="/child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
+    <a href="grade6.html" class="btn back">← Back to Grade 6</a>
+  `;
+}
+
+function showBatches(sub){
+  var colors={verbal:"#28a745",quant:"#007bff",nonverbal:"#ff7a00",mixed:"#6f42c1"};
+  var main=document.getElementById("main");main.innerHTML="";
+  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
+  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.style.marginTop="4px";h.textContent=DATA[sub].title;main.appendChild(h);
+  DATA[sub].batches.forEach(function(b,i){
+    var title=b.name.replace(/^Batch \d+\s*-\s*/,"");
+    var btn=document.createElement("button");btn.className="batch-card";btn.style.borderLeftColor=colors[sub];
+    btn.innerHTML='<div class="batch-left"><span class="batch-num">'+(i+1)+'</span><span>'+title+'</span></div><span class="batch-go">Start →</span>';
+    btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);
+  });
+  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
+  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Subjects";back.onclick=function(){showHome()};main.appendChild(back);
+  window.scrollTo(0,0);
+}
+
+function openBatch(sub,i){
+  var main=document.getElementById("main");main.innerHTML="";
+  var b=DATA[sub].batches[i];
+  curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub: DATA[sub].title, batchName: b.name };
+  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
+  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.textContent=b.name;main.appendChild(h);
+  var savedDiv=document.createElement("div");savedDiv.id="savedMsg";savedDiv.className="savedMsg";main.appendChild(savedDiv);
+  b.qs.forEach(function(q,qi){
+    var card=document.createElement("div");card.className="card";
+    var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
+    q.o.forEach(function(opt,oi){
+      var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
+      ob.onclick=function(){
+        var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});
+        var isCorrect = (oi===q.a);
+        ob.className="opt "+(isCorrect?"correct":"wrong");
+        exp.style.display="block";
+        curBatchState.answered++;
+        if(isCorrect) curBatchState.correct++; else curBatchState.wrong.push(q.q);
+        if(curBatchState.answered >= b.qs.length){ saveBatchToProgress(); }
+      };card.appendChild(ob);
+    });
+    var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
+    main.appendChild(card);
+  });
+  var waDiv=document.createElement("div");
+  waDiv.style.marginTop="14px";
+  waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
+  main.appendChild(waDiv);
+  document.getElementById('waBtn').onclick=function(){
+    var num=document.getElementById('waNum').value.replace(/\D/g,'');
+    if(!num){ alert("Please type WhatsApp number first"); return; }
+    var msg="PEPLink JA - Grade 6 Ability Test - "+curBatchState.batchName+" - Score: "+curBatchState.correct+"/"+curBatchState.answered;
+    window.open("https://wa.me"+num+"?text="+encodeURIComponent(msg));
+  };
+  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
+  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);
+  window.scrollTo(0,0);
+}
+
+showHome();
+</script>
+</body>
+</html>
+
