@@ -1,45 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 6 Ability Test - PEPLink JA</title>
+<title>PEPLink JA - Grade 6 Ability Test</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #eef2f7; min-height: 100vh; }
-  .header { background: #1a365d; color: white; text-align: center; padding: 32px 16px 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-  .header h1 { margin: 0; font-size: 26px; }
-  .header p { margin: 8px 0 0; font-size: 15px; opacity: 0.9; }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px; }
-  .subject-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #28a745; color: white; text-align: center; min-height: 165px; padding: 22px 12px; border-radius: 20px; font-weight: bold; font-size: 19px; line-height: 1.25; margin: 0; text-decoration: none; cursor: pointer; border: none; width: 100%; box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
-  .btn .icon { font-size: 42px; margin-bottom: 10px; }
-  .btn .sub { font-size: 13px; font-weight: 600; background: rgba(0,0,0,0.16); padding: 4px 12px; border-radius: 12px; margin-top: 10px; }
-  .btn.blue { background: #007bff; }
-  .btn.orange { background: #ff7a00; }
-  .btn.purple { background: #6f42c1; }
-  .back { background: #1a365d; min-height: auto; padding: 16px; margin-top: 12px; font-size: 16px; border-radius: 16px; }
-  .batch-card { display: flex; align-items: center; justify-content: space-between; background: white; color: #1e293b; padding: 16px; border-radius: 16px; margin: 12px 0; border: none; border-left: 7px solid #28a745; width: 100%; text-align: left; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
-  .batch-left { display: flex; align-items: center; gap: 12px; }
-  .batch-num { width: 34px; height: 34px; border-radius: 50%; background: #eef2f7; color: #1a365d; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0; }
-  .batch-go { font-size: 13px; color: #64748b; font-weight: 700; }
-  .card { background: white; border-radius: 18px; padding: 18px; margin: 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  .opt { display: block; width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px; margin: 10px 0; font-size: 17px; cursor: pointer; }
-  .opt.correct { background: #d4edda; border-color: #28a745; }
-  .opt.wrong { background: #f8d7da; border-color: #dc3545; }
-  .exp { background: #fff3cd; padding: 12px; border-radius: 12px; margin-top: 10px; display: none; }
-  #studentName{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:15px;margin:0 0 14px;outline:none}
-  .progressBtn{display:flex;align-items:center;justify-content:center;background:#e67e22;color:#fff;text-decoration:none;padding:16px;border-radius:16px;font-weight:700;font-size:16px;margin-top:14px;min-height:auto}
-  .savedMsg{background:#d4edda;color:#155724;padding:12px;border-radius:12px;font-weight:700;text-align:center;margin:12px 0;display:none}
+body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:16px;color:#1a365d}
+h1{text-align:center;font-size:24px}
+h2{text-align:center}
+#main{max-width:650px;margin:0 auto}
+input[type=text]{width:100%;padding:13px;border:2px solid #ccc;border-radius:12px;font-size:15px;margin-bottom:12px;box-sizing:border-box}
+.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:flex;flex-direction:column;align-items:center;gap:6px;background:#28a745;color:#fff;border:none;border-radius:16px;padding:20px 10px;font-size:17px;font-weight:700;cursor:pointer}
+.btn.blue{background:#007bff}.btn.orange{background:#ff7a00}.btn.purple{background:#6f42c1}
+.btn.back{background:#6c757d;width:100%;margin-top:12px;padding:13px}
+.btn .icon{font-size:32px}.btn .sub{font-size:12px;font-weight:400;opacity:.9}
+.batch-card{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:2px solid #eee;border-left:6px solid #28a745;border-radius:12px;padding:16px;margin-bottom:10px;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+.batch-left{display:flex;gap:10px;align-items:center}.batch-num{background:#1a365d;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.batch-go{color:#007bff}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#f8f9fa;border:2px solid #ddd;border-radius:10px;padding:12px;margin-top:8px;font-size:15px;cursor:pointer}
+.opt.correct{background:#d4edda;border-color:#28a745}.opt.wrong{background:#f8d7da;border-color:#dc3545}
+.opt:disabled{opacity:.9;cursor:default}
+.exp{display:none;background:#fff3cd;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+.savedMsg{display:none;background:#d4edda;border-radius:10px;padding:12px;margin-bottom:12px;text-align:center;font-weight:700}
+.progressBtn{display:block;text-align:center;background:#1a365d;color:#fff;text-decoration:none;border-radius:12px;padding:14px;margin-top:14px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>🇯🇲 Grade 6 Ability Test</h1>
-  <p>PEP Style • Verbal • Quantitative • Non-Verbal</p>
-</div>
-<div class="wrap" id="main"></div>
-
+<h1>🎯 PEPLink JA<br>Grade 6 Ability Test</h1>
+<div id="main"></div>
 <script>
 var DATA={
 verbal:{title:"Verbal Reasoning",batches:[
@@ -79,7 +69,7 @@ verbal:{title:"Verbal Reasoning",batches:[
 {q:"Farmers plant trees to stop soil from washing away. Why do they plant trees?",o:["To stop erosion","To sell wood","To block sunlight","To make paths"],a:0,e:"Stopping soil from washing away is preventing soil erosion."},
 {q:"Maria studies every night and got top marks. What helped her succeed?",o:["Studying regularly","Pure luck","Being tall","Skipping class"],a:0,e:"Consistent nightly studying led to her top marks."},
 {q:"Which statement is a fact?",o:["Water helps plants grow","Mango is the best fruit","Math is always hard","Blue is prettier than red"],a:0,e:"Water helping plants grow can be proven scientifically."},
-{q:"If you save $100 each week for 5 weeks, how much will you have?",o:["$500","$105","$400","$600"],a:0,e:"$100 × 5 weeks = $500."},
+{q:"If you save $100 each week for 5 weeks, how much will you have?",o:["$500","$105","$400","$600"],a:0,e:"$100 x 5 weeks = $500."},
 {q:"A bus leaves at 8:00 AM and takes 45 minutes. When does it arrive?",o:["8:45 AM","8:30 AM","9:00 AM","9:15 AM"],a:0,e:"8:00 AM + 45 minutes = 8:45 AM."},
 {q:"All squares have 4 equal sides. Shape X has 3 sides. Shape X is:",o:["Not a square","A small square","A rectangle","A cube"],a:0,e:"A square must have 4 sides, so a 3-sided shape cannot be a square."}
 ]}
@@ -87,38 +77,60 @@ verbal:{title:"Verbal Reasoning",batches:[
 quant:{title:"Quantitative Reasoning",batches:[
 {name:"Batch 1 - Number Patterns",qs:[
 {q:"Find the next number: 4, 8, 12, 16, ?",o:["20","18","24","22"],a:0,e:"Add 4 each time: 16 + 4 = 20."},
-{q:"Find the next number: 5, 10, 20, 40, ?",o:["80","50","60","100"],a:0,e:"Multiply by 2 each time: 40 × 2 = 80."},
+{q:"Find the next number: 5, 10, 20, 40, ?",o:["80","50","60","100"],a:0,e:"Multiply by 2 each time: 40 x 2 = 80."},
 {q:"Find the missing number: 3, 6, ?, 12, 15",o:["9","8","10","7"],a:0,e:"Counting by 3s: 6 + 3 = 9."},
 {q:"Find the next number: 100, 90, 80, 70, ?",o:["60","50","65","75"],a:0,e:"Subtract 10 each time: 70 - 10 = 60."},
-{q:"Find the next number: 1, 4, 9, 16, ?",o:["25","20","24","36"],a:0,e:"Square numbers: 1², 2², 3², 4², 5² = 25."},
-{q:"Find the next number: 2, 5, 11, 23, ?",o:["47","35","46","45"],a:0,e:"Double and add 1: (23 × 2) + 1 = 47."}
+{q:"Find the next number: 1, 4, 9, 16, ?",o:["25","20","24","36"],a:0,e:"Square numbers: 1, 4, 9, 16, 25."},
+{q:"Find the next number: 2, 5, 11, 23, ?",o:["47","35","46","45"],a:0,e:"Double and add 1: (23 x 2) + 1 = 47."}
 ]},
 {name:"Batch 2 - Number Machines",qs:[
-{q:"Rule: Multiply by 3, then add 2. Input = 4. Output = ?",o:["14","12","18","10"],a:0,e:"(4 × 3) + 2 = 12 + 2 = 14."},
-{q:"Rule: Add 7, then divide by 2. Input = 9. Output = ?",o:["8","16","7","9"],a:0,e:"(9 + 7) ÷ 2 = 16 ÷ 2 = 8."},
-{q:"Input 5 → Output 25; Input 6 → Output 30; Input 8 → Output ?",o:["40","35","45","48"],a:0,e:"The rule is multiply by 5: 8 × 5 = 40."},
-{q:"If 3 × ▲ = 21, what is ▲ + 4?",o:["11","7","10","12"],a:0,e:"▲ = 21 ÷ 3 = 7, so 7 + 4 = 11."},
-{q:"If ■ + ■ = 18 and ■ + ● = 15, what is ●?",o:["6","9","7","8"],a:0,e:"■ = 9, so 9 + ● = 15 → ● = 6."},
-{q:"Rule: Subtract 4, then multiply by 5. Input = 10. Output = ?",o:["30","46","50","25"],a:0,e:"(10 - 4) × 5 = 6 × 5 = 30."}
+{q:"Rule: Multiply by 3, then add 2. Input = 4. Output = ?",o:["14","12","18","10"],a:0,e:"(4 x 3) + 2 = 12 + 2 = 14."},
+{q:"Rule: Add 7, then divide by 2. Input = 9. Output = ?",o:["8","16","7","9"],a:0,e:"(9 + 7) / 2 = 16 / 2 = 8."},
+{q:"Input 5 -> Output 25; Input 6 -> Output 30; Input 8 -> Output ?",o:["40","35","45","48"],a:0,e:"The rule is multiply by 5: 8 x 5 = 40."},
+{q:"If 3 x Triangle = 21, what is Triangle + 4?",o:["11","7","10","12"],a:0,e:"Triangle = 21 / 3 = 7, so 7 + 4 = 11."},
+{q:"If Square + Square = 18 and Square + Circle = 15, what is Circle?",o:["6","9","7","8"],a:0,e:"Square = 9, so 9 + Circle = 15, Circle = 6."},
+{q:"Rule: Subtract 4, then multiply by 5. Input = 10. Output = ?",o:["30","46","50","25"],a:0,e:"(10 - 4) x 5 = 6 x 5 = 30."}
 ]},
 {name:"Batch 3 - Word Problems",qs:[
-{q:"3 notebooks cost $450. How much does 1 notebook cost?",o:["$150","$135","$200","$125"],a:0,e:"$450 ÷ 3 = $150."},
+{q:"3 notebooks cost $450. How much does 1 notebook cost?",o:["$150","$135","$200","$125"],a:0,e:"$450 / 3 = $150."},
 {q:"Devon has 24 marbles. He gives away 1/3 of them. How many are left?",o:["16","8","18","12"],a:0,e:"1/3 of 24 = 8 given away; 24 - 8 = 16 left."},
-nonverbal:{title:"Non-Verbal & Spatial",batches:[
+{q:"A box holds 6 cupcakes. How many boxes for 48 cupcakes?",o:["8","7","9","6"],a:0,e:"48 / 6 = 8 boxes."},
+{q:"Sara had $500. She spent $275. How much left?",o:["$225","$275","$325","$200"],a:0,e:"500 - 275 = 225."},
+{q:"A train travels 60 km in 1 hour. How far in 3 hours?",o:["180 km","120 km","90 km","240 km"],a:0,e:"60 x 3 = 180 km."},
+{q:"12 apples shared equally among 4 children. Each gets?",o:["3","4","2","6"],a:0,e:"12 / 4 = 3."}
+]},
+{name:"Batch 4 - Fractions & Money",qs:[
+{q:"What is 1/2 of 20?",o:["10","5","15","20"],a:0,e:"Half of 20 = 10."},
+{q:"What is 3/4 of 100?",o:["75","50","25","60"],a:0,e:"100 / 4 = 25, 25 x 3 = 75."},
+{q:"$1.50 + $2.50 = ?",o:["$4.00","$3.50","$4.50","$3.00"],a:0,e:"1.50 + 2.50 = 4.00."},
+{q:"Which is bigger: 2/3 or 1/2?",o:["2/3","1/2","Equal","Cannot tell"],a:0,e:"2/3 = 0.66, 1/2 = 0.50."},
+{q:"What is 10% of 200?",o:["20","10","30","40"],a:0,e:"10% = 1/10, 200 / 10 = 20."},
+{q:"A $800 item is on sale for half price. Sale price?",o:["$400","$300","$600","$200"],a:0,e:"800 / 2 = 400."}
+]},
+{name:"Batch 5 - Measurement & Time",qs:[
+{q:"How many minutes in 2 hours?",o:["120","60","90","180"],a:0,e:"60 x 2 = 120 minutes."},
+{q:"How many cm in 1 metre?",o:["100","10","1000","50"],a:0,e:"1 m = 100 cm."},
+{q:"Perimeter of a square with side 5 cm?",o:["20 cm","10 cm","25 cm","15 cm"],a:0,e:"4 x 5 = 20 cm."},
+{q:"Area of a rectangle 6 cm by 4 cm?",o:["24 cm2","20 cm2","10 cm2","28 cm2"],a:0,e:"6 x 4 = 24."},
+{q:"What time is 45 mins after 3:30 PM?",o:["4:15 PM","4:30 PM","3:45 PM","4:00 PM"],a:0,e:"3:30 + 45 mins = 4:15."},
+{q:"How many days in 3 weeks?",o:["21","14","28","7"],a:0,e:"7 x 3 = 21 days."}
+]}
+]},
+ nonverbal:{title:"Non-Verbal & Spatial",batches:[
 {name:"Batch 1 - Shape Patterns",qs:[
-{q:"Pattern: ● ▲ ■ ● ▲ ?",o:["■","●","▲","◆"],a:0,e:"The pattern repeats Circle, Triangle, Square."},
-{q:"Pattern: ⬆ ➡ ⬇ ⬅ ⬆ ?",o:["➡","⬇","⬅","⬆"],a:0,e:"The arrow rotates 90° clockwise each step."},
+{q:"Pattern: Circle Triangle Square Circle Triangle ?",o:["Square","Circle","Triangle","Diamond"],a:0,e:"The pattern repeats Circle, Triangle, Square."},
+{q:"Pattern: Up Right Down Left Up ?",o:["Right","Down","Left","Up"],a:0,e:"The arrow rotates 90 degrees clockwise each step."},
 {q:"Which 3D shape has 6 square faces?",o:["Cube","Sphere","Cone","Cylinder"],a:0,e:"A cube has 6 equal square faces."},
-{q:"How many sides do 2 triangles and 1 square have altogether?",o:["10","9","11","8"],a:0,e:"(2 × 3) + 4 = 6 + 4 = 10 sides."},
+{q:"How many sides do 2 triangles and 1 square have altogether?",o:["10","9","11","8"],a:0,e:"(2 x 3) + 4 = 6 + 4 = 10 sides."},
 {q:"Pattern: Small Circle, Big Circle, Small Square, ?",o:["Big Square","Small Triangle","Big Circle","Small Circle"],a:0,e:"Each shape appears small then big."},
 {q:"Which letter looks the exact same when flipped horizontally (mirror)?",o:["A","F","G","J"],a:0,e:"The letter A has vertical line symmetry."}
 ]},
 {name:"Batch 2 - Symmetry & Rotation",qs:[
 {q:"How many lines of symmetry does a rectangle (not square) have?",o:["2","4","1","0"],a:0,e:"A rectangle has 1 vertical and 1 horizontal line of symmetry."},
-{q:"A clock hand moves from 12 to 3. What angle did it turn?",o:["90°","180°","45°","360°"],a:0,e:"From 12 to 3 is a quarter turn = 90°."},
-{q:"A clock hand moves from 12 to 6. What turn is that?",o:["Half turn (180°)","Quarter turn (90°)","Full turn (360°)","Three-quarter turn"],a:0,e:"From 12 to 6 is half of the clock = 180°."},
+{q:"A clock hand moves from 12 to 3. What angle did it turn?",o:["90 degrees","180 degrees","45 degrees","360 degrees"],a:0,e:"From 12 to 3 is a quarter turn = 90 degrees."},
+{q:"A clock hand moves from 12 to 6. What turn is that?",o:["Half turn (180 degrees)","Quarter turn (90 degrees)","Full turn (360 degrees)","Three-quarter turn"],a:0,e:"From 12 to 6 is half of the clock = 180 degrees."},
 {q:"Which shape has NO lines of symmetry?",o:["Scalene triangle","Square","Circle","Equilateral triangle"],a:0,e:"A scalene triangle has all unequal sides and no symmetry."},
-{q:"If you face North and turn 90° clockwise, which direction do you face?",o:["East","West","South","North"],a:0,e:"Turning clockwise from North leads to East."},
+{q:"If you face North and turn 90 degrees clockwise, which direction do you face?",o:["East","West","South","North"],a:0,e:"Turning clockwise from North leads to East."},
 {q:"Which 2D shape has 8 sides?",o:["Octagon","Hexagon","Pentagon","Heptagon"],a:0,e:"Octa- means 8 (octagon)."}
 ]},
 {name:"Batch 3 - 3D Nets & Faces",qs:[
@@ -130,20 +142,20 @@ nonverbal:{title:"Non-Verbal & Spatial",batches:[
 {q:"How many faces does a rectangular box (cuboid) have?",o:["6","4","8","12"],a:0,e:"Top, bottom, front, back, left, right = 6 faces."}
 ]},
 {name:"Batch 4 - Visual Analogies",qs:[
-{q:"Triangle (3) is to Square (4) as Pentagon (5) is to ?",o:["Hexagon (6)","Octagon (8)","Circle (0)","Triangle (3)"],a:0,e:"Add 1 side: 3 → 4, so 5 → 6 (Hexagon)."},
+{q:"Triangle (3) is to Square (4) as Pentagon (5) is to ?",o:["Hexagon (6)","Octagon (8)","Circle (0)","Triangle (3)"],a:0,e:"Add 1 side: 3 to 4, so 5 to 6 (Hexagon)."},
 {q:"White Circle is to Black Circle as White Star is to ?",o:["Black Star","White Circle","Black Square","White Triangle"],a:0,e:"Keep the shape, change white to black."},
-{q:"1 dot is to 2 dots as 3 dots is to ?",o:["6 dots","4 dots","5 dots","9 dots"],a:0,e:"Double the dots: 3 × 2 = 6 dots."},
+{q:"1 dot is to 2 dots as 3 dots is to ?",o:["6 dots","4 dots","5 dots","9 dots"],a:0,e:"Double the dots: 3 x 2 = 6 dots."},
 {q:"Full Square is to Half Square as Full Circle is to ?",o:["Semicircle","Sphere","Triangle","Oval"],a:0,e:"Half of a circle is a semicircle."},
-{q:"Horizontal line (—) is to Vertical line (|) as ⬅ is to ?",o:["⬆","➡","⬇","↔"],a:0,e:"Rotating 90° clockwise turns horizontal to vertical, and ⬅ to ⬆."},
+{q:"Horizontal line is to Vertical line as Left Arrow is to ?",o:["Up Arrow","Right Arrow","Down Arrow","Left-Right Arrow"],a:0,e:"Rotating 90 degrees clockwise turns horizontal to vertical, and Left to Up."},
 {q:"Cube is to Square as Sphere is to ?",o:["Circle","Triangle","Oval","Cylinder"],a:0,e:"A square is the 2D flat version of a cube; a circle is the 2D version of a sphere."}
 ]},
 {name:"Batch 5 - Grids & Spatial Logic",qs:[
-{q:"A 3 × 3 grid has how many small squares in total?",o:["9","6","12","8"],a:0,e:"3 rows × 3 columns = 9 squares."},
-{q:"If Row 1 has ★ ● ▲ and Row 2 has ● ▲ ★, what is missing in Row 3: ▲ ★ ?",o:["●","★","▲","■"],a:0,e:"Each row needs one ★, one ●, and one ▲."},
-{q:"How many small cubes make a 2 × 2 × 2 big cube?",o:["8","4","6","12"],a:0,e:"2 × 2 × 2 = 8 small cubes."},
-{q:"Top-left is A1, Bottom-right of a 3×3 grid is:",o:["C3","B2","A3","C1"],a:0,e:"Columns A, B, C and rows 1, 2, 3 → C3."},
+{q:"A 3 x 3 grid has how many small squares in total?",o:["9","6","12","8"],a:0,e:"3 rows x 3 columns = 9 squares."},
+{q:"If Row 1 has Star Circle Triangle and Row 2 has Circle Triangle Star, what is missing in Row 3: Triangle Star ?",o:["Circle","Star","Triangle","Square"],a:0,e:"Each row needs one Star, one Circle, and one Triangle."},
+{q:"How many small cubes make a 2 x 2 x 2 big cube?",o:["8","4","6","12"],a:0,e:"2 x 2 x 2 = 8 small cubes."},
+{q:"Top-left is A1, Bottom-right of a 3x3 grid is:",o:["C3","B2","A3","C1"],a:0,e:"Columns A, B, C and rows 1, 2, 3 = C3."},
 {q:"If you fold a square paper in half once, how many layers thick is it?",o:["2","4","1","3"],a:0,e:"Folding in half creates 2 layers."},
-{q:"If you fold a square paper in half twice, how many equal sections appear when opened?",o:["4","2","6","8"],a:0,e:"2 × 2 = 4 equal sections."}
+{q:"If you fold a square paper in half twice, how many equal sections appear when opened?",o:["4","2","6","8"],a:0,e:"2 x 2 = 4 equal sections."}
 ]}
 ]},
 mixed:{title:"Mixed Ability",batches:[
@@ -151,21 +163,21 @@ mixed:{title:"Mixed Ability",batches:[
 {q:"Clock is to Time as Thermometer is to ?",o:["Temperature","Weather","Heat","Rain"],a:0,e:"A clock measures time; a thermometer measures temperature."},
 {q:"Find the next number: 7, 14, 21, 28, ?",o:["35","32","36","42"],a:0,e:"Multiples of 7: 28 + 7 = 35."},
 {q:"Which word is the odd one out: Bus, Car, Bicycle, Airplane?",o:["Airplane","Bus","Car","Bicycle"],a:0,e:"Airplane travels in the air; the others travel on roads."},
-{q:"If 4 pencils cost $120, how much do 6 pencils cost?",o:["$180","$160","$240","$150"],a:0,e:"1 pencil = $30, so 6 pencils = 6 × $30 = $180."},
+{q:"If 4 pencils cost $120, how much do 6 pencils cost?",o:["$180","$160","$240","$150"],a:0,e:"1 pencil = $30, so 6 pencils = 6 x $30 = $180."},
 {q:"How many sides does a pentagon have?",o:["5","6","7","8"],a:0,e:"Penta- means 5."},
 {q:"Complete: Fast, Faster, ?",o:["Fastest","More fast","Most fast","Fastly"],a:0,e:"Fast, faster, fastest."}
 ]},
 {name:"Batch 2 - PEP Mix 2",qs:[
 {q:"All mangoes are fruits. Some fruits are sour. Which MUST be true?",o:["All mangoes are fruits","All mangoes are sour","No mangoes are sour","All fruits are mangoes"],a:0,e:"Only the first statement is guaranteed to be true."},
 {q:"What is 75% of 80?",o:["60","50","65","70"],a:0,e:"3/4 of 80 = 60."},
-{q:"Which shape has 4 equal sides and 4 right angles?",o:["Square","Rectangle","Rhombus","Trapezium"],a:0,e:"A square has both equal sides and 90° angles."},
+{q:"Which shape has 4 equal sides and 4 right angles?",o:["Square","Rectangle","Rhombus","Trapezium"],a:0,e:"A square has both equal sides and 90 degree angles."},
 {q:"Antonym (opposite) of VICTORY is:",o:["Defeat","Win","Success","Trophy"],a:0,e:"Victory means winning; defeat means losing."},
-{q:"Rule: Multiply by 4, subtract 3. Input = 5. Output = ?",o:["17","20","14","23"],a:0,e:"(5 × 4) - 3 = 20 - 3 = 17."},
+{q:"Rule: Multiply by 4, subtract 3. Input = 5. Output = ?",o:["17","20","14","23"],a:0,e:"(5 x 4) - 3 = 20 - 3 = 17."},
 {q:"Which parish is in western Jamaica?",o:["Westmoreland","Portland","St. Thomas","St. Mary"],a:0,e:"Westmoreland is on the western end of Jamaica."}
 ]},
 {name:"Batch 3 - PEP Mix 3",qs:[
 {q:"Eye is to See as Ear is to ?",o:["Hear","Sound","Music","Head"],a:0,e:"Eyes are used to see; ears are used to hear."},
-{q:"Next number: 81, 27, 9, 3, ?",o:["1","0","2","6"],a:0,e:"Divide by 3 each time: 3 ÷ 3 = 1."},
+{q:"Next number: 81, 27, 9, 3, ?",o:["1","0","2","6"],a:0,e:"Divide by 3 each time: 3 / 3 = 1."},
 {q:"A movie starts at 2:15 PM and lasts 1 hour 50 minutes. When does it end?",o:["4:05 PM","3:55 PM","4:15 PM","3:65 PM"],a:0,e:"2:15 + 1 hr = 3:15; 3:15 + 50 mins = 4:05 PM."},
 {q:"Which word does NOT belong: Sad, Gloomy, Cheerful, Miserable?",o:["Cheerful","Sad","Gloomy","Miserable"],a:0,e:"Cheerful means happy; the others mean sad."},
 {q:"How many vertices does a cylinder have?",o:["0","2","1","4"],a:0,e:"A cylinder has no sharp corners (vertices)."},
@@ -176,78 +188,59 @@ mixed:{title:"Mixed Ability",batches:[
 {q:"What is 1/5 + 2/5?",o:["3/5","3/10","2/5","4/5"],a:0,e:"Same denominator: 1 + 2 = 3, so 3/5."},
 {q:"Which is different: Inch, Centimetre, Kilogram, Metre?",o:["Kilogram","Inch","Centimetre","Metre"],a:0,e:"Kilogram measures mass/weight; the others measure length."},
 {q:"Paul is 12 years old. His sister is half his age. When Paul is 20, how old is his sister?",o:["14","10","16","18"],a:0,e:"She is 6 years younger (12 - 6 = 6), so 20 - 6 = 14."},
-{q:"How many degrees are in a straight line?",o:["180°","90°","360°","45°"],a:0,e:"A straight angle equals 180°."},
+{q:"How many degrees are in a straight line?",o:["180 degrees","90 degrees","360 degrees","45 degrees"],a:0,e:"A straight angle equals 180 degrees."},
 {q:"Synonym for ASSIST:",o:["Help","Ignore","Block","Stop"],a:0,e:"Assist means to help."}
 ]},
 {name:"Batch 5 - PEP Mix 5",qs:[
 {q:"Library is to Books as Bakery is to ?",o:["Bread","Flour","Oven","Money"],a:0,e:"A library holds books; a bakery makes bread."},
 {q:"Find the missing number: 12, 17, 22, ?, 32",o:["27","25","26","28"],a:0,e:"Add 5 each time: 22 + 5 = 27."},
 {q:"Which number is prime: 15, 21, 23, 25?",o:["23","15","21","25"],a:0,e:"23 only has factors 1 and 23."},
-{q:"If 5 bags of sugar weigh 10 kg, how much do 8 bags weigh?",o:["16 kg","15 kg","18 kg","20 kg"],a:0,e:"1 bag = 2 kg, so 8 bags = 8 × 2 = 16 kg."},
+{q:"If 5 bags of sugar weigh 10 kg, how much do 8 bags weigh?",o:["16 kg","15 kg","18 kg","20 kg"],a:0,e:"1 bag = 2 kg, so 8 bags = 8 x 2 = 16 kg."},
 {q:"Which word is spelled correctly?",o:["Necessary","Necesary","Neccessary","Nessasary"],a:0,e:"Necessary has one 'c' and two 's's."},
-{q:"What comes next: Z, X, V, T, ?",o:["R","S","U","Q"],a:0,e:"Skipping one letter backwards each time: T → (S) → R."}
+{q:"What comes next: Z, X, V, T, ?",o:["R","S","U","Q"],a:0,e:"Skipping one letter backwards each time: T to R."}
 ]}
 ]}
 };
-
-var curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub:'', batchName:'' };
-
+var curBatchState={answered:0,correct:0,wrong:[],saved:false,sub:'',batchName:''};
 function getStudentName(){
-  var el = document.getElementById('studentName');
-  var name = el ? (el.value||'').trim() : '';
-  if(!name) name = localStorage.getItem('peplink_student_name') || '';
-  if(!name){
-    name = prompt("Enter student full name for Progress Report:");
-    if(!name) return null;
-    if(el) el.value = name;
-  }
-  localStorage.setItem('peplink_student_name', name);
-  localStorage.setItem('peplink_last_child', name);
+  var el=document.getElementById('studentName');
+  var name=el?(el.value||'').trim():'';
+  if(!name) name=localStorage.getItem('peplink_student_name')||'';
+  if(!name){name=prompt("Enter student full name for Progress Report:");if(!name) return null;if(el) el.value=name;}
+  localStorage.setItem('peplink_student_name',name);
+  localStorage.setItem('peplink_last_child',name);
   return name;
 }
-
 function saveBatchToProgress(){
   if(curBatchState.saved) return;
-  var name = getStudentName();
-  if(!name) return;
-  curBatchState.saved = true;
-  var all = JSON.parse(localStorage.getItem('peplink_progress') || '[]');
-  all.push({
-    name: name.toLowerCase(),
-    displayName: name,
-    grade: "Grade 6",
-    subject: "Ability Test",
-    test: curBatchState.sub + " - " + curBatchState.batchName,
-    score: curBatchState.correct,
-    total: curBatchState.answered,
-    weak: curBatchState.wrong.slice(0,5),
-    date: new Date().toLocaleDateString()
-  });
-    localStorage.setItem('peplink_progress', JSON.stringify(all));
-  var msg = document.getElementById('savedMsg');
-  if(msg){ msg.style.display='block'; msg.textContent = '✅ Saved to Progress! Score: ' + curBatchState.correct + ' / ' + curBatchState.answered + ' - ' + curBatchState.batchName; }
+  var name=getStudentName();if(!name) return;
+  curBatchState.saved=true;
+  var all=JSON.parse(localStorage.getItem('peplink_progress')||'[]');
+  all.push({name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Ability Test",test:curBatchState.sub+" - "+curBatchState.batchName,score:curBatchState.correct,total:curBatchState.answered,weak:curBatchState.wrong.slice(0,5),date:new Date().toLocaleDateString()});
+  localStorage.setItem('peplink_progress',JSON.stringify(all));
+  var msg=document.getElementById('savedMsg');
+  if(msg){msg.style.display='block';msg.textContent='Saved to Progress! Score: '+curBatchState.correct+' / '+curBatchState.answered+' - '+curBatchState.batchName;}
 }
-
+function makeNameInput(){
+  var inp=document.createElement("input");inp.type="text";inp.id="studentName";inp.placeholder="Enter Student Full Name e.g. Jayden Brown";inp.value=localStorage.getItem('peplink_student_name')||'';
+  inp.oninput=function(){localStorage.setItem('peplink_student_name',this.value.trim());localStorage.setItem('peplink_last_child',this.value.trim());};
+  return inp;
+}
 function showHome(){
-  var saved = localStorage.getItem('peplink_student_name') || localStorage.getItem('peplink_last_child') || '';
-  document.getElementById('main').innerHTML = `
-    <input type="text" id="studentName" value="${saved}" placeholder="Enter Student Full Name e.g. Jayden Brown" oninput="localStorage.setItem('peplink_student_name',this.value.trim());localStorage.setItem('peplink_last_child',this.value.trim())">
-    <div class="subject-grid">
-      <button class="btn" onclick="showBatches('verbal')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button>
-      <button class="btn blue" onclick="showBatches('quant')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button>
-      <button class="btn orange" onclick="showBatches('nonverbal')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button>
-      <button class="btn purple" onclick="showBatches('mixed')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>
-    </div>
-    <a href="/child-progress.html" class="progressBtn">📊 View My Progress Report →</a>
-    <a href="grade6.html" class="btn back">← Back to Grade 6</a>
-  `;
+  var saved=localStorage.getItem('peplink_student_name')||localStorage.getItem('peplink_last_child')||'';
+  document.getElementById('main').innerHTML='';
+  var inp=makeNameInput();inp.value=saved;document.getElementById('main').appendChild(inp);
+  var grid=document.createElement("div");grid.className="subject-grid";
+  grid.innerHTML='<button class="btn" onclick="showBatches(\'verbal\')"><span class="icon">📖</span><span>Verbal<br>Reasoning</span><span class="sub">5 Batches</span></button><button class="btn blue" onclick="showBatches(\'quant\')"><span class="icon">🔢</span><span>Quantitative<br>Reasoning</span><span class="sub">5 Batches</span></button><button class="btn orange" onclick="showBatches(\'nonverbal\')"><span class="icon">🧩</span><span>Non-Verbal<br>& Spatial</span><span class="sub">5 Batches</span></button><button class="btn purple" onclick="showBatches(\'mixed\')"><span class="icon">🎯</span><span>Mixed<br>Ability</span><span class="sub">5 Batches</span></button>';
+  document.getElementById('main').appendChild(grid);
+  var a=document.createElement("a");a.href="/child-progress.html";a.className="progressBtn";a.textContent="📊 View My Progress Report →";document.getElementById('main').appendChild(a);
+  var back=document.createElement("a");back.href="grade6.html";back.className="btn back";back.style.textDecoration="none";back.style.textAlign="center";back.textContent="← Back to Grade 6";document.getElementById('main').appendChild(back);
 }
-
 function showBatches(sub){
   var colors={verbal:"#28a745",quant:"#007bff",nonverbal:"#ff7a00",mixed:"#6f42c1"};
   var main=document.getElementById("main");main.innerHTML="";
-  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
-  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.style.marginTop="4px";h.textContent=DATA[sub].title;main.appendChild(h);
+  main.appendChild(makeNameInput());
+  var h=document.createElement("h2");h.textContent=DATA[sub].title;main.appendChild(h);
   DATA[sub].batches.forEach(function(b,i){
     var title=b.name.replace(/^Batch \d+\s*-\s*/,"");
     var btn=document.createElement("button");btn.className="batch-card";btn.style.borderLeftColor=colors[sub];
@@ -258,49 +251,45 @@ function showBatches(sub){
   var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Subjects";back.onclick=function(){showHome()};main.appendChild(back);
   window.scrollTo(0,0);
 }
-
 function openBatch(sub,i){
   var main=document.getElementById("main");main.innerHTML="";
   var b=DATA[sub].batches[i];
-  curBatchState = { answered:0, correct:0, wrong:[], saved:false, sub: DATA[sub].title, batchName: b.name };
-  var nameInput=document.createElement("input");nameInput.id="studentName";nameInput.placeholder="Enter Student Full Name e.g. Jayden Brown";nameInput.value=localStorage.getItem('peplink_student_name')||'';main.appendChild(nameInput);
-  var h=document.createElement("h2");h.style.textAlign="center";h.style.color="#1a365d";h.textContent=b.name;main.appendChild(h);
+  curBatchState={answered:0,correct:0,wrong:[],saved:false,sub:DATA[sub].title,batchName:b.name};
+  main.appendChild(makeNameInput());
+  var h=document.createElement("h2");h.textContent=b.name;main.appendChild(h);
   var savedDiv=document.createElement("div");savedDiv.id="savedMsg";savedDiv.className="savedMsg";main.appendChild(savedDiv);
   b.qs.forEach(function(q,qi){
     var card=document.createElement("div");card.className="card";
     var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
+    var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
     q.o.forEach(function(opt,oi){
       var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
       ob.onclick=function(){
         var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});
-        var isCorrect = (oi===q.a);
+        var isCorrect=(oi===q.a);
         ob.className="opt "+(isCorrect?"correct":"wrong");
         exp.style.display="block";
         curBatchState.answered++;
         if(isCorrect) curBatchState.correct++; else curBatchState.wrong.push(q.q);
-        if(curBatchState.answered >= b.qs.length){ saveBatchToProgress(); }
+        if(curBatchState.answered>=b.qs.length){saveBatchToProgress();}
       };card.appendChild(ob);
     });
-    var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
     main.appendChild(card);
   });
-  var waDiv=document.createElement("div");
-  waDiv.style.marginTop="14px";
+  var waDiv=document.createElement("div");waDiv.style.marginTop="14px";
   waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
   main.appendChild(waDiv);
   document.getElementById('waBtn').onclick=function(){
     var num=document.getElementById('waNum').value.replace(/\D/g,'');
-    if(!num){ alert("Please type WhatsApp number first"); return; }
+    if(!num){alert("Please type WhatsApp number first");return;}
     var msg="PEPLink JA - Grade 6 Ability Test - "+curBatchState.batchName+" - Score: "+curBatchState.correct+"/"+curBatchState.answered;
-    window.open("https://wa.me"+num+"?text="+encodeURIComponent(msg));
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
   };
   var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";main.appendChild(prog);
   var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);
   window.scrollTo(0,0);
 }
-
 showHome();
 </script>
 </body>
 </html>
-
