@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEPLink JA - Voice Trivia Challenge</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f3f5f8;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header matching PEPLink JA */
+    header {
+      background-color: #16335b;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      flex: 1;
+    }
+
+    /* Batch Selection Menu */
+    .menu-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #16335b;
+      margin-bottom: 6px;
+    }
+
+    .menu-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .batch-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease;
+    }
+
+    .batch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .batch-btn h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .batch-btn span {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .bg-blue { background-color: #255699; }
+    .bg-green { background-color: #267d39; }
+    .bg-purple { background-color: #6d28d9; }
+    .bg-orange { background-color: #d97706; }
+
+    /* Quiz Player Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .diff-easy { background-color: #16a34a; }
+    .diff-medium { background-color: #eab308; color: #1e293b; }
+    .diff-hard { background-color: #dc2626; }
+    .diff-expert { background-color: #7c3aed; }
+
+    .question-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #255699;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #0f172a;
+    }
+
+    /* Timer & Progress */
+    .timer-section {
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .timer-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: #d97706;
+      transition: width 0.1s linear;
+    }
+
+    /* Answer Pop-out Box */
+    .answer-box {
+      background-color: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 14px;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .answer-box small {
+      display: block;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      color: #166534;
+    }
+
+    .answer-box strong {
+      font-size: 1.2rem;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Ladder Overview List (Matches your TikTok reference) */
+    .ladder-box {
+      margin-top: 18px;
+      background: #14453d;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .ladder-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .ladder-row.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+    }
+
+    .ladder-num { color: #fde047; font-weight: 700; margin-right: 6px; }
+    .ladder-ans { color: #86efac; font-weight: 600; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-control {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-replay {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-next {
+      background-color: #255699;
+      color: #ffffff;
+    }
+
+    .btn-back {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background-color: #3f434a;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PEPLink JA</h1>
+    <p>Grade 6 • Voice-Note Rapid Trivia Challenge</p>
+  </header>
+
+  <div class="container">
+
+    <!-- BATCH SELECTION MENU -->
+    <div id="menu-screen">
+      <div class="menu-title">Choose a Trivia Batch</div>
+      <div class="menu-sub">Listen to the question • 5 seconds to answer!</div>
+
+      <button class="batch-btn bg-blue" onclick="startBatch(0)">
+        <h3>💡 Batch 1: Ability Test</h3>
+        <span>20 Questions • Verbal & Quantitative Reasoning</span>
+      </button>
+
+      <button class="batch-btn bg-blue" onclick="startBatch(1)">
+        <h3>🔢 Batch 2: Mathematics (Numeracy)</h3>
+        <span>20 Questions • Mental Math, Fractions & Money</span>
+      </button>
+
+      <button class="batch-btn bg-blue" onclick="startBatch(2)">
+        <h3>📚 Batch 3: Language Arts (Literacy)</h3>
+        <span>20 Questions • Grammar, Spelling & Proverbs</span>
+      </button>
+
+      <button class="batch-btn bg-green" onclick="startBatch(3)">
+        <h3>🔬 Batch 4: Science & Social Studies</h3>
+        <span>20 Questions • NSC Science & Jamaican Heritage</span>
+      </button>
+
+      <button class="batch-btn bg-purple" onclick="startBatch(4)">
+        <h3>🏆 Batch 5: All-Subject Mixed Challenge</h3>
+        <span>20 Questions • Ultimate PEP Speed Round</span>
+      </button>
+
+      <button class="btn-back" onclick="window.history.back()">← Back to Practice Centre</button>
+    </div>
+
+    <!-- ACTIVE QUIZ PLAYER -->
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-card">
+        <div class="top-bar">
+          <span id="batch-label">Batch 1</span>
+          <span id="diff-badge" class="badge diff-easy">EASY</span>
+          <span id="q-counter">1 / 20</span>
+        </div>
+
+        <div class="question-box">
+          <div class="question-text" id="question-text">Loading question...</div>
+        </div>
+
+        <div class="timer-section">
+          <div class="timer-label" id="timer-label">🎧 Listening to question...</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="answer-box" class="answer-box hidden">
+          <small>Answer</small>
+          <strong id="answer-text">Answer goes here</strong>
+        </div>
+
+        <div class="controls">
+          <button class="btn-control btn-replay" onclick="replayQuestion()">↻ Replay Audio</button>
+          <button class="btn-control btn-next" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Running Scoreboard Ladder -->
+      <div class="ladder-box" id="ladder-box"></div>
+
+      <button class="btn-back" onclick="returnToMenu()">← Choose Another Batch</button>
+    </div>
+
+  </div>
+
+  <audio id="voice-player"></audio>
+
+  <script>
+    // 5-second pause duration (in milliseconds)
+    const ANSWER_DELAY_MS = 5000;
+
+    // ALL 5 BATCHES (100 QUESTIONS)
+    // Add your voice note file paths to questionAudio and answerAudio when ready!
+    const quizBatches = [
+      {
+        title: "Batch 1: Ability Test",
+        questions: [
+          { level: "EASY", q: "Tall is to short as wide is to what?", a: "Narrow", qAudio: "", aAudio: "" },
+          { level: "EASY", q: "What number comes next: 10, 20, 30, 40...?", a: "50", qAudio: "", aAudio: "" },
+          { level: "EASY", q: "Which word does not belong: Spoon, Fork, Knife, Plate?", a: "Plate", qAudio: "", aAudio: "" },
+          { level: "EASY", q: "How many legs do two spiders and one dog have altogether?", a: "20", qAudio: "", aAudio: "" },
+          { level: "EASY", q: "Rearrange the letters in C-A-T to make a word meaning to perform in a play.", a: "Act", qAudio: "", aAudio: "" },
+          { level: "MEDIUM", q: "Pilot is to airplane as captain is to what?", a: "Ship (or Boat)", qAudio: "", aAudio: "" },
+          { level: "MEDIUM", q: "What number comes next: 100, 90, 80, 70...?", a: "60", qAudio: "", aAudio: "" },
+          { level: "MEDIUM", q: "Which word is closest in meaning to brave: Fearful, Courageous, Quiet, or Weak?", a: "Courageous", qAudio: "", aAudio: "" },
