@@ -96,3 +96,83 @@ const quizBatches=[
 ["EXPERT","Car travels 60 km/h, how far in 2.5 hours?","150 km"],
 ["EXPERT","Volume of cube with sides 3 cm?","27 cubic cm"]
 ]},
+{title:"Batch 3: Language Arts",questions:[
+["EASY","What is past tense of go?","Went"],
+["EASY","Which is proper noun: school, river, Kingston?","Kingston"],
+["EASY","What punctuation at end of asking sentence?","Question mark"],
+["EASY","What is opposite of polite?","Rude"],
+["EASY","How many syllables in Jamaica?","3"],
+["MEDIUM","Identify adjective: The clever student solved puzzle.","Clever"],
+["MEDIUM","What is plural of mouse?","Mice"],
+["MEDIUM","Which is correct: beleive or believe?","Believe"],
+["MEDIUM","What compares using like or as?","Simile"],
+["MEDIUM","What is root word in unhappiness?","Happy"],
+["HARD","Identify adverb: She spoke softly to baby.","Softly"],
+["HARD","Choose: Their, There, or They're going to beach?","They're"],
+["HARD","Giving human traits to non-human, like wind whispered?","Personification"],
+["HARD","What is superlative of good?","Best"],
+["HARD","Which prefix means before, as in preview?","Pre-"],
+["EXPERT","What do we call words with opposite meanings?","Antonyms"],
+["EXPERT","Identify conjunction: I wanted to play, but it rained.","But"],
+["EXPERT","Spell necessary.","N-E-C-E-S-S-A-R-Y"],
+["EXPERT","What sentence gives command or request?","Imperative"],
+["EXPERT","What does Every mikkle mek a mukkle mean?","Every little bit adds up"]
+]},
+{title:"Batch 4: Science & Social Studies",questions:[
+["EASY","Main source of light and heat for Earth?","The Sun"],
+["EASY","Three colors on Jamaican flag?","Black, green, gold"],
+["EASY","How many senses do humans have?","5"],
+["EASY","What is capital of Jamaica?","Kingston"],
+["EASY","What state of matter is ice?","Solid"],
+["MEDIUM","What is Jamaica's national bird?","Doctor Bird"],
+["MEDIUM","Which system breaks down food?","Digestive system"],
+["MEDIUM","Name three counties of Jamaica.","Cornwall, Middlesex, Surrey"],
+["MEDIUM","What force pulls objects down to Earth?","Gravity"],
+["MEDIUM","Who was Jamaica's first Prime Minister?","Sir Alexander Bustamante"],
+["HARD","What gas do plants take in for photosynthesis?","Carbon dioxide"],
+["HARD","What is highest peak in Jamaica?","Blue Mountain Peak"],
+["HARD","Which organ has retina and optic nerve?","The eye"],
+["HARD","Who led Morant Bay Rebellion 1865?","Paul Bogle"],
+["HARD","Does sound travel faster in air, water, or metal?","Solid metal"],
+["EXPERT","What are two Houses of Parliament in Jamaica?","House of Representatives & Senate"],
+["EXPERT","What rock is formed from cooled lava?","Igneous rock"],
+["EXPERT","Which parish is largest by land area?","St. Ann"],
+["EXPERT","What pigment makes leaves green?","Chlorophyll"],
+["EXPERT","What is Jamaica's national motto?","Out of Many, One People"]
+]},
+{title:"Batch 5: Mixed Challenge",questions:[
+["EASY","Up is to down as left is to what?","Right"],
+["EASY","What is 7 multiplied by 8?","56"],
+["EASY","Which part of plant absorbs water?","Roots"],
+["EASY","What is plural of child?","Children"],
+["EASY","How many parishes in Jamaica?","14"],
+["MEDIUM","What is 25% of 80?","20"],
+["MEDIUM","Identify verb: The fast runner crossed finish line.","Crossed"],
+["MEDIUM","Which parish is home to Dunn's River Falls?","St. Ann"],
+["MEDIUM","What comes next: 3, 6, 12, 24...?","48"],
+["MEDIUM","What gas do humans breathe in?","Oxygen"],
+["HARD","Who is only female National Hero?","Nanny of the Maroons"],
+["HARD","Rectangle 9cm by 4cm. Perimeter?","26 cm"],
+["HARD","What turns liquid water to vapor when heated?","Evaporation"],
+["HARD","Which is correct: recieve or receive?","Receive"],
+["HARD","Which does not belong: Square, Triangle, Circle, Cube?","Cube"],
+["EXPERT","Convert 3/5 to decimal.","0.6"],
+["EXPERT","Which organ pumps blood?","The heart"],
+["EXPERT","In what year did Jamaica gain independence?","1962"],
+["EXPERT","Words that sound same like sea/see are called?","Homophones"],
+["EXPERT","If 3 pencils cost $150, how many with $400?","8 pencils"]
+]}
+];
+let curBatch=0,curQ=0,timerId=null;
+function speakText(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function speakNow(){let q=quizBatches[curBatch].questions[curQ];speakText(q[1]+" ... Answer: "+q[2]);}
+function startBatch(i){curBatch=i;curQ=0;document.getElementById('menu-screen').classList.add('hidden');document.getElementById('quiz-screen').classList.remove('hidden');buildLadder();showQuestion();}
+function returnToMenu(){clearInterval(timerId);try{speechSynthesis.cancel();}catch(e){}document.getElementById('quiz-screen').classList.add('hidden');document.getElementById('menu-screen').classList.remove('hidden');}
+function buildLadder(){let qs=quizBatches[curBatch].questions;document.getElementById('ladder-box').innerHTML=qs.map((q,idx)=>`<div class="ladder-row" id="lad-${idx}"><span>${idx+1}. ${q[0]}</span><span>${q[2]}</span></div>`).join('');}
+function showQuestion(){let b=quizBatches[curBatch];let it=b.questions[curQ];document.getElementById('batch-label').textContent=b.title;let badge=document.getElementById('diff-badge');badge.textContent=it[0];badge.className='badge diff-'+it[0].toLowerCase();document.getElementById('q-counter').textContent=(curQ+1)+' / '+b.questions.length;document.getElementById('question-text').textContent=it[1];document.getElementById('answer-box').classList.add('hidden');document.querySelectorAll('.ladder-row').forEach(r=>r.classList.remove('active'));let a=document.getElementById('lad-'+curQ);if(a)a.classList.add('active');document.getElementById('timer-label').textContent='🎧 Listening to question...';let bar=document.getElementById('progress-fill');bar.style.width='100%';clearInterval(timerId);speakText(it[1]);let start=Date.now();timerId=setInterval(()=>{let left=5000-(Date.now()-start);if(left<=0){clearInterval(timerId);showAnswer();return;}bar.style.width=(left/5000*100)+'%';document.getElementById('timer-label').textContent='⏳ '+Math.ceil(left/1000)+'s to answer...';},100);}
+function showAnswer(){let it=quizBatches[curBatch].questions[curQ];document.getElementById('answer-text').textContent=it[2];document.getElementById('answer-box').classList.remove('hidden');document.getElementById('timer-label').textContent='✅ Answer revealed!';document.getElementById('progress-fill').style.width='0%';speakText('The answer is '+it[2]);}
+function nextQuestion(){curQ=(curQ+1)%quizBatches[curBatch].questions.length;showQuestion();}
+function replayQuestion(){showQuestion();}
+</script>
+</body>
+</html>
