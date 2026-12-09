@@ -168,11 +168,48 @@ function speakText(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtte
 function speakNow(){let q=quizBatches[curBatch].questions[curQ];speakText(q[1]+" ... Answer: "+q[2]);}
 function startBatch(i){curBatch=i;curQ=0;document.getElementById('menu-screen').classList.add('hidden');document.getElementById('quiz-screen').classList.remove('hidden');buildLadder();showQuestion();}
 function returnToMenu(){clearInterval(timerId);try{speechSynthesis.cancel();}catch(e){}document.getElementById('quiz-screen').classList.add('hidden');document.getElementById('menu-screen').classList.remove('hidden');}
-function buildLadder(){let qs=quizBatches[curBatch].questions;document.getElementById('ladder-box').innerHTML=qs.map((q,idx)=>`<div class="ladder-row" id="lad-${idx}"><span>${idx+1}. ${q[0]}</span><span>${q[2]}</span></div>`).join('');}
-function showQuestion(){let b=quizBatches[curBatch];let it=b.questions[curQ];document.getElementById('batch-label').textContent=b.title;let badge=document.getElementById('diff-badge');badge.textContent=it[0];badge.className='badge diff-'+it[0].toLowerCase();document.getElementById('q-counter').textContent=(curQ+1)+' / '+b.questions.length;document.getElementById('question-text').textContent=it[1];document.getElementById('answer-box').classList.add('hidden');document.querySelectorAll('.ladder-row').forEach(r=>r.classList.remove('active'));let a=document.getElementById('lad-'+curQ);if(a)a.classList.add('active');document.getElementById('timer-label').textContent='🎧 Listening to question...';let bar=document.getElementById('progress-fill');bar.style.width='100%';clearInterval(timerId);speakText(it[1]);let start=Date.now();timerId=setInterval(()=>{let left=5000-(Date.now()-start);if(left<=0){clearInterval(timerId);showAnswer();return;}bar.style.width=(left/5000*100)+'%';document.getElementById('timer-label').textContent='⏳ '+Math.ceil(left/1000)+'s to answer...';},100);}
-function showAnswer(){let it=quizBatches[curBatch].questions[curQ];document.getElementById('answer-text').textContent=it[2];document.getElementById('answer-box').classList.remove('hidden');document.getElementById('timer-label').textContent='✅ Answer revealed!';document.getElementById('progress-fill').style.width='0%';speakText('The answer is '+it[2]);}
+function buildLadder(){let qs=quizBatches[curBatch].questions;document.getElementById('ladder-box').innerHTML=qs.map((q,idx)=>`<div class="ladder-row" id="lad-${idx}"><span>${idx+1}. nt.getElementById('batch-label').textContent=b.title;let badge=document.getElementById('diff-badge');badge.textContent=it[0];badge.className='badge diff-'+it[0].toLowerCase();document.getElementById('q-counter').textContent=(curQ+1)+' / '+b.questions.length;document.getElementById('question-text').textContent=it[1];document.getElementById('answer-box').classList.add('hidden');document.querySelectorAll('.ladder-row').forEach(r=>r.classList.remove('active'));let a=document.getElementById('lad-'+curQ);if(a)a.classList.add('active');document.getElementById('timer-label').textContent='🎧 Listening to question...';let bar=document.getElementById('progress-fill');bar.style.width='100%';clearInterval(timerId);speakText(it[1]);let start=Date.now();timerId=setInterval(()=>{let left=5000-(Date.now()-start);if(left<=0){clearInterval(timerId);showAnswer();return;}bar.style.width=(left/5000*100)+'%';document.getElementById('timer-label').textContent='⏳ '+Math.ceil(left/1000)+'s to answer...';},100);}
+function showQuestion(){
+let b=quizBatches[curBatch];
+let it=b.questions[curQ];
+document.getElementById('batch-label').textContent=b.title;
+let badge=document.getElementById('diff-badge');
+badge.textContent=it[0];
+badge.className='badge diff-'+it[0].toLowerCase();
+document.getElementById('q-counter').textContent=(curQ+1)+' / '+b.questions.length;
+document.getElementById('question-text').textContent=it[1];
+document.getElementById('answer-box').classList.add('hidden');
+document.querySelectorAll('.ladder-row').forEach(r=>r.classList.remove('active'));
+let a=document.getElementById('lad-'+curQ);
+if(a)a.classList.add('active');
+document.getElementById('timer-label').textContent='🎧 Listening to question...';
+let bar=document.getElementById('progress-fill');
+bar.style.width='100%';
+clearInterval(timerId);
+let timerStarted=false;
+function startTimer(){
+if(timerStarted)return;
+timerStarted=true;
+let start=Date.now();
+timerId=setInterval(()=>{
+let left=10000-(Date.now()-start);
+if(left<=0){clearInterval(timerId);showAnswer();return;}
+bar.style.width=(left/10000*100)+'%';
+document.getElementById('timer-label').textContent='⏳ '+Math.ceil(left/1000)+'s to answer...';
+},100);
+}
+try{
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(it[1]);
+u.rate=.95;
+u.onend=()=>startTimer();
+u.onerror=()=>startTimer();
+speechSynthesis.speak(u);
+setTimeout(()=>startTimer(),8000);
+}catch(e){startTimer();}
+  }
 function nextQuestion(){curQ=(curQ+1)%quizBatches[curBatch].questions.length;showQuestion();}
-function replayQuestion(){showQuestion();}
+function replafunction showQuestion(){let b=quizBatches[curBatch];let it=b.questions[curQ];document.getElementById('batch-label').textContent=b.title;let badge=document.getElementById('diff-badge');badge.textContent=it[0];badge.className='badge diff-'+it[0].toLowerCase();document.getElementById('q-counter').textContent=(curQ+1)+' / '+b.yQuestion(){showQuestion();}
 </script>
 </body>
 </html>
