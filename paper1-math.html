@@ -1,1 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEPLink JA – Grade 6 Mathematics Paper 1 (50 Questions)</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
+    header { background: #172b4d; color: #fff; padding: 18px 16px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 4px 0 8px; font-size: 0.85rem; color: #cbd5e1; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; max-width: 680px; margin: 0 auto; }
+    .timer { color: #38bdf8; }
+    .progress { color: #4ade80; }
+    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .topic-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .q-title { font-size: 1rem; font-weight: 600; margin: 0 0 12px; line-height: 1.4; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; font-size: 0.95rem; cursor: pointer; transition: all 0.15s; color: #0f172a; }
+    .opt-btn:hover { background: #eff6ff; border-color: #2563eb; }
+    .opt-btn.selected { background: #dbeafe; border-color: #1d4ed8; font-weight: 600; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .explanation { margin-top: 10px; padding: 10px 12px; background: #f0fdf4; border-left: 4px solid #16a34a; font-size: 0.88rem; color: #166534; border-radius: 6px; display: none; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .btn-submit { background: #1e7e34; color: #fff; border: none; padding: 15px; border-radius: 10px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .btn-back { background: #2b579a; color: #fff; text-align: center; text-decoration: none; padding: 13px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; }
+    #result-banner { display: none; background: #172b4d; color: #fff; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+    #result-banner h2 { margin: 0 0 6px; font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PEPLink JA – Grade 6 Math Paper 1</h1>
+  <p>MoEYI Curriculum-Based Style • 50 Multiple Choice Questions (A–D)</p>
+  <div class="status-bar">
+    <span class="progress" id="answered-count">Answered: 0 / 50</span>
+    <span class="timer" id="exam-timer">⏳ 75:00</span>
+  </div>
+</header>
+
+<div class="container">
+  <div id="result-banner">
+    <h2 id="score-heading">You scored 0 / 50 (0%)</h2>
+    <p id="score-feedback">Review the green explanations below to learn from every question.</p>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="actions">
+    <button class="btn-submit" id="submit-btn" onclick="gradeExam()">✅ Submit & Check My 50 Answers</button>
+    <button class="btn-back" onclick="history.back()">← Go Back</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { t: "Number", q: "1. What is the value of the digit 7 in the number 4,782,190?", o: ["70,000", "700,000", "7,000,000", "7,000"], a: 1, e: "The 7 is in the hundred thousands place, so its value is 700,000." },
+  { t: "Number", q: "2. Which number is a prime number?", o: ["21", "27", "29", "33"], a: 2, e: "29 has only two factors: 1 and 29." },
+  { t: "Number", q: "3. What is the Highest Common Factor (HCF) of 18 and 24?", o: ["3", "6", "12", "72"], a: 1, e: "Factors of 18 are 1, 2, 3, 6, 9, 18; factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24. The highest common factor is 6." },
+  { t: "Number", q: "4. What is the Lowest Common Multiple (LCM) of 4, 6, and 8?", o: ["12", "16", "24", "48"], a: 2, e: "24 is the smallest number divisible by 4, 6, and 8." },
+  { t: "Fractions", q: "5. Simplify: 3/4 + 2/3", o: ["5/7", "1 5/12", "6/12", "1 1/6"], a: 1, e: "Common denominator is 12: 9/12 + 8/12 = 17/12 = 1 5/12." },
+  { t: "Fractions", q: "6. A farmer sold 3/5 of his 200 mangoes. How many mangoes did he have left?", o: ["120", "80", "60", "40"], a: 1, e: "He sold 3/5 × 200 = 120 mangoes, leaving 200 - 120 = 80 mangoes." },
+  { t: "Decimals", q: "7. Multiply: 3.45 × 100", o: ["34.5", "345", "3,450", "0.345"], a: 1, e: "Multiplying by 100 shifts the decimal point 2 places to the right: 345." },
+  { t: "Decimals", q: "8. Round 48.674 to the nearest tenth.", o: ["48.6", "48.7", "49.0", "48.67"], a: 1, e: "The hundredths digit is 7 (5 or more), so round 6 up to 7: 48.7." },
+  { t: "Percentages", q: "9. Express 3/8 as a percentage.", o: ["38%", "37.5%", "32.5%", "3.8%"], a: 1, e: "3 ÷ 8 = 0.375, and 0.375 × 100 = 37.5%." },
+  { t: "Consumer Math", q: "10. A school bag costs $4,000 plus 15% GCT. What is the total cost?", o: ["$4,015", "$4,600", "$3,400", "$4,500"], a: 1, e: "15% of $4,000 = $600. Total cost = $4,000 + $600 = $4,600." },
+  { t: "Consumer Math", q: "11. A tablet marked at $25,000 is sold at a 20% discount. What is the sale price?", o: ["$5,000", "$20,000", "$23,000", "$24,800"], a: 1, e: "20% of $25,000 = $5,000 discount. $25,000 - $5,000 = $20,000." },
+  { t: "Ratio", q: "12. Share $3,600 between Kim and Andre in the ratio 4 : 5. How much does Andre get?", o: ["$1,600", "$2,000", "$900", "$1,800"], a: 1, e: "Total parts = 4 + 5 = 9. 1 part = $400. Andre gets 5 × $400 = $2,000." },
+  { t: "Exponents", q: "13. What is the value of 5² + √36?", o: ["16", "31", "61", "41"], a: 1, e: "5² = 25 and √36 = 6. 25 + 6 = 31." },
+  { t: "Number", q: "14. Which set of numbers is arranged in ascending order?", o: ["0.5, 0.05, 0.55", "0.05, 0.5, 0.55", "0.55, 0.5, 0.05", "0.5, 0.55, 0.05"], a: 1, e: "Ascending means smallest to largest: 0.05 < 0.50 < 0.55." },
+  { t: "Operations", q: "15. Calculate: 24 + 12 ÷ 4 × 2", o: ["18", "30", "9", "48"], a: 1, e: "Using BODMAS: 12 ÷ 4 = 3; 3 × 2 = 6; 24 + 6 = 30." },
+  { t: "Measurement", q: "16. How many metres are in 4.35 kilometres?", o: ["43.5 m", "435 m", "4,350 m", "43,500 m"], a: 2, e: "1 km = 1,000 m, so 4.35 × 1,000 = 4,350 m." },
+  { t: "Measurement", q: "17. A bottle holds 2.5 litres of juice. How many 250 mL cups can be filled from it?", o: ["5", "10", "12", "25"], a: 1, e: "2.5 L = 2,500 mL. 2,500 ÷ 250 = 10 cups." },
+  { t: "Perimeter", q: "18. The perimeter of a square is 52 cm. What is the length of one side?", o: ["13 cm", "26 cm", "104 cm", "169 cm"], a: 0, e: "Side = Perimeter ÷ 4 = 52 ÷ 4 = 13 cm." },
+  { t: "Area", q: "19. Find the area of a triangle with a base of 14 cm and a height of 9 cm.", o: ["126 cm²", "63 cm²", "23 cm²", "46 cm²"], a: 1, e: "Area = (base × height) ÷ 2 = (14 × 9) ÷ 2 = 63 cm²." },
+  { t: "Area", q: "20. A rectangular classroom is 9 m long and 7 m wide. What is its area?", o: ["16 m²", "32 m²", "63 m²", "126 m²"], a: 2, e: "Area = length × width = 9 × 7 = 63 m²." },
+  { t: "Volume", q: "21. Calculate the volume of a cuboid measuring 6 cm by 4 cm by 5 cm.", o: ["15 cm³", "60 cm³", "120 cm³", "148 cm³"], a: 2, e: "Volume = 6 × 4 × 5 = 120 cm³." },
+  { t: "Time", q: "22. A bus leaves Kingston at 7:45 a.m. and arrives in Mandeville at 9:20 a.m. How long was the trip?", o: ["1 hr 25 mins", "1 hr 35 mins", "2 hrs 15 mins", "1 hr 45 mins"], a: 1, e: "From 7:45 to 8:45 is 1 hr; from 8:45 to 9:20 is 35 mins. Total = 1 hr 35 mins." },
+  { t: "Time", q: "23. Convert 19:35 on the 24-hour clock to 12-hour time.", o: ["7:35 a.m.", "7:35 p.m.", "9:35 p.m.", "6:35 p.m."], a: 1, e: "19 - 12 = 7, so 19:35 is 7:35 p.m." },
+  { t: "Mass", q: "24. A bag of rice weighs 3 kg 450 g. What is its mass in grams?", o: ["345 g", "3,045 g", "3,450 g", "34,500 g"], a: 2, e: "3 kg = 3,000 g. 3,000 + 450 = 3,450 g." },
+  { t: "Circle", q: "25. A circular track has a diameter of 14 m. Using π = 22/7, find its circumference.", o: ["22 m", "44 m", "88 m", "154 m"], a: 1, e: "Circumference = π × d = (22/7) × 14 = 44 m." },
+  { t: "Speed", q: "26. A car travels 180 km in 3 hours. What is its average speed?", o: ["50 km/h", "60 km/h", "90 km/h", "540 km/h"], a: 1, e: "Speed = Distance ÷ Time = 180 ÷ 3 = 60 km/h." },
+  { t: "Temperature", q: "27. Normal human body temperature is approximately:", o: ["20 °C", "37 °C", "50 °C", "100 °C"], a: 1, e: "Normal body temperature is about 37 °C." },
+  { t: "Geometry", q: "28. What is the size of the third angle in a triangle if the other two angles are 65° and 45°?", o: ["70°", "80°", "110°", "250°"], a: 0, e: "Angles in a triangle add up to 180°. 180 - (65 + 45) = 70°." },
+  { t: "Geometry", q: "29. Which quadrilateral has all four sides equal and no right angles?", o: ["Rectangle", "Square", "Rhombus", "Trapezium"], a: 2, e: "A rhombus has 4 equal sides without 90° angles." },
+  { t: "Geometry", q: "30. How many lines of symmetry does a regular hexagon have?", o: ["3", "4", "6", "12"], a: 2, e: "A regular polygon has as many lines of symmetry as its number of sides: 6." },
+  { t: "Geometry", q: "31. Angles on a straight line add up to:", o: ["90°", "180°", "270°", "360°"], a: 1, e: "A straight angle measures 180°." },
+  { t: "Geometry", q: "32. An angle measuring 135° is classified as:", o: ["Acute", "Right", "Obtuse", "Reflex"], a: 2, e: "An obtuse angle is greater than 90° and less than 180°." },
+  { t: "Geometry", q: "33. How many edges does a cube have?", o: ["6", "8", "12", "16"], a: 2, e: "A cube has 6 faces, 8 vertices, and 12 edges." },
+  { t: "Geometry", q: "34. Which 3D shape has 1 circular base and 1 vertex?", o: ["Cylinder", "Sphere", "Cone", "Triangular prism"], a: 2, e: "A cone has 1 flat circular face and 1 vertex (apex)." },
+  { t: "Coordinates", q: "35. Point A is at (3, 5). If it moves 4 units right and 2 units down, what are its new coordinates?", o: ["(7, 3)", "(1, 7)", "(7, 7)", "(5, 1)"], a: 0, e: "x: 3 + 4 = 7; y: 5 - 2 = 3. New coordinates: (7, 3)." },
+  { t: "Geometry", q: "36. What is the sum of interior angles in any quadrilateral?", o: ["180°", "270°", "360°", "540°"], a: 2, e: "Every 4-sided polygon has interior angles summing to 360°." },
+  { t: "Algebra", q: "37. Solve for x: 3x + 7 = 28", o: ["5", "7", "9", "21"], a: 1, e: "3x = 28 - 7 = 21; x = 21 ÷ 3 = 7." },
+  { t: "Algebra", q: "38. If a = 4 and b = 3, evaluate 2a + 5b.", o: ["23", "14", "19", "26"], a: 0, e: "2(4) + 5(3) = 8 + 15 = 23." },
+  { t: "Patterns", q: "39. Find the next number in the sequence: 3, 6, 12, 24, ___", o: ["30", "36", "48", "60"], a: 2, e: "Each term is multiplied by 2. 24 × 2 = 48." },
+  { t: "Algebra", q: "40. Simplify: 5y + 3x - 2y + 4x", o: ["3y + 7x", "7y + 7x", "3y - x", "10xy"], a: 0, e: "Combine like terms: (5y - 2y) + (3x + 4x) = 3y + 7x." },
+  { t: "Algebra", q: "41. Marcia has 'n' stickers. Devon has 8 more than twice Marcia's stickers. Which expression shows Devon's stickers?", o: ["2n + 8", "n + 16", "2(n + 8)", "8n + 2"], a: 0, e: "Twice Marcia's is 2n, plus 8 gives 2n + 8." },
+  { t: "Algebra", q: "42. Solve: y / 5 = 9", o: ["4", "14", "45", "1.8"], a: 2, e: "Multiply both sides by 5: y = 9 × 5 = 45." },
+  { t: "Patterns", q: "43. What is the 6th term in the pattern: 1, 4, 9, 16, 25, ___?", o: ["30", "35", "36", "49"], a: 2, e: "These are square numbers: 1², 2², 3², 4², 5², 6² = 36." },
+  { t: "Statistics", q: "44. Find the mean (average) of: 12, 15, 18, 20, and 10.", o: ["14", "15", "16", "75"], a: 1, e: "Sum = 75. Divide by 5 numbers: 75 ÷ 5 = 15." },
+  { t: "Statistics", q: "45. What is the mode of the scores: 7, 9, 8, 9, 6, 9, 8?", o: ["7", "8", "9", "3"], a: 2, e: "The mode is the most frequent value: 9 appears three times." },
+  { t: "Statistics", q: "46. Find the median of: 14, 8, 21, 11, 19.", o: ["21", "11", "14", "15"], a: 2, e: "Order first: 8, 11, 14, 19, 21. The middle number is 14." },
+  { t: "Statistics", q: "47. What is the range of the temperatures: 26°C, 31°C, 29°C, 34°C, 28°C?", o: ["6°C", "8°C", "29°C", "34°C"], a: 1, e: "Range = Highest - Lowest = 34 - 26 = 8°C." },
+  { t: "Probability", q: "48. A bag has 4 red, 3 blue, and 5 green marbles. What is the probability of picking a blue marble?", o: ["1/3", "1/4", "3/9", "5/12"], a: 1, e: "Total marbles = 4 + 3 + 5 = 12. Blue = 3/12 = 1/4." },
+  { t: "Probability", q: "49. A fair six-sided die is rolled once. What is the probability of rolling an even number?", o: ["1/6", "1/3", "1/2", "2/3"], a: 2, e: "Even numbers are 2, 4, 6 (3 outcomes out of 6) = 3/6 = 1/2." },
+  { t: "Statistics", q: "50. On a pictograph, 1 book icon represents 6 books read. How many icons represent 42 books?", o: ["6", "7", "8", "36"], a: 1, e: "42 ÷ 6 = 7 book icons." }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+let submitted = false;
+let secondsLeft = 75 * 60;
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = questions.map((item, qIdx) => `
+    <div class="card" id="card-${qIdx}">
+      <span class="topic-tag">${item.t}</span>
+      <p class="q-title">${item.q}</p>
+      <div class="options">
+        ${item.o.map((opt, oIdx) => `
+          <button class="opt-btn" id="opt-${qIdx}-${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">
+            <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div class="explanation" id="exp-${qIdx}">💡 <strong>Explanation:</strong> ${item.e}</div>
+    </div>
+  `).join("");
+}
+
+function selectOption(qIdx, oIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = oIdx;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`opt-${qIdx}-${i}`).classList.remove("selected");
+  }
+  document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("selected");
+  const answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById("answered-count").textContent = `Answered: ${answered} / ${questions.length}`;
+}
+
+function gradeExam() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  let score = 0;
+
+  questions.forEach((item, qIdx) => {
+    const chosen = userAnswers[qIdx];
+    const correctBtn = document.getElementById(`opt-${qIdx}-${item.a}`);
+    correctBtn.classList.add("correct");
+
+    if (chosen === item.a) {
+      score++;
+    } else if (chosen !== null) {
+      document.getElementById(`opt-${qIdx}-${chosen}`).classList.add("wrong");
+    }
+    document.getElementById(`exp-${qIdx}`).style.display = "block";
+  });
+
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById("score-heading").textContent = `You scored ${score} / ${questions.length} (${pct}%)`;
+  document.getElementById("result-banner").style.display = "block";
+  document.getElementById("submit-btn").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const timerInterval = setInterval(() => {
+  if (submitted) return;
+  secondsLeft--;
+  if (secondsLeft <= 0) {
+    gradeExam();
+    return;
+  }
+  const mins = Math.floor(secondsLeft / 60);
+  const secs = secondsLeft % 60;
+  document.getElementById("exam-timer").textContent = `⏳ ${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}, 1000);
+
+renderQuiz();
+</script>
+</body>
+</html>
 
