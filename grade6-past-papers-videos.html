@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEPLink JA - Grade 6 Past Papers Revision Videos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f4f7;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      width: 100%;
+      background-color: #0f355c;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 16px 32px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 18px 40px;
+    }
+
+    /* Subject Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: #0f355c;
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: #0f355c;
+      color: #ffffff;
+      border-color: #0f355c;
+    }
+
+    /* Subject Sections */
+    .subject-group {
+      margin-bottom: 22px;
+    }
+
+    .subject-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f2942;
+      margin-bottom: 10px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .subject-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    /* Video Cards */
+    .video-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      border-left: 6px solid #164773;
+    }
+
+    .video-card.orange-accent {
+      border-left-color: #e67e22;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f2942;
+      margin-bottom: 4px;
+    }
+
+    .video-meta {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    /* Watch Button */
+    .watch-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: #ffffff;
+      background-color: #164773;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .video-card.orange-accent .watch-btn {
+      background-color: #e67e22;
+    }
+
+    .watch-btn:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    /* Go Back Button */
+    .btn-back {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background-color: #4b4b4b;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-top: 14px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>🇯🇲 PEPLink JA</h1>
+    <p>Grade 6 • Past Papers Revision Videos</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Subject Filter Tabs -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSubject('all', this)">All Videos</button>
+      <button class="filter-btn" onclick="filterSubject('math', this)">Mathematics</button>
+      <button class="filter-btn" onclick="filterSubject('lang', this)">Language Arts</button>
+    </div>
+
+    <!-- Mathematics Videos -->
+    <section class="subject-group" data-subject="math">
+      <div class="subject-heading">
+        <span>Mathematics Walkthroughs</span>
+        <span class="subject-badge">Teacher Explanations</span>
+      </div>
+
+      <div class="video-card">
+        <div class="video-title">PEP Mathematics Performance Task Walkthrough</div>
+        <div class="video-meta">Step-by-Step Solution &amp; Marking Guide • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+
+      <div class="video-card">
+        <div class="video-title">PEP Mathematics CBT Past Paper Review</div>
+        <div class="video-meta">Worked Examples &amp; Exam Tips • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+
+      <div class="video-card">
+        <div class="video-title">Quantitative Reasoning &amp; Ability Test Review</div>
+        <div class="video-meta">Number Patterns &amp; Problem Solving • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+    </section>
+
+    <!-- Language Arts Videos -->
+    <section class="subject-group" data-subject="lang">
+      <div class="subject-heading">
+        <span>Language Arts Walkthroughs</span>
+        <span class="subject-badge">Teacher Explanations</span>
+      </div>
+
+      <div class="video-card orange-accent">
+        <div class="video-title">PEP Language Arts Performance Task Walkthrough</div>
+        <div class="video-meta">Source Analysis &amp; Extended Writing • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+
+      <div class="video-card orange-accent">
+        <div class="video-title">PEP Language Arts CBT Past Paper Review</div>
+        <div class="video-meta">Reading Comprehension &amp; Grammar • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+
+      <div class="video-card orange-accent">
+        <div class="video-title">Verbal Reasoning &amp; Ability Test Review</div>
+        <div class="video-meta">Analogies, Vocabulary &amp; Logic • Grade 6</div>
+        <a href="VIDEO_LINK_HERE" target="_blank" class="watch-btn">🎥 Watch Explanation</a>
+      </div>
+    </section>
+
+    <!-- Go Back Button -->
+    <a href="grade6-past-papers.html" class="btn-back">← Go Back</a>
+
+  </main>
+
+  <script>
+    function filterSubject(subject, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.subject-group').forEach(group => {
+        if (subject === 'all' || group.dataset.subject === subject) {
+          group.style.display = 'block';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
