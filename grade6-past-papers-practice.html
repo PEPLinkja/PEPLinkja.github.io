@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEPLink JA - Grade 6 Past Papers (2019–2025)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f4f7;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      width: 100%;
+      background-color: #0f355c;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 16px 32px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 18px 40px;
+    }
+
+    /* Year Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: #0f355c;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: #0f355c;
+      color: #ffffff;
+      border-color: #0f355c;
+    }
+
+    /* Year Group */
+    .year-group {
+      margin-bottom: 22px;
+    }
+
+    .year-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f2942;
+      margin-bottom: 10px;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .year-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    /* Paper Cards */
+    .paper-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      border-left: 6px solid #e67e22;
+    }
+
+    .paper-card.navy-accent {
+      border-left-color: #164773;
+    }
+
+    .paper-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f2942;
+      margin-bottom: 4px;
+    }
+
+    .paper-meta {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    /* Dual Action Row */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      color: #ffffff;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    .btn-paper {
+      background-color: #164773;
+    }
+
+    .btn-answer {
+      background-color: #1e8449;
+    }
+
+    /* Go Back Button */
+    .btn-back {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background-color: #4b4b4b;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-top: 14px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>🇯🇲 PEPLink JA</h1>
+    <p>Grade 6 Only • Official MOEY Papers (2019–2025)</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Quick Year Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterYear('all', this)">All Years</button>
+      <button class="filter-btn" onclick="filterYear('2025', this)">2025</button>
+      <button class="filter-btn" onclick="filterYear('2024', this)">2024</button>
+      <button class="filter-btn" onclick="filterYear('2023', this)">2023</button>
+      <button class="filter-btn" onclick="filterYear('2022', this)">2022</button>
+      <button class="filter-btn" onclick="filterYear('2021', this)">2021</button>
+      <button class="filter-btn" onclick="filterYear('2019', this)">2019</button>
+    </div>
+
+    <!-- 2025 -->
+    <section class="year-group" data-year="2025">
+      <div class="year-heading">
+        <span>2025 PEP Papers</span>
+        <span class="year-badge">Grade 6 Only</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2025 Ability Test</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Paper</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Key</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-title">2025 Mathematics &amp; Language Arts PT</div>
+        <div class="paper-meta">Performance Tasks • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Paper</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Key</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-title">2025 Curriculum-Based Tests (CBT)</div>
+        <div class="paper-meta">Math, Language Arts, Science &amp; Social Studies</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2024 -->
+    <section class="year-group" data-year="2024">
+      <div class="year-heading">
+        <span>2024 PEP Papers</span>
+        <span class="year-badge">Grade 6 Only</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2024 Ability Test</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Paper</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Key</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-title">2024 Performance Tasks &amp; CBT</div>
+        <div class="paper-meta">All Grade 6 Subjects • Official MOEY</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2023 -->
+    <section class="year-group" data-year="2023">
+      <div class="year-heading">
+        <span>2023 PEP Papers</span>
+        <span class="year-badge">Grade 6 Only</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2023 Ability Test, PT &amp; CBT</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2022 -->
+    <section class="year-group" data-year="2022">
+      <div class="year-heading">
+        <span>2022 PEP Papers</span>
+        <span class="year-badge">Grade 6 Only</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2022 Ability Test, PT &amp; CBT</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2021 -->
+    <section class="year-group" data-year="2021">
+      <div class="year-heading">
+        <span>2021 PEP Papers</span>
+        <span class="year-badge">Grade 6 Only</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2021 Ability Test &amp; Practice Booklets</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2019 -->
+    <section class="year-group" data-year="2019">
+      <div class="year-heading">
+        <span>2019 PEP Papers</span>
+        <span class="year-badge">First PEP Cohort</span>
+      </div>
+
+      <div class="paper-card navy-accent">
+        <div class="paper-title">2019 Ability Test, PT &amp; CBT</div>
+        <div class="paper-meta">Official MOEY Listing • Grade 6</div>
+        <div class="btn-row">
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-paper">📄 Papers</a>
+          <a href="LINK_HERE" target="_blank" class="action-btn btn-answer">✅ Answer Keys</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Go Back Button -->
+    <a href="grade6-past-papers.html" class="btn-back">← Go Back</a>
+
+  </main>
+
+  <script>
+    function filterYear(year, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
