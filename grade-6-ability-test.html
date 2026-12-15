@@ -259,34 +259,55 @@ function openBatch(sub,i){
   main.appendChild(makeNameInput());
   var h=document.createElement("h2");h.textContent=b.name;main.appendChild(h);
   var savedDiv=document.createElement("div");savedDiv.id="savedMsg";savedDiv.className="savedMsg";main.appendChild(savedDiv);
+
   b.qs.forEach(function(q,qi){
     var card=document.createElement("div");card.className="card";
     var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
-    var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
-    q.o.forEach(function(opt,oi){
-      var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
+    var exp=document.createElement("div");exp.className="exp";exp.textContent="💡 "+q.e;
+
+    // Shuffle options so the 1st button isn't always the right answer
+    var opts=q.o.map(function(txt,oi){return {txt:txt,isRight:(oi===q.a)};});
+    opts.sort(function(){return Math.random()-0.5;});
+
+    opts.forEach(function(opt){
+      var ob=document.createElement("button");ob.className="opt";ob.textContent=opt.txt;
       ob.onclick=function(){
-        var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});
-        var isCorrect=(oi===q.a);
-        ob.className="opt "+(isCorrect?"correct":"wrong");
+        var btns=card.querySelectorAll(".opt");
+        btns.forEach(function(x){x.disabled=true;});
+        if(opt.isRight){
+          ob.className="opt correct";
+          curBatchState.correct++;
+        } else {
+          ob.className="opt wrong";
+          curBatchState.wrong.push(q.q);
+          // Highlight the correct option in green
+          btns.forEach(function(el,idx){
+            if(opts[idx].isRight) el.className="opt correct";
+          });
+        }
         exp.style.display="block";
         curBatchState.answered++;
-        if(isCorrect) curBatchState.correct++; else curBatchState.wrong.push(q.q);
         if(curBatchState.answered>=b.qs.length){saveBatchToProgress();}
-      };card.appendChild(ob);
+      };
+      card.appendChild(ob);
     });
+
+    card.appendChild(exp); // Place explanation neatly below the options
     main.appendChild(card);
   });
+
   var waDiv=document.createElement("div");waDiv.style.marginTop="14px";
   waDiv.innerHTML='<input id="waNum" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." style="width:100%;padding:13px;border:2px solid #25d366;border-radius:12px;font-size:15px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700">Send Score on WhatsApp</button>';
   main.appendChild(waDiv);
+
   document.getElementById('waBtn').onclick=function(){
     var num=document.getElementById('waNum').value.replace(/\D/g,'');
     if(!num){alert("Please type WhatsApp number first");return;}
     var msg="PEPLink JA - Grade 6 Ability Test - "+curBatchState.batchName+" - Score: "+curBatchState.correct+"/"+curBatchState.answered;
     window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
   };
-    var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";prog.style.width="100%";prog.style.boxSizing="border-box";prog.style.display="block";prog.style.textAlign="center";main.appendChild(prog);
+
+  var prog=document.createElement("a");prog.href="/child-progress.html";prog.className="progressBtn";prog.textContent="📊 View My Progress Report →";prog.style.width="100%";prog.style.boxSizing="border-box";prog.style.display="block";prog.style.textAlign="center";main.appendChild(prog);
   var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.style.width="100%";back.style.boxSizing="border-box";back.onclick=function(){showBatches(sub)};main.appendChild(back);
   window.scrollTo(0,0);
 }
