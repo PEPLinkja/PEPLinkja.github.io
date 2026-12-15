@@ -214,12 +214,18 @@ function nextQ(){
   if(qi<9){qi++; renderQ();} else {
     lastScore=score;
     if(!done.includes(bi)){done.push(bi);localStorage.setItem('peplink_g4_la_done',JSON.stringify(done));}
+    let name=localStorage.getItem('peplink_student_name')||localStorage.getItem('peplink_last_child')||'';
+    if(!name){name=prompt('Enter student full name for Progress Report:')||'Student';localStorage.setItem('peplink_student_name',name);localStorage.setItem('peplink_last_child',name);}
+    let all=JSON.parse(localStorage.getItem('peplink_progress')||'[]');
+    all.push({name:name.toLowerCase(),displayName:name,grade:'Grade 4',subject:'Language Arts',test:'Grade 4 PEP LA - '+batches.at(bi).name,score:score,total:10,weak:new Array(),date:new Date().toLocaleDateString()});
+    localStorage.setItem('peplink_progress',JSON.stringify(all));
     renderMenu();
-    document.getElementById('ps').innerHTML=`Your score for <b>${batches.at(bi).name}</b> is<br><span style="font-size:32px">${score} / 10</span>`;
+    document.getElementById('ps').innerHTML=`Your score for <b>${batches.at(bi).name}</b> is<br><span style="font-size:32px">${score} / 10</span><br><small style="color:#155724;font-weight:700">✅ Saved to Progress Report</small>`;
     pickRole(curRole,document.querySelector('.role-btn.active'));
     document.getElementById('pop').classList.add('show');
   }
 }
+
 
 function sendWA(){
   let n=document.getElementById('wa').value.replace(/[^0-9]/g,'');
