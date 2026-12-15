@@ -113,7 +113,7 @@ function sendWA(){
   savedContacts[curRole] = n;
   localStorage.setItem('peplink_contacts', JSON.stringify(savedContacts));
   var m = 'Hello ' + curRole + '! I just finished Grade 4 PEP Mathematics Test ' + (ct+1) + ' on PEPLink JA. Score: ' + last + ' / 20';
-  window.open('https://wa.me' + n + '?text=' + encodeURIComponent(m));
+  window.open('https://wa.me/ + n + '?text=' + encodeURIComponent(m));
 }
 
 function closeP(){
