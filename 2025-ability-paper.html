@@ -6,18 +6,33 @@
   <title>PEPLink JA - 2025 Grade 6 Ability Test Paper</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: #f2f4f7; color: #1e293b; display: flex; flex-direction: column; align-items: center; }
+    body { background: #f2f4f7; color: #1e293b; display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; }
     .header { width: 100%; background: #0f355c; color: #fff; text-align: center; padding: 24px 16px 28px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
     .header h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
     .header p { font-size: 0.9rem; color: #dbeafe; }
-    .container { width: 100%; max-width: 520px; padding: 20px 16px 40px; }
+    .sticky-bar { position: sticky; top: 0; z-index: 100; width: 100%; background: #164773; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.18); font-size: 0.88rem; font-weight: 700; }
+    .timer-pill { background: #e67e22; padding: 4px 10px; border-radius: 14px; font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: 520px; padding: 18px 16px 40px; }
+    #studentName { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.95rem; margin-bottom: 14px; background: #fff; outline: none; }
+    #studentName:focus { border-color: #0f355c; }
     .info-banner { background: #fff; border-left: 5px solid #e67e22; padding: 12px 14px; border-radius: 10px; margin-bottom: 18px; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
     .section-title { background: #164773; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; margin: 18px 0 12px; }
     .q-card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
     .q-text { font-size: 0.95rem; font-weight: 700; color: #0f2942; margin-bottom: 10px; line-height: 1.4; }
-    .options { list-style: none; font-size: 0.9rem; line-height: 1.65; color: #334155; }
-    .btn-row { display: flex; gap: 10px; margin-top: 20px; }
-    .btn { flex: 1; text-align: center; text-decoration: none; color: #fff; font-weight: 700; padding: 15px 12px; border-radius: 12px; font-size: 0.95rem; }
+    .opt { display: block; width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 11px 13px; margin: 7px 0; font-size: 0.92rem; color: #1e293b; cursor: pointer; font-weight: 500; transition: all 0.15s; }
+    .opt:hover:not(:disabled) { background: #eef2f6; border-color: #94a3b8; }
+    .opt.correct { background: #d4edda; border-color: #28a745; color: #14532d; font-weight: 700; }
+    .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #7f1d1d; }
+    .exp { background: #fff3cd; border-left: 4px solid #f59e0b; padding: 9px 12px; border-radius: 8px; margin-top: 9px; font-size: 0.84rem; color: #78350f; display: none; }
+    .score-box { background: #0f355c; color: #fff; text-align: center; padding: 20px 16px; border-radius: 16px; margin-top: 18px; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .score-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .score-box p { font-size: 0.9rem; color: #dbeafe; margin-bottom: 6px; }
+    .wa-box { background: #fff; border-radius: 14px; padding: 14px; margin-top: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .wa-input { width: 100%; padding: 12px; border: 2px solid #25d366; border-radius: 10px; font-size: 0.92rem; margin-bottom: 8px; outline: none; }
+    .wa-btn { width: 100%; background: #25d366; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .progress-btn { display: block; width: 100%; text-align: center; background: #e67e22; color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; margin-top: 12px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; color: #fff; font-weight: 700; padding: 14px 12px; border-radius: 12px; font-size: 0.92rem; }
     .btn-green { background: #1e8449; }
     .btn-back { background: #4b4b4b; }
   </style>
@@ -25,64 +40,202 @@
 <body>
   <header class="header">
     <h1>🇯🇲 PEPLink JA</h1>
-    <p>2025 Grade 6 Ability Test • Question Paper</p>
+    <p>2025 Grade 6 Ability Test • Interactive Paper</p>
   </header>
 
+  <div class="sticky-bar">
+    <span id="progressCounter">Answered: 0 / 40</span>
+    <span class="timer-pill" id="timerDisplay">⏱️ 01:30:00</span>
+  </div>
+
   <main class="container">
+    <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown" />
+
     <div class="info-banner">
-      <strong>Instructions:</strong> Answer all <strong>40 questions</strong> (1 hour 30 minutes). Write your chosen letters (A, B, C, or D) on paper, then tap <strong>View Answer Key</strong> at the bottom to check your answers.
+      <strong>Instructions:</strong> Tap your answer (A, B, C, or D) for all <strong>40 questions</strong> (1 hr 30 mins). Your score saves automatically to <strong>My Child's Progress Report</strong> and can be sent to parents on WhatsApp.
     </div>
 
-    <div class="section-title">PART A: Verbal Reasoning (Questions 1–20)</div>
+    <div id="quizMount"></div>
 
-    <div class="q-card"><div class="q-text">1. Which word is MOST SIMILAR in meaning to <em>tranquil</em>?</div><ul class="options"><li>A. Noisy</li><li>B. Peaceful</li><li>C. Rapid</li><li>D. Harsh</li></ul></div>
-    <div class="q-card"><div class="q-text">2. Which word is OPPOSITE in meaning to <em>scarce</em>?</div><ul class="options"><li>A. Rare</li><li>B. Plentiful</li><li>C. Tiny</li><li>D. Empty</li></ul></div>
-    <div class="q-card"><div class="q-text">3. Microscope is to tiny organisms as telescope is to ________.</div><ul class="options"><li>A. distant stars</li><li>B. ocean waves</li><li>C. underground rocks</li><li>D. sound waves</li></ul></div>
-    <div class="q-card"><div class="q-text">4. Which word does NOT belong with the others?</div><ul class="options"><li>A. Violin</li><li>B. Guitar</li><li>C. Trumpet</li><li>D. Cello</li></ul></div>
-    <div class="q-card"><div class="q-text">5. Arrange in logical order from smallest to largest: (1) Parish (2) District (3) Country (4) Yard</div><ul class="options"><li>A. 4, 2, 1, 3</li><li>B. 2, 4, 1, 3</li><li>C. 4, 1, 2, 3</li><li>D. 1, 2, 4, 3</li></ul></div>
-    <div class="q-card"><div class="q-text">6. All hummingbirds can hover in mid-air. The doctor bird is a hummingbird. Which statement MUST be true?</div><ul class="options"><li>A. Only doctor birds can hover.</li><li>B. The doctor bird can hover in mid-air.</li><li>C. All birds that hover are doctor birds.</li><li>D. Doctor birds never land on trees.</li></ul></div>
-    <div class="q-card"><div class="q-text">7. Sculptor is to statue as author is to ________.</div><ul class="options"><li>A. library</li><li>B. novel</li><li>C. reader</li><li>D. chapter</li></ul></div>
-    <div class="q-card"><div class="q-text">8. Which word completes the pattern: <em>drizzle, shower, downpour, ________</em>?</div><ul class="options"><li>A. breeze</li><li>B. deluge</li><li>C. frost</li><li>D. sunshine</li></ul></div>
-    <div class="q-card"><div class="q-text">9. Choose the word that best completes the sentence: Because the instructions were ________, several students completed the task incorrectly.</div><ul class="options"><li>A. crystal-clear</li><li>B. ambiguous</li><li>C. helpful</li><li>D. brief</li></ul></div>
-    <div class="q-card"><div class="q-text">10. If <strong>PLANT</strong> is coded as <strong>QMBOU</strong>, how is <strong>GREEN</strong> coded?</div><ul class="options"><li>A. HSFFO</li><li>B. FQDDM</li><li>C. HSGFO</li><li>D. HRFFO</li></ul></div>
-    <div class="q-card"><div class="q-text">11. Which word is MOST SIMILAR in meaning to <em>diligent</em>?</div><ul class="options"><li>A. Lazy</li><li>B. Hardworking</li><li>C. Careless</li><li>D. Timid</li></ul></div>
-    <div class="q-card"><div class="q-text">12. Hunger is to food as fatigue is to ________.</div><ul class="options"><li>A. exercise</li><li>B. rest</li><li>C. work</li><li>D. speed</li></ul></div>
-    <div class="q-card"><div class="q-text">13. Which word does NOT belong with the others?</div><ul class="options"><li>A. Yam</li><li>B. Cassava</li><li>C. Dasheen</li><li>D. Mango</li></ul></div>
-    <div class="q-card"><div class="q-text">14. Brianna finished ahead of Nia. Kayla finished behind Nia. Zoe finished ahead of Brianna. Who finished LAST?</div><ul class="options"><li>A. Brianna</li><li>B. Nia</li><li>C. Kayla</li><li>D. Zoe</li></ul></div>
-    <div class="q-card"><div class="q-text">15. Which word is OPPOSITE in meaning to <em>ascend</em>?</div><ul class="options"><li>A. Climb</li><li>B. Descend</li><li>C. Soar</li><li>D. Rise</li></ul></div>
-    <div class="q-card"><div class="q-text">16. Kernel is to corn as seed is to ________.</div><ul class="options"><li>A. soil</li><li>B. mango</li><li>C. leaf</li><li>D. root</li></ul></div>
-    <div class="q-card"><div class="q-text">17. Choose the correct order to form a meaningful sentence: (1) brightly (2) the lantern (3) in the dark (4) glowed</div><ul class="options"><li>A. 2, 4, 1, 3</li><li>B. 3, 2, 1, 4</li><li>C. 1, 4, 2, 3</li><li>D. 2, 1, 3, 4</li></ul></div>
-    <div class="q-card"><div class="q-text">18. Which word can be joined to the end of <em>SUN</em> and the beginning of <em>WORK</em> to form two new words?</div><ul class="options"><li>A. LIGHT</li><li>B. FLOWER</li><li>C. BURN</li><li>D. SET</li></ul></div>
-    <div class="q-card"><div class="q-text">19. All Grade 6 prefects wear a gold badge. Andre wears a gold badge. If only Grade 6 prefects wear gold badges, then:</div><ul class="options"><li>A. Andre is a Grade 6 prefect.</li><li>B. Andre is in Grade 5.</li><li>C. Every student has a gold badge.</li><li>D. Gold badges are for teachers.</li></ul></div>
-    <div class="q-card"><div class="q-text">20. Which word is MOST SIMILAR in meaning to <em>illustrate</em>?</div><ul class="options"><li>A. Hide</li><li>B. Demonstrate</li><li>C. Erase</li><li>D. Confuse</li></ul></div>
+    <div id="scoreBox" class="score-box"></div>
 
-    <div class="section-title">PART B: Quantitative Reasoning (Questions 21–40)</div>
+    <div class="wa-box">
+      <input id="waNum" class="wa-input" placeholder="Mom / Aunt / Grandma WhatsApp e.g. 1876..." />
+      <button id="waBtn" class="wa-btn">📲 Send Score on WhatsApp</button>
+    </div>
 
-    <div class="q-card"><div class="q-text">21. Find the next number in the sequence: 4, 9, 19, 39, ____</div><ul class="options"><li>A. 59</li><li>B. 69</li><li>C. 79</li><li>D. 89</li></ul></div>
-    <div class="q-card"><div class="q-text">22. If 5 exercise books cost $950, how much will 8 exercise books cost at the same rate?</div><ul class="options"><li>A. $1,420</li><li>B. $1,520</li><li>C. $1,600</li><li>D. $1,710</li></ul></div>
-    <div class="q-card"><div class="q-text">23. What is the missing number? (9 × 7) − ____ = 38</div><ul class="options"><li>A. 23</li><li>B. 25</li><li>C. 27</li><li>D. 35</li></ul></div>
-    <div class="q-card"><div class="q-text">24. A rectangle has a perimeter of 42 cm. If its length is 13 cm, what is its area?</div><ul class="options"><li>A. 104 cm²</li><li>B. 117 cm²</li><li>C. 169 cm²</li><li>D. 377 cm²</li></ul></div>
-    <div class="q-card"><div class="q-text">25. Find the next number: 169, 144, 121, 100, ____</div><ul class="options"><li>A. 90</li><li>B. 81</li><li>C. 75</li><li>D. 64</li></ul></div>
-    <div class="q-card"><div class="q-text">26. If m ◆ n = (m × 3) + n, what is the value of 6 ◆ 8?</div><ul class="options"><li>A. 26</li><li>B. 30</li><li>C. 42</li><li>D. 51</li></ul></div>
-    <div class="q-card"><div class="q-text">27. A train departs at 8:35 a.m. and reaches its destination at 10:15 a.m. How long was the trip?</div><ul class="options"><li>A. 1 hr 20 min</li><li>B. 1 hr 40 min</li><li>C. 1 hr 50 min</li><li>D. 2 hr 20 min</li></ul></div>
-    <div class="q-card"><div class="q-text">28. 2/5 of a number is 36. What is 3/4 of that same number?</div><ul class="options"><li>A. 45</li><li>B. 54</li><li>C. 67.5</li><li>D. 90</li></ul></div>
-    <div class="q-card"><div class="q-text">29. Out of 40 students in a club, 80% attended Saturday practice. How many students were ABSENT?</div><ul class="options"><li>A. 6</li><li>B. 8</li><li>C. 20</li><li>D. 32</li></ul></div>
-    <div class="q-card"><div class="q-text">30. Which fraction has the SMALLEST value?</div><ul class="options"><li>A. 3/4</li><li>B. 5/6</li><li>C. 2/3</li><li>D. 7/12</li></ul></div>
-    <div class="q-card"><div class="q-text">31. Look at the pattern: [5, 7 → 24], [4, 9 → 26], [8, 6 → ?]. What number replaces ?</div><ul class="options"><li>A. 24</li><li>B. 28</li><li>C. 32</li><li>D. 48</li></ul></div>
-    <div class="q-card"><div class="q-text">32. The mean of 5 numbers is 22. If four of the numbers are 18, 25, 20, and 19, what is the fifth number?</div><ul class="options"><li>A. 24</li><li>B. 26</li><li>C. 28</li><li>D. 30</li></ul></div>
-    <div class="q-card"><div class="q-text">33. A drum holds 60 litres of water when full. How many litres are inside when it is 5/6 full?</div><ul class="options"><li>A. 45 L</li><li>B. 48 L</li><li>C. 50 L</li><li>D. 55 L</li></ul></div>
-    <div class="q-card"><div class="q-text">34. Find the missing term: 3, 8, 15, 24, 35, ____</div><ul class="options"><li>A. 44</li><li>B. 46</li><li>C. 48</li><li>D. 50</li></ul></div>
-    <div class="q-card"><div class="q-text">35. A backpack priced at $3,200 is discounted by 25%. What is the new price?</div><ul class="options"><li>A. $800</li><li>B. $2,200</li><li>C. $2,400</li><li>D. $2,800</li></ul></div>
-    <div class="q-card"><div class="q-text">36. How many 200 mL glasses can be filled completely from a 4.2-litre jug of lemonade?</div><ul class="options"><li>A. 18</li><li>B. 20</li><li>C. 21</li><li>D. 24</li></ul></div>
-    <div class="q-card"><div class="q-text">37. If 4y − 7 = 29, what is the value of 3y?</div><ul class="options"><li>A. 9</li><li>B. 18</li><li>C. 27</li><li>D. 36</li></ul></div>
-    <div class="q-card"><div class="q-text">38. A parking lot has cars (4 wheels) and motorcycles (2 wheels). Together there are 16 vehicles and 50 wheels. How many cars are there?</div><ul class="options"><li>A. 7</li><li>B. 9</li><li>C. 11</li><li>D. 12</li></ul></div>
-    <div class="q-card"><div class="q-text">39. What is the lowest common multiple (LCM) of 6, 8, and 12?</div><ul class="options"><li>A. 12</li><li>B. 24</li><li>C. 36</li><li>D. 48</li></ul></div>
-    <div class="q-card"><div class="q-text">40. A square tile has an area of 64 cm². What is the perimeter of the tile?</div><ul class="options"><li>A. 8 cm</li><li>B. 16 cm</li><li>C. 24 cm</li><li>D. 32 cm</li></ul></div>
+    <a href="/child-progress.html" class="progress-btn">📊 View My Child's Progress Report →</a>
 
     <div class="btn-row">
       <a href="grade6-past-papers-practice.html" class="btn btn-back">← Go Back</a>
       <a href="2025-ability-key.html" class="btn btn-green">✅ View Answer Key</a>
     </div>
   </main>
+
+  <script>
+    const QUESTIONS = [
+      // PART A: Verbal Reasoning (1-20)
+      { sec: "PART A: Verbal Reasoning (Questions 1–20)", q: "1. Which word is MOST SIMILAR in meaning to tranquil?", o: ["A. Noisy", "B. Peaceful", "C. Rapid", "D. Harsh"], a: 1, e: "Tranquil means calm, quiet, and peaceful." },
+      { q: "2. Which word is OPPOSITE in meaning to scarce?", o: ["A. Rare", "B. Plentiful", "C. Tiny", "D. Empty"], a: 1, e: "Scarce means in short supply; plentiful means abundant." },
+      { q: "3. Microscope is to tiny organisms as telescope is to ________.", o: ["A. distant stars", "B. ocean waves", "C. underground rocks", "D. sound waves"], a: 0, e: "A microscope views tiny things; a telescope views distant objects in space." },
+      { q: "4. Which word does NOT belong with the others?", o: ["A. Violin", "B. Guitar", "C. Trumpet", "D. Cello"], a: 2, e: "Trumpet is a brass instrument; violin, guitar, and cello are string instruments." },
+      { q: "5. Arrange in logical order from smallest to largest: (1) Parish (2) District (3) Country (4) Yard", o: ["A. 4, 2, 1, 3", "B. 2, 4, 1, 3", "C. 4, 1, 2, 3", "D. 1, 2, 4, 3"], a: 0, e: "Smallest to largest: Yard (4) → District (2) → Parish (1) → Country (3)." },
+      { q: "6. All hummingbirds can hover in mid-air. The doctor bird is a hummingbird. Which statement MUST be true?", o: ["A. Only doctor birds can hover.", "B. The doctor bird can hover in mid-air.", "C. All birds that hover are doctor birds.", "D. Doctor birds never land on trees."], a: 1, e: "Since all hummingbirds hover and the doctor bird is one, it can hover." },
+      { q: "7. Sculptor is to statue as author is to ________.", o: ["A. library", "B. novel", "C. reader", "D. chapter"], a: 1, e: "A sculptor creates a statue; an author writes a novel." },
+      { q: "8. Which word completes the pattern: drizzle, shower, downpour, ________?", o: ["A. breeze", "B. deluge", "C. frost", "D. sunshine"], a: 1, e: "The pattern increases in rain intensity: drizzle → shower → downpour → deluge." },
+      { q: "9. Choose the word that best completes the sentence: Because the instructions were ________, several students completed the task incorrectly.", o: ["A. crystal-clear", "B. ambiguous", "C. helpful", "D. brief"], a: 1, e: "Ambiguous means unclear or open to more than one meaning." },
+      { q: "10. If PLANT is coded as QMBOU, how is GREEN coded?", o: ["A. HSFFO", "B. FQDDM", "C. HSGFO", "D. HRFFO"], a: 0, e: "Each letter shifts forward by 1 letter in the alphabet (G→H, R→S, E→F, E→F, N→O)." },
+      { q: "11. Which word is MOST SIMILAR in meaning to diligent?", o: ["A. Lazy", "B. Hardworking", "C. Careless", "D. Timid"], a: 1, e: "Diligent means showing careful and persistent effort (hardworking)." },
+      { q: "12. Hunger is to food as fatigue is to ________.", o: ["A. exercise", "B. rest", "C. work", "D. speed"], a: 1, e: "Food relieves hunger; rest relieves fatigue." },
+      { q: "13. Which word does NOT belong with the others?", o: ["A. Yam", "B. Cassava", "C. Dasheen", "D. Mango"], a: 3, e: "Mango is a tree fruit; yam, cassava, and dasheen are ground provisions/tubers." },
+      { q: "14. Brianna finished ahead of Nia. Kayla finished behind Nia. Zoe finished ahead of Brianna. Who finished LAST?", o: ["A. Brianna", "B. Nia", "C. Kayla", "D. Zoe"], a: 2, e: "Order from first to last: Zoe → Brianna → Nia → Kayla." },
+      { q: "15. Which word is OPPOS      { q: "19. All Grade 6 prefects wear a gold badge. Andre wears a gold badge. If only Grade 6 prefects wear gold badges, then:", o: ["A. Andre is a Grade 6 prefect.", "B. Andre is in Grade 5.", "C. Every student has a gold badge.", "D. Gold badges are for teachers."], a: 0, e: "Since only Grade 6 prefects wear gold badges, Andre must be one." },
+      { q: "20. Which word is MOST SIMILAR in meaning to illustrate?", o: ["A. Hide", "B. Demonstrate", "C. Erase", "D. Confuse"], a: 1, e: "Illustrate means to explain or show clearly by example (demonstrate)." },
+
+      // PART B: Quantitative Reasoning (21-40)
+      { sec: "PART B: Quantitative Reasoning (Questions 21–40)", q: "21. Find the next number in the sequence: 4, 9, 19, 39, ____", o: ["A. 59", "B. 69", "C. 79", "D. 89"], a: 2, e: "Multiply by 2 and add 1 each time: (39 × 2) + 1 = 79." },
+      { q: "22. If 5 exercise books cost $950, how much will 8 exercise books cost at the same rate?", o: ["A. $1,420", "B. $1,520", "C. $1,600", "D. $1,710"], a: 1, e: "1 book = $950 ÷ 5 = $190. 8 books = 8 × $190 = $1,520." },
+      { q: "23. What is the missing number? (9 × 7) − ____ = 38", o: ["A. 23", "B. 25", "C. 27", "D. 35"], a: 1, e: "9 × 7 = 63; 63 − 38 = 25." },
+      { q: "24. A rectangle has a perimeter of 42 cm. If its length is 13 cm, what is its area?", o: ["A. 104 cm²", "B. 117 cm²", "C. 169 cm²", "D. 377 cm²"], a: 0, e: "Half perimeter = 21 cm, so width = 21 − 13 = 8 cm. Area = 13 × 8 = 104 cm²." },
+      { q: "25. Find the next number: 169, 144, 121, 100, ____", o: ["A. 90", "B. 81", "C. 75", "D. 64"], a: 1, e: "Descending square numbers: 13², 12², 11², 10², so 9² = 81." },
+      { q: "26. If m ◆ n = (m × 3) + n, what is the value of 6 ◆ 8?", o: ["A. 26", "B. 30", "C. 42", "D. 51"], a: 0, e: "(6 × 3) + 8 = 18 + 8 = 26." },
+      { q: "27. A train departs at 8:35 a.m. and reaches its destination at 10:15 a.m. How long was the trip?", o: ["A. 1 hr 20 min", "B. 1 hr 40 min", "C. 1 hr 50 min", "D. 2 hr 20 min"], a: 1, e: "From 8:35 to 9:35 is 1 hr; from 9:35 to 10:15 is 40 min (1 hr 40 min)." },
+      { q: "28. 2/5 of a number is 36. What is 3/4 of that same number?", o: ["A. 45", "B. 54", "C. 67.5", "D. 90"], a: 2, e: "The number is (36 ÷ 2) × 5 = 90. 3/4 of 90 = 67.5." },
+      { q: "29. Out of 40 students in a club, 80% attended Saturday practice. How many students were ABSENT?", o: ["A. 6", "B. 8", "C. 20", "D. 32"], a: 1, e: "20% were absent: 0.20 × 40 = 8 students." },
+      { q: "30. Which fraction has the SMALLEST value?", o: ["A. 3/4", "B. 5/6", "C. 2/3", "D. 7/12"], a: 3, e: "With denominator 12: 3/4 = 9/12, 5/6 = 10/12, 2/3 = 8/12, and 7/12 is smallest." },
+      { q: "31. Look at the pattern: [5, 7 → 24], [4, 9 → 26], [8, 6 → ?]. What number replaces ?", o: ["A. 24", "B. 28", "C. 32", "D. 48"], a: 1, e: "Add the two numbers and double the sum: (8 + 6) × 2 = 28." },
+      { q: "32. The mean of 5 numbers is 22. If four of the numbers are 18, 25, 20, and 19, what is the fifth number?", o: ["A. 24", "B. 26", "C. 28", "D. 30"], a: 2, e: "Total sum = 5 × 22 = 110. 110 − (18 + 25 + 20 + 19) = 110 − 82 = 28." },
+      { q: "33. A drum holds 60 litres of water when full. How many litres are inside when it is 5/6 full?", o: ["A. 45 L", "B. 48 L", "C. 50 L", "D. 55 L"], a: 2, e: "(60 ÷ 6) × 5 = 10 × 5 = 50 L." },
+      { q: "34. Find the missing term: 3, 8, 15, 24, 35, ____", o: ["A. 44", "B. 46", "C. 48", "D. 50"], a: 2, e: "Differences increase by 2 (+5, +7, +9, +11, +13): 35 + 13 = 48." },
+      { q: "35. A backpack priced at $3,200 is discounted by 25%. What is the new price?", o: ["A. $800", "B. $2,200", "C. $2,400", "D. $2,800"], a: 2, e: "25% of $3,200 = $800 discount. $3,200 − $800 = $2,400." },
+      { q: "36. How many 200 mL glasses can be filled completely from a 4.2-litre jug of lemonade?", o: ["A. 18", "B. 20", "C. 21", "D. 24"], a: 2, e: "4.2 L = 4,200 mL. 4,200 ÷ 200 = 21 glasses." },
+      { q: "37. If 4y − 7 = 29, what is the value of 3y?", o: ["A. 9", "B. 18", "C. 27", "D. 36"], a: 2, e: "4y = 36 → y = 9, so 3y = 3 × 9 = 27." },
+      { q: "38. A parking lot has cars (4 wheels) and motorcycles (2 wheels). Together there are 16 vehicles and 50 wheels. How many cars are there?", o: ["A. 7", "B. 9", "C. 11", "D. 12"], a: 1, e: "9 cars (36 wheels) + 7 motorcycles (14 wheels) = 16 vehicles and 50 wheels." },
+      { q: "39. What is the lowest common multiple (LCM) of 6, 8, and 12?", o: ["A. 12", "B. 24", "C. 36", "D. 48"], a: 1, e: "24 is the smallest number divisible by 6, 8, and 12." },
+      { q: "40. A square tile has an area of 64 cm². What is the perimeter of the tile?", o: ["A. 8 cm", "B. 16 cm", "C. 24 cm", "D. 32 cm"], a: 3, e: "Side length = √64 = 8 cm. Perimeter = 4 × 8 = 32 cm." }
+    ];
+
+    const state = { answered: 0, correct: 0, wrong: new Array(), saved: false };
+    const nameInput = document.getElementById("studentName");
+    nameInput.value = localStorage.getItem("peplink_student_name") || localStorage.getItem("peplink_last_child") || "";
+    nameInput.oninput = function() {
+      const val = this.value.trim();
+      localStorage.setItem("peplink_student_name", val);
+      localStorage.setItem("peplink_last_child", val);
+    };
+
+    const mount = document.getElementById("quizMount");
+    QUESTIONS.forEach((item, idx) => {
+      if (item.sec) {
+        const secBanner = document.createElement("div");
+        secBanner.className = "section-title";
+        secBanner.textContent = item.sec;
+        mount.appendChild(secBanner);
+      }
+
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const qText = document.createElement("div");
+      qText.className = "q-text";
+      qText.textContent = item.q;
+      card.appendChild(qText);
+
+      const exp = document.createElement("div");
+      exp.className = "exp";
+      exp.textContent = "💡 " + item.e;
+
+      item.o.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.textContent = optText;
+        btn.onclick = function() {
+          const allBtns = card.querySelectorAll(".opt");
+          allBtns.forEach(b => b.disabled = true);
+
+          if (optIdx === item.a) {
+            btn.classList.add("correct");
+            state.correct++;
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.a].classList.add("correct");
+            state.wrong.push(item.q);
+          }
+
+          exp.style.display = "block";
+          state.answered++;
+          document.getElementById("progressCounter").textContent = `Answered: ${state.answered} / ${QUESTIONS.length}`;
+
+          if (state.answered === QUESTIONS.length) {
+            finishExam();
+          }
+        };
+        card.appendChild(btn);
+      });
+
+      card.appendChild(exp);
+      mount.appendChild(card);
+    });
+
+    function finishExam() {
+      if (!state.saved) {
+        state.saved = true;
+        let name = nameInput.value.trim() || localStorage.getItem("peplink_student_name") || "";
+        if (!name) {
+          name = prompt("Enter student full name for Progress Report:") || "Student";
+          nameInput.value = name;
+        }
+        localStorage.setItem("peplink_student_name", name);
+        localStorage.setItem("peplink_last_child", name);
+
+        const all = JSON.parse(localStorage.getItem("peplink_progress") || "[]");
+        all.push({
+          name: name.toLowerCase(),
+          displayName: name,
+          grade: "Grade 6",
+          subject: "Past Papers • Ability Test",
+          test: "2025 Grade 6 Ability Test (40 Qs)",
+          score: state.correct,
+          total: QUESTIONS.length,
+          weak: state.wrong.slice(0, 8),
+          date: new Date().toLocaleDateString()
+        });
+        localStorage.setItem("peplink_progress", JSON.stringify(all));
+      }
+
+      const pct = Math.round((state.correct / QUESTIONS.length) * 100);
+      const sb = document.getElementById("scoreBox");
+      sb.style.display = "block";
+      sb.innerHTML = `
+        <h2>🎉 Final Score: ${state.correct} / ${QUESTIONS.length} (${pct}%)</h2>
+        <p>${pct >= 75 ? "Excellent work, PEP Star!" : "Great practice! Review the highlighted explanations above."}</p>
+        <p>✅ Automatically saved to My Child's Progress Report</p>
+      `;
+      sb.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("waBtn").onclick = function() {
+      const num = document.getElementById("waNum").value.replace(/\D/g, "");
+      if (!num) {
+        alert("Please type Mom / Guardian's WhatsApp number first (e.g. 1876...)");
+        return;
+      }
+      const student = nameInput.value.trim() || "Student";
+      const msg = `Hi! PEPLink JA Result for ${student}\n2025 Grade 6 Ability Test: ${state.correct} out of ${QUESTIONS.length} (${Math.round((state.correct / QUESTIONS.length) * 100)}%)`;
+      window.open("https://wa.me" + num + "?text=" + encodeURIComponent(msg));
+
+    };
+
+    // 90-Minute Exam Countdown
+    let secondsLeft = 90 * 60;
+    setInterval(() => {
+      if (secondsLeft <= 0) return;
+      secondsLeft--;
+      const h = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+      const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `⏱️ ${h}:${m}:${s}`;
+    }, 1000);
+  </script>
 </body>
 </html>
