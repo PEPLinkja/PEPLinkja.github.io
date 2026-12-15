@@ -42,25 +42,76 @@ language:{title:"Language Arts",batches:[
 };
 function showHome(){location.reload();}
 function showBatches(sub){
-var main=document.getElementById("main");main.innerHTML="";
-var h=document.createElement("h2");h.style.textAlign="center";h.textContent=DATA[sub].title;main.appendChild(h);
-DATA[sub].batches.forEach(function(b,i){
-var btn=document.createElement("button");btn.className="btn";btn.textContent=b.name;
-btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);});
-var back=document.createElement("button");back.className="btn back";back.textContent="Back to Subjects";back.onclick=showHome;main.appendChild(back);window.scrollTo(0,0);
+  var main=document.getElementById("main");main.innerHTML="";
+  var h=document.createElement("h2");h.style.textAlign="center";h.textContent=DATA[sub].title;main.appendChild(h);
+  DATA[sub].batches.forEach(function(b,i){
+    var btn=document.createElement("button");btn.className="btn"+(sub==="language"?" blue":"");btn.textContent=b.name;
+    btn.onclick=function(){openBatch(sub,i)};main.appendChild(btn);
+  });
+  var prog=document.createElement("a");prog.href="child-progress.html";prog.className="btn";prog.style.background="#e67e22";prog.textContent="📊 View My Child's Progress Report →";main.appendChild(prog);
+  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Subjects";back.onclick=showHome;main.appendChild(back);window.scrollTo(0,0);
 }
 function openBatch(sub,i){
-var main=document.getElementById("main");main.innerHTML="";
-var b=DATA[sub].batches[i];
-var h=document.createElement("h2");h.style.textAlign="center";h.textContent=b.name;main.appendChild(h);
-b.qs.forEach(function(q,qi){
-var card=document.createElement("div");card.className="card";
-var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
-q.o.forEach(function(opt,oi){
-var ob=document.createElement("button");ob.className="opt";ob.textContent=opt;
-ob.onclick=function(){var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true});ob.className="opt "+(oi===q.a?"correct":"wrong");exp.style.display="block"};card.appendChild(ob);});
-var exp=document.createElement("div");exp.className="exp";exp.textContent=q.e;card.appendChild(exp);
-main.appendChild(card);});
-var back=document.createElement("button");back.className="btn back";back.textContent="Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);window.scrollTo(0,0);
+  var main=document.getElementById("main");main.innerHTML="";
+  var b=DATA[sub].batches[i];
+  var answered=0, correctCount=0, wrongList=[];
+  var h=document.createElement("h2");h.style.textAlign="center";h.textContent=b.name;main.appendChild(h);
+
+  b.qs.forEach(function(q,qi){
+    var card=document.createElement("div");card.className="card";
+    var t=document.createElement("b");t.textContent="Q"+(qi+1)+". "+q.q;card.appendChild(t);
+    var exp=document.createElement("div");exp.className="exp";exp.textContent="💡 "+q.e;
+
+    // Shuffle options so the 1st button isn't always the right answer
+    var opts=q.o.map(function(txt,oi){return {txt:txt,isRight:(oi===q.a)};});
+    opts.sort(function(){return Math.random()-0.5;});
+
+    opts.forEach(function(opt){
+      var ob=document.createElement("button");ob.className="opt";ob.textContent=opt.txt;
+      ob.onclick=function(){
+        var btns=card.querySelectorAll(".opt");btns.forEach(function(x){x.disabled=true;});
+        if(opt.isRight){
+          ob.className="opt correct";correctCount++;
+        } else {
+          ob.className="opt wrong";wrongList.push(q.q);
+          btns.forEach(function(el,idx){if(opts[idx].isRight) el.className="opt correct";});
+        }
+        exp.style.display="block";
+        answered++;
+        if(answered===b.qs.length){
+          var name=localStorage.getItem("peplink_student_name")||localStorage.getItem("peplink_last_child")||"";
+          if(!name){name=prompt("Enter student full name for Progress Report:")||"Student";localStorage.setItem("peplink_student_name",name);localStorage.setItem("peplink_last_child",name);}
+          var all=JSON.parse(localStorage.getItem("peplink_progress")||"[]");
+          all.push({name:name.toLowerCase(),displayName:name,grade:"Grade 4",subject:DATA[sub].title,test:"Grade 4 Mock - "+b.name,score:correctCount,total:b.qs.length,weak:wrongList.slice(0,5),date:new Date().toLocaleDateString()});
+          localStorage.setItem("peplink_progress",JSON.stringify(all));
+          scoreBox.style.display="block";
+          scoreBox.innerHTML="<h2 style='margin:0 0 6px'>🎉 Score: "+correctCount+" / "+b.qs.length+"</h2><p style='margin:0'>✅ Saved to My Child's Progress Report</p>";
+          scoreBox.scrollIntoView({behavior:"smooth"});
+        }
+      };
+      card.appendChild(ob);
+    });
+    card.appendChild(exp);
+    main.appendChild(card);
+  });
+
+  var scoreBox=document.createElement("div");
+  scoreBox.style.cssText="display:none;background:#1a365d;color:#fff;text-align:center;padding:18px;border-radius:16px;margin:14px 0;";
+  main.appendChild(scoreBox);
+
+  var waDiv=document.createElement("div");waDiv.style.marginTop="12px";
+  waDiv.innerHTML='<input id="waNum" placeholder="Mom / Dad / Teacher WhatsApp e.g. 876..." style="width:100%;padding:14px;border:2px solid #25d366;border-radius:12px;font-size:16px;margin-bottom:8px"><button id="waBtn" style="width:100%;background:#25d366;color:#fff;border:none;border-radius:12px;padding:15px;font-size:18px;font-weight:bold;cursor:pointer">📲 Send Score on WhatsApp</button>';
+  main.appendChild(waDiv);
+
+  document.getElementById("waBtn").onclick=function(){
+    var n=document.getElementById("waNum").value.replace(/[^0-9]/g,"");
+    if(!n){alert("Please type WhatsApp number first");return;}
+    if(n.length===10&&n.startsWith("876")) n="1"+n;
+    var msg="PEPLink JA - Grade 4 Mock Test ("+b.name+") - Score: "+correctCount+"/"+b.qs.length;
+    window.open("https://wa.me"+n+"?text="+encodeURIComponent(msg));
+  };
+
+  var prog=document.createElement("a");prog.href="child-progress.html";prog.className="btn";prog.style.background="#e67e22";prog.textContent="📊 View My Child's Progress Report →";main.appendChild(prog);
+  var back=document.createElement("button");back.className="btn back";back.textContent="← Back to Batches";back.onclick=function(){showBatches(sub)};main.appendChild(back);window.scrollTo(0,0);
 }
 </script></body></html>
