@@ -111,6 +111,7 @@ const batches=[
 ["We did it by ___ .","ourselves","we","us","our",0],
 ["Who is a pronoun?","you","Kingston","dog","run",0],
 ["___ are my shoes.","These","This is","That are","Those is",0]]},
+
 {name:"Batch 6 - Tenses",qs:[
 ["She ___ now.","is singing","sang","sings yesterday","sing yesterday",0],
 ["Yesterday, we ___ to the park.","went","go","going","goes",0],
@@ -123,7 +124,6 @@ const batches=[
 ["We ___ tomorrow.","will go","went yesterday","go yesterday","going yesterday",0],
 ["He ___ to school yesterday.","walked","walks","walking","will walk",0]]},
 {name:"Batch 7 - Comprehension 1",qs:[
-["Read: Tom has a red ball. What colour is the ball?","Red","Blue","Green","Yellow",0],
 ["Tom has a ball. What does Tom have?","A ball","A cat","A book","A car",0],
 ["If Tom lost his ball, he would feel...","Sad","Happy","Angry at ball","Hungry",0],
 ["The word 'red' describes...","Colour","Size","Sound","Taste",0],
@@ -132,7 +132,8 @@ const batches=[
 ["The main character is...","Tom","Ball","Red","Play",0],
 ["A ball is a...","Toy","Animal","Food","Place",0],
 ["Tom's ball is...","Red","Big house","Small cat","Blue dog",0],
-["Best title?","Tom and His Ball","Tom and His Cat","A Blue Car","School Day",0]]},
+["Best title?","Tom and His Ball","Tom and His Cat","A Blue Car","School Day",0],
+["What colour is Tom's ball?","Red","Blue","Green","Yellow",0]]},
 {name:"Batch 8 - Synonyms / Antonyms",qs:[
 ["Synonym for happy?","Joyful","Sad","Angry","Tired",0],
 ["Antonym for hot?","Cold","Warm","Burning","Spicy",0],
@@ -195,13 +196,19 @@ function renderMenu(){
 
 function renderQ(){
   answered=false; let b=batches.at(bi), q=b.qs.at(qi);
-  quiz.innerHTML=`<p><b>📖 ${b.name} - Question ${qi+1} of 10</b></p><h2 style="font-size:20px">${q.at(0)}</h2>`;
-  q.slice(1,5).forEach((opt,idx)=>{
-    let btn=document.createElement('button'); btn.className='opt'; btn.textContent=["A. ","B. ","C. ","D. "].at(idx)+opt;
+  let total=b.qs.length;
+  quiz.innerHTML=`<p><b>📖 ${b.name} - Question ${qi+1} of ${total}</b></p><h2 style="font-size:20px">${q.at(0)}</h2>`;
+  let opts=q.slice(1,5).map((text,idx)=>({text, isCorrect:idx===q.at(5)}));
+  for(let i=opts.length-1; i>0; i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [opts[i],opts[j]]=[opts[j],opts[i]];
+  }
+  opts.forEach((opt,idx)=>{
+    let btn=document.createElement('button'); btn.className='opt'; btn.textContent=["A. ","B. ","C. ","D. "].at(idx)+opt.text;
     btn.onclick=()=>{
       if(answered) return; answered=true;
-      if(idx===q.at(5)){btn.classList.add('correct'); score++;}
-      else {btn.classList.add('wrong'); [...quiz.querySelectorAll('.opt')].at(q.at(5)).classList.add('correct');}
+      if(opt.isCorrect){btn.classList.add('correct'); score++;}
+      else {btn.classList.add('wrong'); [...quiz.querySelectorAll('.opt')].forEach((el,i)=>{if(opts[i].isCorrect) el.classList.add('correct');});}
       scoreEl.textContent=`Score: ${score} / ${qi+1} in this batch`;
     };
     quiz.appendChild(btn);
@@ -211,35 +218,37 @@ function renderQ(){
 
 function nextQ(){
   if(!answered){alert('Pick an answer first!');return;}
-  if(qi<9){qi++; renderQ();} else {
+  let total=batches.at(bi).qs.length;
+  if(qi+1<total){qi++; renderQ();} else {
     lastScore=score;
     if(!done.includes(bi)){done.push(bi);localStorage.setItem('peplink_g4_la_done',JSON.stringify(done));}
     let name=localStorage.getItem('peplink_student_name')||localStorage.getItem('peplink_last_child')||'';
     if(!name){name=prompt('Enter student full name for Progress Report:')||'Student';localStorage.setItem('peplink_student_name',name);localStorage.setItem('peplink_last_child',name);}
     let all=JSON.parse(localStorage.getItem('peplink_progress')||'[]');
-    all.push({name:name.toLowerCase(),displayName:name,grade:'Grade 4',subject:'Language Arts',test:'Grade 4 PEP LA - '+batches.at(bi).name,score:score,total:10,weak:new Array(),date:new Date().toLocaleDateString()});
+    all.push({name:name.toLowerCase(),displayName:name,grade:'Grade 4',subject:'Language Arts',test:'Grade 4 PEP LA - '+batches.at(bi).name,score:score,total:total,weak:[],date:new Date().toLocaleDateString()});
     localStorage.setItem('peplink_progress',JSON.stringify(all));
     renderMenu();
-    document.getElementById('ps').innerHTML=`Your score for <b>${batches.at(bi).name}</b> is<br><span style="font-size:32px">${score} / 10</span><br><small style="color:#155724;font-weight:700">✅ Saved to Progress Report</small>`;
+    document.getElementById('ps').innerHTML=`Your score for <b>${batches.at(bi).name}</b> is<br><span style="font-size:32px">${score} / ${total}</span><br><small style="color:#155724;font-weight:700">✅ Saved to Progress Report</small>`;
     pickRole(curRole,document.querySelector('.role-btn.active'));
     document.getElementById('pop').classList.add('show');
   }
 }
 
-
 function sendWA(){
   let n=document.getElementById('wa').value.replace(/[^0-9]/g,'');
   if(!n){alert('Type '+curRole+"'s WhatsApp number first");return;}
+  if(n.length===7){n='1876'+n;}
   if(n.length===10 && n.startsWith('876')){n='1'+n;}
   savedContacts[curRole]=n;
   localStorage.setItem('peplink_contacts',JSON.stringify(savedContacts));
-  let m=`Hello ${curRole}! I just finished Grade 4 PEP Language Arts ${batches.at(bi).name} on PEPLink JA. Score: ${lastScore} / 10`;
-  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(m),'_blank');
+  let total=batches.at(bi).qs.length;
+  let m=`Hello ${curRole}! I just finished Grade 4 PEP Language Arts ${batches.at(bi).name} on PEPLink JA. Score: ${lastScore} / ${total}`;
+  window.open('https://wa.me');
 }
 
 function closeP(){
   document.getElementById('pop').classList.remove('show');
-  if(bi<9){bi++; qi=0; score=0; renderMenu(); renderQ();}
+  if(bi<batches.length-1){bi++; qi=0; score=0; renderMenu(); renderQ();}
 }
 renderMenu(); renderQ();
 </script>
