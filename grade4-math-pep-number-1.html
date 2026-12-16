@@ -18,7 +18,6 @@
       padding-bottom: 40px;
     }
 
-    /* Restored Top Header Bar */
     .top-header {
       background-color: #0f2b4c;
       color: #ffffff;
@@ -46,28 +45,7 @@
       padding: 0 16px;
     }
 
-    /* Info Banner / Test Selector */
-    .info-card {
-      background: #0f2b4c;
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .info-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-
-    .info-card p {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    /* Quiz Question Area */
-    .quiz-box {
+    .quiz-box, .report-box {
       background: #ffffff;
       border-radius: 16px;
       padding: 20px;
@@ -104,12 +82,24 @@
       cursor: pointer;
     }
 
-    .option-btn.selected {
-      background: #dbeafe;
-      border-color: #1d4ed8;
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
     }
 
-    /* Action Buttons */
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
     .btn {
       display: block;
       width: 100%;
@@ -124,30 +114,29 @@
       margin-bottom: 12px;
     }
 
-    .btn-next {
-      background-color: #163a63;
-      color: #ffffff;
+    .btn-next { background-color: #163a63; color: #ffffff; }
+    .btn-whatsapp { background-color: #25D366; color: #ffffff; }
+    .btn-progress { background-color: #e67e22; color: #ffffff; }
+    .btn-back { background-color: #0f2b4c; color: #ffffff; }
+
+    .report-box {
+      display: none;
+      border-left: 6px solid #e67e22;
     }
 
-    .btn-whatsapp {
-      background-color: #25D366;
-      color: #ffffff;
+    .report-box h3 {
+      margin-bottom: 10px;
+      color: #0f2b4c;
     }
 
-    .btn-progress {
-      background-color: #e67e22;
-      color: #ffffff;
-    }
-
-    .btn-back {
-      background-color: #0f2b4c;
-      color: #ffffff;
+    .report-stat {
+      font-size: 1rem;
+      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. RESTORED HEADER -->
   <header class="top-header">
     <h1>🇯🇲 Grade 4 PEP - Mathematics</h1>
     <p>100 Questions • 5 Tests (20 Questions Each)</p>
@@ -155,50 +144,170 @@
 
   <main class="container">
 
-    <!-- 2. QUIZ QUESTIONS CONTAINER (Populated by JS / peplink-core.js) -->
     <div id="quiz-container" class="quiz-box">
-      <div id="question-counter" class="question-counter">Test 1 • Question 1 of 20</div>
+      <div id="question-counter" class="question-counter">Test 1 • Question 1</div>
       <div id="question-text" class="question-text">Loading questions...</div>
       <div id="options-container"></div>
+      <div id="feedback-text" class="feedback-text"></div>
     </div>
 
-    <!-- 3. NEXT / SUBMIT BUTTON -->
-    <button id="next-btn" class="btn btn-next" onclick="nextQuestion()">Next →</button>
+    <div id="progress-report-panel" class="report-box">
+      <h3>📊 Child's Progress Report (Grade 4 Maths)</h3>
+      <p id="report-score" class="report-stat">Current Score: 0 / 0</p>
+      <p id="report-percent" class="report-stat">Accuracy: 0%</p>
+      <p id="report-status" class="report-stat">Status: In Progress</p>
+    </div>
 
-    <!-- 4. WHATSAPP TO PARENT BUTTON -->
+    <button id="next-btn" class="btn btn-next" onclick="handleNext()">Next →</button>
+
     <button id="whatsapp-btn" class="btn btn-whatsapp" onclick="shareToParentWhatsApp()">
       📲 Send Score to Parent on WhatsApp
     </button>
 
-    <!-- 5. PROGRESS REPORT BUTTON (Matches 3rd Screenshot) -->
-    <a href="progress-report.html" class="btn btn-progress">
+    <button id="progress-btn" class="btn btn-progress" onclick="toggleProgressReport()">
       📊 View My Child's Progress Report →
-    </a>
+    </button>
 
-    <!-- 6. BACK NAVIGATION -->
-    <a href="pep-practice-centre.html" class="btn btn-back">
+    <button class="btn btn-back" onclick="goBackSafely()">
       ← Back to PEP Practice Centre
-    </a>
+    </button>
 
   </main>
-
-  <!-- 7. CORE ENGINE SCRIPT -->
   <script src="peplink-core.js"></script>
+  <script src="../peplink-core.js"></script>
+
   <script>
-    // Fallback / Connector hooks if peplink-core.js exposes helper methods
-    function shareToParentWhatsApp() {
-      if (typeof PEPLinkCore !== "undefined" && PEPLinkCore.shareWhatsApp) {
-        PEPLinkCore.shareWhatsApp("Grade 4 PEP Mathematics");
+    const fallbackQuestions = [
+      {
+        q: "What is the value of the digit 7 in the number 4,782?",
+        options: ["7", "70", "700", "7,000"],
+        answer: 2
+      },
+      {
+        q: "Marcia bought a patty for $250 and a juice for $180. How much change did she get from $500?",
+        options: ["$70", "$130", "$170", "$430"],
+        answer: 0
+      },
+      {
+        q: "Which fraction is equivalent to 1/2?",
+        options: ["2/6", "3/6", "4/6", "1/4"],
+        answer: 1
+      },
+      {
+        q: "A rectangular garden is 8 m long and 5 m wide. What is its perimeter?",
+        options: ["13 m", "26 m", "40 m", "80 m"],
+        answer: 1
+      },
+      {
+        q: "School starts at 8:15 a.m. Devon arrived 25 minutes late. What time did he arrive?",
+        options: ["8:30 a.m.", "8:40 a.m.", "8:45 a.m.", "9:00 a.m."],
+        answer: 1
+      }
+    ];
+
+    let questions = (window.PEPLinkCore && window.PEPLinkCore.grade4MathQuestions)
+      ? window.PEPLinkCore.grade4MathQuestions
+      : fallbackQuestions;
+
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCount = 0;
+    let selectedOption = null;
+
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      selectedOption = null;
+      document.getElementById("feedback-text").textContent = "";
+      document.getElementById("question-counter").textContent =
+        `Test 1 • Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById("question-text").textContent = item.q;
+
+      const optionsDiv = document.getElementById("options-container");
+      optionsDiv.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function selectOption(idx, btnElement) {
+      if (selectedOption !== null) return;
+      selectedOption = idx;
+      answeredCount++;
+
+      const correctIdx = questions[currentIndex].answer;
+      const allBtns = document.querySelectorAll(".option-btn");
+
+      if (idx === correctIdx) {
+        score++;
+        btnElement.classList.add("correct");
+        document.getElementById("feedback-text").textContent = "✅ Correct!";
       } else {
-        const savedPhone = localStorage.getItem("parentWhatsApp") || "";
-        const scoreText = localStorage.getItem("grade4_math_last_score") || "Completed Grade 4 PEP Mathematics Practice!";
-        const message = encodeURIComponent(`PEPLink JA Update: ${scoreText}`);
-        const url = savedPhone 
-          ? `https://wa.me{savedPhone.replace(/\D/g, "")}?text=${message}` 
-          : `https://wa.me{message}`;
-        window.open(url, "_blank");
+        btnElement.classList.add("wrong");
+        allBtns[correctIdx].classList.add("correct");
+        document.getElementById("feedback-text").textContent =
+          `❌ Incorrect. The correct answer is ${questions[currentIndex].options[correctIdx]}.`;
+      }
+
+      saveProgress();
+    }
+
+    function handleNext() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        document.getElementById("question-text").textContent =
+          `🎉 Test Complete! Final Score: ${score} out of ${questions.length}`;
+        document.getElementById("options-container").innerHTML = "";
+        document.getElementById("feedback-text").textContent =
+          "Tap 'Send Score to Parent on WhatsApp' or 'View My Child's Progress Report' below.";
       }
     }
+
+    function saveProgress() {
+      const percent = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+      const summary = `Score: ${score}/${questions.length} (${percent}%)`;
+      localStorage.setItem("grade4_math_last_score", summary);
+
+      if (window.PEPLinkCore && typeof window.PEPLinkCore.saveScore === "function") {
+        window.PEPLinkCore.saveScore("grade4-math", score, questions.length);
+      }
+    }
+
+    function toggleProgressReport() {
+      const panel = document.getElementById("progress-report-panel");
+      const percent = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+
+      document.getElementById("report-score").textContent =
+        `Current Score: ${score} out of ${questions.length} (${answeredCount} answered)`;
+      document.getElementById("report-percent").textContent =
+        `Accuracy: ${percent}%`;
+      document.getElementById("report-status").textContent =
+        percent >= 70 ? "Status: Strong Mastery 🌟" : "Status: Keep Practising 💪";
+
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+    function shareToParentWhatsApp() {
+      const savedScore = localStorage.getItem("grade4_math_last_score") || `Score: ${score}/${questions.length}`;
+      const text = encodeURIComponent(`🇯🇲 PEPLink JA - Grade 4 PEP Mathematics Update:\n${savedScore}`);
+      window.open(`https://wa.me{text}`, "_blank");
+    }
+
+    function goBackSafely() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "../index.html";
+      }
+    }
+
+    renderQuestion();
   </script>
 </body>
 </html>
