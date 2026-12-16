@@ -5,171 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grade 4 PEP - Mathematics | PEPLink JA</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: #f0f4f8;
-      color: #1e293b;
-      padding-bottom: 40px;
-    }
-
-    .top-header {
-      background-color: #0f2b4c;
-      color: #ffffff;
-      text-align: center;
-      padding: 24px 16px;
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .top-header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .top-header p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    .batch-selector {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .batch-pill {
-      background-color: #e2e8f0;
-      color: #1e293b;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .batch-pill.active {
-      background-color: #0f2b4c;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 43, 76, 0.25);
-    }
-
-    .quiz-box, .report-box {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      margin-bottom: 18px;
-    }
-
-    .question-counter {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #2563eb;
-      margin-bottom: 8px;
-    }
-
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      line-height: 1.4;
-    }
-
-    .option-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    .option-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-
-    .option-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .feedback-text {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-top: 8px;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #f0f4f8; color: #1e293b; padding-bottom: 40px; }
+    .top-header { background-color: #0f2b4c; color: #ffffff; text-align: center; padding: 24px 16px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+    .top-header h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .top-header p { font-size: 0.95rem; color: #cbd5e1; }
+    .container { max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    .batch-selector { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .batch-pill { background-color: #e2e8f0; color: #1e293b; border: none; border-radius: 999px; padding: 10px 18px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .batch-pill.active { background-color: #0f2b4c; color: #ffffff; box-shadow: 0 2px 6px rgba(15,43,76,0.25); }
+    .quiz-box, .report-box { background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px; }
+    .question-counter { font-size: 0.95rem; font-weight: 700; color: #2563eb; margin-bottom: 8px; }
+    .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; line-height: 1.4; }
+    .option-btn { display: block; width: 100%; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; font-size: 1rem; font-weight: 600; color: #0f172a; margin-bottom: 10px; cursor: pointer; }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .feedback-text { font-size: 0.95rem; font-weight: 700; margin-top: 8px; }
+    .btn { display: block; width: 100%; border: none; border-radius: 14px; padding: 16px; font-size: 1.05rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; margin-bottom: 12px; }
     .btn-next { background-color: #163a63; color: #ffffff; }
     .btn-whatsapp { background-color: #25D366; color: #ffffff; }
     .btn-progress { background-color: #e67e22; color: #ffffff; }
     .btn-back { background-color: #0f2b4c; color: #ffffff; }
-
-    .report-box {
-      display: none;
-      border-left: 6px solid #e67e22;
-    }
-
-    .report-box h3 {
-      margin-bottom: 10px;
-      color: #0f2b4c;
-    }
-
-    .report-stat {
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
+    .report-box { display: none; border-left: 6px solid #e67e22; }
+    .report-box h3 { margin-bottom: 10px; color: #0f2b4c; }
+    .report-stat { font-size: 1rem; margin-bottom: 6px; }
   </style>
 </head>
 <body>
-
   <header class="top-header">
     <h1>🇯🇲 Grade 4 PEP - Mathematics</h1>
     <p>100 Questions • 5 Tests (20 Questions Each)</p>
   </header>
-
   <main class="container">
-
     <div id="batch-selector" class="batch-selector">
       <button class="batch-pill active" onclick="selectTest(1)">Test 1 - Numbers</button>
       <button class="batch-pill" onclick="selectTest(2)">Test 2 - Operations</button>
@@ -177,39 +44,25 @@
       <button class="batch-pill" onclick="selectTest(4)">Test 4 - Measurement</button>
       <button class="batch-pill" onclick="selectTest(5)">Test 5 - Mixed PEP</button>
     </div>
-
     <div id="quiz-container" class="quiz-box">
-      <div id="question-counter" class="question-counter">📘 Test 1 - Numbers • Question 1</div>
+      <div id="question-counter" class="question-counter">📘 Test 1 - Numbers • Question 1 of 20</div>
       <div id="question-text" class="question-text">Loading questions...</div>
       <div id="options-container"></div>
       <div id="feedback-text" class="feedback-text"></div>
     </div>
-
     <div id="progress-report-panel" class="report-box">
       <h3>📊 Child's Progress Report (Grade 4 Maths)</h3>
       <p id="report-score" class="report-stat">Current Score: 0 / 0</p>
       <p id="report-percent" class="report-stat">Accuracy: 0%</p>
       <p id="report-status" class="report-stat">Status: In Progress</p>
     </div>
-
     <button id="next-btn" class="btn btn-next" onclick="handleNext()">Next →</button>
-
-    <button id="whatsapp-btn" class="btn btn-whatsapp" onclick="shareToParentWhatsApp()">
-      📲 Send Score to Parent on WhatsApp
-    </button>
-
-    <button id="progress-btn" class="btn btn-progress" onclick="toggleProgressReport()">
-      📊 View My Child's Progress Report →
-    </button>
-
-    <button class="btn btn-back" onclick="goBackSafely()">
-      ← Back to PEP Practice Centre
-    </button>
-
+    <button id="whatsapp-btn" class="btn btn-whatsapp" onclick="shareToParentWhatsApp()">📲 Send Score to Parent on WhatsApp</button>
+    <button id="progress-btn" class="btn btn-progress" onclick="toggleProgressReport()">📊 View My Child's Progress Report →</button>
+    <button class="btn btn-back" onclick="goBackSafely()">← Back to PEP Practice Centre</button>
   </main>
   <script src="peplink-core.js"></script>
   <script src="../peplink-core.js"></script>
-
   <script>
     const testLabels = {
       1: "Test 1 - Numbers",
@@ -218,27 +71,116 @@
       4: "Test 4 - Measurement",
       5: "Test 5 - Mixed PEP"
     };
-
     const fallbackTests = {
       1: [
         { q: "What is the value of the digit 7 in the number 4,782?", options: ["7", "70", "700", "7,000"], answer: 2 },
-        { q: "Which number is six thousand, four hundred and nine?", options: ["6,490", "6,409", "6,049", "649"], answer: 1 }
+        { q: "Which number is six thousand, four hundred and nine?", options: ["6,490", "6,409", "6,049", "649"], answer: 1 },
+        { q: "Round 3,648 to the nearest hundred.", options: ["3,600", "3,650", "3,700", "4,000"], answer: 0 },
+        { q: "Which number is an odd number?", options: ["418", "1,024", "735", "960"], answer: 2 },
+        { q: "What is 5,000 + 300 + 20 + 6 written in standard form?", options: ["5,326", "5,362", "53,260", "5,032"], answer: 0 },
+        { q: "Which symbol makes this true: 8,412 ___ 8,421?", options: [">", "<", "=", "+"], answer: 1 },
+        { q: "What is the place value of 9 in 92,150?", options: ["Thousands", "Hundreds", "Ten Thousands", "Tens"], answer: 2 },
+        { q: "Which set of numbers is arranged from smallest to largest?", options: ["412, 421, 142", "142, 412, 421", "421, 412, 142", "142, 421, 412"], answer: 1 },
+        { q: "What is the largest 4-digit number you can make using 3, 8, 1, 5 once?", options: ["8,513", "8,531", "8,351", "5,831"], answer: 1 },
+        { q: "Round 7,892 to the nearest thousand.", options: ["7,000", "7,800", "7,900", "8,000"], answer: 3 },
+        { q: "Which of these numbers is a multiple of 6?", options: ["28", "32", "42", "52"], answer: 2 },
+        { q: "What is the next number in the pattern: 15, 20, 25, 30, ___?", options: ["32", "35", "40", "45"], answer: 1 },
+        { q: "Which of the following is a factor of 24?", options: ["5", "7", "8", "9"], answer: 2 },
+        { q: "How many hundreds are in 4,200?", options: ["2", "4", "42", "420"], answer: 2 },
+        { q: "What is 100 more than 6,950?", options: ["6,850", "7,000", "7,050", "7,950"], answer: 2 },
+        { q: "Which Roman numeral represents 14?", options: ["XVI", "XIV", "XIIV", "IXV"], answer: 1 },
+        { q: "Which number is prime?", options: ["9", "15", "17", "21"], answer: 2 },
+        { q: "What is 1,000 less than 8,340?", options: ["7,340", "8,240", "8,330", "9,340"], answer: 0 },
+        { q: "Estimate the sum of 492 + 308 by rounding each number to the nearest hundred.", options: ["700", "800", "900", "1,000"], answer: 1 },
+        { q: "Which digit is in the tens place in 5,643?", options: ["5", "6", "4", "3"], answer: 2 }
       ],
       2: [
         { q: "Marcia bought a patty for $250 and a juice for $180. How much change did she get from $500?", options: ["$70", "$130", "$170", "$430"], answer: 0 },
-        { q: "What is 36 × 4?", options: ["124", "144", "134", "94"], answer: 1 }
+        { q: "What is 36 × 4?", options: ["124", "144", "134", "94"], answer: 1 },
+        { q: "Find the sum of 1,456 and 2,389.", options: ["3,735", "3,835", "3,845", "3,745"], answer: 2 },
+        { q: "What is 800 - 347?", options: ["453", "463", "547", "553"], answer: 0 },
+        { q: "Share 72 mangoes equally among 8 children. How many mangoes does each child get?", options: ["7", "8", "9", "10"], answer: 2 },
+        { q: "A bus carries 45 passengers. How many passengers can 6 buses carry?", options: ["240", "260", "270", "300"], answer: 2 },
+        { q: "What is 95 ÷ 5?", options: ["15", "17", "19", "21"], answer: 2 },
+        { q: "Kemar had 340 marbles. He gave away 125 and bought 60 more. How many does he have now?", options: ["155", "215", "275", "405"], answer: 2 },
+        { q: "What is the product of 18 and 10?", options: ["28", "108", "180", "1,800"], answer: 2 },
+        { q: "A box of pencils costs $350. How much do 3 boxes cost?", options: ["$950", "$1,050", "$1,150", "$1,350"], answer: 1 },
+        { q: "What is the remainder when 53 is divided by 6?", options: ["3", "4", "5", "8"], answer: 2 },
+        { q: "Find the difference between 5,000 and 1,625.", options: ["3,375", "3,475", "4,375", "4,485"], answer: 0 },
+        { q: "If 7 × 8 = 56, what is 560 ÷ 8?", options: ["7", "70", "80", "700"], answer: 1 },
+        { q: "Tia saves $150 each week. How much will she save in 8 weeks?", options: ["$800", "$1,050", "$1,200", "$1,500"], answer: 2 },
+        { q: "What number goes in the box: ___ + 275 = 600?", options: ["325", "335", "425", "875"], answer: 0 },
+        { q: "There are 24 desks in a classroom arranged in 4 equal rows. How many desks are in each row?", options: ["5", "6", "7", "8"], answer: 1 },
+        { q: "Multiply 125 by 4.", options: ["400", "480", "500", "520"], answer: 2 },
+        { q: "A farmer picked 412 oranges on Monday and 389 on Tuesday. How many did he pick altogether?", options: ["791", "801", "811", "891"], answer: 1 },
+        { q: "What is 64 ÷ 4?", options: ["14", "15", "16", "18"], answer: 2 },
+        { q: "Three friends paid $960 altogether for lunch. If they shared the bill equally, how much did each pay?", options: ["$310", "$320", "$330", "$480"], answer: 1 }
       ],
       3: [
         { q: "Which fraction is equivalent to 1/2?", options: ["2/6", "3/6", "4/6", "1/4"], answer: 1 },
-        { q: "What is 2/5 + 1/5?", options: ["3/10", "3/5", "2/10", "1/5"], answer: 1 }
+        { q: "What is 2/5 + 1/5?", options: ["3/10", "3/5", "2/10", "1/5"], answer: 1 },
+        { q: "What is 7/8 - 3/8?", options: ["4/8", "4/0", "10/8", "3/8"], answer: 0 },
+        { q: "Which fraction is the largest?", options: ["1/8", "1/4", "1/2", "1/6"], answer: 2 },
+        { q: "Find 1/3 of 24.", options: ["6", "7", "8", "12"], answer: 2 },
+        { q: "A pizza was cut into 8 equal slices. Andre ate 3 slices. What fraction of the pizza is left?", options: ["3/8", "4/8", "5/8", "8/3"], answer: 2 },
+        { q: "Which fraction is equal to 1 whole?", options: ["3/4", "5/5", "1/5", "5/1"], answer: 1 },
+        { q: "Write 3/10 as a decimal.", options: ["0.03", "0.3", "3.0", "3.10"], answer: 1 },
+        { q: "Find 3/4 of 20 mangoes.", options: ["5", "10", "15", "16"], answer: 2 },
+        { q: "Which symbol makes this true: 2/3 ___ 1/3?", options: ["<", ">", "=", "+"], answer: 1 },
+        { q: "What is 1/4 + 2/4?", options: ["3/8", "3/4", "2/4", "1/2"], answer: 1 },
+        { q: "Simplify the fraction 4/8 to its lowest terms.", options: ["1/4", "2/4", "1/2", "4/1"], answer: 2 },
+        { q: "Which mixed number represents 5/2?", options: ["1 1/2", "2 1/2", "2 1/5", "5 1/2"], answer: 1 },
+        { q: "Shanice read 2/6 of her book on Monday and 3/6 on Tuesday. What fraction has she read altogether?", options: ["5/12", "5/6", "1/6", "6/5"], answer: 1 },
+        { q: "What is 0.7 written as a fraction?", options: ["7/100", "7/10", "1/7", "70/10"], answer: 1 },
+        { q: "Which fraction is smaller than 1/2?", options: ["3/4", "2/3", "2/6", "4/6"], answer: 2 },
+        { q: "Find 1/5 of 35.", options: ["5", "6", "7", "8"], answer: 2 },
+        { q: "What is 9/10 - 4/10?", options: ["5/0", "5/20", "5/10", "13/10"], answer: 2 },
+        { q: "A ribbon is 1 metre long. If you cut off 1/4 of it, what fraction remains?", options: ["1/4", "2/4", "3/4", "4/4"], answer: 2 },
+        { q: "Which decimal is the largest: 0.4, 0.9, 0.2, 0.7?", options: ["0.4", "0.9", "0.2", "0.7"], answer: 1 }
       ],
       4: [
         { q: "A rectangular garden is 8 m long and 5 m wide. What is its perimeter?", options: ["13 m", "26 m", "40 m", "80 m"], answer: 1 },
-        { q: "School starts at 8:15 a.m. Devon arrived 25 minutes late. What time did he arrive?", options: ["8:30 a.m.", "8:40 a.m.", "8:45 a.m.", "9:00 a.m."], answer: 1 }
+        { q: "School starts at 8:15 a.m. Devon arrived 25 minutes late. What time did he arrive?", options: ["8:30 a.m.", "8:40 a.m.", "8:45 a.m.", "9:00 a.m."], answer: 1 },
+        { q: "How many centimetres are in 3 metres?", options: ["30 cm", "300 cm", "3,000 cm", "3 cm"], answer: 1 },
+        { q: "Find the area of a square with sides of 6 cm.", options: ["12 sq cm", "24 sq cm", "36 sq cm", "42 sq cm"], answer: 2 },
+        { q: "How many minutes are in 2 hours and 15 minutes?", options: ["115 mins", "125 mins", "135 mins", "215 mins"], answer: 2 },
+        { q: "Which unit is best for measuring the distance from Kingston to Montego Bay?", options: ["Centimetres", "Metres", "Kilometres", "Millimetres"], answer: 2 },
+        { q: "A bag of sugar weighs 2 kilograms. How many grams is that?", options: ["20 g", "200 g", "2,000 g", "20,000 g"], answer: 2 },
+        { q: "Find the area of a rectangle that is 9 cm long and 4 cm wide.", options: ["13 sq cm", "26 sq cm", "36 sq cm", "40 sq cm"], answer: 2 },
+        { q: "How many days are in 3 weeks?", options: ["14", "21", "24", "28"], answer: 1 },
+        { q: "A bottle holds 1,500 millilitres of water. How many litres and millilitres is that?", options: ["15 L", "1 L 50 mL", "1 L 500 mL", "150 L"], answer: 2 },
+        { q: "What is the perimeter of a triangle with sides 7 cm, 8 cm, and 5 cm?", options: ["15 cm", "20 cm", "25 cm", "35 cm"], answer: 1 },
+        { q: "Lunch begins at 12:30 p.m. and lasts 45 minutes. What time does lunch end?", options: ["1:00 p.m.", "1:15 p.m.", "1:30 p.m.", "1:45 p.m."], answer: 1 },
+        { q: "How many months are in 2 years?", options: ["12", "18", "24", "36"], answer: 2 },
+        { q: "Which object is likely to weigh about 1 kilogram?", options: ["A feather", "A textbook", "A car", "A paperclip"], answer: 1 },
+        { q: "Convert 450 centimetres into metres.", options: ["4.5 m", "45 m", "0.45 m", "450 m"], answer: 0 },
+        { q: "A square has a perimeter of 20 cm. What is the length of one side?", options: ["4 cm", "5 cm", "10 cm", "80 cm"], answer: 1 },
+        { q: "How many hours are in 2 full days?", options: ["24", "36", "48", "72"], answer: 2 },
+        { q: "Which temperature represents a hot sunny day in Jamaica?", options: ["5°C", "15°C", "32°C", "100°C"], answer: 2 },
+        { q: "A movie started at 3:10 p.m. and ended at 4:50 p.m. How long was the movie?", options: ["1 hr 20 mins", "1 hr 40 mins", "1 hr 50 mins", "2 hrs"], answer: 1 },
+        { q: "How many millilitres are in half a litre?", options: ["50 mL", "250 mL", "500 mL", "1,000 mL"], answer: 2 }
       ],
       5: [
-        { q: "How many centimetres are in 3 metres?", options: ["30 cm", "300 cm", "3,000 cm", "3 cm"], answer: 1 },
-        { q: "A box holds 24 mangoes. How many mangoes are in 5 boxes?", options: ["100", "110", "120", "125"], answer: 2 }
+        { q: "A box holds 24 mangoes. How many mangoes are in 5 boxes?", options: ["100", "110", "120", "125"], answer: 2 },
+        { q: "How many right angles does a rectangle have?", options: ["2", "3", "4", "6"], answer: 2 },
+        { q: "In a pictograph, 1 star = 5 students. How many students do 6 stars represent?", options: ["11", "25", "30", "35"], answer: 2 },
+        { q: "How many faces does a cube have?", options: ["4", "6", "8", "12"], answer: 1 },
+        { q: "Keron spent $450 on lunch and $275 on bus fare. If he started with $1,000, how much is left?", options: ["$275", "$325", "$375", "$725"], answer: 0 },
+        { q: "Which shape has 3 sides and 3 angles?", options: ["Square", "Pentagon", "Triangle", "Hexagon"], answer: 2 },
+        { q: "Find the next number in the sequence: 100, 92, 84, 76, ___", options: ["70", "68", "66", "64"], answer: 1 },
+        { q: "How many lines of symmetry does a square have?", options: ["1", "2", "4", "8"], answer: 2 },
+        { q: "A class of 32 students is divided into 4 equal teams. How many students are on each team?", options: ["6", "7", "8", "9"], answer: 2 },
+        { q: "Which 3D shape looks like a tin of mackerel?", options: ["Sphere", "Cone", "Cylinder", "Cube"], answer: 2 },
+        { q: "What is 1/2 of 50 plus 15?", options: ["30", "35", "40", "65"], answer: 2 },
+        { q: "If today is Wednesday, what day will it be in 10 days?", options: ["Friday", "Saturday", "Sunday", "Monday"], answer: 1 },
+        { q: "A farmer sold 3 dozen eggs. How many eggs did he sell?", options: ["24", "30", "36", "48"], answer: 2 },
+        { q: "Which angle is smaller than a right angle?", options: ["Acute angle", "Obtuse angle", "Straight angle", "Reflex angle"], answer: 0 },
+        { q: "Find the missing number: 9 × ___ = 63", options: ["6", "7", "8", "9"], answer: 1 },
+        { q: "On a bar graph, Monday has 12 rainy hours and Tuesday has 7. How many more rainy hours were on Monday?", options: ["4", "5", "6", "19"], answer: 1 },
+        { q: "What is the perimeter of a square whose area is 25 sq cm?", options: ["10 cm", "15 cm", "20 cm", "25 cm"], answer: 2 },
+        { q: "Which coin combination makes $35?", options: ["Two $10 and one $5", "One $20, one $10, one $5", "Three $10", "Two $20"], answer: 1 },
+        { q: "How many vertices (corners) does a triangular prism have?", options: ["3", "5", "6", "9"], answer: 2 },
+        { q: "Brianna bought 4 notebooks at $120 each. How much did she pay in total?", options: ["$360", "$440", "$480", "$520"], answer: 2 }
       ]
     };
 
@@ -265,12 +207,9 @@
       score = 0;
       answeredCount = 0;
       selectedOption = null;
-
-      const pills = document.querySelectorAll(".batch-pill");
-      pills.forEach((pill, index) => {
+      document.querySelectorAll(".batch-pill").forEach((pill, index) => {
         pill.classList.toggle("active", index + 1 === testNum);
       });
-
       renderQuestion();
     }
 
@@ -278,13 +217,10 @@
       const item = questions[currentIndex];
       selectedOption = null;
       document.getElementById("feedback-text").textContent = "";
-      document.getElementById("question-counter").textContent =
-        `📘 ${testLabels[activeTest]} • Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById("question-counter").textContent = `📘 ${testLabels[activeTest]} • Question ${currentIndex + 1} of ${questions.length}`;
       document.getElementById("question-text").textContent = item.q;
-
       const optionsDiv = document.getElementById("options-container");
       optionsDiv.innerHTML = "";
-
       item.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
@@ -298,10 +234,8 @@
       if (selectedOption !== null) return;
       selectedOption = idx;
       answeredCount++;
-
       const correctIdx = questions[currentIndex].answer;
       const allBtns = document.querySelectorAll(".option-btn");
-
       if (idx === correctIdx) {
         score++;
         btnElement.classList.add("correct");
@@ -309,65 +243,8 @@
       } else {
         btnElement.classList.add("wrong");
         allBtns[correctIdx].classList.add("correct");
-        document.getElementById("feedback-text").textContent =
-          `❌ Incorrect. The correct answer is ${questions[currentIndex].options[correctIdx]}.`;
+        document.getElementById("feedback-text").textContent = `❌ Incorrect. The correct answer is ${questions[currentIndex].options[correctIdx]}.`;
       }
-
       saveProgress();
     }
 
-    function handleNext() {
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        document.getElementById("question-text").textContent =
-          `🎉 ${testLabels[activeTest]} Complete! Score: ${score} out of ${questions.length}`;
-        document.getElementById("options-container").innerHTML = "";
-        document.getElementById("feedback-text").textContent =
-          "Pick another Test above or send your score to a parent below.";
-      }
-    }
-
-    function saveProgress() {
-      const percent = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
-      const summary = `${testLabels[activeTest]}: ${score}/${questions.length} (${percent}%)`;
-      localStorage.setItem("grade4_math_last_score", summary);
-
-      if (window.PEPLinkCore && typeof window.PEPLinkCore.saveScore === "function") {
-        window.PEPLinkCore.saveScore(`grade4-math-test-${activeTest}`, score, questions.length);
-      }
-    }
-
-    function toggleProgressReport() {
-      const panel = document.getElementById("progress-report-panel");
-      const percent = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
-
-      document.getElementById("report-score").textContent =
-        `${testLabels[activeTest]} Score: ${score} out of ${questions.length} (${answeredCount} answered)`;
-      document.getElementById("report-percent").textContent =
-        `Accuracy: ${percent}%`;
-      document.getElementById("report-status").textContent =
-        percent >= 70 ? "Status: Strong Mastery 🌟" : "Status: Keep Practising 💪";
-
-      panel.style.display = panel.style.display === "block" ? "none" : "block";
-    }
-
-    function shareToParentWhatsApp() {
-      const savedScore = localStorage.getItem("grade4_math_last_score") || `${testLabels[activeTest]}: ${score}/${questions.length}`;
-      const text = encodeURIComponent(`🇯🇲 PEPLink JA - Grade 4 PEP Mathematics Update:\n${savedScore}`);
-      window.open(`https://wa.me{text}`, "_blank");
-    }
-
-    function goBackSafely() {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "../index.html";
-      }
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
