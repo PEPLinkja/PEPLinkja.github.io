@@ -242,7 +242,8 @@ function sendWA(){
   localStorage.setItem('peplink_contacts',JSON.stringify(savedContacts));
   let total=batches.at(bi).qs.length;
   let m=`Hello ${curRole}! I just finished Grade 4 PEP Language Arts ${batches.at(bi).name} on PEPLink JA. Score: ${lastScore} / ${total}`;
-  window.open('https://wa.me' + n + '?text=' + encodeURIComponent(m), '_blank');
+  window.open(`https://wa.me{n}?text=${encodeURIComponent(m)}`, '_blank');
+
 
 }
 
