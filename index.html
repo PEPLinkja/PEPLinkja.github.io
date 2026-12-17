@@ -29,7 +29,6 @@
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
   }
 
-  /* Top Navy Header */
   .top-header {
     background: #143a70;
     padding: 20px 16px 18px 16px;
@@ -58,7 +57,6 @@
     margin: 0;
   }
 
-  /* Hero Student Photo */
   .hero {
     width: 100%;
     background: #0A2A5E;
@@ -70,7 +68,6 @@
     display: block;
   }
 
-  /* Country Selection Section */
   .selector-section {
     background: #f4f7fb;
     padding: 20px 16px 18px 16px;
@@ -184,7 +181,6 @@
     cursor: pointer;
     flex-shrink: 0;
     box-shadow: 0 3px 8px rgba(242, 183, 5, 0.3);
-    transition: transform 0.1s ease, background 0.15s ease;
   }
 
   .start-btn:active {
@@ -197,7 +193,6 @@
     cursor: not-allowed;
   }
 
-  /* Bottom Trust Bar */
   .foot {
     background: #e9ecef;
     color: #343a40;
@@ -246,10 +241,8 @@
 </head>
 <body>
 
-<!-- Reusable Vector Rectangle Flags -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <!-- Jamaica -->
     <symbol id="flag-jm" viewBox="0 0 60 40">
       <rect width="60" height="40" fill="#009B3A"/>
       <polygon points="0,0 30,20 0,40" fill="#000000"/>
@@ -257,14 +250,12 @@
       <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FED100" stroke-width="6"/>
     </symbol>
 
-    <!-- Trinidad & Tobago -->
     <symbol id="flag-tt" viewBox="0 0 60 40">
       <rect width="60" height="40" fill="#CE1126"/>
       <polygon points="0,0 13,0 60,40 47,40" fill="#FFFFFF"/>
       <polygon points="2.5,0 10.5,0 57.5,40 49.5,40" fill="#000000"/>
     </symbol>
 
-    <!-- Barbados -->
     <symbol id="flag-bb" viewBox="0 0 60 40">
       <rect width="20" height="40" x="0" fill="#00267F"/>
       <rect width="20" height="40" x="20" fill="#FFC726"/>
@@ -272,7 +263,6 @@
       <path d="M30,11 L30,29 M25,14 L25,21 L35,21 L35,14 M28,14 L30,11 L32,14" stroke="#000000" stroke-width="2" fill="none"/>
     </symbol>
 
-    <!-- Grenada -->
     <symbol id="flag-gd" viewBox="0 0 60 40">
       <rect width="60" height="40" fill="#CE1126"/>
       <rect x="5" y="5" width="50" height="30" fill="#007A5E"/>
@@ -282,7 +272,6 @@
       <polygon points="30,16.5 31,19.2 33.8,19.2 31.5,20.8 32.4,23.5 30,21.8 27.6,23.5 28.5,20.8 26.2,19.2 29,19.2" fill="#FCD116"/>
     </symbol>
 
-    <!-- Saint Lucia -->
     <symbol id="flag-lc" viewBox="0 0 60 40">
       <rect width="60" height="40" fill="#66CCFF"/>
       <polygon points="30,6 44,34 16,34" fill="#FFFFFF"/>
@@ -291,12 +280,9 @@
     </symbol>
   </defs>
 </svg>
-
 <div class="card">
-  <!-- Header -->
   <div class="top-header">
     <div class="brand-row">
-      <!-- Carib Prep Graduation Cap & Book SVG Logo -->
       <svg width="52" height="44" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
         <polygon points="32,3 54,13 32,23 10,13" fill="#ffffff"/>
         <path d="M20,17.5 V25 C20,25 25,29 32,29 C39,29 44,25 44,25 V17.5 L32,23 L20,17.5 Z" fill="#ffffff"/>
@@ -311,24 +297,21 @@
     <p class="header-tagline">Preparing Caribbean Students for Examination Success.</p>
   </div>
 
-  <!-- Hero Image (Replace students.jpg with your updated flag-free group student photo) -->
   <div class="hero">
-    <img src="students.jpg" alt="Caribbean students preparing for exams with Carib Prep">
+    <img src="PEP.jpg" alt="Caribbean students preparing for exams with Carib Prep">
   </div>
 
-  <!-- Country & Examination Selector -->
   <div class="selector-section">
     <h2>Select Your Country &amp; Examination</h2>
     <p class="sub">Choose your island to continue</p>
 
-    <!-- 1. Jamaica -->
     <div class="country-card">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-jm"/></svg></div>
         <div class="country-details">
           <div class="title-badge-row">
             <span class="country-name">Jamaica</span>
-            <span class="exam-pill pill-jm">🎓 PEP</span>
+            <span class="exam-pill pill-jm">PEP</span>
           </div>
           <div class="exam-subtext">Primary Exit Profile</div>
         </div>
@@ -336,14 +319,13 @@
       <button class="start-btn" onclick="chooseCountry(this, 'jm', 'PEP')">Start →</button>
     </div>
 
-    <!-- 2. Trinidad & Tobago -->
     <div class="country-card">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-tt"/></svg></div>
         <div class="country-details">
           <div class="title-badge-row">
             <span class="country-name">Trinidad &amp; Tobago</span>
-            <span class="exam-pill pill-tt">📘 SEA</span>
+            <span class="exam-pill pill-tt">SEA</span>
           </div>
           <div class="exam-subtext">Secondary Entrance Assessment</div>
         </div>
@@ -351,14 +333,13 @@
       <button class="start-btn" onclick="chooseCountry(this, 'tt', 'SEA')">Start →</button>
     </div>
 
-    <!-- 3. Barbados -->
     <div class="country-card">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-bb"/></svg></div>
         <div class="country-details">
           <div class="title-badge-row">
             <span class="country-name">Barbados</span>
-            <span class="exam-pill pill-bb">🏅 Common Entrance</span>
+            <span class="exam-pill pill-bb">Common Entrance</span>
           </div>
           <div class="exam-subtext">Common Entrance Examination</div>
         </div>
@@ -366,10 +347,68 @@
       <button class="start-btn" onclick="chooseCountry(this, 'bb', 'Common Entrance')">Start →</button>
     </div>
 
-    <!-- 4. Grenada -->
     <div class="country-card">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-gd"/></svg></div>
         <div class="country-details">
           <div class="title-badge-row">
             <span class="country-name">Grenada</span>
+            <span class="exam-pill pill-gd">CPEA</span>
+          </div>
+          <div class="exam-subtext">Caribbean Primary Exit Assessment</div>
+        </div>
+      </div>
+      <button class="start-btn" onclick="chooseCountry(this, 'gd', 'CPEA')">Start →</button>
+    </div>
+
+    <div class="country-card">
+      <div class="country-left">
+        <div class="flag-rect"><svg><use href="#flag-lc"/></svg></div>
+        <div class="country-details">
+          <div class="title-badge-row">
+            <span class="country-name">Saint Lucia</span>
+            <span class="exam-pill pill-lc">CPEA</span>
+          </div>
+          <div class="exam-subtext">Caribbean Primary Exit Assessment</div>
+        </div>
+      </div>
+      <button class="start-btn" onclick="chooseCountry(this, 'lc', 'CPEA')">Start →</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="trust-top">
+      <span>✔ Trusted across the Caribbean</span>
+      <span class="mini-flags">
+        <span class="mini-flag"><svg><use href="#flag-jm"/></svg></span>
+        <span class="mini-flag"><svg><use href="#flag-tt"/></svg></span>
+        <span class="mini-flag"><svg><use href="#flag-bb"/></svg></span>
+        <span class="mini-flag"><svg><use href="#flag-gd"/></svg></span>
+        <span class="mini-flag"><svg><use href="#flag-lc"/></svg></span>
+      </span>
+    </div>
+    <div class="trust-bottom">Offline Mode Enabled • Practice &amp; Study Guides</div>
+  </div>
+</div>
+
+<script>
+  let isNavigating = false;
+
+  function chooseCountry(btn, countryCode, examName) {
+    if (isNavigating) return;
+    isNavigating = true;
+
+    btn.disabled = true;
+    btn.textContent = 'Opening...';
+
+    localStorage.setItem('caribprep_country', countryCode);
+    localStorage.setItem('caribprep_exam', examName);
+
+    setTimeout(() => {
+      window.location.href = 'welcome.html?country=' + encodeURIComponent(countryCode);
+    }, 150);
+  }
+</script>
+
+</body>
+</html>
