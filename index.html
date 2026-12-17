@@ -53,7 +53,7 @@
   .header-tagline {
     font-size: 13.5px;
     font-weight: 500;
-    color: #E2ECFF;
+    color: #D6E4FF;
     margin: 0;
   }
 
@@ -68,58 +68,65 @@
     display: block;
   }
 
+  /* Deep Navy Section with Full-Card White Buttons */
   .selector-section {
-    background: #f4f7fb;
-    padding: 20px 16px 18px 16px;
+    background: #143a70;
+    padding: 22px 16px 22px 16px;
   }
 
   .selector-section h2 {
     text-align: center;
-    color: #0A2A5E;
-    font-size: 20px;
+    color: #ffffff;
+    font-size: 21px;
     font-weight: 800;
     margin-bottom: 4px;
   }
 
   .selector-section .sub {
     text-align: center;
-    color: #52657c;
+    color: #D6E4FF;
     font-size: 13.5px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
-  .country-card {
+  .country-btn {
     background: #ffffff;
-    border: 1px solid #dce5f2;
     border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 11px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    box-shadow: 0 2px 8px rgba(10, 42, 94, 0.06);
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition: transform 0.1s ease, background-color 0.15s ease;
   }
 
-  .country-card:last-child {
+  .country-btn:last-child {
     margin-bottom: 0;
+  }
+
+  .country-btn:active {
+    transform: scale(0.98);
+    background: #f0f5fc;
   }
 
   .country-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     flex: 1;
     min-width: 0;
   }
 
   .flag-rect {
-    width: 48px;
-    height: 32px;
+    width: 52px;
+    height: 35px;
     border-radius: 4px;
     overflow: hidden;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(0, 0, 0, 0.16);
   }
 
   .flag-rect svg {
@@ -136,71 +143,53 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
     margin-bottom: 3px;
   }
 
   .country-name {
     color: #0A2A5E;
-    font-size: 15.5px;
+    font-size: 16.5px;
     font-weight: 800;
   }
 
   .exam-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     color: #ffffff;
     padding: 2px 8px;
     border-radius: 999px;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.3px;
   }
 
-  .pill-jm { background: #143a70; }
-  .pill-tt { background: #c8102e; }
-  .pill-bb { background: #005eb8; }
-  .pill-gd { background: #007a5e; }
-  .pill-lc { background: #1a9bd7; }
+  .pill-jm { background: #1E6FDB; }
+  .pill-tt { background: #CE1126; }
+  .pill-bb { background: #0047AB; }
+  .pill-gd { background: #007A5E; }
+  .pill-lc { background: #0088C6; }
 
   .exam-subtext {
-    color: #556575;
-    font-size: 12.5px;
+    color: #555555;
+    font-size: 13px;
     line-height: 1.3;
   }
 
-  .start-btn {
-    background: #F2B705;
-    color: #0A2A5E;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 14px;
+  .arrow-icon {
+    color: #1E6FDB;
+    font-size: 20px;
     font-weight: 800;
-    cursor: pointer;
     flex-shrink: 0;
-    box-shadow: 0 3px 8px rgba(242, 183, 5, 0.3);
-  }
-
-  .start-btn:active {
-    transform: scale(0.97);
-    background: #e0a800;
-  }
-
-  .start-btn:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
   }
 
   .foot {
     background: #e9ecef;
-    color: #343a40;
+    color: #495057;
     text-align: center;
     padding: 13px 12px;
     font-size: 12px;
     font-weight: 600;
-    border-top: 1px solid #dee2e6;
   }
 
   .trust-top {
@@ -223,7 +212,7 @@
     height: 12px;
     border-radius: 2px;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.16);
     display: inline-block;
   }
 
@@ -298,14 +287,14 @@
   </div>
 
   <div class="hero">
-    <img src="Carib.jpg" alt="Caribbean students preparing for exams with Carib Prep">
+    <img src="PEP.jpg" alt="Caribbean students preparing for exams with Carib Prep">
   </div>
 
   <div class="selector-section">
     <h2>Select Your Country &amp; Examination</h2>
-    <p class="sub">Choose your island to continue</p>
+    <p class="sub">Tap your island to continue</p>
 
-    <div class="country-card">
+    <a href="jamaica.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','jm')">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-jm"/></svg></div>
         <div class="country-details">
@@ -316,10 +305,10 @@
           <div class="exam-subtext">Primary Exit Profile</div>
         </div>
       </div>
-      <button class="start-btn" onclick="chooseCountry(this, 'jm', 'PEP')">Start →</button>
-    </div>
+      <span class="arrow-icon">→</span>
+    </a>
 
-    <div class="country-card">
+    <a href="trinidad.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','tt')">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-tt"/></svg></div>
         <div class="country-details">
@@ -330,10 +319,10 @@
           <div class="exam-subtext">Secondary Entrance Assessment</div>
         </div>
       </div>
-      <button class="start-btn" onclick="chooseCountry(this, 'tt', 'SEA')">Start →</button>
-    </div>
+      <span class="arrow-icon">→</span>
+    </a>
 
-    <div class="country-card">
+    <a href="barbados.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','bb')">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-bb"/></svg></div>
         <div class="country-details">
@@ -344,10 +333,10 @@
           <div class="exam-subtext">Common Entrance Examination</div>
         </div>
       </div>
-      <button class="start-btn" onclick="chooseCountry(this, 'bb', 'Common Entrance')">Start →</button>
-    </div>
+      <span class="arrow-icon">→</span>
+    </a>
 
-    <div class="country-card">
+    <a href="grenada.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','gd')">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-gd"/></svg></div>
         <div class="country-details">
@@ -358,10 +347,10 @@
           <div class="exam-subtext">Caribbean Primary Exit Assessment</div>
         </div>
       </div>
-      <button class="start-btn" onclick="chooseCountry(this, 'gd', 'CPEA')">Start →</button>
-    </div>
+      <span class="arrow-icon">→</span>
+    </a>
 
-    <div class="country-card">
+    <a href="stlucia.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','lc')">
       <div class="country-left">
         <div class="flag-rect"><svg><use href="#flag-lc"/></svg></div>
         <div class="country-details">
@@ -372,13 +361,13 @@
           <div class="exam-subtext">Caribbean Primary Exit Assessment</div>
         </div>
       </div>
-      <button class="start-btn" onclick="chooseCountry(this, 'lc', 'CPEA')">Start →</button>
-    </div>
+      <span class="arrow-icon">→</span>
+    </a>
   </div>
 
   <div class="foot">
     <div class="trust-top">
-      <span>✔ Trusted across the Caribbean</span>
+      <span>✓ Trusted across the Caribbean</span>
       <span class="mini-flags">
         <span class="mini-flag"><svg><use href="#flag-jm"/></svg></span>
         <span class="mini-flag"><svg><use href="#flag-tt"/></svg></span>
@@ -390,25 +379,6 @@
     <div class="trust-bottom">Offline Mode Enabled • Practice &amp; Study Guides</div>
   </div>
 </div>
-
-<script>
-  let isNavigating = false;
-
-  function chooseCountry(btn, countryCode, examName) {
-    if (isNavigating) return;
-    isNavigating = true;
-
-    btn.disabled = true;
-    btn.textContent = 'Opening...';
-
-    localStorage.setItem('caribprep_country', countryCode);
-    localStorage.setItem('caribprep_exam', examName);
-
-    setTimeout(() => {
-      window.location.href = 'welcome.html?country=' + encodeURIComponent(countryCode);
-    }, 150);
-  }
-</script>
 
 </body>
 </html>
