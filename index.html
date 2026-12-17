@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPLink JA — All PEP Preparation on One Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Carib Prep — Preparing Caribbean Students for Examination Success</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background: #d9d9d9;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -13,193 +19,357 @@
     justify-content: center;
     padding: 12px;
   }
+
   .card {
     width: 100%;
     max-width: 540px;
-    background: #fff;
+    background: #ffffff;
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
   }
+
+  /* Top Navy Header */
   .top-header {
     background: #143a70;
-    padding: 18px 16px;
+    padding: 20px 16px 18px 16px;
     text-align: center;
   }
-  .welcome-title {
-    font-size: 16px;
-    font-weight: 500;
+
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .brand-name {
+    font-size: 32px;
+    font-weight: 800;
     color: #ffffff;
-    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
   }
-  .header-logo {
-    max-width: 290px;
-    width: 100%;
-    height: auto;
-    display: block;
-    margin: 0 auto 10px auto;
-    border-radius: 12px;
-  }
+
   .header-tagline {
     font-size: 13.5px;
     font-weight: 500;
-    color: #ffffff;
+    color: #E2ECFF;
     margin: 0;
   }
+
+  /* Hero Student Photo */
   .hero {
     width: 100%;
     background: #0A2A5E;
   }
+
   .hero img {
     width: 100%;
     height: auto;
     display: block;
   }
-  .mid {
-    background: #143a70;
-    padding: 20px 16px;
+
+  /* Country Selection Section */
+  .selector-section {
+    background: #f4f7fb;
+    padding: 20px 16px 18px 16px;
   }
-  .mid h2 {
+
+  .selector-section h2 {
     text-align: center;
-    color: #fff;
-    font-size: 22px;
+    color: #0A2A5E;
+    font-size: 20px;
+    font-weight: 800;
     margin-bottom: 4px;
   }
-  .mid .sub {
+
+  .selector-section .sub {
     text-align: center;
-    color: #D6E4FF;
-    font-size: 14px;
+    color: #52657c;
+    font-size: 13.5px;
     margin-bottom: 16px;
   }
-  .feature {
-    background: #fff;
+
+  .country-card {
+    background: #ffffff;
+    border: 1px solid #dce5f2;
     border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    padding: 12px 14px;
+    margin-bottom: 11px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
+    box-shadow: 0 2px 8px rgba(10, 42, 94, 0.06);
   }
-  .feature:last-child {
-    margin-bottom: 4px;
+
+  .country-card:last-child {
+    margin-bottom: 0;
   }
-  .check {
-    background: #1E6FDB;
-    color: #fff;
-    min-width: 34px;
-    height: 34px;
-    border-radius: 50%;
+
+  .country-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .flag-rect {
+    width: 48px;
+    height: 32px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .flag-rect svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .country-details {
+    min-width: 0;
+  }
+
+  .title-badge-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+
+  .country-name {
+    color: #0A2A5E;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+
+  .exam-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+  }
+
+  .pill-jm { background: #143a70; }
+  .pill-tt { background: #c8102e; }
+  .pill-bb { background: #005eb8; }
+  .pill-gd { background: #007a5e; }
+  .pill-lc { background: #1a9bd7; }
+
+  .exam-subtext {
+    color: #556575;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .start-btn {
+    background: #F2B705;
+    color: #0A2A5E;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(242, 183, 5, 0.3);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  .start-btn:active {
+    transform: scale(0.97);
+    background: #e0a800;
+  }
+
+  .start-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  /* Bottom Trust Bar */
+  .foot {
+    background: #e9ecef;
+    color: #343a40;
+    text-align: center;
+    padding: 13px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-top: 1px solid #dee2e6;
+  }
+
+  .trust-top {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
-    font-weight: bold;
-    margin-top: 2px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
   }
-  .feature b {
-    color: #0A2A5E;
-    font-size: 15.5px;
+
+  .mini-flags {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mini-flag {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    display: inline-block;
+  }
+
+  .mini-flag svg {
+    width: 100%;
+    height: 100%;
     display: block;
-    margin-bottom: 3px;
   }
-  .feature span {
-    color: #555;
-    font-size: 13px;
-    line-height: 1.4;
-    display: block;
-  }
-  .choose {
-    background: #fff;
-    padding: 18px 16px;
-    text-align: center;
-  }
-  .start-btn {
-    display: block;
-    background: #F2B705;
-    color: #0A2A5E;
-    text-decoration: none;
-    text-align: center;
-    font-size: 18px;
-    font-weight: 800;
-    padding: 16px;
-    border-radius: 14px;
-    box-shadow: 0 4px 10px rgba(242, 183, 5, 0.35);
-  }
-  .wa-btn {
-    display: block;
-    margin-top: 10px;
-    background: #25D366;
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 13px;
-    border-radius: 14px;
-  }
-  .foot {
-    background: #e9ecef;
+
+  .trust-bottom {
     color: #495057;
-    text-align: center;
-    padding: 13px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
   }
 </style>
 </head>
 <body>
+
+<!-- Reusable Vector Rectangle Flags -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Jamaica -->
+    <symbol id="flag-jm" viewBox="0 0 60 40">
+      <rect width="60" height="40" fill="#009B3A"/>
+      <polygon points="0,0 30,20 0,40" fill="#000000"/>
+      <polygon points="60,0 30,20 60,40" fill="#000000"/>
+      <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FED100" stroke-width="6"/>
+    </symbol>
+
+    <!-- Trinidad & Tobago -->
+    <symbol id="flag-tt" viewBox="0 0 60 40">
+      <rect width="60" height="40" fill="#CE1126"/>
+      <polygon points="0,0 13,0 60,40 47,40" fill="#FFFFFF"/>
+      <polygon points="2.5,0 10.5,0 57.5,40 49.5,40" fill="#000000"/>
+    </symbol>
+
+    <!-- Barbados -->
+    <symbol id="flag-bb" viewBox="0 0 60 40">
+      <rect width="20" height="40" x="0" fill="#00267F"/>
+      <rect width="20" height="40" x="20" fill="#FFC726"/>
+      <rect width="20" height="40" x="40" fill="#00267F"/>
+      <path d="M30,11 L30,29 M25,14 L25,21 L35,21 L35,14 M28,14 L30,11 L32,14" stroke="#000000" stroke-width="2" fill="none"/>
+    </symbol>
+
+    <!-- Grenada -->
+    <symbol id="flag-gd" viewBox="0 0 60 40">
+      <rect width="60" height="40" fill="#CE1126"/>
+      <rect x="5" y="5" width="50" height="30" fill="#007A5E"/>
+      <polygon points="5,5 30,20 5,35" fill="#FCD116"/>
+      <polygon points="55,5 30,20 55,35" fill="#FCD116"/>
+      <circle cx="30" cy="20" r="5" fill="#CE1126"/>
+      <polygon points="30,16.5 31,19.2 33.8,19.2 31.5,20.8 32.4,23.5 30,21.8 27.6,23.5 28.5,20.8 26.2,19.2 29,19.2" fill="#FCD116"/>
+    </symbol>
+
+    <!-- Saint Lucia -->
+    <symbol id="flag-lc" viewBox="0 0 60 40">
+      <rect width="60" height="40" fill="#66CCFF"/>
+      <polygon points="30,6 44,34 16,34" fill="#FFFFFF"/>
+      <polygon points="30,10 41,34 19,34" fill="#000000"/>
+      <polygon points="30,21 44,34 16,34" fill="#FCD116"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="card">
+  <!-- Header -->
   <div class="top-header">
-    <h1 class="welcome-title">Welcome to</h1>
-    <img src="logo.jpg" alt="PEPLink JA — Learn, Prepare, Succeed" class="header-logo">
-    <p class="header-tagline">All PEP Preparation on One Platform</p>
+    <div class="brand-row">
+      <!-- Carib Prep Graduation Cap & Book SVG Logo -->
+      <svg width="52" height="44" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
+        <polygon points="32,3 54,13 32,23 10,13" fill="#ffffff"/>
+        <path d="M20,17.5 V25 C20,25 25,29 32,29 C39,29 44,25 44,25 V17.5 L32,23 L20,17.5 Z" fill="#ffffff"/>
+        <path d="M32,13 L48,18 V27" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="48" cy="28" r="2.4" fill="#F2B705"/>
+        <path d="M6,34 C16,30 26,32 32,37 C38,32 48,30 58,34" stroke="#4cc3ff" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M8,40 C17,36 26,38 32,42 C38,38 47,36 56,40" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M4,46 C20,42 42,48 60,44" stroke="#F2B705" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Carib Prep</span>
+    </div>
+    <p class="header-tagline">Preparing Caribbean Students for Examination Success.</p>
   </div>
 
+  <!-- Hero Image (Replace students.jpg with your updated flag-free group student photo) -->
   <div class="hero">
-    <img src="PEP.jpg" alt="Jamaican primary school students preparing for PEP with PEPLink JA">
+    <img src="students.jpg" alt="Caribbean students preparing for exams with Carib Prep">
   </div>
 
-  <div class="mid">
-    <h2>Key Features</h2>
-    <p class="sub">Everything your child needs to succeed in PEP</p>
+  <!-- Country & Examination Selector -->
+  <div class="selector-section">
+    <h2>Select Your Country &amp; Examination</h2>
+    <p class="sub">Choose your island to continue</p>
 
-    <div class="feature">
-      <div class="check">✓</div>
-      <div>
-        <b>Aligned with Jamaica's National Standards Curriculum (NSC)</b>
-        <span>Term-by-term lessons and practice mapped directly to official Ministry of Education standards for Grades 4, 5 &amp; 6.</span>
+    <!-- 1. Jamaica -->
+    <div class="country-card">
+      <div class="country-left">
+        <div class="flag-rect"><svg><use href="#flag-jm"/></svg></div>
+        <div class="country-details">
+          <div class="title-badge-row">
+            <span class="country-name">Jamaica</span>
+            <span class="exam-pill pill-jm">🎓 PEP</span>
+          </div>
+          <div class="exam-subtext">Primary Exit Profile</div>
+        </div>
       </div>
+      <button class="start-btn" onclick="chooseCountry(this, 'jm', 'PEP')">Start →</button>
     </div>
 
-    <div class="feature">
-      <div class="check">✓</div>
-      <div>
-        <b>Complete PEP Practice &amp; Learning Centre</b>
-        <span>Interactive quizzes, Ability Tests, Performance Tasks, mock exams, and Jamaican teacher video tutorials.</span>
+    <!-- 2. Trinidad & Tobago -->
+    <div class="country-card">
+      <div class="country-left">
+        <div class="flag-rect"><svg><use href="#flag-tt"/></svg></div>
+        <div class="country-details">
+          <div class="title-badge-row">
+            <span class="country-name">Trinidad &amp; Tobago</span>
+            <span class="exam-pill pill-tt">📘 SEA</span>
+          </div>
+          <div class="exam-subtext">Secondary Entrance Assessment</div>
+        </div>
       </div>
+      <button class="start-btn" onclick="chooseCountry(this, 'tt', 'SEA')">Start →</button>
     </div>
 
-    <div class="feature">
-      <div class="check">✓</div>
-      <div>
-        <b>Parent Information Desk &amp; Live Tracking</b>
-        <span>Monitor your child's test scores, weak topics, study time, and official MoEYI/school PEP notices in one place.</span>
+    <!-- 3. Barbados -->
+    <div class="country-card">
+      <div class="country-left">
+        <div class="flag-rect"><svg><use href="#flag-bb"/></svg></div>
+        <div class="country-details">
+          <div class="title-badge-row">
+            <span class="country-name">Barbados</span>
+            <span class="exam-pill pill-bb">🏅 Common Entrance</span>
+          </div>
+          <div class="exam-subtext">Common Entrance Examination</div>
+        </div>
       </div>
+      <button class="start-btn" onclick="chooseCountry(this, 'bb', 'Common Entrance')">Start →</button>
     </div>
 
-    <div class="feature">
-      <div class="check">✓</div>
-      <div>
-        <b>Works 80% Offline — Save Mobile Data</b>
-        <span>Download term notes and quizzes to study anytime at home or on the go without needing constant internet.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="choose">
-    <a href="login.html" class="start-btn">START LEARNING TODAY →</a>
-  </div>
-
-  <div class="foot">Educational Technology for Jamaica • Grades 4–6</div>
-</div>
-</body>
-</html>
+    <!-- 4. Grenada -->
+    <div class="country-card">
+      <div class="country-left">
+        <div class="flag-rect"><svg><use href="#flag-gd"/></svg></div>
+        <div class="country-details">
+          <div class="title-badge-row">
+            <span class="country-name">Grenada</span>
