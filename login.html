@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPLink JA - Login</title>
+<title>Carib Prep - Login</title>
 <style>
   body{margin:0;font-family:Arial,sans-serif;background:#0A2A4D}
   .wrap{max-width:520px;margin:0 auto;padding:60px 16px}
@@ -31,7 +31,7 @@
 <div class="wrap">
   <div class="card">
     <div class="top">
-      <h1>🇯🇲 PEPLink JA</h1>
+      <h1 id="logoTitle">🇯🇲 PEPLink JA</h1>
       <p>Enter Your Grade Access Code to Start</p>
     </div>
     <div class="body">
@@ -56,10 +56,28 @@
 </div>
 
 <script>
+const c = new URLSearchParams(window.location.search).get("c") || "jm";
+
+const COUNTRY_INFO = {
+  jm: { flag: "🇯🇲", name: "PEPLink JA", sample: "PEP4-001-404-BF", next: "menu.html" },
+  tt: { flag: "🇹🇹", name: "SEALink TT", sample: "SEA-001-404-BF", next: "menu.html?c=tt" },
+  bb: { flag: "🇧🇧", name: "CEELink BB", sample: "CEE-001-404-BF", next: "menu.html?c=bb" },
+  gd: { flag: "🇬🇩", name: "CPEALink GD", sample: "CPEA-001-404-BF", next: "menu.html?c=gd" },
+  lc: { flag: "🇱🇨", name: "CPEALink LC", sample: "CPEA-001-404-BF", next: "menu.html?c=lc" }
+};
+
+const activeCountry = COUNTRY_INFO[c] || COUNTRY_INFO.jm;
+document.getElementById("logoTitle").textContent = activeCountry.flag + " " + activeCountry.name;
+document.getElementById("codeInput").placeholder = activeCountry.sample;
+document.title = activeCountry.name + " - Login";
+
 const VALID_CODES = {
-  "PEP4-001-404-BF": "grade4",
-  "PEP5-001-505-AX": "grade5",
-  "PEP6-001-606-AA": "grade6"
+  "PEP4-001-404-BF": { country: "jm", grade: "grade4" },
+  "PEP5-001-505-AX": { country: "jm", grade: "grade5" },
+  "PEP6-001-606-AA": { country: "jm", grade: "grade6" },
+  "SEA-001-404-BF":  { country: "tt", grade: "sea" },
+  "CEE-001-404-BF":  { country: "bb", grade: "cee" },
+  "CPEA-001-404-BF": { country: "gd", grade: "cpea" }
 };
 
 let deviceId = localStorage.getItem('peplink_device_id');
@@ -67,22 +85,27 @@ if(!deviceId){
   deviceId = 'TAB-' + Math.random().toString(36).slice(2,10).toUpperCase();
   localStorage.setItem('peplink_device_id', deviceId);
 }
+
 let usedCodes = JSON.parse(localStorage.getItem('peplink_used_codes') || '{}');
-let unlocked = JSON.parse(localStorage.getItem('peplink_unlocked') || '[]');
+let unlockKey = 'peplink_unlocked_' + c;
+let unlocked = JSON.parse(localStorage.getItem(unlockKey) || '[]');
 
 if(unlocked.length > 0){
   document.getElementById('alreadyBox').style.display = 'block';
   document.getElementById('codeDivider').style.display = 'block';
-  let label = unlocked.map(g => g.replace('grade','Grade ')).join(' + ');
+  let label = unlocked.map(g => g.replace('grade','Grade ').toUpperCase()).join(' + ');
   document.getElementById('alreadyGrade').textContent = label;
 }
 
 function goToLanding(){
-  window.location.href = 'menu.html';
+  window.location.href = activeCountry.next;
 }
 
 function saveUnlock(grade){
-  if(!unlocked.includes(grade)){ unlocked.push(grade); localStorage.setItem('peplink_unlocked', JSON.stringify(unlocked)); }
+  if(!unlocked.includes(grade)){
+    unlocked.push(grade);
+    localStorage.setItem(unlockKey, JSON.stringify(unlocked));
+  }
 }
 
 function enterCode(){
@@ -91,47 +114,32 @@ function enterCode(){
   document.getElementById('errMsg').style.display='none';
   if(!code){ showErr('Please type your Grade Code first.'); return; }
 
-  if(usedCodes[code] === deviceId){
-    let grade = VALID_CODES[code];
-    if(grade){ saveUnlock(grade); }
-    showOk('Welcome back! Opening Grades...');
-    setTimeout(()=>{ goToLanding(); },500);
+  const entry = VALID_CODES[code];
+
+  if(!entry){
+    showErr('Code not recognized. Check your code or <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>.');
     return;
   }
+
+  if(entry.country !== c){
+    showErr('This code is for another country. Tap "Back to Home" and select the right island.');
+    return;
+  }
+
   if(usedCodes[code] && usedCodes[code] !== deviceId){
     showErr('This code is already used on another tablet. <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>');
     return;
   }
-  if(VALID_CODES[code]){
-    let grade = VALID_CODES[code];
-    usedCodes[code] = deviceId;
-    localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
-    saveUnlock(grade);
-    showOk('Grade unlocked! Opening...');
-    setTimeout(()=>{ goToLanding(); },800);
-  } else {
-    showErr('Code not recognized. Check your code or <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>.');
-  }
+
+  usedCodes[code] = deviceId;
+  localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
+  saveUnlock(entry.grade);
+  showOk('Unlocked! Opening...');
+  setTimeout(()=>{ goToLanding(); }, 700);
 }
 
 function showOk(t){ let e=document.getElementById('okMsg'); e.textContent=t; e.style.display='block'; }
 function showErr(t){ let e=document.getElementById('errMsg'); e.innerHTML=t; e.style.display='block'; }
 </script>
-  <script>
-  const c = new URLSearchParams(window.location.search).get("c");
-
-  const info = {
-    tt: { flag: "🇹🇹", name: "SEALink TT", sample: "SEA-001-404-BF" },
-    bb: { flag: "🇧🇧", name: "CEELink BB", sample: "CEE-001-404-BF" },
-    gd: { flag: "🇬🇩", name: "CPEALink GD", sample: "CPEA-001-404-BF" },
-    lc: { flag: "🇱🇨", name: "CPEALink LC", sample: "CPEA-001-404-BF" }
-  };
-
-  if (info[c]) {
-    document.getElementById("logo-title").innerText = info[c].flag + " " + info[c].name;
-    document.getElementById("code-input").placeholder = info[c].sample;
-  }
-</script>
-
 </body>
 </html>
