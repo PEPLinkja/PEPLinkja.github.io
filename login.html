@@ -117,5 +117,21 @@ function enterCode(){
 function showOk(t){ let e=document.getElementById('okMsg'); e.textContent=t; e.style.display='block'; }
 function showErr(t){ let e=document.getElementById('errMsg'); e.innerHTML=t; e.style.display='block'; }
 </script>
+  <script>
+  const c = new URLSearchParams(window.location.search).get("c");
+
+  const info = {
+    tt: { flag: "🇹🇹", name: "SEALink TT", sample: "SEA-001-404-BF" },
+    bb: { flag: "🇧🇧", name: "CEELink BB", sample: "CEE-001-404-BF" },
+    gd: { flag: "🇬🇩", name: "CPEALink GD", sample: "CPEA-001-404-BF" },
+    lc: { flag: "🇱🇨", name: "CPEALink LC", sample: "CPEA-001-404-BF" }
+  };
+
+  if (info[c]) {
+    document.getElementById("logo-title").innerText = info[c].flag + " " + info[c].name;
+    document.getElementById("code-input").placeholder = info[c].sample;
+  }
+</script>
+
 </body>
 </html>
