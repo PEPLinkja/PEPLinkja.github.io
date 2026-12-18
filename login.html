@@ -9,8 +9,8 @@
   .wrap{max-width:520px;margin:0 auto;padding:60px 16px}
   .card{background:#fff;border-radius:20px;overflow:hidden}
   .top{background:#1E3A5F;color:#fff;text-align:center;padding:28px 16px}
-  .top h1{margin:0;font-size:30px}
-  .top p{margin:8px 0 0;opacity:.9;font-size:16px}
+  .brand-logo{max-height:60px;max-width:85%;width:auto;display:block;margin:0 auto;border-radius:8px}
+  .top p{margin:10px 0 0;opacity:.9;font-size:16px}
   .body{padding:24px 20px}
   label{font-weight:bold;font-size:17px;color:#0A2A4D}
   input{width:100%;padding:16px;border:2px solid #d0d7e3;border-radius:14px;font-size:20px;font-weight:bold;text-align:center;text-transform:uppercase;box-sizing:border-box;margin:12px 0;color:#0A2A4D}
@@ -31,7 +31,7 @@
 <div class="wrap">
   <div class="card">
     <div class="top">
-      <h1 id="logoTitle">🇯🇲 PEPLink JA</h1>
+      <img src="Carib.jpg" alt="Carib Prep" class="brand-logo">
       <p>Enter Your Grade Access Code to Start</p>
     </div>
     <div class="body">
@@ -59,17 +59,16 @@
 const c = new URLSearchParams(window.location.search).get("c") || "jm";
 
 const COUNTRY_INFO = {
-  jm: { flag: "🇯🇲", name: "PEPLink JA", sample: "PEP4-001-404-BF", next: "menu.html" },
-  tt: { flag: "🇹🇹", name: "SEALink TT", sample: "SEA-001-404-BF", next: "menu.html?c=tt" },
-  bb: { flag: "🇧🇧", name: "CEELink BB", sample: "CEE-001-404-BF", next: "menu.html?c=bb" },
-  gd: { flag: "🇬🇩", name: "CPEALink GD", sample: "CPEA-001-404-BF", next: "menu.html?c=gd" },
-  lc: { flag: "🇱🇨", name: "CPEALink LC", sample: "CPEA-001-404-BF", next: "menu.html?c=lc" }
+  jm: { sample: "PEP4-001-404-BF", next: "menu.html" },
+  tt: { sample: "SEA-001-404-BF", next: "menu.html?c=tt" },
+  bb: { sample: "CEE-001-404-BF", next: "menu.html?c=bb" },
+  gd: { sample: "CPEA-001-404-BF", next: "menu.html?c=gd" },
+  lc: { sample: "CPEA-001-404-BF", next: "menu.html?c=lc" }
 };
 
 const activeCountry = COUNTRY_INFO[c] || COUNTRY_INFO.jm;
-document.getElementById("logoTitle").textContent = activeCountry.flag + " " + activeCountry.name;
 document.getElementById("codeInput").placeholder = activeCountry.sample;
-document.title = activeCountry.name + " - Login";
+document.title = "Carib Prep - Login";
 
 const VALID_CODES = {
   "PEP4-001-404-BF": { country: "jm", grade: "grade4" },
