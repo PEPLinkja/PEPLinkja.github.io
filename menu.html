@@ -141,18 +141,17 @@
     }
   }
 
-  lockGrade('grade4-link','grade4');
+    lockGrade('grade4-link','grade4');
   lockGrade('grade5-link','grade5');
   lockGrade('grade6-link','grade6');
 
   function logOut(){
-  localStorage.removeItem("peplink_unlocked_jm");
-  localStorage.removeItem("peplink_unlocked");
-  localStorage.removeItem("peplink_used_codes");
-  window.location.href = "login.html?c=jm";
-}
-
+    localStorage.removeItem("peplink_unlocked_jm");
+    localStorage.removeItem("peplink_unlocked");
+    localStorage.removeItem("peplink_used_codes");
+    window.location.href = "login.html?c=jm";
   }
 </script>
 </body>
 </html>
+
