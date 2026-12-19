@@ -114,9 +114,17 @@
   document.getElementById("cFoot").textContent = d.foot;
   document.title = d.brand;
 
-  function logOut(){
+    function logOut(){
     localStorage.removeItem("peplink_unlocked_" + c);
+    localStorage.removeItem("peplink_unlocked_tt");
+    localStorage.removeItem("peplink_unlocked_bb");
+    localStorage.removeItem("peplink_unlocked_gd");
+    localStorage.removeItem("peplink_unlocked_lc");
+    localStorage.removeItem("peplink_unlocked");
+    localStorage.removeItem("peplink_used_codes");
     window.location.href = "login.html?c=" + c;
+  }
+
   }
 </script>
 </body>
