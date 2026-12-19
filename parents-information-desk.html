@@ -10,9 +10,18 @@
   .container{max-width:540px;margin:0 auto}
   .top{background:#0A2A4D;color:#fff;border-radius:16px;padding:26px 18px;text-align:center}
   .top h1{margin:0;font-size:25px;font-weight:800}
-  .top p{font-size:15px;line-height:1.5;margin:12px 0 0;opacity:.95}
+  .top p{font-size:15px;line-height:1.5;margin:10px 0 0;opacity:.95}
   h2{font-size:21px;color:#0A2A4D;margin:20px 0 12px}
-  .country-btn{display:block;width:100%;border:0;border-left:6px solid #0A2A4D;border-radius:16px;padding:18px;margin-bottom:12px;background:#fff;color:#0A2A4D;font-weight:800;font-size:19px;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+
+  .country-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-left:6px solid #0A2A4D;border-radius:16px;padding:15px 18px;margin-bottom:12px;background:#fff;color:#0A2A4D;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:transform 0.1s ease,background-color 0.15s ease}
+  .country-btn:active{transform:scale(0.98);background:#f8fafc}
+  .btn-left{display:flex;align-items:center;gap:14px}
+  .flag{font-size:26px;line-height:1}
+  .country-info{display:flex;flex-direction:column}
+  .country-name{font-weight:800;font-size:18px;color:#0A2A4D}
+  .exam-label{font-size:13px;font-weight:600;color:#64748b;margin-top:2px}
+  .chevron{font-size:24px;font-weight:700;color:#94a3b8;line-height:1}
+
   .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border-left:6px solid #D4A017;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.06);cursor:pointer}
   .num{background:#0A2A4D;color:#fff;font-weight:bold;font-size:18px;padding:10px;border-radius:10px;min-width:44px;text-align:center}
   .card h3{margin:0;font-size:18px;color:#0A2A4D}
@@ -33,16 +42,67 @@
 <div class="container">
   <div class="top">
     <h1>Parent Information Desk</h1>
-    <p id="topText"><b>Tap your country.</b></p>
+    <p id="topText">Guidance, preparation &amp; support for parents</p>
   </div>
 
   <div id="picker">
     <h2>Choose your country</h2>
-    <button class="country-btn" onclick="openCountry('jm')">🇯🇲 Jamaica</button>
-    <button class="country-btn" onclick="openCountry('tt')">🇹🇹 Trinidad &amp; Tobago</button>
-    <button class="country-btn" onclick="openCountry('bb')">🇧🇧 Barbados</button>
-    <button class="country-btn" onclick="openCountry('gd')">🇬🇩 Grenada</button>
-    <button class="country-btn" onclick="openCountry('lc')">🇱🇨 Saint Lucia</button>
+
+    <button class="country-btn" onclick="openCountry('jm')">
+      <span class="btn-left">
+        <span class="flag">🇯🇲</span>
+        <span class="country-info">
+          <span class="country-name">Jamaica</span>
+          <span class="exam-label">PEP (Grades 4–6)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('tt')">
+      <span class="btn-left">
+        <span class="flag">🇹🇹</span>
+        <span class="country-info">
+          <span class="country-name">Trinidad &amp; Tobago</span>
+          <span class="exam-label">SEA (Standard 5)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('bb')">
+      <span class="btn-left">
+        <span class="flag">🇧🇧</span>
+        <span class="country-info">
+          <span class="country-name">Barbados</span>
+          <span class="exam-label">BSSEE / Common Entrance</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('gd')">
+      <span class="btn-left">
+        <span class="flag">🇬🇩</span>
+        <span class="country-info">
+          <span class="country-name">Grenada</span>
+          <span class="exam-label">CPEA</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('lc')">
+      <span class="btn-left">
+        <span class="flag">🇱🇨</span>
+        <span class="country-info">
+          <span class="country-name">Saint Lucia</span>
+          <span class="exam-label">CPEA</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
     <a href="index.html" class="back">← Back to Home</a>
   </div>
 
@@ -61,7 +121,6 @@
     <button class="back" onclick="backToPicker()">← Back to Countries</button>
   </div>
 </div>
-
 <script>
   let current = "jm";
 
@@ -168,7 +227,7 @@
   function backToPicker(){
     document.getElementById("desk").style.display = "none";
     document.getElementById("picker").style.display = "block";
-    document.getElementById("topText").innerHTML = "<b>Tap your country.</b>";
+    document.getElementById("topText").innerHTML = "Guidance, preparation &amp; support for parents";
   }
 
   function sendToWhatsApp(){
@@ -179,7 +238,7 @@
     const exam = DATA[current].exam;
     const brand = (current === "jm") ? "PEPLink JA" : "Carib Prep";
     const message = encodeURIComponent("Hello " + brand + " Parent Desk! My name is " + name + ".\n\n" + exam + " Question: " + question);
-    window.open("https://wa.me/" + waNumber + "?text=" + message, "_blank");
+    window.open("https://wa.me" + waNumber + "?text=" + message, "_blank");
   }
 </script>
 </body>
