@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOTICE BOARD – PEPLink JA</title>
+<title>MINISTRY & SCHOOL NOTICE BOARD – Carib Prep</title>
 <style>
     * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f3f4f6; padding-bottom: 30px; }
@@ -12,6 +12,7 @@
   .header p { margin: 6px 0 0; font-size: 14px; opacity: .9; }
   .sync-tag { display: inline-block; margin-top: 8px; background: rgba(255,255,255,0.15); font-size: 11.5px; padding: 4px 10px; border-radius: 12px; color: #D6E4FF; }
   .container { max-width: 540px; margin: 0 auto; padding: 16px; }
+  .country-btn { display: block; width: 100%; min-height: 64px; border: 0; border-radius: 16px; padding: 16px; margin-bottom: 14px; background: #fff; color: #1e3a5f; font-weight: 800; font-size: 19px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: left; }
   .filter { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px 0 18px; }
   .filter button { border: 0; padding: 9px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; background: #e5e7eb; color: #111827; }
   .filter button.active { background: #1e3a5f; color: #fff; }
@@ -22,65 +23,113 @@
   .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #374151; }
   .top span { color: #6b7280; font-weight: normal; }
   .notice p { font-size: 15px; margin: 10px 0 0; line-height: 1.5; color: #111827; }
-  .card-btn { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; border-radius: 16px; padding: 14px; text-align: center; text-decoration: none; color: #fff; margin-top: 18px; background: #1e3a5f; font-weight: bold; font-size: 17px; }
+  .card-btn { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; border-radius: 16px; padding: 14px; text-align: center; text-decoration: none; color: #fff; margin-top: 18px; background: #1e3a5f; font-weight: bold; font-size: 17px; border: 0; cursor: pointer; }
+  #board { display: none; }
 </style>
 </head>
 <body>
 <div class="header">
-  <h1>📋 NOTICE BOARD</h1>
-  <p>PEPLink JA – Announcements &amp; Updates</p>
+  <h1>📋 MINISTRY &amp; SCHOOL NOTICE BOARD</h1>
+  <p id="subTitle">Tap your country</p>
   <span class="sync-tag">Synced automatically when online</span>
 </div>
 
 <div class="container">
 
-  <div class="filter">
-    <button class="active" onclick="show('all', this)">ALL</button>
-    <button onclick="show('red', this)">🔴 MINISTRY</button>
-    <button onclick="show('green', this)">🟢 PEPLINK JA</button>
-    <button onclick="show('orange', this)">🟠 SCHOOLS</button>
+  <div id="picker">
+    <button class="country-btn" onclick="openCountry('jm')">🇯🇲 Jamaica</button>
+    <button class="country-btn" onclick="openCountry('tt')">🇹🇹 Trinidad &amp; Tobago</button>
+    <button class="country-btn" onclick="openCountry('bb')">🇧🇧 Barbados</button>
+    <button class="country-btn" onclick="openCountry('gd')">🇬🇩 Grenada</button>
+    <button class="country-btn" onclick="openCountry('lc')">🇱🇨 Saint Lucia</button>
+    <a href="index.html" class="card-btn">← Back to Home</a>
   </div>
 
-  <div class="notice orange" data-type="orange">
-    <div class="top">🟠 SCHOOLS <span>Nov 30th, 2026</span></div>
-    <p>Grade 6 Parents: Please visit the school office to review and verify your child's PEP 6 school selection information. Date: Tuesday, December 1, 2026 | Time: 7:30 a.m. - 8:00 a.m. | Contact: Miss Evans (School Secretary)</p>
+  <div id="board">
+    <div class="filter">
+      <button class="active" onclick="show('all', this)">ALL</button>
+      <button onclick="show('red', this)">🔴 MINISTRY</button>
+      <button onclick="show('green', this)" id="greenBtn">🟢 CARIB PREP</button>
+      <button onclick="show('orange', this)">🟠 SCHOOLS</button>
+    </div>
+
+    <div id="noticeList"></div>
+
+    <button class="card-btn" onclick="backToPicker()">← Back to Countries</button>
   </div>
 
-  <div class="notice red" data-type="red">
-    <div class="top">🔴 MINISTRY <span>Nov 18th, 2026</span></div>
-    <p>Senator Dr. Dana Morris Dixon will be visiting Manning's School.</p>
-  </div>
-
-  <div class="notice red" data-type="red">
-    <div class="top">🔴 MINISTRY <span>Nov 10th, 2026</span></div>
-    <p>Senator Dr. Dana Morris Dixon will visit Knox College on November 10, 2026, at 10:00 AM.</p>
-  </div>
-
-  <div class="notice green" data-type="green">
-    <div class="top">🟢 PEPLink JA <span>Nov 4th, 2026</span></div>
-    <p>Grade 4 &amp; Grade 5 Practice Tests are now live. Go to your Grade Hub to start.</p>
-  </div>
-
-  <div class="notice green" data-type="green">
-    <div class="top">🟢 PEPLink JA <span>Nov 4th, 2026</span></div>
-    <p>Science &amp; Social Studies modules will launch in 2027. Stay tuned!</p>
-  </div>
-
-  <div class="notice orange" data-type="orange">
-    <div class="top">🟠 SCHOOLS <span>Nov 1st, 2026</span></div>
-    <p>Parents are reminded to confirm their child's Grade 6 PEP registration details with their class teacher.</p>
-  </div>
-
-  <a href="menu.html" class="card-btn">← Back to Main Menu</a>
 </div>
 
 <script>
+  const COUNTRIES = {
+    jm: "Jamaica",
+    tt: "Trinidad & Tobago",
+    bb: "Barbados",
+    gd: "Grenada",
+    lc: "Saint Lucia"
+  };
+
+  const NOTICES = {
+    jm: [
+      { type: "orange", label: "🟠 SCHOOLS", date: "Nov 30th, 2026", text: "Grade 6 Parents: Please visit the school office to review and verify your child's PEP 6 school selection information. Date: Tuesday, December 1, 2026 | Time: 7:30 a.m. - 8:00 a.m. | Contact: Miss Evans (School Secretary)" },
+      { type: "red", label: "🔴 MINISTRY", date: "Nov 18th, 2026", text: "Senator Dr. Dana Morris Dixon will be visiting Manning's School." },
+      { type: "red", label: "🔴 MINISTRY", date: "Nov 10th, 2026", text: "Senator Dr. Dana Morris Dixon will visit Knox College on November 10, 2026, at 10:00 AM." },
+      { type: "green", label: "🟢 PEPLink JA", date: "Nov 4th, 2026", text: "Grade 4 & Grade 5 Practice Tests are now live. Go to your Grade Hub to start." },
+      { type: "green", label: "🟢 PEPLink JA", date: "Nov 4th, 2026", text: "Science & Social Studies modules will launch in 2027. Stay tuned!" },
+      { type: "orange", label: "🟠 SCHOOLS", date: "Nov 1st, 2026", text: "Parents are reminded to confirm their child's Grade 6 PEP registration details with their class teacher." }
+    ],
+    tt: [
+      { type: "green", label: "🟢 CARIB PREP", date: "", text: "Welcome to Carib Prep Trinidad & Tobago. SEA practice is now live." },
+      { type: "red", label: "🔴 MINISTRY", date: "", text: "No Ministry notices yet. Check back soon." },
+      { type: "orange", label: "🟠 SCHOOLS", date: "", text: "No school notices yet. Check back soon." }
+    ],
+    bb: [
+      { type: "green", label: "🟢 CARIB PREP", date: "", text: "Welcome to Carib Prep Barbados. CEE practice is now live." },
+      { type: "red", label: "🔴 MINISTRY", date: "", text: "No Ministry notices yet. Check back soon." },
+      { type: "orange", label: "🟠 SCHOOLS", date: "", text: "No school notices yet. Check back soon." }
+    ],
+    gd: [
+      { type: "green", label: "🟢 CARIB PREP", date: "", text: "Welcome to Carib Prep Grenada. CPEA practice is now live." },
+      { type: "red", label: "🔴 MINISTRY", date: "", text: "No Ministry notices yet. Check back soon." },
+      { type: "orange", label: "🟠 SCHOOLS", date: "", text: "No school notices yet. Check back soon." }
+    ],
+    lc: [
+      { type: "green", label: "🟢 CARIB PREP", date: "", text: "Welcome to Carib Prep Saint Lucia. CPEA practice is now live." },
+      { type: "red", label: "🔴 MINISTRY", date: "", text: "No Ministry notices yet. Check back soon." },
+      { type: "orange", label: "🟠 SCHOOLS", date: "", text: "No school notices yet. Check back soon." }
+    ]
+  };
+
+  function openCountry(c) {
+    document.getElementById("picker").style.display = "none";
+    document.getElementById("board").style.display = "block";
+    document.getElementById("subTitle").textContent = COUNTRIES[c] + " – Announcements & Updates";
+    document.getElementById("greenBtn").textContent = (c === "jm") ? "🟢 PEPLINK JA" : "🟢 CARIB PREP";
+
+    const list = document.getElementById("noticeList");
+    list.innerHTML = "";
+    NOTICES[c].forEach(n => {
+      const div = document.createElement("div");
+      div.className = "notice " + n.type;
+      div.dataset.type = n.type;
+      div.innerHTML = '<div class="top">' + n.label + ' <span>' + n.date + '</span></div><p>' + n.text + '</p>';
+      list.appendChild(div);
+    });
+
+    document.querySelectorAll('.filter button').forEach((b, i) => b.classList.toggle('active', i === 0));
+  }
+
+  function backToPicker() {
+    document.getElementById("board").style.display = "none";
+    document.getElementById("picker").style.display = "block";
+    document.getElementById("subTitle").textContent = "Tap your country";
+  }
+
   function show(type, btn) {
     document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.querySelectorAll('.notice').forEach(n => {
-      if (type === 'all' || n.dataset.type === type) { n.style.display = 'block'; }
-      else { n.style.display = 'none'; }
+      n.style.display = (type === 'all' || n.dataset.type === type) ? 'block' : 'none';
     });
   }
 </script>
