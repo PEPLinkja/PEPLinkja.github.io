@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Child Progress Report - PEPLink JA</title>
+<title>Child Progress Report - Carib Prep</title>
 <style>
-  body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#1e293b}
-  .header{background:#0a2a4d;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f7;color:#1e293b}
+  .header{background:#0a2a4d;color:white;padding:34px 20px 26px;text-align:center;border-radius:0 0 20px 20px}
   .header h1{margin:0;font-size:26px}
-  .header p{opacity:.9;margin:8px 0 0}
+  .header p{opacity:.9;margin:8px 0 0;font-size:14.5px}
   .wrap{padding:16px;max-width:700px;margin:0 auto}
   .card{background:white;padding:20px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .card h2{color:#0a2a4d;margin:0 0 8px;font-size:20px}
@@ -28,18 +28,19 @@
 </head>
 <body>
 <div class="header">
-  <h1 id="mainHeader">PEPLink JA</h1>
-  <p>Child Progress Report</p>
+  <h1 id="mainHeader">🇯🇲 PEPLink JA</h1>
+  <p id="subHeader">Child Progress Report • PEP</p>
 </div>
 <div class="wrap">
   <div class="card">
     <span class="badge">📊 PROGRESS REPORT</span>
     <h2>Find Your Child's Report</h2>
-    <p>Enter full name and grade. It will remember them on this phone.</p>
+    <p id="promptText">Enter full name and grade. It will remember them on this phone.</p>
     <input type="text" id="childName" placeholder="e.g. Jayden Brown">
     <select id="childGrade">
       <option value="Grade 6">Grade 6</option>
       <option value="Grade 5">Grade 5</option>
+      <option value="Grade 4">Grade 4</option>
     </select>
     <button class="btn" onclick="showReport()">View Progress →</button>
     <p class="small" id="statusMsg"></p>
@@ -70,17 +71,69 @@
   </div>
   <a href="javascript:history.back()" class="back">← Go Back</a>
 </div>
-
 <script>
 const params = new URLSearchParams(location.search);
+const c = (params.get('c') || localStorage.getItem('caribprep_country') || 'jm').toLowerCase();
+
+const COUNTRY_PROFILES = {
+  jm: {
+    brand: "🇯🇲 PEPLink JA",
+    shareBrand: "PEPLink JA",
+    sub: "Child Progress Report • PEP",
+    levels: ["Grade 6", "Grade 5", "Grade 4"],
+    subjects: ["Mathematics", "Language Arts", "Science", "Social Studies", "Ability Test"]
+  },
+  tt: {
+    brand: "🇹🇹 Carib Prep",
+    shareBrand: "Carib Prep Trinidad & Tobago",
+    sub: "Child Progress Report • SEA",
+    levels: ["Standard 5", "Standard 4"],
+    subjects: ["Mathematics", "English Language Arts", "Creative Writing"]
+  },
+  bb: {
+    brand: "🇧🇧 Carib Prep",
+    shareBrand: "Carib Prep Barbados",
+    sub: "Child Progress Report • Common Entrance (BSSEE)",
+    levels: ["Class 4", "Class 3"],
+    subjects: ["Mathematics", "English", "Comprehension"]
+  },
+  gd: {
+    brand: "🇬🇩 Carib Prep",
+    shareBrand: "Carib Prep Grenada",
+    sub: "Child Progress Report • CPEA",
+    levels: ["Grade 6", "Grade 5"],
+    subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
+  },
+  lc: {
+    brand: "🇱🇨 Carib Prep",
+    shareBrand: "Carib Prep Saint Lucia",
+    sub: "Child Progress Report • CPEA",
+    levels: ["Grade 6", "Grade 5"],
+    subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
+  }
+};
+
+const profile = COUNTRY_PROFILES[c] || COUNTRY_PROFILES.jm;
+document.getElementById('mainHeader').textContent = profile.brand;
+document.getElementById('subHeader').textContent = profile.sub;
+document.title = "Child Progress Report - " + profile.shareBrand;
+
+const gradeSelect = document.getElementById('childGrade');
+gradeSelect.innerHTML = profile.levels.map(lvl => `<option value="${lvl}">${lvl}</option>`).join('');
+
 const urlName = params.get('name');
 const savedName = urlName || localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name') || "";
 if (savedName) {
   document.getElementById('childName').value = savedName;
 }
 
+const savedGrade = localStorage.getItem('peplink_last_grade');
+if (savedGrade && profile.levels.includes(savedGrade)) {
+  gradeSelect.value = savedGrade;
+}
+
 let currentChild = "";
-let currentGrade = "Grade 6";
+let currentGrade = profile.levels[0];
 let lastQuizzes = [];
 let lastOverall = 0;
 
@@ -90,24 +143,28 @@ function displayName(){ return currentChild + " - " + currentGrade; }
 function getAllFrom(key){
   try{ let v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
 }
+
 function getChildQuizzes(name, grade){
   let raw = [];
   raw = raw.concat(getAllFrom('peplink_progress'));
   raw = raw.concat(getAllFrom('peplink_mock_progress'));
   raw = raw.concat(getAllFrom('peplink_grade6_mock'));
+  raw = raw.concat(getAllFrom('caribprep_progress_' + c));
   let low = normName(name);
   let out = [];
   raw.forEach(r=>{
     let rName = normName(r.name || r.displayName || r.student || "");
     let rGrade = r.grade || "";
-    let gradeMatch = !rGrade || rGrade === grade || rGrade === grade.replace("Grade ","");
+    let cleanNum = grade.replace(/^(Grade|Standard|Class)\s+/i, "");
+    let gradeMatch = !rGrade || rGrade === grade || rGrade === cleanNum;
     if(rName === low && gradeMatch){
       let pct = r.total ? Math.round((r.score/r.total)*100) : (r.score||0);
-      out.push({subject: r.subject || "Language Arts", topic: r.test || r.topic || r.subject || "Quiz", score: pct, minutes: r.minutes||0, date: r.date||""});
+      out.push({subject: r.subject || profile.subjects[0], topic: r.test || r.topic || r.subject || "Quiz", score: pct, minutes: r.minutes||0, date: r.date||""});
     }
   });
   return out;
 }
+
 function showReport(){
   let name = document.getElementById('childName').value.trim().replace(/\s+/g," ");
   let grade = document.getElementById('childGrade').value;
@@ -121,6 +178,7 @@ function showReport(){
   render();
   document.getElementById('report').scrollIntoView({behavior:'smooth'});
 }
+
 function render(){
   let quizzes = getChildQuizzes(currentChild, currentGrade);
   lastQuizzes = quizzes;
@@ -129,7 +187,7 @@ function render(){
   document.getElementById('lastUpdated').textContent = 'Quizzes done: ' + quizzes.length + ' • Total study time: ' + minutes + ' mins';
   document.getElementById('batchText').textContent = quizzes.length + ' / 20 Batches Done';
 
-  let subjects = ["Mathematics","Language Arts","Science","Social Studies","Ability Test"];
+  let subjects = profile.subjects;
   let html = ""; let total = 0; let weak = [];
   subjects.forEach(s=>{
     let list = quizzes.filter(q=>q.subject===s);
@@ -151,20 +209,23 @@ function render(){
   document.getElementById('studyInfo').innerHTML = `<p><strong>${minutes} mins</strong> total • <strong>${quizzes.length}</strong> quizzes completed</p>`;
   document.getElementById('historyList').innerHTML = quizzes.length ? quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong>`).join('<br>') : 'No history yet.';
 }
+
 function sendWhatsApp(){
   if(!currentChild){ alert('Enter name and tap View Progress first.'); return; }
   let lines = [];
-  lines.push("*PEPLink JA - Progress for " + displayName() + "*");
+  lines.push("*" + profile.shareBrand + " - Progress for " + displayName() + "*");
   lines.push("Overall: " + lastOverall + "%");
   lines.push("Batches Done: " + lastQuizzes.length + " / 20");
   let text = encodeURIComponent(lines.join("\n"));
   window.open("https://wa.me" + text, "_blank");
 }
+
 function clearData(){
   if(confirm("Clear all saved progress for " + currentChild + "?")){
     localStorage.removeItem('peplink_progress');
     localStorage.removeItem('peplink_mock_progress');
     localStorage.removeItem('peplink_grade6_mock');
+    localStorage.removeItem('caribprep_progress_' + c);
     render();
   }
 }
