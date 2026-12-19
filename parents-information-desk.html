@@ -207,7 +207,9 @@
       const isLink = card[2].endsWith(".html");
       const el = document.createElement(isLink ? "a" : "div");
       el.className = "card";
-      if (isLink) el.href = card[2];
+      if (isLink) {
+        el.href = (card[2] === "child-progress.html") ? "child-progress.html?c=" + c : card[2];
+      }
       if (i === 6) el.style.borderLeftColor = "#2E8B3A";
       el.innerHTML = '<div class="num"' + (i===6 ? ' style="background:#2E8B3A"' : '') + '>0' + (i+1) + '</div><div><h3>' + card[0] + '</h3><p>' + card[1] + '</p></div><div class="arrow">&gt;</div>';
       list.appendChild(el);
