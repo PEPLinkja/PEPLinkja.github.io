@@ -32,26 +32,26 @@
   <div class="card">
     <div class="top">
       <img src="logoo.png" alt="Carib Prep" class="brand-logo">
-      <p>Enter Your Grade Access Code to Start</p>
+      <p>Enter Your Access Code to Start</p>
     </div>
 
     <div class="body">
       <div class="already" id="alreadyBox">
         <b style="color:#1a6b2e;font-size:19px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
         <p style="margin:8px 0 14px;color:#444;">No need to type your code again.</p>
-        <button class="continue-btn" onclick="goToLanding()">Continue to My Grade →</button>
+        <button class="continue-btn" onclick="goToLanding()">Continue →</button>
       </div>
 
-      <div class="divider" id="codeDivider"><span>OR ADD ANOTHER GRADE</span></div>
+      <div class="divider" id="codeDivider"><span>OR ADD ANOTHER CODE</span></div>
 
-      <label>Grade Access Code</label>
+      <label>Access Code</label>
       <input id="codeInput" placeholder="PEP4-001-404-BF">
-      <button class="btn" onclick="enterCode()">ENTER & START GRADE →</button>
+      <button class="btn" onclick="enterCode()">ENTER & START →</button>
 
       <div class="msg ok" id="okMsg"></div>
       <div class="msg err" id="errMsg"></div>
       <button class="back" onclick="location.href='index.html'">← Back to Home</button>
-      <p class="small">One code = One Grade = All 3 Terms.<br>Pay once, never pay for that grade again.<br>Need a code? <a class="wa-link" href="https://wa.me" target="_blank">WhatsApp 876-595-1650</a></p>
+      <p class="small">One code = Full Access = All 3 Terms.<br>Pay once, never pay again.<br>Need a code? <a class="wa-link" href="https://wa.me" target="_blank">WhatsApp 876-595-1650</a></p>
     </div>
   </div>
 </div>
@@ -61,10 +61,10 @@ const c = new URLSearchParams(window.location.search).get("c") || "jm";
 
 const COUNTRY_INFO = {
   jm: { sample: "PEP4-001-404-BF", next: "menu.html" },
-  tt: { sample: "SEA-001-404-BF", next: "menu.html?c=tt" },
-  bb: { sample: "CEE-001-404-BF", next: "menu.html?c=bb" },
-  gd: { sample: "CPEA-001-404-BF", next: "menu.html?c=gd" },
-  lc: { sample: "CPEA-001-404-BF", next: "menu.html?c=lc" }
+  tt: { sample: "SEA-001-404-BF", next: "carib-menu.html?c=tt" },
+  bb: { sample: "CEE-001-404-BF", next: "carib-menu.html?c=bb" },
+  gd: { sample: "CPEA-001-404-BF", next: "carib-menu.html?c=gd" },
+  lc: { sample: "CPEA-001-404-BF", next: "carib-menu.html?c=lc" }
 };
 
 const activeCountry = COUNTRY_INFO[c] || COUNTRY_INFO.jm;
@@ -77,7 +77,8 @@ const VALID_CODES = {
   "PEP6-001-606-AA": { country: "jm", grade: "grade6" },
   "SEA-001-404-BF":  { country: "tt", grade: "sea" },
   "CEE-001-404-BF":  { country: "bb", grade: "cee" },
-  "CPEA-001-404-BF": { country: "gd", grade: "cpea" }
+  "CPEA-001-404-BF": { country: "gd", grade: "cpea" },
+  "CPEA-001-505-LC": { country: "lc", grade: "cpea" }
 };
 
 let deviceId = localStorage.getItem('peplink_device_id');
@@ -112,7 +113,7 @@ function enterCode(){
   let code = document.getElementById('codeInput').value.trim().toUpperCase();
   document.getElementById('okMsg').style.display='none';
   document.getElementById('errMsg').style.display='none';
-  if(!code){ showErr('Please type your Grade Code first.'); return; }
+  if(!code){ showErr('Please type your Access Code first.'); return; }
 
   const entry = VALID_CODES[code];
 
