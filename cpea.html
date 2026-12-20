@@ -185,7 +185,7 @@
 <div class="wrap">
   <div class="top-banner">
     <div class="brand-row">
-      <span class="flag" id="cFlag">🇱🇨</span>
+      <span class="flag" id="cFlag">🇬🇩</span>
       <h1 id="cBrand">CARIB PREP </h1>
     </div>
     <p>Grade 6 • All 3 Terms • Final CPEA Preparation</p>
@@ -197,7 +197,7 @@
       <p>Choose a service to continue.</p>
     </div>
 
-    <a href="cpea-practice.html" class="hub-btn btn-blue">
+    <a href="grenada.html" class="hub-btn btn-blue" id="practiceBtn">
       <span class="title">CPEA Practice Centre</span>
       <span class="desc">Mathematics, Language Arts, Science, Social Studies &amp; Mock Exams</span>
     </a>
@@ -224,12 +224,13 @@
 </div>
 
 <script>
-  // Automatically switch header to Saint Lucia if ?c=lc is passed, otherwise defaults to Grenada
+  // Automatically switch header & practice link to Saint Lucia if ?c=lc is passed, otherwise defaults to Grenada
   const c = new URLSearchParams(window.location.search).get("c") || "gd";
   if (c === "lc") {
     document.getElementById("cFlag").textContent = "🇱🇨";
     document.getElementById("cBrand").textContent = "CARIB PREP LC";
     document.title = "CPEA Learning Hub — Carib Prep Saint Lucia";
+    document.getElementById("practiceBtn").href = "st-lucia-cpea.html";
   }
 
   let seconds = 0;
