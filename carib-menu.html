@@ -43,15 +43,21 @@
     <p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
   </a>
 
-  <!-- Information Desk Button -->
+  <!-- Parent Information Desk Button -->
   <a href="parents-information-desk.html" id="infoBtn" class="card-yellow">
-    <h3>🎧 Information Desk</h3>
+    <h3>🎧 Parent Information Desk</h3>
     <p>Parent Questions • Exam Guidance • Support</p>
+  </a>
+
+  <!-- Teacher Help Desk Button -->
+  <a href="404.html" id="teacherDeskBtn" class="card-yellow">
+    <h3>👩🏽‍🏫 Teacher Help Desk</h3>
+    <p>Exam Syllabus • Tested Topics • Requirements</p>
   </a>
 
   <!-- Notice Board Button -->
   <a href="notice-board.html" id="noticeBtn" class="card-yellow">
-    <h3>📌 Ministry & School Notice Board</h3>
+    <h3>📌 Ministry &amp; School Notice Board</h3>
     <p>Announcements, Updates, Dates &amp; Notes</p>
   </a>
 
@@ -114,7 +120,7 @@
   document.getElementById("cFoot").textContent = d.foot;
   document.title = d.brand;
 
-    function logOut(){
+  function logOut(){
     localStorage.removeItem("peplink_unlocked_" + c);
     localStorage.removeItem("peplink_unlocked_tt");
     localStorage.removeItem("peplink_unlocked_bb");
