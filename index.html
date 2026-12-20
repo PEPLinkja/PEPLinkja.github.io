@@ -2,41 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Carib Prep — Preparing Caribbean Students for Examination Success</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carib Prep — Caribbean Examination Preparation</title>
 <style>
   * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background: #d9d9d9;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b2545;
+    padding: 16px 12px 32px;
+    color: #0f2942;
   }
 
   .card {
-    width: 100%;
-    max-width: 540px;
-    background: #ffffff;
-    border-radius: 18px;
+    max-width: 520px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
   }
 
   .top-header {
-    background: #143a70;
-    padding: 20px 16px 18px 16px;
+    background-color: #13315c;
+    color: #ffffff;
     text-align: center;
+    padding: 24px 20px 20px;
   }
 
   .brand-row {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
@@ -44,82 +43,86 @@
   }
 
   .brand-name {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 800;
-    color: #ffffff;
     letter-spacing: -0.5px;
   }
 
   .header-tagline {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #D6E4FF;
-    margin: 0;
+    font-size: 14px;
+    color: #e2e8f0;
+    line-height: 1.4;
   }
 
   .hero {
-    width: 100%;
-    background: #0A2A5E;
+    padding: 16px 16px 0;
+    background-color: #ffffff;
   }
 
   .hero img {
     width: 100%;
     height: auto;
     display: block;
+    border-radius: 14px;
+    object-fit: cover;
   }
 
   .selector-section {
-    background: #143a70;
-    padding: 22px 16px 22px 16px;
+    padding: 22px 18px 24px;
+    text-align: center;
   }
 
   .selector-section h2 {
-    text-align: center;
-    color: #ffffff;
-    font-size: 21px;
-    font-weight: 800;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f2942;
     margin-bottom: 4px;
   }
 
   .selector-section .sub {
-    text-align: center;
-    color: #D6E4FF;
-    font-size: 13.5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
     margin-bottom: 18px;
   }
 
   .country-btn {
-    background: #ffffff;
-    border-left: 6px solid #F2B705;
-    border-radius: 16px;
-    padding: 15px 18px;
-    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid #0b2545;
+    border-radius: 16px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
     text-decoration: none;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
-    transition: transform 0.1s ease, background-color 0.15s ease;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
 
-  .country-btn:last-child {
+  .country-btn:last-of-type {
     margin-bottom: 0;
   }
 
+  .country-btn:hover,
   .country-btn:active {
-    transform: scale(0.98);
-    background: #f8fafc;
+    background-color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
   }
 
   .btn-left {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }
 
   .flag {
-    font-size: 26px;
+    font-size: 28px;
     line-height: 1;
+    flex-shrink: 0;
   }
 
   .country-info {
@@ -129,75 +132,69 @@
   }
 
   .country-name {
-    color: #0A2A4D;
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 700;
+    color: #0f2942;
+    line-height: 1.25;
+    margin-bottom: 2px;
   }
 
   .exam-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: #64748b;
-    margin-top: 2px;
+    line-height: 1.2;
   }
 
   .chevron {
-    font-size: 24px;
-    font-weight: 700;
-    color: #94a3b8;
-    line-height: 1;
+    font-size: 22px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 10px;
   }
 
   .foot {
-    background: #e9ecef;
-    color: #495057;
+    background-color: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+    padding: 16px 14px;
     text-align: center;
-    padding: 13px 12px;
-    font-size: 12px;
-    font-weight: 600;
   }
 
   .trust-top {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 5px;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
   }
 
   .mini-flags {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 4px;
-  }
-
-  .mini-flag {
-    width: 18px;
-    height: 12px;
-    border-radius: 2px;
-    overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.16);
-    display: inline-block;
+    justify-content: center;
+    gap: 6px;
   }
 
   .mini-flag svg {
-    width: 100%;
-    height: 100%;
+    width: 22px;
+    height: 15px;
     display: block;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
   }
 
   .trust-bottom {
-    color: #495057;
-    font-size: 11.5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.5px;
   }
-.card a.country-btn {
-  border-left: 6px solid #0A2A4D !important;
-  box-shadow: inset 6px 0 0 #0A2A4D !important;
-}
 </style>
 </head>
-<body>
+ <body>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -255,70 +252,13 @@
     </div>
     <p class="header-tagline">Preparing Caribbean Students for Examination Success.</p>
   </div>
+
   <div class="hero">
     <img src="Carib.jpg" alt="Caribbean students preparing for exams with Carib Prep">
   </div>
 
   <div class="selector-section">
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="flag-jm" viewBox="0 0 60 40">
-      <rect width="60" height="40" fill="#009B3A"/>
-      <polygon points="0,0 30,20 0,40" fill="#000000"/>
-      <polygon points="60,0 30,20 60,40" fill="#000000"/>
-      <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FED100" stroke-width="6"/>
-    </symbol>
-
-    <symbol id="flag-tt" viewBox="0 0 60 40">
-      <rect width="60" height="40" fill="#CE1126"/>
-      <polygon points="0,0 13,0 60,40 47,40" fill="#FFFFFF"/>
-      <polygon points="2.5,0 10.5,0 57.5,40 49.5,40" fill="#000000"/>
-    </symbol>
-
-    <symbol id="flag-bb" viewBox="0 0 60 40">
-      <rect width="20" height="40" x="0" fill="#00267F"/>
-      <rect width="20" height="40" x="20" fill="#FFC726"/>
-      <rect width="20" height="40" x="40" fill="#00267F"/>
-      <path d="M30,11 L30,29 M25,14 L25,21 L35,21 L35,14 M28,14 L30,11 L32,14" stroke="#000000" stroke-width="2" fill="none"/>
-    </symbol>
-
-    <symbol id="flag-gd" viewBox="0 0 60 40">
-      <rect width="60" height="40" fill="#CE1126"/>
-      <rect x="5" y="5" width="50" height="30" fill="#007A5E"/>
-      <polygon points="5,5 30,20 5,35" fill="#FCD116"/>
-      <polygon points="55,5 30,20 55,35" fill="#FCD116"/>
-      <circle cx="30" cy="20" r="5" fill="#CE1126"/>
-      <polygon points="30,16.5 31,19.2 33.8,19.2 31.5,20.8 32.4,23.5 30,21.8 27.6,23.5 28.5,20.8 26.2,19.2 29,19.2" fill="#FCD116"/>
-    </symbol>
-
-    <symbol id="flag-lc" viewBox="0 0 60 40">
-      <rect width="60" height="40" fill="#66CCFF"/>
-      <polygon points="30,6 44,34 16,34" fill="#FFFFFF"/>
-      <polygon points="30,10 41,34 19,34" fill="#000000"/>
-      <polygon points="30,21 44,34 16,34" fill="#FCD116"/>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="card">
-  <div class="top-header">
-    <div class="brand-row">
-      <svg width="52" height="44" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
-        <polygon points="32,3 54,13 32,23 10,13" fill="#ffffff"/>
-        <path d="M20,17.5 V25 C20,25 25,29 32,29 C39,29 44,25 44,25 V17.5 L32,23 L20,17.5 Z" fill="#ffffff"/>
-        <path d="M32,13 L48,18 V27" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="48" cy="28" r="2.4" fill="#F2B705"/>
-        <path d="M6,34 C16,30 26,32 32,37 C38,32 48,30 58,34" stroke="#4cc3ff" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M8,40 C17,36 26,38 32,42 C38,38 47,36 56,40" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M4,46 C20,42 42,48 60,44" stroke="#F2B705" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-      <span class="brand-name">Carib Prep</span>
-    </div>
-    <p class="header-tagline">Preparing Caribbean Students for Examination Success.</p>
-  </div>
-  <div class="hero">
-    <img src="Carib.jpg" alt="Caribbean students preparing for exams with Carib Prep">
-  </div>  <h2>Select Your Country &amp; Examination</h2>
+    <h2>Select Your Country &amp; Examination</h2>
     <p class="sub">Tap your island to continue</p>
 
     <a href="jamaica.html" class="country-btn" onclick="localStorage.setItem('caribprep_country','jm')">
@@ -394,3 +334,4 @@
 
 </body>
 </html>
+
