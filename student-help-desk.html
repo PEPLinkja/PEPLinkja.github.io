@@ -41,7 +41,7 @@
 <body>
 <div class="container">
   <div class="top">
-    <h1>👩‍🏫 Teacher Help Desk</h1>
+    <h1>🎓 Student Help Desk</h1>
     <p id="topText">Exam syllabus, tested topics &amp; classroom resources</p>
   </div>
 
@@ -111,11 +111,12 @@
     <div id="cardList"></div>
 
     <div class="ask">
-      <h3>💬 Teacher Resource &amp; Support Desk</h3>
-      <p>Need specific topic drills, mock papers, or classroom support? Send a message below and we'll reply directly on <b>WhatsApp</b>.</p>
+      <h3>💬 Carib Prep Student Help Desk</h3>
+      <p>Need specific assistance with a topic? <b>Send a message.</b></p>
       <input type="text" id="teacherName" placeholder="Your Name & School (e.g. Mr. Clarke, St. George's)">
       <textarea id="teacherQuestion" placeholder="Type your syllabus or resource request here..."></textarea>
-      <button type="button" class="wa-btn" onclick="sendToWhatsApp()">Send Request via WhatsApp →</button>
+      <button type="button" class="wa-btn" id="sendBtn" onclick="sendQuestion()">Ask Carib Prep →</button>
+     <p id="answer" style="white-space:pre-line;margin-top:15px"></p>  
     </div>
 
     <button class="back" onclick="backToPicker()">← Back to Countries</button>
@@ -219,7 +220,62 @@
       list.appendChild(detail);
     });
 }
+async function sendQuestion() {
+  const question = document.getElementById("teacherQuestion").value.trim();
+  const answerBox = document.getElementById("answer");
+  const button = document.getElementById("sendBtn");
 
+  if (!question) {
+    answerBox.textContent = "Please type your question first.";
+    return;
+  }
+
+  const countries = {
+    jm: "Jamaica",
+    tt: "Trinidad and Tobago",
+    bb: "Barbados",
+    gd: "Grenada",
+    lc: "Saint Lucia"
+  };
+
+  const exam = TEACHER_DATA[current].exam;
+
+  button.disabled = true;
+  button.textContent = "Preparing your answer...";
+  answerBox.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(
+      "https://carib-prep-desk.rory24699.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          question: question,
+          country: countries[current],
+          exam: exam
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("AI service error");
+    }
+
+    answerBox.textContent = data.answer;
+
+  } catch (error) {
+    answerBox.textContent =
+      "Sorry, we could not connect. Please try again.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Ask Carib Prep →";
+}
 </script>
 </body>
 </html>
