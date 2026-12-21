@@ -41,7 +41,7 @@
 <body>
 <div class="container">
   <div class="top">
-    <h1>🎓 Student Help Desk</h1>
+    <h1>📚 Student Help Desk</h1>
     <p id="topText">Exam syllabus, tested topics &amp; classroom resources</p>
   </div>
 
@@ -262,18 +262,21 @@ async function sendQuestion() {
 
     const data = await response.json();
 
-    if (!response.ok) {
-    throw new Error(data.error || "AI service error");
-
-    answerBox.textContent = data.answer;
-
-  } catch (error) {
-  answerBox.textContent = "Connection error: " + error.message;
-  }
-
-  button.disabled = false;
-  button.textContent = "Ask Carib Prep →";
+if (!response.ok) {
+  throw new Error(data.error || "AI service error");
 }
+
+answerBox.textContent = data.answer;
+
+} catch (error) {
+  answerBox.textContent = "Connection error: " + error.message;
+}
+
+button.disabled = false;
+button.textContent = "Ask Carib Prep →";
+}
+
+  
 </script>
 </body>
 </html>
