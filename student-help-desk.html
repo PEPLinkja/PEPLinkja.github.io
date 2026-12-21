@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teacher Help Desk - Carib Prep</title>
+<title>Student Help Desk - Carib Prep</title>
 <style>
   *{box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EDEDED;margin:0;padding:14px;padding-bottom:30px}
@@ -75,7 +75,7 @@
         <span class="flag">🇧🇧</span>
         <span class="country-info">
           <span class="country-name">Barbados</span>
-          <span class="exam-label">BSSEE / Common Entrance (Class 4)</span>
+          <stþpan class="exam-label">BSSEE / Common Entrance (Class 4)</span>
         </span>
       </span>
       <span class="chevron">›</span>
@@ -263,8 +263,7 @@ async function sendQuestion() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error("AI service error");
-    }
+    throw new Error(data.error || "AI service error");
 
     answerBox.textContent = data.answer;
 
