@@ -269,8 +269,7 @@ async function sendQuestion() {
     answerBox.textContent = data.answer;
 
   } catch (error) {
-    answerBox.textContent =
-      "Sorry, we could not connect. Please try again.";
+  answerBox.textContent = "Connection error: " + error.message;
   }
 
   button.disabled = false;
