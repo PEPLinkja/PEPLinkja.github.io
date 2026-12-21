@@ -50,7 +50,7 @@
   </a>
 
   <!-- Teacher Help Desk Button -->
-  <a href="404.html" id="teacherDeskBtn" class="card-yellow">
+  <a href="teacher-help-desk.html" id="teacherDeskBtn" class="card-yellow">
     <h3>👩🏽‍🏫 Teacher Help Desk</h3>
     <p>Exam Syllabus • Tested Topics • Requirements</p>
   </a>
@@ -105,7 +105,7 @@
       sub: "Saint Lucia's Digital CPEA Learning Platform",
       examTitle: "CPEA",
       examDesc: "Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",
-      examLink: "cpea.html",
+      examLink: "cpea-lc.html",
       foot: "Carib Prep — Saint Lucia CPEA Learning Platform"
     }
   };
@@ -117,6 +117,7 @@
   document.getElementById("examTitle").textContent = d.examTitle;
   document.getElementById("examDesc").textContent = d.examDesc;
   document.getElementById("examBtn").href = d.examLink;
+  document.getElementById("teacherDeskBtn").href = "teacher-help-desk.html?c=" + c;
   document.getElementById("cFoot").textContent = d.foot;
   document.title = d.brand;
 
