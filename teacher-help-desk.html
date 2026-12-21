@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Help Desk - Carib Prep</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EDEDED;margin:0;padding:14px;padding-bottom:30px}
+  .container{max-width:540px;margin:0 auto}
+  .top{background:#0A2A4D;color:#fff;border-radius:16px;padding:26px 18px;text-align:center}
+  .top h1{margin:0;font-size:25px;font-weight:800}
+  .top p{font-size:15px;line-height:1.5;margin:10px 0 0;opacity:.95}
+  h2{font-size:21px;color:#0A2A4D;margin:20px 0 12px}
+
+  .country-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-left:6px solid #0A2A4D;border-radius:16px;padding:15px 18px;margin-bottom:12px;background:#fff;color:#0A2A4D;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:transform 0.1s ease,background-color 0.15s ease}
+  .country-btn:active{transform:scale(0.98);background:#f8fafc}
+  .btn-left{display:flex;align-items:center;gap:14px}
+  .flag{font-size:26px;line-height:1}
+  .country-info{display:flex;flex-direction:column}
+  .country-name{font-weight:800;font-size:18px;color:#0A2A4D}
+  .exam-label{font-size:13px;font-weight:600;color:#64748b;margin-top:2px}
+  .chevron{font-size:24px;font-weight:700;color:#94a3b8;line-height:1}
+
+  .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border-left:6px solid #1E6FDB;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.06);cursor:pointer}
+  .num{background:#0A2A4D;color:#fff;font-weight:bold;font-size:18px;padding:10px;border-radius:10px;min-width:44px;text-align:center}
+  .card h3{margin:0;font-size:18px;color:#0A2A4D}
+  .card p{margin:4px 0 0;color:#5A5A5A;font-size:14px;line-height:1.35}
+  .arrow{margin-left:auto;font-size:20px;color:#999;font-weight:bold}
+  .detail{display:none;background:#fff;border-radius:0 0 16px 16px;padding:0 16px 16px;margin:-8px 0 12px;color:#333;font-size:15px;line-height:1.6}
+  .ask{background:#EEF5FF;border:3px solid #1E6FDB;border-radius:16px;padding:18px;margin-top:16px}
+  .ask h3{font-size:20px;line-height:1.25;margin:0;color:#0A2A4D;background:#DCE9FF;padding:10px 12px;border-radius:10px}
+  .ask p{font-size:14.5px;color:#444;margin:10px 0 12px}
+  .ask input,.ask textarea{width:100%;border:2px solid #0A2A4D;background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;color:#0A2A4D;font-family:inherit;margin-bottom:10px}
+  .ask textarea{height:110px;resize:vertical}
+  .wa-btn{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:22px;font-size:17px;font-weight:800;cursor:pointer}
+  .back{display:block;text-align:center;text-decoration:none;background:#333;color:#fff;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:14px;border:0;cursor:pointer}
+  #desk{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top">
+    <h1>👩‍🏫 Teacher Help Desk</h1>
+    <p id="topText">Exam syllabus, tested topics &amp; classroom resources</p>
+  </div>
+
+  <div id="picker">
+    <h2>Choose your country</h2>
+
+    <button class="country-btn" onclick="openCountry('jm')">
+      <span class="btn-left">
+        <span class="flag">🇯🇲</span>
+        <span class="country-info">
+          <span class="country-name">Jamaica</span>
+          <span class="exam-label">PEP • NSC Curriculum (Grades 4–6)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('tt')">
+      <span class="btn-left">
+        <span class="flag">🇹🇹</span>
+        <span class="country-info">
+          <span class="country-name">Trinidad &amp; Tobago</span>
+          <span class="exam-label">SEA Syllabus (Standard 5)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('bb')">
+      <span class="btn-left">
+        <span class="flag">🇧🇧</span>
+        <span class="country-info">
+          <span class="country-name">Barbados</span>
+          <span class="exam-label">BSSEE / Common Entrance (Class 4)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('gd')">
+      <span class="btn-left">
+        <span class="flag">🇬🇩</span>
+        <span class="country-info">
+          <span class="country-name">Grenada</span>
+          <span class="exam-label">CXC CPEA Framework (Grade 6)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <button class="country-btn" onclick="openCountry('lc')">
+      <span class="btn-left">
+        <span class="flag">🇱🇨</span>
+        <span class="country-info">
+          <span class="country-name">Saint Lucia</span>
+          <span class="exam-label">CXC CPEA Framework (Grade 6)</span>
+        </span>
+      </span>
+      <span class="chevron">›</span>
+    </button>
+
+    <a href="javascript:history.back()" class="back">← Back to Menu</a>
+  </div>
+
+  <div id="desk">
+    <h2 id="deskHeading">Syllabus &amp; Exam Guide</h2>
+    <div id="cardList"></div>
+
+    <div class="ask">
+      <h3>💬 Teacher Resource &amp; Support Desk</h3>
+      <p>Need specific topic drills, mock papers, or classroom support? Send a message below and we'll reply directly on <b>WhatsApp</b>.</p>
+      <input type="text" id="teacherName" placeholder="Your Name & School (e.g. Mr. Clarke, St. George's)">
+      <textarea id="teacherQuestion" placeholder="Type your syllabus or resource request here..."></textarea>
+      <button type="button" class="wa-btn" onclick="sendToWhatsApp()">Send Request via WhatsApp →</button>
+    </div>
+
+    <button class="back" onclick="backToPicker()">← Back to Countries</button>
+  </div>
+</div>
+<script>
+  let current = "jm";
+
+  const TEACHER_DATA = {
+    jm: {
+      exam: "PEP",
+      top: "<b>Jamaica — Primary Exit Profile (PEP)</b><br><br>NSC-aligned syllabus breakdown, Performance Task rubrics, Ability Test skills, and Curriculum-Based Test (CBT) requirements for Grades 4–6.",
+      cards: [
+        ["Official PEP Syllabus & NSC Alignment","Grades 4, 5 & 6 term-by-term objectives.","Mapped to Jamaica's National Standards Curriculum (NSC) across Terms 1–3. Covers Depth of Knowledge (DOK) Levels 1–4 for Grade 4 Literacy/Numeracy, Grade 5 Performance Tasks, and Grade 6 CBT & Ability Tests."],
+        ["Exam Components & Paper Structure","Ability Test, Performance Tasks & CBT.","1) Ability Test: Verbal & Quantitative reasoning (no curriculum recall required). 2) Performance Tasks: Real-world multi-step scenarios in Math, Language Arts, Science & Social Studies. 3) Curriculum-Based Tests (CBT): Multiple-choice & structured items."],
+        ["Core Tested Topics by Subject","Key strands tested in Grade 6 PEP.","• Mathematics: Number, Measurement, Geometry, Algebra, Statistics & Probability.\n• Language Arts: Reading Comprehension, Grammar/Mechanics, Research & Writing.\n• Science: Living Things, Energy, Forces, Matter & Earth Science.\n• Social Studies: Caribbean Geography, History, Civics & Resources."],
+        ["Classroom Pacing & Assessment Tips","Preparing students for Performance Tasks.","Train students to show step-by-step reasoning, read data tables carefully, and justify answers in full sentences—Performance Tasks award marks for process and explanation, not just final answers."],
+        ["Student Progress & Weak-Topic Tracking","How to review class quiz results on Carib Prep.","Students can complete term quizzes offline and share their Child Progress Report summary directly with teachers or parents via WhatsApp for targeted remediation."]
+      ]
+    },
+    tt: {
+      exam: "SEA",
+      top: "<b>Trinidad & Tobago — Secondary Entrance Assessment (SEA)</b><br><br>Official Ministry of Education SEA framework, paper structure, tested strands, and Creative Writing guidelines for Standard 5.",
+      cards: [
+        ["Official SEA Syllabus & Framework","Standard 4 & Standard 5 curriculum scope.","Aligned with Trinidad & Tobago's Primary School Curriculum for Standard 4 & 5. Focuses on conceptual understanding, problem-solving, and structured written expression."],
+        ["Exam Components & Paper Structure","Mathematics, ELA & Creative Writing.","1) Mathematics: Section I (20 items), Section II (16 items), Section III (4 multi-step problem-solving items). 2) English Language Arts (ELA): Spelling, Punctuation/Capitalization, Grammar, and Reading Comprehension. 3) Creative Writing: Narrative or Report Writing."],
+        ["Core Tested Topics by Subject","High-frequency SEA strands.","• Mathematics: Whole Numbers, Fractions/Decimals/Percentages, Money, Measurement (Area, Perimeter, Volume, Time), Geometry, and Statistics.\n• ELA: Parts of Speech, Tenses, Subject-Verb Agreement, Inference, Poetry & Graphic Comprehension.\n• Writing: Story structure, sensory details, sequencing, and factual report format."],
+        ["Classroom Pacing & Exam Technique","Maximizing marks in Section III & Writing.","Encourage students to underline key words in Section III word problems, show all working clearly, and spend 5 minutes planning before writing their Creative Writing piece."],
+        ["Student Progress & Weak-Topic Tracking","Using Carib Prep for weekly SEA drills.","Assign weekly Math, ELA, and Writing practice quizzes in the SEA Practice Centre and review weak-topic alerts on the Progress Report."]
+      ]
+    },
+    bb: {
+      exam: "BSSEE",
+      top: "<b>Barbados — Common Entrance Examination (BSSEE)</b><br><br>Ministry of Education BSSEE syllabus overview, Mathematics & English paper format, and tested skills for Class 4.",
+      cards: [
+        ["Official BSSEE Syllabus & Scope","Class 3 & Class 4 curriculum requirements.","Aligned with the Barbados Ministry of Education primary syllabus for Class 3 and Class 4, building fluency in arithmetic reasoning, reading comprehension, and composition."],
+        ["Exam Components & Paper Structure","Mathematics & English Language papers.","1) Mathematics Paper: Part A (Mental/short computations) and Part B (Structured problem-solving across number, measurement, and geometry). 2) English Paper: Composition/Letter Writing, Reading Comprehension (prose & poetry), Grammar, Vocabulary, and Spelling."],
+        ["Core Tested Topics by Subject","Key tested strands for BSSEE.","• Mathematics: Four Operations, Fractions, Decimals, Percentages, Ratio, Measurement (Length, Mass, Capacity, Area, Perimeter, Time), Angles & Polygons, Averages & Graphs.\n• English: Main Idea, Inference, Context Clues, Sentence Correction, Parts of Speech, and Narrative/Descriptive Writing."],
+        ["Classroom Pacing & Exam Technique","Time management & accuracy strategies.","Practice timed drills in Term 2 and Term 3 so Class 4 students pace themselves evenly between short-answer computation items and multi-step word problems."],
+        ["Student Progress & Weak-Topic Tracking","Tracking Class 4 readiness on Carib Prep.","Use the Common Entrance Practice Centre for weekly topic drills and check the Progress Report to spot weak strands early."]
+      ]
+    },
+    gd: {
+      exam: "CPEA",
+      top: "<b>Grenada — Caribbean Primary Exit Assessment (CPEA)</b><br><br>CXC CPEA framework, Internal School-Based Assessment (SBA) portfolio guidelines, and External Assessment specifications for Grade 6.",
+      cards: [
+        ["Official CXC CPEA Framework","Internal & External assessment structure.","Administered by CXC in partnership with Grenada's Ministry of Education. Combines continuous School-Based Assessment (40%) with the final External Assessment (60%)."],
+        ["Exam Components & Paper Structure","40% SBA Portfolio + 60% External Exam.","• Internal Assessment (40%): Project, Book Report, Writing Portfolio, Teacher Tests, Pupil Self-Assessment & Can-Do Skills.\n• External Assessment (60%): Four multiple-choice papers—Mathematics, Language Arts, Science, and Social Studies (50 items each)."],
+        ["Core Tested Topics by Subject","Tested strands across all 4 CXC papers.","• Mathematics: Number Theory, Computation, Measurement, Geometry, Statistics.\n• Language Arts: Grammar, Mechanics, Vocabulary, Reading Comprehension.\n• Science: Living Things, Matter & Materials, Energy, Earth & Space.\n• Social Studies: Family, Community, Grenada & Caribbean Geography, Civics & History."],
+        ["SBA & Portfolio Management Tips","Keeping Grade 5 & 6 portfolios on track.","Start portfolio pieces in Grade 5 / Term 1 of Grade 6 using CXC rubrics so students complete their Book Report and Project well ahead of final exam revision."],
+        ["Student Progress & Weak-Topic Tracking","Monitoring all 4 CPEA subjects.","Students can practice all four CXC subjects offline in the CPEA Practice Centre and share score breakdowns via WhatsApp."]
+      ]
+    },
+    lc: {
+      exam: "CPEA",
+      top: "<b>Saint Lucia — Caribbean Primary Exit Assessment (CPEA)</b><br><br>CXC CPEA framework, School-Based Assessment (SBA) portfolio guidelines, and External Assessment specifications for Grade 6.",
+      cards: [
+        ["Official CXC CPEA Framework","Internal & External assessment structure.","Administered by CXC in partnership with Saint Lucia's Ministry of Education. Combines continuous School-Based Assessment (40%) with the final External Assessment (60%)."],
+        ["Exam Components & Paper Structure","40% SBA Portfolio + 60% External Exam.","• Internal Assessment (40%): Project, Book Report, Writing Portfolio, Teacher Tests, Pupil Self-Assessment & Can-Do Skills.\n• External Assessment (60%): Four multiple-choice papers—Mathematics, Language Arts, Science, and Social Studies (50 items each)."],
+        ["Core Tested Topics by Subject","Tested strands across all 4 CXC papers.","• Mathematics: Number Theory, Computation, Measurement, Geometry, Statistics.\n• Language Arts: Grammar, Mechanics, Vocabulary, Reading Comprehension.\n• Science: Living Things, Matter & Materials, Energy, Earth & Space.\n• Social Studies: Family, Community, Saint Lucia & Caribbean Geography, Civics & History."],
+        ["SBA & Portfolio Management Tips","Keeping Grade 5 & 6 portfolios on track.","Guide students to complete portfolio tasks incrementally across Terms 1 and 2 using CXC rubrics, leaving Term 3 focused on timed 50-item mock papers."],
+        ["Student Progress & Weak-Topic Tracking","Monitoring all 4 CPEA subjects.","Students can practice all four CXC subjects offline in the CPEA Practice Centre and share score breakdowns via WhatsApp."]
+      ]
+    }
+  };
+
+  function openCountry(c){
+    current = c;
+    const d = TEACHER_DATA[c] || TEACHER_DATA.jm;
+    document.getElementById("picker").style.display = "none";
+    document.getElementById("desk").style.display = "block";
+    document.getElementById("topText").innerHTML = d.top;
+    document.getElementById("teacherQuestion").placeholder = "Type your " + d.exam + " syllabus or resource request here...";
+
+    const list = document.getElementById("cardList");
+    list.innerHTML = "";
+
+    d.cards.forEach((card, i) => {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = '<div class="num">0' + (i+1) + '</div><div><h3>' + card[0] + '</h3><p>' + card[1] + '</p></div><div class="arrow">▾</div>';
+      list.appendChild(el);
+
+      const detail = document.createElement("div");
+      detail.className = "detail";
+      detail.style.whiteSpace = "pre-line";
+      detail.textContent = card[2];
+      list.appendChild(detail);
+
+      el.onclick = () => {
+        detail.style.display = (detail.style.display === "block") ? "none" : "block";
+      };
+    });
+  }
+
