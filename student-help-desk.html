@@ -185,10 +185,13 @@
   function openCountry(c){
     current = c;
     const d = TEACHER_DATA[c] || TEACHER_DATA.jm;
+
     document.getElementById("picker").style.display = "none";
     document.getElementById("desk").style.display = "block";
     document.getElementById("topText").innerHTML = d.top;
-    document.getElementById("teacherQuestion").placeholder = "Type your " + d.exam + " syllabus or resource request here...";
+
+    document.getElementById("teacherQuestion").placeholder =
+      "Ask a question about " + d.exam + "...";
 
     const list = document.getElementById("cardList");
     list.innerHTML = "";
@@ -196,18 +199,28 @@
     d.cards.forEach((card, i) => {
       const el = document.createElement("div");
       el.className = "card";
-      el.innerHTML = '<div class="num">0' + (i+1) + '</div><div><h3>' + card[0] + '</h3><p>' + card[1] + '</p></div><div class="arrow">▾</div>';
-      list.appendChild(el);
+      el.innerHTML =
+        '<div class="num">0' + (i+1) +
+        '</div><div><h3>' + card[0] +
+        '</h3><p>' + card[1] +
+        '</p></div><div class="arrow">▾</div>';
 
       const detail = document.createElement("div");
       detail.className = "detail";
       detail.style.whiteSpace = "pre-line";
       detail.textContent = card[2];
-      list.appendChild(detail);
 
       el.onclick = () => {
-        detail.style.display = (detail.style.display === "block") ? "none" : "block";
+        detail.style.display =
+          detail.style.display === "block" ? "none" : "block";
       };
+
+      list.appendChild(el);
+      list.appendChild(detail);
     });
-  }
+}
+
+</script>
+</body>
+</html>
 
