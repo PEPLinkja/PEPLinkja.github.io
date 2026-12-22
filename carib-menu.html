@@ -56,7 +56,8 @@ const CONFIG={
 tt:{flag:"🇹🇹",sub:"Trinidad & Tobago's Digital SEA Learning Platform",examTitle:"SEA",examDesc:"Secondary Entrance Assessment • Lessons, Practice & Mock Exams",examLink:"sea.html",foot:"Carib Prep - Trinidad & Tobago SEA Learning Platform"},
 bb:{flag:"🇧🇧",sub:"Barbados' Digital Common Entrance Learning Platform",examTitle:"COMMON ENTRANCE",examDesc:"BSSEE Preparation • Lessons, Practice & Mock Exams",examLink:"cee.html",foot:"Carib Prep - Barbados Common Entrance Learning Platform"},
 gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
-lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"}
+lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
+jm:{flag:"🇯🇲",sub:"Jamaica's Digital PEP Learning Platform",examTitle:"PEP",examDesc:"Primary Exit Profile • Lessons, Practice & Mock Exams",examLink:"pep.html",foot:"Carib Prep - Jamaica PEP Learning Platform"}
 };
 if(!CONFIG[c])c="tt";
 const d=CONFIG[c];
@@ -77,6 +78,7 @@ localStorage.removeItem("peplink_unlocked_tt");
 localStorage.removeItem("peplink_unlocked_bb");
 localStorage.removeItem("peplink_unlocked_gd");
 localStorage.removeItem("peplink_unlocked_lc");
+localStorage.removeItem("peplink_unlocked_jm");
 localStorage.removeItem("peplink_unlocked");
 window.location.href="login.html?c="+c;
 }
