@@ -5,243 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parent Information Desk - Carib Prep</title>
 <style>
-  *{box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EDEDED;margin:0;padding:14px;padding-bottom:30px}
-  .container{max-width:540px;margin:0 auto}
-  .top{background:#0A2A4D;color:#fff;border-radius:16px;padding:26px 18px;text-align:center}
-  .top h1{margin:0;font-size:25px;font-weight:800}
-  .top p{font-size:15px;line-height:1.5;margin:10px 0 0;opacity:.95}
-  h2{font-size:21px;color:#0A2A4D;margin:20px 0 12px}
-
-  .country-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-left:6px solid #0A2A4D;border-radius:16px;padding:15px 18px;margin-bottom:12px;background:#fff;color:#0A2A4D;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:transform 0.1s ease,background-color 0.15s ease}
-  .country-btn:active{transform:scale(0.98);background:#f8fafc}
-  .btn-left{display:flex;align-items:center;gap:14px}
-  .flag{font-size:26px;line-height:1}
-  .country-info{display:flex;flex-direction:column}
-  .country-name{font-weight:800;font-size:18px;color:#0A2A4D}
-  .exam-label{font-size:13px;font-weight:600;color:#64748b;margin-top:2px}
-  .chevron{font-size:24px;font-weight:700;color:#94a3b8;line-height:1}
-
-  .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border-left:6px solid #D4A017;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.06);cursor:pointer}
-  .num{background:#0A2A4D;color:#fff;font-weight:bold;font-size:18px;padding:10px;border-radius:10px;min-width:44px;text-align:center}
-  .card h3{margin:0;font-size:18px;color:#0A2A4D}
-  .card p{margin:4px 0 0;color:#5A5A5A;font-size:14px;line-height:1.35}
-  .arrow{margin-left:auto;font-size:20px;color:#999;font-weight:bold}
-  .detail{display:none;background:#fff;border-radius:0 0 16px 16px;padding:0 16px 16px;margin:-8px 0 12px;color:#333;font-size:15px;line-height:1.55}
-  .ask{background:#FFFBEA;border:3px solid #D4A017;border-radius:16px;padding:18px;margin-top:16px}
-  .ask h3{font-size:20px;line-height:1.25;margin:0;color:#0A2A4D;background:#FFF3C4;padding:10px 12px;border-radius:10px}
-  .ask p{font-size:14.5px;color:#444;margin:10px 0 12px}
-  .ask input,.ask textarea{width:100%;border:2px solid #0A2A4D;background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;color:#0A2A4D;font-family:inherit;margin-bottom:10px}
-  .ask textarea{height:110px;resize:vertical}
-  .wa-btn{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:22px;font-size:17px;font-weight:800;cursor:pointer}
-  .back{display:block;text-align:center;text-decoration:none;background:#333;color:#fff;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:14px;border:0;cursor:pointer}
-  #desk{display:none}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#EDEDED;margin:0;padding:14px;padding-bottom:30px}
+.container{max-width:540px;margin:0 auto}
+.top{background:#0A2A4D;color:#fff;border-radius:16px;padding:26px 18px;text-align:center}
+.top h1{margin:0;font-size:25px;font-weight:800}
+.top p{font-size:15px;line-height:1.5;margin:10px 0 0;opacity:.95}
+h2{font-size:21px;color:#0A2A4D;margin:20px 0 12px}
+.country-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-left:6px solid #0A2A4D;border-radius:16px;padding:15px 18px;margin-bottom:12px;background:#fff;color:#0A2A4D;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.country-btn:active{transform:scale(0.98);background:#f8fafc}
+.btn-left{display:flex;align-items:center;gap:14px}
+.flag{font-size:26px;line-height:1}
+.country-info{display:flex;flex-direction:column}
+.country-name{font-weight:800;font-size:18px;color:#0A2A4D}
+.exam-label{font-size:13px;font-weight:600;color:#64748b;margin-top:2px}
+.chevron{font-size:24px;font-weight:700;color:#94a3b8;line-height:1}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border-left:6px solid #D4A017;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.06);cursor:pointer}
+.num{background:#0A2A4D;color:#fff;font-weight:bold;font-size:18px;padding:10px;border-radius:10px;min-width:44px;text-align:center}
+.card h3{margin:0;font-size:18px;color:#0A2A4D}
+.card p{margin:4px 0 0;color:#5A5A5A;font-size:14px;line-height:1.35}
+.arrow{margin-left:auto;font-size:20px;color:#999;font-weight:bold}
+.detail{display:none;background:#fff;border-radius:0 0 16px 16px;padding:0 16px 16px;margin:-8px 0 12px;color:#333;font-size:15px;line-height:1.55}
+.ask{background:#FFFBEA;border:3px solid #D4A017;border-radius:16px;padding:18px;margin-top:16px}
+.ask h3{font-size:20px;line-height:1.25;margin:0;color:#0A2A4D;background:#FFF3C4;padding:10px 12px;border-radius:10px}
+.ask p{font-size:14.5px;color:#444;margin:10px 0 12px}
+.ask input,.ask textarea{width:100%;border:2px solid #0A2A4D;background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;color:#0A2A4D;font-family:inherit;margin-bottom:10px}
+.ask textarea{height:110px;resize:vertical}
+.wa-btn{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:22px;font-size:17px;font-weight:800;cursor:pointer}
+.back{display:block;text-align:center;text-decoration:none;background:#333;color:#fff;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:14px;border:0;cursor:pointer}
+#desk{display:none}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="top">
-    <h1>Parent Information Desk</h1>
-    <p id="topText">Guidance, preparation &amp; support for parents</p>
-  </div>
-
-  <div id="picker">
-    <h2>Choose your country</h2>
-
-    <button class="country-btn" onclick="openCountry('jm')">
-      <span class="btn-left">
-        <span class="flag">🇯🇲</span>
-        <span class="country-info">
-          <span class="country-name">Jamaica</span>
-          <span class="exam-label">PEP (Grades 4–6)</span>
-        </span>
-      </span>
-      <span class="chevron">›</span>
-    </button>
-
-    <button class="country-btn" onclick="openCountry('tt')">
-      <span class="btn-left">
-        <span class="flag">🇹🇹</span>
-        <span class="country-info">
-          <span class="country-name">Trinidad &amp; Tobago</span>
-          <span class="exam-label">SEA (Standard 5)</span>
-        </span>
-      </span>
-      <span class="chevron">›</span>
-    </button>
-
-    <button class="country-btn" onclick="openCountry('bb')">
-      <span class="btn-left">
-        <span class="flag">🇧🇧</span>
-        <span class="country-info">
-          <span class="country-name">Barbados</span>
-          <span class="exam-label">BSSEE / Common Entrance</span>
-        </span>
-      </span>
-      <span class="chevron">›</span>
-    </button>
-
-    <button class="country-btn" onclick="openCountry('gd')">
-      <span class="btn-left">
-        <span class="flag">🇬🇩</span>
-        <span class="country-info">
-          <span class="country-name">Grenada</span>
-          <span class="exam-label">CPEA</span>
-        </span>
-      </span>
-      <span class="chevron">›</span>
-    </button>
-
-    <button class="country-btn" onclick="openCountry('lc')">
-      <span class="btn-left">
-        <span class="flag">🇱🇨</span>
-        <span class="country-info">
-          <span class="country-name">Saint Lucia</span>
-          <span class="exam-label">CPEA</span>
-        </span>
-      </span>
-      <span class="chevron">›</span>
-    </button>
-
-    <a href="index.html" class="back">← Back to Home</a>
-  </div>
-
-  <div id="desk">
-    <h2>What would you like to know?</h2>
-    <div id="cardList"></div>
-
-    <div class="ask">
-      <h3>💬 Ask the Parent Information Desk</h3>
-      <p>Can't find what you're looking for? Send your question below and we'll reply directly on <b>WhatsApp</b>.</p>
-      <input type="text" id="parentName" placeholder="Your Name (e.g. Mrs. Brown)">
-      <textarea id="parentQuestion" placeholder="Type your question here..."></textarea>
-      <button type="button" class="wa-btn" onclick="sendToWhatsApp()">Send Question via WhatsApp →</button>
-    </div>
-
-    <button class="back" onclick="backToPicker()">← Back to Countries</button>
-  </div>
+<div class="top">
+<h1>Parent Information Desk</h1>
+<p id="topText">Guidance, preparation &amp; support for parents</p>
+</div>
+<div id="picker">
+<h2>Choose your country</h2>
+<button class="country-btn" onclick="openCountry('jm')"><span class="btn-left"><span class="flag">🇯🇲</span><span class="country-info"><span class="country-name">Jamaica</span><span class="exam-label">PEP (Grades 4-6)</span></span></span><span class="chevron">›</span></button>
+<button class="country-btn" onclick="openCountry('tt')"><span class="btn-left"><span class="flag">🇹🇹</span><span class="country-info"><span class="country-name">Trinidad &amp; Tobago</span><span class="exam-label">SEA (Standard 5)</span></span></span><span class="chevron">›</span></button>
+<button class="country-btn" onclick="openCountry('bb')"><span class="btn-left"><span class="flag">🇧🇧</span><span class="country-info"><span class="country-name">Barbados</span><span class="exam-label">BSSEE / Common Entrance</span></span></span><span class="chevron">›</span></button>
+<button class="country-btn" onclick="openCountry('gd')"><span class="btn-left"><span class="flag">🇬🇩</span><span class="country-info"><span class="country-name">Grenada</span><span class="exam-label">CPEA</span></span></span><span class="chevron">›</span></button>
+<button class="country-btn" onclick="openCountry('lc')"><span class="btn-left"><span class="flag">🇱🇨</span><span class="country-info"><span class="country-name">Saint Lucia</span><span class="exam-label">CPEA</span></span></span><span class="chevron">›</span></button>
+<a href="index.html" class="back">← Back to Home</a>
+</div>
+<div id="desk">
+<h2>What would you like to know?</h2>
+<div id="cardList"></div>
+<div class="ask">
+<h3>💬 Ask the Parent Information Desk</h3>
+<p>Can't find what you're looking for? Send your question below and we'll reply directly on <b>WhatsApp</b>.</p>
+<input type="text" id="parentName" placeholder="Your Name (e.g. Mrs. Brown)">
+<textarea id="parentQuestion" placeholder="Type your question here..."></textarea>
+<button type="button" class="wa-btn" onclick="sendToWhatsApp()">Send Question via WhatsApp →</button>
+</div>
+<button class="back" onclick="backToPicker()">← Back to Countries</button>
+</div>
 </div>
 <script>
-  let current = "jm";
-
-  const DATA = {
-    jm: {
-      exam: "PEP",
-      top: "<b>Your PEP Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Jamaica's Primary Exit Profile (PEP), exam requirements, dates, and preparation.",
-      cards: [
-        ["Understanding PEP","What is PEP? How does the assessment work?","understanding-pep.html"],
-        ["Grades 4, 5 and 6","What happens at each grade level?","grades-4-5-6.html"],
-        ["PEP Subjects & Assessments","Mathematics, Language Arts, Science, Social Studies, Ability Test & Performance Tasks.","pep-subjects-assessments.html"],
-        ["Examination Information","Examination dates, format and assessment procedures.","examination-information.html"],
-        ["High School Placement","How placement works and what parents should know.","high-school-placement.html"],
-        ["Frequently Asked Questions","Common questions asked by Jamaican parents.","faq.html"],
-        ["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]
-      ]
-    },
-    tt: {
-      exam: "SEA",
-      top: "<b>Your SEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Trinidad & Tobago's Secondary Entrance Assessment (SEA).",
-      cards: [
-        ["Understanding SEA","What is SEA? How does the assessment work?","The SEA is taken in Standard 5 for placement into secondary school."],
-        ["Standard 4 and 5","What happens at each level?","Standard 4 builds the foundation. Standard 5 is the final preparation and exam year."],
-        ["SEA Subjects","Mathematics, English Language Arts and Creative Writing.","Practice each subject every week. Writing needs regular practice, not only before the exam."],
-        ["Examination Information","Examination dates, format and procedures.","Confirm the official date and centre with your child's school and the Ministry."],
-        ["Secondary School Placement","How placement works and what parents should know.","Placement is based on SEA performance and school choices. Confirm choices with the school."],
-        ["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],
-        ["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]
-      ]
-    },
-    bb: {
-      exam: "Common Entrance",
-      top: "<b>Your Common Entrance Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Barbados' Common Entrance Examination.",
-      cards: [
-        ["Understanding Common Entrance","What is it? How does the assessment work?","It is taken in Class 4 for placement into secondary school."],
-        ["Class 3 and 4","What happens at each level?","Class 3 builds the foundation. Class 4 is the final preparation and exam year."],
-        ["Exam Subjects","Mathematics and English.","Practice comprehension, grammar, composition and maths problem solving every week."],
-        ["Examination Information","Examination dates, format and procedures.","Confirm the official date and centre with your child's school and the Ministry."],
-        ["Secondary School Placement","How placement works and what parents should know.","Placement is based on exam performance and school choices. Confirm choices with the school."],
-        ["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],
-        ["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]
-      ]
-    },
-    gd: {
-      exam: "CPEA",
-      top: "<b>Your CPEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Grenada's Caribbean Primary Exit Assessment (CPEA).",
-      cards: [
-        ["Understanding CPEA","What is CPEA? How does the assessment work?","CPEA is taken in Grade 6 for placement into secondary school."],
-        ["Grades 5 and 6","What happens at each grade level?","Grade 5 builds the foundation. Grade 6 includes school-based assessment and the final exam."],
-        ["CPEA Subjects","Mathematics, Language Arts, Science and Social Studies.","All four subjects count. Practice each one every week."],
-        ["Examination Information","Examination dates, format and procedures.","Confirm official dates and requirements with your child's school and the Ministry."],
-        ["Secondary School Placement","How placement works and what parents should know.","Placement is based on CPEA performance and school choices. Confirm choices with the school."],
-        ["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],
-        ["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]
-      ]
-    },
-    lc: {
-      exam: "CPEA",
-      top: "<b>Your CPEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Saint Lucia's Caribbean Primary Exit Assessment (CPEA).",
-      cards: [
-        ["Understanding CPEA","What is CPEA? How does the assessment work?","CPEA is taken in Grade 6 for placement into secondary school."],
-        ["Grades 5 and 6","What happens at each grade level?","Grade 5 builds the foundation. Grade 6 includes school-based assessment and the final exam."],
-        ["CPEA Subjects","Mathematics, Language Arts, Science and Social Studies.","All four subjects count. Practice each one every week."],
-        ["Examination Information","Examination dates, format and procedures.","Confirm official dates and requirements with your child's school and the Ministry."],
-        ["Secondary School Placement","How placement works and what parents should know.","Placement is based on CPEA performance and school choices. Confirm choices with the school."],
-        ["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],
-        ["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]
-      ]
-    }
-  };
-
-  function openCountry(c){
-    current = c;
-    const d = DATA[c];
-    document.getElementById("picker").style.display = "none";
-    document.getElementById("desk").style.display = "block";
-    document.getElementById("topText").innerHTML = d.top;
-    document.getElementById("parentQuestion").placeholder = "Type your " + d.exam + " question here...";
-
-    const list = document.getElementById("cardList");
-    list.innerHTML = "";
-
-    d.cards.forEach((card, i) => {
-      const isLink = card[2].endsWith(".html");
-      const el = document.createElement(isLink ? "a" : "div");
-      el.className = "card";
-      if (isLink) {
-        el.href = (card[2] === "child-progress.html") ? "child-progress.html?c=" + c : card[2];
-      }
-      if (i === 6) el.style.borderLeftColor = "#2E8B3A";
-      el.innerHTML = '<div class="num"' + (i===6 ? ' style="background:#2E8B3A"' : '') + '>0' + (i+1) + '</div><div><h3>' + card[0] + '</h3><p>' + card[1] + '</p></div><div class="arrow">&gt;</div>';
-      list.appendChild(el);
-
-      if (!isLink) {
-        const detail = document.createElement("div");
-        detail.className = "detail";
-        detail.textContent = card[2];
-        list.appendChild(detail);
-        el.onclick = () => {
-          detail.style.display = (detail.style.display === "block") ? "none" : "block";
-        };
-      }
-    });
-  }
-
-  function backToPicker(){
-    document.getElementById("desk").style.display = "none";
-    document.getElementById("picker").style.display = "block";
-    document.getElementById("topText").innerHTML = "Guidance, preparation &amp; support for parents";
-  }
-
-  function sendToWhatsApp(){
-    const name = document.getElementById("parentName").value.trim() || "Parent";
-    const question = document.getElementById("parentQuestion").value.trim();
-    if (!question) { alert("Please type your question first."); return; }
-    const waNumber = "18765951650";
-    const exam = DATA[current].exam;
-    const brand = (current === "jm") ? "PEPLink JA" : "Carib Prep";
-    const message = encodeURIComponent("Hello " + brand + " Parent Desk! My name is " + name + ".\n\n" + exam + " Question: " + question);
-    window.open("https://wa.me" + waNumber + "?text=" + message, "_blank");
-  }
+let current="jm";
+const DATA={
+jm:{exam:"PEP",top:"<b>Your PEP Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Jamaica's Primary Exit Profile (PEP), exam requirements, dates, and preparation.",cards:[["Understanding PEP","What is PEP? How does the assessment work?","understanding-pep.html"],["Grades 4, 5 and 6","What happens at each grade level?","grades-4-5-6.html"],["PEP Subjects & Assessments","Mathematics, Language Arts, Science, Social Studies, Ability Test & Performance Tasks.","pep-subjects-assessments.html"],["Examination Information","Examination dates, format and assessment procedures.","examination-information.html"],["High School Placement","How placement works and what parents should know.","high-school-placement.html"],["Frequently Asked Questions","Common questions asked by Jamaican parents.","faq.html"],["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]]},
+tt:{exam:"SEA",top:"<b>Your SEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Trinidad & Tobago's Secondary Entrance Assessment (SEA).",cards:[["Understanding SEA","What is SEA? How does the assessment work?","The SEA is taken in Standard 5 for placement into secondary school."],["Standard 4 and 5","What happens at each level?","Standard 4 builds the foundation. Standard 5 is the final preparation and exam year."],["SEA Subjects","Mathematics, English Language Arts and Creative Writing.","Practice each subject every week. Writing needs regular practice, not only before the exam."],["Examination Information","Examination dates, format and procedures.","Confirm the official date and centre with your child's school and the Ministry."],["Secondary School Placement","How placement works and what parents should know.","Placement is based on SEA performance and school choices. Confirm choices with the school."],["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]]},
+bb:{exam:"Common Entrance",top:"<b>Your Common Entrance Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Barbados' Common Entrance Examination.",cards:[["Understanding Common Entrance","What is it? How does the assessment work?","It is taken in Class 4 for placement into secondary school."],["Class 3 and 4","What happens at each level?","Class 3 builds the foundation. Class 4 is the final preparation and exam year."],["Exam Subjects","Mathematics and English.","Practice comprehension, grammar, composition and maths problem solving every week."],["Examination Information","Examination dates, format and procedures.","Confirm the official date and centre with your child's school and the Ministry."],["Secondary School Placement","How placement works and what parents should know.","Placement is based on exam performance and school choices. Confirm choices with the school."],["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]]},
+gd:{exam:"CPEA",top:"<b>Your CPEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Grenada's Caribbean Primary Exit Assessment (CPEA).",cards:[["Understanding CPEA","What is CPEA? How does the assessment work?","CPEA is taken in Grade 6 for placement into secondary school."],["Grades 5 and 6","What happens at each grade level?","Grade 5 builds the foundation. Grade 6 includes school-based assessment and the final exam."],["CPEA Subjects","Mathematics, Language Arts, Science and Social Studies.","All four subjects count. Practice each one every week."],["Examination Information","Examination dates, format and procedures.","Confirm official dates and requirements with your child's school and the Ministry."],["Secondary School Placement","How placement works and what parents should know.","Placement is based on CPEA performance and school choices. Confirm choices with the school."],["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]]},
+lc:{exam:"CPEA",top:"<b>Your CPEA Questions. Clear Answers.</b><br><br>Welcome, Parents and Guardians! Find helpful guidance on Saint Lucia's Caribbean Primary Exit Assessment (CPEA).",cards:[["Understanding CPEA","What is CPEA? How does the assessment work?","CPEA is taken in Grade 6 for placement into secondary school."],["Grades 5 and 6","What happens at each grade level?","Grade 5 builds the foundation. Grade 6 includes school-based assessment and the final exam."],["CPEA Subjects","Mathematics, Language Arts, Science and Social Studies.","All four subjects count. Practice each one every week."],["Examination Information","Examination dates, format and procedures.","Confirm official dates and requirements with your child's school and the Ministry."],["Secondary School Placement","How placement works and what parents should know.","Placement is based on CPEA performance and school choices. Confirm choices with the school."],["Frequently Asked Questions","Common questions asked by parents.","Ask us below on WhatsApp and we will guide you."],["My Child's Progress Report","View live quiz scores, weak topics & study time.","child-progress.html"]]}
+};
+function openCountry(c){
+current=c;const d=DATA[c];
+document.getElementById("picker").style.display="none";
+document.getElementById("desk").style.display="block";
+document.getElementById("topText").innerHTML=d.top;
+document.getElementById("parentQuestion").placeholder="Type your "+d.exam+" question here...";
+const list=document.getElementById("cardList");list.innerHTML="";
+d.cards.forEach((card,i)=>{
+const isLink=card[2].endsWith(".html");
+const el=document.createElement(isLink?"a":"div");
+el.className="card";
+if(isLink){el.href=(card[2]==="child-progress.html")?"child-progress.html?c="+c:card[2];}
+if(i===6)el.style.borderLeftColor="#2E8B3A";
+el.innerHTML='<div class="num"'+(i===6?' style="background:#2E8B3A"':'')+'>0'+(i+1)+'</div><div><h3>'+card[0]+'</h3><p>'+card[1]+'</p></div><div class="arrow">&gt;</div>';
+list.appendChild(el);
+if(!isLink){
+const detail=document.createElement("div");
+detail.className="detail";detail.textContent=card[2];
+list.appendChild(detail);
+el.onclick=()=>{detail.style.display=(detail.style.display==="block")?"none":"block";};
+}
+});
+}
+function backToPicker(){
+document.getElementById("desk").style.display="none";
+document.getElementById("picker").style.display="block";
+document.getElementById("topText").innerHTML="Guidance, preparation &amp; support for parents";
+}
+function sendToWhatsApp(){
+const name=document.getElementById("parentName").value.trim()||"Parent";
+const question=document.getElementById("parentQuestion").value.trim();
+if(!question){alert("Please type your question first.");return;}
+const waNumber="18765951650";
+const exam=DATA[current].exam;
+const brand=(current==="jm")?"PEPLink JA":"Carib Prep";
+const message=encodeURIComponent("Hello "+brand+" Parent Desk! My name is "+name+".\n\n"+exam+" Question: "+question);
+window.open("https://wa.me/"+waNumber+"?text="+message,"_blank");
+}
 </script>
 </body>
 </html>
