@@ -1,187 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Standard 5 - SEA Practice Centre</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f9;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    /* Header matching your Jamaica PEP banner */
-    .header {
-      background-color: #16324f;
-      width: 100%;
-      padding: 28px 20px 32px;
-      text-align: center;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      margin-bottom: 24px;
-    }
-
-    .header h1 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.3px;
-    }
-
-    .header p {
-      font-size: 0.95rem;
-      color: #dce6f1;
-      font-weight: 500;
-    }
-
-    /* Main Container */
-    .container {
-      width: 100%;
-      max-width: 480px;
-      padding: 0 18px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Card Button Styling */
-    .card-btn {
-      display: block;
-      text-decoration: none;
-      color: #ffffff;
-      padding: 20px 22px;
-      border-radius: 16px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Blue Subject Cards */
-    .btn-blue {
-      background-color: #265999;
-    }
-
-    .btn-blue:hover {
-      background-color: #1f4b82;
-    }
-
-    /* Green Assessment Cards */
-    .btn-green {
-      background-color: #278038;
-    }
-
-    .btn-green:hover {
-      background-color: #206b2e;
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .card-subtitle {
-      font-size: 0.9rem;
-      color: #eef3f8;
-      font-weight: 400;
-      line-height: 1.35;
-    }
-
-    /* Bottom Black Back Button */
-    .btn-back-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background-color: #000000;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 700;
-      padding: 18px 22px;
-      border-radius: 16px;
-      margin-top: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-back-bottom:hover {
-      background-color: #222222;
-    }
-
-    .btn-back-bottom:active {
-      transform: scale(0.98);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standard 5 - SEA Practice Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#f4f6f9;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.header{background:#16324f;color:#fff;width:100%;padding:28px 20px 32px;text-align:center;border-radius:0 0 22px 22px;margin-bottom:24px}
+.header h1{font-size:1.55rem;margin-bottom:8px}
+.header p{font-size:.95rem;color:#dce6f1}
+.container{width:100%;max-width:480px;padding:0 18px 40px;display:flex;flex-direction:column;gap:16px}
+.card-btn{display:block;text-decoration:none;color:#fff;padding:20px 22px;border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.08)}
+.card-btn:active{transform:scale(.98)}
+.btn-blue{background:#265999}
+.btn-green{background:#278038}
+.card-title{font-size:1.2rem;font-weight:700;display:flex;gap:10px;margin-bottom:6px}
+.card-subtitle{font-size:.9rem;color:#eef3f8;line-height:1.35}
+.btn-back-bottom{display:flex;justify-content:center;background:#000;color:#fff;text-decoration:none;font-size:1.05rem;font-weight:700;padding:18px 22px;border-radius:16px;margin-top:8px}
+</style>
 </head>
 <body>
-
-  <header class="header">
-    <h1>Standard 5 - SEA Practice Centre</h1>
-    <p>All Terms • Final SEA Preparation</p>
-  </header>
-
-  <main class="container">
-    <!-- Mathematics -->
-    <a href="sea-math.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>🔢</span>
-        <span>Mathematics</span>
-      </div>
-      <div class="card-subtitle">Number, Measurement, Geometry &amp; Statistics</div>
-    </a>
-
-    <!-- English Language Arts -->
-    <a href="sea-ela.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>📚</span>
-        <span>English Language Arts</span>
-      </div>
-      <div class="card-subtitle">Spelling, Punctuation, Grammar &amp; Comprehension</div>
-    </a>
-
-    <!-- Creative Writing -->
-    <a href="sea-writing.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>✍️</span>
-        <span>Creative Writing</span>
-      </div>
-      <div class="card-subtitle">Narrative &amp; Expository Essay Practice</div>
-    </a>
-
-    <!-- Mock Tests -->
-    <a href="sea-mock.html" class="card-btn btn-green">
-      <div class="card-title">
-        <span>📋</span>
-        <span>Mock Tests</span>
-      </div>
-      <div class="card-subtitle">Mathematics, ELA &amp; Writing • MoE Style</div>
-    </a>
-
-    <!-- Bottom Black Back Button -->
-    <a href="sea.html" class="btn-back-bottom">
-      <span>←</span>
-      <span>Back to Menu</span>
-    </a>
-  </main>
-
+<header class="header">
+<h1>Standard 5 - SEA Practice Centre</h1>
+<p>All Terms • Final SEA Preparation</p>
+</header>
+<main class="container">
+<a href="sea-maths-practice.html?c=tt" class="card-btn btn-blue">
+<div class="card-title"><span>🔢</span><span>Mathematics</span></div>
+<div class="card-subtitle">Number, Measurement, Geometry &amp; Statistics</div>
+</a>
+<a href="sea-ela.html?c=tt" class="card-btn btn-blue">
+<div class="card-title"><span>📚</span><span>English Language Arts</span></div>
+<div class="card-subtitle">Spelling, Punctuation, Grammar &amp; Comprehension</div>
+</a>
+<a href="sea-writing.html?c=tt" class="card-btn btn-blue">
+<div class="card-title"><span>✍️</span><span>Creative Writing</span></div>
+<div class="card-subtitle">Narrative &amp; Expository Essay Practice</div>
+</a>
+<a href="sea-mock.html?c=tt" class="card-btn btn-green">
+<div class="card-title"><span>📋</span><span>Mock Tests</span></div>
+<div class="card-subtitle">Mathematics, ELA &amp; Writing • MoE Style</div>
+</a>
+<a href="sea.html?c=tt" class="btn-back-bottom">← Back to Menu</a>
+</main>
+<script>localStorage.setItem("carib_country","tt");</script>
 </body>
 </html>
