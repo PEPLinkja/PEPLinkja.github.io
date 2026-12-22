@@ -48,11 +48,9 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <div id="result"></div>
 <div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 18685551234"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
 <a href="child-progress.html?subject=SEA%20Mathematics" onclick="this.href='child-progress.html?subject=SEA%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
-
 <a href="javascript:history.back()" class="homeBtn">← Back to SEA Centre</a>
 </div>
 <script>
-// Strand 1: Number (Place Value, Fractions, Decimals, Percentages, Ratio, Problem Solving)
 const T1=[
 ["What is the value of the digit 6 in 364,812?",["600","6,000","60,000","600,000"],2],
 ["Round 78,459 to the nearest hundred.",["78,400","78,500","78,000","79,000"],1],
@@ -76,7 +74,6 @@ const T1=[
 ["A vendor bought 60 mangoes for $180 and sold them at $4 each. What was his profit?",["$60","$120","$240","$420"],0]
 ];
 
-// Strand 2: Measurement (Money, Linear, Mass, Capacity, Time, Perimeter, Area, Volume)
 const T2=[
 ["How many 25-cent pieces make $4.50?",["16","18","20","22"],1],
 ["Tariq buys a roti for $28.50 and a drink for $7.50. How much change does he get from $50.00?",["$14.00","$15.00","$16.00","$36.00"],0],
@@ -100,7 +97,6 @@ const T2=[
 ["A floor 6 m by 4 m is covered with square tiles of side 1 m. How many tiles are needed?",["10","20","24","48"],2]
 ];
 
-// Strand 3: Geometry (Solids, Plane Shapes, Symmetry, Angles, Turns, Patterns)
 const T3=[
 ["How many faces, edges, and vertices does a cube have?",["6 faces, 12 edges, 8 vertices","6 faces, 8 edges, 12 vertices","8 faces, 12 edges, 6 vertices","4 faces, 8 edges, 6 vertices"],0],
 ["Which 3D solid has 1 circular face, 1 curved surface, and 1 vertex?",["Cylinder","Sphere","Cone","Pyramid"],2],
@@ -121,8 +117,8 @@ const T3=[
 ["A polygon with 8 sides is called an:",["Hexagon","Heptagon","Octagon","Nonagon"],2],
 ["Which of these shapes has NO lines of symmetry?",["Square","Isosceles triangle","Scalene triangle","Circle"],2],
 ["How many right angles are inside a rectangle?",["1","2","3","4"],3],
-// Strand 4: Statistics & Mixed SEA Reasoning
-// Strand 4: Statistics & Mixed SEA Reasoning
+["Identify the next shape in the pattern: Circle, Triangle, Square, Circle, Triangle, ...",["Circle","Triangle","Square","Pentagon"],2]
+];
 const T4=[
 ["Find the mean (average) of 12, 15, 18, and 23.",["15","17","18","68"],1],
 ["The scores of 5 students are 14, 19, 14, 16, 20. What is the modal score?",["14","16","19","20"],0],
@@ -146,7 +142,6 @@ const T4=[
 ["A bus holds 45 passengers. How many buses are needed to carry 200 students?",["4","5","6","45"],1]
 ];
 
-// Test 5: Full SEA Practice Simulation (Mixed Strands)
 const T5=[
 ["What is the product of 125 and 16?",["1,800","1,900","2,000","2,100"],2],
 ["Round 4.682 to the nearest tenth.",["4.6","4.7","4.68","5.0"],1],
@@ -171,7 +166,7 @@ const T5=[
 ];
 
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
-let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
+let curTest=0,curQ=0,answers=new Array(),locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
 function saveToProgress(){
   let nameEl=document.getElementById('studentName');
@@ -181,18 +176,19 @@ function saveToProgress(){
   localStorage.setItem('caribprep_student_name',name);
   localStorage.setItem('caribprep_last_child',name);
   localStorage.setItem('caribprep_last_grade',"Standard 5 SEA");
-  let weak=[]; tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2]) weak.push(q[0]);});
+  let weak=new Array();
+  tests.at(curTest).qs.forEach((q,i)=>{if(answers.at(i)!==q.at(2)) weak.push(q.at(0));});
   let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
-  all.push({name:name.toLowerCase(),displayName:name,grade:"Standard 5 SEA",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
+  all.push({name:name.toLowerCase(),displayName:name,grade:"Standard 5 SEA",subject:"Mathematics",test:tests.at(curTest).name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
   localStorage.setItem('caribprep_progress',JSON.stringify(all));
 }
 function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
 function renderQ(){
   renderTabs();
-  let q=tests[curTest].qs[curQ];
-  document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
-  document.getElementById('qtext').innerText=q[0];
-  document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
+  let q=tests.at(curTest).qs.at(curQ);
+  document.getElementById('qhead').innerText=tests.at(curTest).name+" - Question "+(curQ+1)+" of 20";
+  document.getElementById('qtext').innerText=q.at(0);
+  document.getElementById('opts').innerHTML=q.at(1).map((o,i)=>`<button class="opt ${answers.at(curQ)===i?'selected':''}" onclick="pick(${i})">${letters.at(i)}. ${o}</button>`).join('');
   document.getElementById('backBtn').style.display=curQ===0?'none':'block';
   document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
   document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
@@ -202,18 +198,18 @@ function renderQ(){
 function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
 function nextQ(){if(curQ<19){curQ++; renderQ();}}
 function prevQ(){if(curQ>0){curQ--; renderQ();}}
-function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
+function switchTest(i){curTest=i;curQ=0;answers=new Array();locked=false;finalScore=0;alreadySaved=false;renderQ();}
 function submitTest(){
   if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
   if(locked&&alreadySaved){alert('Already saved to Progress');return;}
-  locked=true; finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+  locked=true; finalScore=answers.filter((a,i)=>a===tests.at(curTest).qs.at(i).at(2)).length;
   if(!alreadySaved){saveToProgress(); alreadySaved=true;}
   renderQ();
 }
 function sendWA(){
   let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,'');
   if(num) localStorage.setItem('caribprep_parent_num',raw);
-  let msg="Carib Prep - Trinidad & Tobago SEA Mathematics - "+tests[curTest].name+" - Score: "+finalScore+"/20";
+  let msg="Carib Prep - Trinidad & Tobago SEA Mathematics - "+tests.at(curTest).name+" - Score: "+finalScore+"/20";
   window.open("https://wa.me"+num+"?text="+encodeURIComponent(msg));
 }
 document.getElementById('parentNum').value=localStorage.getItem('caribprep_parent_num')||'';
