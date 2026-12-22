@@ -27,9 +27,9 @@ body{background:#f4f6f9;color:#fff;display:flex;flex-direction:column;align-item
 <p>All Terms • Final CPEA Preparation</p>
 </header>
 <main class="container">
-<a href="cpea-math.html?c=gd" id="mathBtn" class="card-btn btn-blue">
+<a href="grenada-maths-practice.html" id="mathBtn" class="card-btn btn-blue">
 <div class="card-title"><span>🔢</span><span>Mathematics</span></div>
-<div class="card-subtitle">50-Item Multiple Choice Practice</div>
+<div class="card-subtitle">100-Item Multiple Choice Practice • 5 Tests</div>
 </a>
 <a href="cpea-language-arts.html?c=gd" id="langBtn" class="card-btn btn-blue">
 <div class="card-title"><span>📚</span><span>Language Arts</span></div>
@@ -55,7 +55,7 @@ body{background:#f4f6f9;color:#fff;display:flex;flex-direction:column;align-item
 let c=new URLSearchParams(window.location.search).get("c")||"gd";
 if(c!=="gd"&&c!=="lc")c="gd";
 document.getElementById("cFlag").textContent=(c==="lc")?"🇱🇨":"🇬🇩";
-document.getElementById("mathBtn").href="cpea-math.html?c="+c;
+document.getElementById("mathBtn").href=(c==="lc")?"stlucia-maths-practice.html":"grenada-maths-practice.html";
 document.getElementById("langBtn").href="cpea-language-arts.html?c="+c;
 document.getElementById("sciBtn").href="cpea-science.html?c="+c;
 document.getElementById("socBtn").href="cpea-social-studies.html?c="+c;
