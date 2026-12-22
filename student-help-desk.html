@@ -119,7 +119,11 @@
      <p id="answer" style="white-space:pre-line;margin-top:15px"></p>  
     </div>
 
-    <button class="back" onclick="backToPicker()">← Back to Countries</button>
+    <a id="backBtn" href="carib-menu.html?c=tt">← Back to Menu</a>
+<script>
+const c=new URLSearchParams(location.search).get('c')||'tt';
+document.getElementById('backBtn').href='carib-menu.html?c='+c;
+</script>
   </div>
 </div>
 <script>
