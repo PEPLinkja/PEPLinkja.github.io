@@ -1,196 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grade 6 - CPEA Practice Centre</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f9;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    /* Header matching your Carib Prep banner */
-    .header {
-      background-color: #16324f;
-      width: 100%;
-      padding: 28px 20px 32px;
-      text-align: center;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-      margin-bottom: 24px;
-    }
-
-    .header h1 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.3px;
-    }
-
-    .header p {
-      font-size: 0.95rem;
-      color: #dce6f1;
-      font-weight: 500;
-    }
-
-    /* Main Container */
-    .container {
-      width: 100%;
-      max-width: 480px;
-      padding: 0 18px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Card Button Styling */
-    .card-btn {
-      display: block;
-      text-decoration: none;
-      color: #ffffff;
-      padding: 20px 22px;
-      border-radius: 16px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .card-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Blue Subject Cards */
-    .btn-blue {
-      background-color: #265999;
-    }
-
-    .btn-blue:hover {
-      background-color: #1f4b82;
-    }
-
-    /* Green Assessment Cards */
-    .btn-green {
-      background-color: #278038;
-    }
-
-    .btn-green:hover {
-      background-color: #206b2e;
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .card-subtitle {
-      font-size: 0.9rem;
-      color: #eef3f8;
-      font-weight: 400;
-      line-height: 1.35;
-    }
-
-    /* Bottom Black Back Button */
-    .btn-back-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background-color: #000000;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 700;
-      padding: 18px 22px;
-      border-radius: 16px;
-      margin-top: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-back-bottom:hover {
-      background-color: #222222;
-    }
-
-    .btn-back-bottom:active {
-      transform: scale(0.98);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 - CPEA Practice Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#f4f6f9;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.header{background:#16324f;width:100%;padding:28px 20px 32px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 4px 10px rgba(0,0,0,.12);margin-bottom:24px}
+.header h1{font-size:1.55rem;font-weight:700;margin-bottom:8px}
+.header p{font-size:.95rem;color:#dce6f1;font-weight:500}
+.container{width:100%;max-width:480px;padding:0 18px 40px;display:flex;flex-direction:column;gap:16px}
+.card-btn{display:block;text-decoration:none;color:#fff;padding:20px 22px;border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.08)}
+.card-btn:active{transform:scale(.98)}
+.btn-blue{background:#265999}
+.btn-green{background:#278038}
+.card-title{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.card-subtitle{font-size:.9rem;color:#eef3f8;line-height:1.35}
+.btn-back-bottom{display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;text-decoration:none;font-size:1.05rem;font-weight:700;padding:18px 22px;border-radius:16px;margin-top:8px}
+.btn-back-bottom:active{transform:scale(.98)}
+</style>
 </head>
 <body>
-
-  <header class="header">
-    <h1> CPEA Practice Centre</h1>
-    <p>All Terms • Final CPEA Preparation</p>
-  </header>
-
-  <main class="container">
-    <!-- Mathematics -->
-    <a href="cpea-math.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>🔢</span>
-        <span>Mathematics</span>
-      </div>
-      <div class="card-subtitle">50-Item Multiple Choice Practice</div>
-    </a>
-
-    <!-- Language Arts -->
-    <a href="cpea-language-arts.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>📚</span>
-        <span>Language Arts</span>
-      </div>
-      <div class="card-subtitle">50-Item Multiple Choice Practice</div>
-    </a>
-
-    <!-- Science -->
-    <a href="cpea-science.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>🔬</span>
-        <span>Science</span>
-      </div>
-      <div class="card-subtitle">50-Item Multiple Choice Practice</div>
-    </a>
-
-    <!-- Social Studies -->
-    <a href="cpea-social-studies.html" class="card-btn btn-blue">
-      <div class="card-title">
-        <span>🌍</span>
-        <span>Social Studies</span>
-      </div>
-      <div class="card-subtitle">50-Item Multiple Choice Practice</div>
-    </a>
-
-    <!-- Mock Tests -->
-    <a href="cpea-mock.html" class="card-btn btn-green">
-      <div class="card-title">
-        <span>📋</span>
-        <span>Mock Tests</span>
-      </div>
-      <div class="card-subtitle">4-Subject External Exam • CXC Style</div>
-    </a>
-
-    <!-- Bottom Black Back Button -->
-    <a href="cpea-lc.html" class="btn-back-bottom">
-      <span>←</span>
-      <span>Back to Menu</span>
-    </a>
-  </main>
-
+<header class="header">
+<h1><span id="cFlag">🇬🇩</span> CPEA Practice Centre</h1>
+<p>All Terms • Final CPEA Preparation</p>
+</header>
+<main class="container">
+<a href="cpea-math.html?c=gd" id="mathBtn" class="card-btn btn-blue">
+<div class="card-title"><span>🔢</span><span>Mathematics</span></div>
+<div class="card-subtitle">50-Item Multiple Choice Practice</div>
+</a>
+<a href="cpea-language-arts.html?c=gd" id="langBtn" class="card-btn btn-blue">
+<div class="card-title"><span>📚</span><span>Language Arts</span></div>
+<div class="card-subtitle">50-Item Multiple Choice Practice</div>
+</a>
+<a href="cpea-science.html?c=gd" id="sciBtn" class="card-btn btn-blue">
+<div class="card-title"><span>🔬</span><span>Science</span></div>
+<div class="card-subtitle">50-Item Multiple Choice Practice</div>
+</a>
+<a href="cpea-social-studies.html?c=gd" id="socBtn" class="card-btn btn-blue">
+<div class="card-title"><span>🌍</span><span>Social Studies</span></div>
+<div class="card-subtitle">50-Item Multiple Choice Practice</div>
+</a>
+<a href="cpea-mock.html?c=gd" id="mockBtn" class="card-btn btn-green">
+<div class="card-title"><span>📋</span><span>Mock Tests</span></div>
+<div class="card-subtitle">4-Subject External Exam • CXC Style</div>
+</a>
+<a href="cpea.html?c=gd" id="backBtn" class="btn-back-bottom">
+<span>←</span><span>Back to Menu</span>
+</a>
+</main>
+<script>
+let c=new URLSearchParams(window.location.search).get("c")||"gd";
+if(c!=="gd"&&c!=="lc")c="gd";
+document.getElementById("cFlag").textContent=(c==="lc")?"🇱🇨":"🇬🇩";
+document.getElementById("mathBtn").href="cpea-math.html?c="+c;
+document.getElementById("langBtn").href="cpea-language-arts.html?c="+c;
+document.getElementById("sciBtn").href="cpea-science.html?c="+c;
+document.getElementById("socBtn").href="cpea-social-studies.html?c="+c;
+document.getElementById("mockBtn").href="cpea-mock.html?c="+c;
+document.getElementById("backBtn").href=(c==="lc")?"cpea-lc.html?c=lc":"cpea.html?c=gd";
+</script>
 </body>
 </html>
