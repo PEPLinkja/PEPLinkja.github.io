@@ -1,1 +1,197 @@
-kkkk
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep TT - Standard 5 SEA Mathematics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
+.card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
+.top{background:#8B0000;color:#fff;text-align:center;padding:22px 15px}
+.top h1{margin:0;font-size:24px}
+.top p{margin:8px 0 0;font-size:15px;color:#ffe4e4}
+.sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 16px}
+.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 18px;border-radius:20px;font-size:15px;cursor:pointer}
+.tab.active{background:#CE1126;color:#fff}
+.qhead{padding:14px 18px 4px;color:#475569;font-size:15px;font-weight:600}
+.qtext{padding:4px 18px 12px;font-size:19px;font-weight:700;line-height:1.35}
+#opts{padding:0 18px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer}
+.opt.selected{background:#fee2e2;border-color:#CE1126;font-weight:700}
+.nav{display:flex;gap:12px;padding:10px 18px}
+.btn{flex:1;background:#16324f;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+#backBtn{background:#e2e8f0;color:#1e293b}
+#submitBtn{background:#219653;margin:8px 18px;width:calc(100% - 36px)}
+#result{text-align:center;font-size:19px;font-weight:800;color:#16324f;padding:10px 18px}
+#waBox{padding:6px 18px}
+input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:10px}
+#waBtn{background:#25d366}
+.small{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
+.homeBtn{display:block;text-align:center;background:#000;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700}
+.nameBox{padding:0 18px}
+.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top"><h1>🇹🇹 CARIB PREP TT</h1><p>Standard 5 SEA - Mathematics<br>100 Questions - 5 Tests</p></div>
+<div class="sub">Test 1-5 • 20 questions each • Score is locked</div>
+<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown"></div>
+<div class="tabs" id="tabs"></div>
+<div class="qhead" id="qhead"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
+<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent WhatsApp e.g. 18687654321"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for next time!</div></div>
+<a href="child-progress.html?c=tt" onclick="this.href='child-progress.html?c=tt&subject=Standard%205%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<a href="sea.html?c=tt" class="homeBtn">← Back to SEA Centre</a>
+</div>
+<script>
+const T1=[
+["What is the value of 7 in 47,532?",["7,000","700","70","7"],0],
+["45,678 rounded to nearest thousand?",["45,000","46,000","45,600","46,700"],1],
+["Next: 3, 9, 27, 81, ...?",["108","162","243","324"],2],
+["Which is a prime number?",["21","27","29","33"],2],
+["1/2 + 1/4 = ?",["2/6","3/4","1/6","2/4"],1],
+["3/4 - 1/2 = ?",["1/4","2/4","1/2","2/2"],0],
+["2/3 of 18 = ?",["6","9","12","15"],2],
+["Equivalent to 3/5?",["6/10","5/3","3/10","9/10"],0],
+["11/6 as mixed number?",["1 5/6","2 1/6","1 1/6","5 1/6"],0],
+["1/4 as decimal?",["0.14","0.25","0.4","0.75"],1],
+["0.75 as simplest fraction?",["7/5","3/4","75/10","1/2"],1],
+["Largest: 0.6, 3/4, 1/2, 0.8",["0.6","3/4","1/2","0.8"],3],
+["12 x 8 = ?",["86","96","106","88"],1],
+["144 divided by 12 = ?",["11","12","14","16"],1],
+["LCM of 4 and 6?",["10","12","18","24"],1],
+["HCF of 12 and 18?",["3","6","9","12"],1],
+["Doubles cost $6 each. Cost of 5?",["$11","$30","$25","$36"],1],
+["2 1/2 L - 1 1/4 L = ?",["1 1/4 L","1 1/2 L","1 L","3 3/4 L"],0],
+["3/5 + 1/10 = ?",["4/15","7/10","4/5","3/15"],1],
+["Roman numeral for 49?",["XLIX","XIX","IL","XXXXIX"],0]
+];
+const T2=[
+["25% of 200 = ?",["50","25","100","75"],0],
+["50% of TT$80 = ?",["$20","$40","$30","$60"],1],
+["0.5 + 0.75 = ?",["1.0","1.25","0.125","1.5"],1],
+["3.5 x 10 = ?",["0.35","35","3.05","350"],1],
+["10% of 500 = ?",["5","50","100","500"],1],
+["3/4 as %?",["34%","75%","50%","25%"],1],
+["100 cm = ?",["1 m","10 m","100 m","0.1 m"],0],
+["1 kg = ?",["100 g","1000 g","10 g","10000 g"],1],
+["Perimeter square side 6 cm?",["12 cm","18 cm","24 cm","36 cm"],2],
+["Area rectangle 8 cm x 5 cm?",["13 cm2","40 cm2","26 cm2","80 cm2"],1],
+["2.5 L in mL?",["25","250","2500","25000"],2],
+["1 hour 30 mins in mins?",["60","90","130","150"],1],
+["0.9 as %?",["9%","90%","0.9%","900%"],1],
+["4.2 - 1.8 = ?",["2.4","2.6","3.4","2.0"],0],
+["0.05 as %?",["5%","50%","0.5%","500%"],0],
+["Volume cube side 3 cm?",["9 cm3","18 cm3","27 cm3","12 cm3"],2],
+["3/10 as decimal?",["0.3","3.0","0.03","0.33"],0],
+["20% of 150 = ?",["20","30","40","50"],1],
+["mm in 5 cm?",["5","50","500","5000"],1],
+["7.5 divided by 5 = ?",["1.5","15","0.15","75"],0]
+];
+  const T3=[
+["Sides in a hexagon?",["5","6","7","8"],1],
+["Sum of angles in triangle?",["90","180","270","360"],1],
+["Right angle = ?",["45","90","180","360"],1],
+["Lines of symmetry in square?",["1","2","3","4"],3],
+["3 x n if n=7?",["10","21","24","17"],1],
+["x + 5 = 12, x = ?",["5","7","12","17"],1],
+["Next: 5, 10, 15, 20, ...?",["22","25","30","24"],1],
+["Which is quadrilateral?",["Triangle","Pentagon","Rectangle","Circle"],2],
+["Vertices in cube?",["6","8","12","4"],1],
+["2 to power 3 = ?",["6","8","9","12"],1],
+["4a = 20, a = ?",["4","5","6","80"],1],
+["3 + 2 x 4 = ?",["20","11","14","10"],1],
+["Angle >90 and <180 is?",["Acute","Right","Obtuse","Reflex"],2],
+["Faces on triangular prism?",["3","4","5","6"],2],
+["5 + 5 x 2 = ?",["20","15","12","10"],1],
+["Perimeter triangle 5,6,7 cm?",["18 cm","16 cm","17 cm","12 cm"],0],
+["All sides equal, 4 right angles?",["Rectangle","Square","Rhombus","Trapezium"],1],
+["10 - 2 x 3 = ?",["24","4","16","14"],1],
+["Degrees in full turn?",["90","180","270","360"],3],
+["y=3, 2y+4 = ?",["10","9","8","7"],0]
+];
+const T4=[
+["Mean of 4, 6, 8, 10?",["6","7","8","9"],1],
+["Mode of 2,3,3,5,3,7?",["2","3","5","7"],1],
+["Range of 5, 10, 15, 20?",["5","10","15","20"],2],
+  const T5=[
+["1/2 + 1/3 = ?",["2/5","5/6","1/5","2/3"],1],
+["20% of 300 = ?",["20","60","40","80"],1],
+["15 x 6 = ?",["80","90","100","75"],1],
+["0.4 + 0.6 = ?",["1.0","0.10","1.2","0.4"],0],
+["Perimeter square side 10 cm?",["20 cm","30 cm","40 cm","100 cm"],2],
+["3/4 of 20 = ?",["10","15","5","20"],1],
+["1000 - 456 = ?",["544","554","644","444"],0],
+["Angle in square corner?",["45","90","180","60"],1],
+["Mean of 5, 10, 15?",["10","15","5","20"],0],
+["2.5 x 4 = ?",["10","8","6","12"],0],
+["7 squared = ?",["14","49","21","77"],1],
+["1/5 as %?",["5%","15%","20%","50%"],2],
+["Edges in cube?",["6","8","12","10"],2],
+["48 divided by 6 = ?",["6","7","8","9"],2],
+["3.25 to nearest whole?",["3","4","3.2","3.3"],0],
+["Area rectangle 6 x 4?",["10","20","24","18"],2],
+["1 kg - 250 g = ?",["750 g","250 g","500 g","1000 g"],0],
+["Next: 2, 4, 8, 16, ...?",["20","24","32","18"],2],
+["5/10 simplest form?",["1/2","5/2","2/5","1/5"],0],
+["12 mangoes cost TT$60. Cost of 1?",["$12","$5","$6","$20"],1]
+];
+const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
+let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
+const letters=["A","B","C","D"];
+function saveToProgress(){
+let nameEl=document.getElementById('studentName');
+let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+if(!name)name=localStorage.getItem('peplink_student_name')||'';
+if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
+localStorage.setItem('peplink_student_name',name);
+localStorage.setItem('peplink_last_child',name);
+localStorage.setItem('peplink_last_grade',"Standard 5");
+let weak=[];tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
+let all=JSON.parse(localStorage.getItem('peplink_progress')||'[]');
+all.push({name:name.toLowerCase(),displayName:name,grade:"Standard 5",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
+localStorage.setItem('peplink_progress',JSON.stringify(all));
+}
+function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
+function renderQ(){
+renderTabs();
+let q=tests[curTest].qs[curQ];
+document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
+document.getElementById('qtext').innerText=q[0];
+document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
+document.getElementById('backBtn').style.display=curQ===0?'none':'block';
+document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
+document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
+document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
+document.getElementById('waBox').style.display=locked?'block':'none';
+}
+function pick(i){if(locked)return;answers[curQ]=i;renderQ();}
+function nextQ(){if(curQ<19){curQ++;renderQ();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();}}
+function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
+function submitTest(){
+if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
+if(locked&&alreadySaved){alert('Already saved to Progress');return;}
+locked=true;finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+if(!alreadySaved){saveToProgress();alreadySaved=true;}
+renderQ();
+}
+function sendWA(){
+let raw=document.getElementById('parentNum').value;let num=raw.replace(/\D/g,'');
+if(num)localStorage.setItem('pep_parent_num',raw);
+let msg="Carib Prep TT - Standard 5 SEA Mathematics - "+tests[curTest].name+" - Score: "+finalScore+"/20";
+window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
+}
+document.getElementById('parentNum').value=localStorage.getItem('pep_parent_num')||'';
+document.getElementById('studentName').value=localStorage.getItem('peplink_student_name')||'';
+switchTest(0);
+</script>
+</body>
+</html>
