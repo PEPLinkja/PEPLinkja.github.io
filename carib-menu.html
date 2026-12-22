@@ -3,125 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carib Prep — Exam Portal</title>
+<title>Carib Prep - Exam Portal</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
-  .wrap{max-width:480px;margin:0 auto}
-  .header{text-align:center;margin-bottom:22px}
-  .title-row{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:800}
-  .sub{color:#D6E4FF;font-size:15px;margin-top:6px}
-  .pill{display:inline-block;background:rgba(255,255,255,0.14);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-top:12px}
-  .card-blue{display:block;background:#1558B0;color:#fff;text-decoration:none;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,0.25)}
-  .card-blue h2{font-size:26px;font-weight:800;letter-spacing:0.5px;margin-bottom:6px}
-  .card-blue p{font-size:14px;color:#E2EEFF;line-height:1.4}
-  .card-yellow{display:block;background:#F5B301;color:#0A2A4D;text-decoration:none;border-radius:18px;padding:20px 18px;text-align:center;margin-bottom:14px;box-shadow:0 5px 14px rgba(0,0,0,0.22)}
-  .card-yellow h3{font-size:20px;font-weight:800;margin-bottom:4px}
-  .card-yellow p{font-size:13.5px;font-weight:600;opacity:0.9}
-  .btn-home{display:block;width:100%;background:#26466D;color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:18px;cursor:pointer}
-  .btn-logout{display:block;width:100%;background:#C92A2A;color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;text-align:center;margin-top:12px;cursor:pointer}
-  .foot{text-align:center;color:#9BB3D1;font-size:12.5px;margin-top:20px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto}
+.header{text-align:center;margin-bottom:22px}
+.title-row{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:800}
+.sub{color:#D6E4FF;font-size:15px;margin-top:6px}
+.pill{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-top:12px}
+.card-blue{display:block;background:#1558B0;color:#fff;text-decoration:none;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card-blue h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.card-blue p{font-size:14px;color:#E2EEFF;line-height:1.4}
+.card-yellow{display:block;background:#F5B301;color:#0A2A4D;text-decoration:none;border-radius:18px;padding:20px 18px;text-align:center;margin-bottom:14px;box-shadow:0 5px 14px rgba(0,0,0,.22)}
+.card-yellow h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.card-yellow p{font-size:13.5px;font-weight:600;opacity:.9}
+.btn-home{display:block;width:100%;background:#26466D;color:#fff;border-radius:14px;padding:15px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:18px}
+.btn-logout{display:block;width:100%;background:#C92A2A;color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;text-align:center;margin-top:12px;cursor:pointer}
+.foot{text-align:center;color:#9BB3D1;font-size:12.5px;margin-top:20px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="header">
-    <div class="title-row">
-      <span id="cFlag">🇹🇹</span>
-      <span id="cBrand">Carib Prep</span>
-    </div>
-    <div class="sub" id="cSub">Trinidad &amp; Tobago's Digital SEA Learning Platform</div>
-    <div class="pill">All 3 Terms • Offline Ready ✓</div>
-  </div>
-
-  <a href="sea.html" id="examBtn" class="card-blue">
-    <h2 id="examTitle">SEA</h2>
-    <p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
-  </a>
-
-  <a href="parents-information-desk.html" id="infoBtn" class="card-yellow">
-    <h3>🎧 Parent Information Desk</h3>
-    <p>Parent Questions • Exam Guidance • Support</p>
-  </a>
-
-  <a href="student-help-desk.html" id="studentDeskBtn" class="card-yellow">
-    <h3>🎓 Student Help Desk</h3>
-    <p>Exam Syllabus • Tested Topics • Requirements</p>
-  </a>
-
-  <a href="notice-board.html" id="noticeBtn" class="card-yellow">
-    <h3>📌 Ministry &amp; School Notice Board</h3>
-    <p>Announcements, Updates, Dates &amp; Notes</p>
-  </a>
-
-  <a href="index.html" class="btn-home">← Back to Home</a>
-  <button class="btn-logout" onclick="logOut()">🚪 Log Out / Switch User</button>
-
-  <div class="foot" id="cFoot">Carib Prep — Trinidad &amp; Tobago</div>
+<div class="header">
+<div class="title-row"><span id="cFlag">🇹🇹</span><span id="cBrand">Carib Prep</span></div>
+<div class="sub" id="cSub">Trinidad &amp; Tobago's Digital SEA Learning Platform</div>
+<div class="pill">All 3 Terms • Offline Ready ✓</div>
 </div>
-
+<a href="sea.html?c=tt" id="examBtn" class="card-blue">
+<h2 id="examTitle">SEA</h2>
+<p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
+</a>
+<a href="parents-information-desk.html?c=tt" id="infoBtn" class="card-yellow">
+<h3>🎧 Parent Information Desk</h3>
+<p>Parent Questions • Exam Guidance • Support</p>
+</a>
+<a href="student-help-desk.html?c=tt" id="studentDeskBtn" class="card-yellow">
+<h3>🎓 Student Help Desk</h3>
+<p>Exam Syllabus • Tested Topics • Requirements</p>
+</a>
+<a href="notice-board.html?c=tt" id="noticeBtn" class="card-yellow">
+<h3>📌 Ministry &amp; School Notice Board</h3>
+<p>Announcements, Updates, Dates &amp; Notes</p>
+</a>
+<a href="index.html?c=tt" id="homeBtn" class="btn-home">← Back to Home</a>
+<button class="btn-logout" onclick="logOut()">🚪 Log Out / Switch User</button>
+<div class="foot" id="cFoot">Carib Prep - Trinidad &amp; Tobago</div>
+</div>
 <script>
-  const c = new URLSearchParams(window.location.search).get("c") || "tt";
-
-  const CONFIG = {
-    tt: {
-      flag: "🇹🇹",
-      brand: "Carib Prep",
-      sub: "Trinidad & Tobago's Digital SEA Learning Platform",
-      examTitle: "SEA",
-      examDesc: "Secondary Entrance Assessment • Lessons, Practice & Mock Exams",
-      examLink: "sea.html",
-      foot: "Carib Prep — Trinidad & Tobago SEA Learning Platform"
-    },
-    bb: {
-      flag: "🇧🇧",
-      brand: "Carib Prep",
-      sub: "Barbados' Digital Common Entrance Learning Platform",
-      examTitle: "COMMON ENTRANCE",
-      examDesc: "BSSEE Preparation • Lessons, Practice & Mock Exams",
-      examLink: "cee.html",
-      foot: "Carib Prep — Barbados Common Entrance Learning Platform"
-    },
-    gd: {
-      flag: "🇬🇩",
-      brand: "Carib Prep",
-      sub: "Grenada's Digital CPEA Learning Platform",
-      examTitle: "CPEA",
-      examDesc: "Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",
-      examLink: "cpea.html",
-      foot: "Carib Prep — Grenada CPEA Learning Platform"
-    },
-    lc: {
-      flag: "🇱🇨",
-      brand: "Carib Prep",
-      sub: "Saint Lucia's Digital CPEA Learning Platform",
-      examTitle: "CPEA",
-      examDesc: "Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",
-      examLink: "cpea-lc.html",
-      foot: "Carib Prep — Saint Lucia CPEA Learning Platform"
-    }
-  };
-
-  const d = CONFIG[c] || CONFIG.tt;
-  document.getElementById("cFlag").textContent = d.flag;
-  document.getElementById("cBrand").textContent = d.brand;
-  document.getElementById("cSub").textContent = d.sub;
-  document.getElementById("examTitle").textContent = d.examTitle;
-  document.getElementById("examDesc").textContent = d.examDesc;
-  document.getElementById("examBtn").href = d.examLink;
-  document.getElementById("studentDeskBtn").href = "student-help-desk.html?c=" + c;
-  document.getElementById("cFoot").textContent = d.foot;
-  document.title = d.brand;
-
-  function logOut(){
-    localStorage.removeItem("peplink_unlocked_" + c);
-    localStorage.removeItem("peplink_unlocked_tt");
-    localStorage.removeItem("peplink_unlocked_bb");
-    localStorage.removeItem("peplink_unlocked_gd");
-    localStorage.removeItem("peplink_unlocked_lc");
-    localStorage.removeItem("peplink_unlocked");
-    window.location.href = "login.html?c=" + c;
-  }
+let c=new URLSearchParams(window.location.search).get("c")||"tt";
+const CONFIG={
+tt:{flag:"🇹🇹",sub:"Trinidad & Tobago's Digital SEA Learning Platform",examTitle:"SEA",examDesc:"Secondary Entrance Assessment • Lessons, Practice & Mock Exams",examLink:"sea.html",foot:"Carib Prep - Trinidad & Tobago SEA Learning Platform"},
+bb:{flag:"🇧🇧",sub:"Barbados' Digital Common Entrance Learning Platform",examTitle:"COMMON ENTRANCE",examDesc:"BSSEE Preparation • Lessons, Practice & Mock Exams",examLink:"cee.html",foot:"Carib Prep - Barbados Common Entrance Learning Platform"},
+gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
+lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"}
+};
+if(!CONFIG[c])c="tt";
+const d=CONFIG[c];
+document.getElementById("cFlag").textContent=d.flag;
+document.getElementById("cSub").textContent=d.sub;
+document.getElementById("examTitle").textContent=d.examTitle;
+document.getElementById("examDesc").textContent=d.examDesc;
+document.getElementById("examBtn").href=d.examLink+"?c="+c;
+document.getElementById("infoBtn").href="parents-information-desk.html?c="+c;
+document.getElementById("studentDeskBtn").href="student-help-desk.html?c="+c;
+document.getElementById("noticeBtn").href="notice-board.html?c="+c;
+document.getElementById("homeBtn").href="index.html?c="+c;
+document.getElementById("cFoot").textContent=d.foot;
+document.title="Carib Prep";
+function logOut(){
+localStorage.removeItem("peplink_unlocked_"+c);
+localStorage.removeItem("peplink_unlocked_tt");
+localStorage.removeItem("peplink_unlocked_bb");
+localStorage.removeItem("peplink_unlocked_gd");
+localStorage.removeItem("peplink_unlocked_lc");
+localStorage.removeItem("peplink_unlocked");
+window.location.href="login.html?c="+c;
+}
 </script>
 </body>
 </html>
