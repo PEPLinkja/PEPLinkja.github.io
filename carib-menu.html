@@ -12,9 +12,13 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 .title-row{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:800}
 .sub{color:#D6E4FF;font-size:15px;margin-top:6px}
 .pill{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-top:12px}
-.card-blue{display:block;background:#1558B0;color:#fff;text-decoration:none;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.card-blue h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.card-blue{display:block;background:#1558B0;color:#fff;text-decoration:none;border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card-blue h2{font-size:24px;font-weight:800;margin-bottom:6px}
 .card-blue p{font-size:14px;color:#E2EEFF;line-height:1.4}
+.card-blue.locked{opacity:.72}
+.card-blue.unlocked{background:#2E8B3A;border:3px solid #A7F3D0;box-shadow:0 6px 18px rgba(46,139,58,.45);opacity:1}
+.lock-badge{display:inline-block;font-size:13px;font-weight:800;margin-top:10px;padding:5px 14px;border-radius:20px;background:rgba(0,0,0,.25);color:#fff}
+.card-blue.unlocked .lock-badge{background:#fff;color:#1A6B2E}
 .card-yellow{display:block;background:#F5B301;color:#0A2A4D;text-decoration:none;border-radius:18px;padding:20px 18px;text-align:center;margin-bottom:14px;box-shadow:0 5px 14px rgba(0,0,0,.22)}
 .card-yellow h3{font-size:20px;font-weight:800;margin-bottom:4px}
 .card-yellow p{font-size:13.5px;font-weight:600;opacity:.9}
@@ -30,10 +34,29 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <div class="sub" id="cSub">Trinidad &amp; Tobago's Digital SEA Learning Platform</div>
 <div class="pill">All 3 Terms • Offline Ready ✓</div>
 </div>
+
+<!-- Single Exam Card (TT, BB, GD, LC) -->
 <a href="sea.html?c=tt" id="examBtn" class="card-blue">
 <h2 id="examTitle">SEA</h2>
 <p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
 </a>
+
+<!-- Jamaica 3-Grade Section (JM Only) -->
+<div id="jmGrades" style="display:none">
+<a href="grade4.html" id="grade4-link" class="card-blue">
+<h2>GRADE 4</h2>
+<p>Building Strong Foundations<br>Numeracy, Literacy &amp; Integrated Studies</p>
+</a>
+<a href="grade5.html" id="grade5-link" class="card-blue">
+<h2>GRADE 5</h2>
+<p>Developing Knowledge &amp; Skills<br>Practise harder questions and build confidence</p>
+</a>
+<a href="grade6.html" id="grade6-link" class="card-blue">
+<h2>GRADE 6</h2>
+<p>Final PEP Preparation<br>Full PEP practice, mock exams and test skills</p>
+</a>
+</div>
+
 <a href="parents-information-desk.html?c=tt" id="infoBtn" class="card-yellow">
 <h3>🎧 Parent Information Desk</h3>
 <p>Parent Questions • Exam Guidance • Support</p>
@@ -57,21 +80,47 @@ tt:{flag:"🇹🇹",sub:"Trinidad & Tobago's Digital SEA Learning Platform",exam
 bb:{flag:"🇧🇧",sub:"Barbados' Digital Common Entrance Learning Platform",examTitle:"COMMON ENTRANCE",examDesc:"BSSEE Preparation • Lessons, Practice & Mock Exams",examLink:"cee.html",foot:"Carib Prep - Barbados Common Entrance Learning Platform"},
 gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
 lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
-jm:{flag:"🇯🇲",sub:"Jamaica's Digital PEP Learning Platform",examTitle:"PEP",examDesc:"Primary Exit Profile • Lessons, Practice & Mock Exams",examLink:"pep.html",foot:"Carib Prep - Jamaica PEP Learning Platform"}
+jm:{flag:"🇯🇲",sub:"Jamaica's Digital PEP Learning Platform",examTitle:"PEP",examDesc:"Primary Exit Profile • Lessons, Practice & Mock Exams",examLink:"menu.html",foot:"Carib Prep - Jamaica PEP Learning Platform"}
 };
 if(!CONFIG[c])c="tt";
 const d=CONFIG[c];
 document.getElementById("cFlag").textContent=d.flag;
 document.getElementById("cSub").textContent=d.sub;
-document.getElementById("examTitle").textContent=d.examTitle;
-document.getElementById("examDesc").textContent=d.examDesc;
-document.getElementById("examBtn").href=d.examLink+"?c="+c;
 document.getElementById("infoBtn").href="parents-information-desk.html?c="+c;
 document.getElementById("studentDeskBtn").href="student-help-desk.html?c="+c;
 document.getElementById("noticeBtn").href="notice-board.html?c="+c;
 document.getElementById("homeBtn").href="index.html?c="+c;
 document.getElementById("cFoot").textContent=d.foot;
 document.title="Carib Prep";
+
+if(c==="jm"){
+  document.getElementById("examBtn").style.display="none";
+  document.getElementById("jmGrades").style.display="block";
+  const unlocked=JSON.parse(localStorage.getItem("peplink_unlocked_jm")||"[]");
+  function lockGrade(id,grade){
+    const el=document.getElementById(id);
+    if(!el)return;
+    const badge=document.createElement("div");
+    badge.className="lock-badge";
+    if(!unlocked.includes(grade)){
+      el.classList.add("locked");
+      el.href="login.html?c=jm";
+      badge.textContent="🔒 Locked - Tap to Unlock";
+    }else{
+      el.classList.add("unlocked");
+      badge.textContent="✅ Unlocked - Tap to Open";
+    }
+    el.appendChild(badge);
+  }
+  lockGrade("grade4-link","grade4");
+  lockGrade("grade5-link","grade5");
+  lockGrade("grade6-link","grade6");
+}else{
+  document.getElementById("examTitle").textContent=d.examTitle;
+  document.getElementById("examDesc").textContent=d.examDesc;
+  document.getElementById("examBtn").href=d.examLink+"?c="+c;
+}
+
 function logOut(){
 localStorage.removeItem("peplink_unlocked_"+c);
 localStorage.removeItem("peplink_unlocked_tt");
