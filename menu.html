@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEPLink JA - Main Menu</title>
+<title>Carib Prep - Jamaica PEP Hub</title>
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-  html, body { background: #0A2A5E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  html, body { background: #0A2A4D; }
   body { padding: 16px; padding-bottom: 30px; }
   .container { max-width: 540px; margin: 0 auto; }
   .header { text-align: center; color: white; margin-bottom: 18px; }
-  .header h1 { font-size: 30px; font-weight: 800; }
+  .header h1 { font-size: 28px; font-weight: 800; }
   .header p { font-size: 14px; margin-top: 4px; opacity: 0.9; }
   .status-pill {
     display: inline-block;
@@ -26,42 +26,28 @@
     display: block;
     text-decoration: none;
     border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 12px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
     text-align: center;
     transition: transform 0.15s ease;
   }
-  .card h2 { font-size: 21px; line-height: 1.2; font-weight: 800; }
+  .card h2 { font-size: 22px; line-height: 1.2; font-weight: 800; }
   .card p { font-size: 13.5px; margin-top: 6px; line-height: 1.4; }
-  .blue { background: #1E6FDB; color: white; }
-  .info { background: #F2B705; color: #0A2A5E; }
-  .notice { background: #F2B705; color: #0A2A5E; border: 2px solid #D32F2F; }
+  .blue { background: #1558B0; color: white; }
   .back-bottom {
     color: white;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: bold;
     display: block;
     text-align: center;
-    margin-top: 16px;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 14px;
+    margin-top: 18px;
+    background: #26466D;
+    padding: 15px;
     border-radius: 14px;
   }
-  .logout-btn {
-    width: 100%;
-    background: #D32F2F;
-    color: #fff;
-    border: none;
-    padding: 14px;
-    border-radius: 14px;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  .footer { text-align: center; color: white; font-size: 12px; margin: 18px 0 10px; opacity: 0.7; }
-  .lock-badge { font-size: 13px; font-weight: 800; margin-top: 8px; }
+  .footer { text-align: center; color: #9BB3D1; font-size: 12px; margin: 20px 0 10px; }
+  .lock-badge { font-size: 13px; font-weight: 800; margin-top: 10px; }
   .card.locked { opacity: 0.65; }
   .card.unlocked {
     background: #2E8B3A;
@@ -83,8 +69,8 @@
 <div class="container">
 
 <div class="header">
-  <h1>🇯🇲 Carib Prep</h1>
-  <p>Jamaica's Digital PEP Learning Platform</p>
+  <h1>🇯🇲 PEP Learning Hub</h1>
+  <p>Select Your Grade Level</p>
   <span class="status-pill">All 3 Terms • Offline Ready ✓</span>
 </div>
 
@@ -103,21 +89,9 @@
   <p>Final PEP Preparation<br>Full PEP practice, mock exams and test skills</p>
 </a>
 
-<a href="parents-information-desk.html" class="card info">
-  <h2>🎧 Parents Information Desk</h2>
-  <p>Parent Questions • PEP Guidance • Exam Info</p>
-</a>
+<a href="carib-menu.html?c=jm" class="back-bottom">← Back to Menu</a>
 
-<a href="notice-board.html" class="card notice">
-  <h2>📌 Ministry &amp; School Notice Board</h2>
-  <p>Announcements, Updates, Dates &amp; Notes</p>
-</a>
-
-<a href="index.html" class="back-bottom">← Back to Home</a>
-
-<button onclick="logout()" class="logout-btn">🚪 Log out / Switch User</button>
-
-<p class="footer">PEPLink JA - Jamaica's Digital PEP Learning Platform</p>
+<p class="footer">Carib Prep - Jamaica PEP Learning Platform</p>
 
 </div>
 
@@ -141,15 +115,9 @@
     }
   }
 
-    lockGrade('grade4-link','grade4');
+  lockGrade('grade4-link','grade4');
   lockGrade('grade5-link','grade5');
   lockGrade('grade6-link','grade6');
-
-  function logout(){
-    localStorage.removeItem("peplink_unlocked_jm");
-    localStorage.removeItem("peplink_unlocked");
-    window.location.href = "login.html?c=jm";
-  }
 </script>
 </body>
 </html>
