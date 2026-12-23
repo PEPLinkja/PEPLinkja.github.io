@@ -116,12 +116,14 @@
 
     <div id="noticeList"></div>
 
-    <button class="card-btn" onclick="backToPicker()">← Back to Countries</button>
+    <a href="carib-menu.html?c=jm" id="backMenuBtn" class="card-btn">← Back to Menu</a>
   </div>
 
 </div>
 
 <script>
+  const urlC = new URLSearchParams(window.location.search).get("c");
+
   const COUNTRIES = {
     jm: "Jamaica",
     tt: "Trinidad & Tobago",
@@ -165,7 +167,8 @@
     document.getElementById("picker").style.display = "none";
     document.getElementById("board").style.display = "block";
     document.getElementById("subTitle").textContent = COUNTRIES[c] + " – Announcements & Updates";
-    document.getElementById("greenBtn").textContent = (c === "jm") ? "🟢 PEPLINK JA" : "🟢 CARIB PREP";
+    document.getElementById("greenBtn").textContent = (c === "jm") ? "🟢 CARIB PREP JA" : "🟢 CARIB PREP";
+    document.getElementById("backMenuBtn").href = "carib-menu.html?c=" + c;
 
     const list = document.getElementById("noticeList");
     list.innerHTML = "";
@@ -180,18 +183,16 @@
     document.querySelectorAll('.filter button').forEach((b, i) => b.classList.toggle('active', i === 0));
   }
 
-  function backToPicker() {
-    document.getElementById("board").style.display = "none";
-    document.getElementById("picker").style.display = "block";
-    document.getElementById("subTitle").textContent = "Tap your country";
-  }
-
   function show(type, btn) {
     document.querySelectorAll('.filter button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.querySelectorAll('.notice').forEach(n => {
       n.style.display = (type === 'all' || n.dataset.type === type) ? 'block' : 'none';
     });
+  }
+
+  if (urlC && NOTICES[urlC]) {
+    openCountry(urlC);
   }
 </script>
 </body>
