@@ -54,18 +54,67 @@
     line-height: 1.4;
   }
 
-  .hero {
+    .hero {
     padding: 16px 16px 0;
     background-color: #ffffff;
   }
 
-  .hero img {
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .hero-video-col {
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #0b2545;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  }
+
+  .hero-video-col video {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
+  }
+
+  .hero-photo-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .hero-photo-col img {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
     border-radius: 14px;
     object-fit: cover;
+    display: block;
   }
+
+  .watch-welcome-btn {
+    width: 100%;
+    background-color: #eef3f9;
+    color: #0b2545;
+    border: 1px solid #d8e2ef;
+    border-radius: 999px;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .watch-welcome-btn:hover,
+  .watch-welcome-btn:active {
+    background-color: #dce7f5;
+  }
+
 
   .selector-section {
     padding: 22px 18px 24px;
