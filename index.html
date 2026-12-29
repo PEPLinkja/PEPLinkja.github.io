@@ -54,7 +54,7 @@
     line-height: 1.4;
   }
 
-    .hero {
+  .hero {
     padding: 16px 16px 0;
     background-color: #ffffff;
   }
@@ -114,7 +114,6 @@
   .watch-welcome-btn:active {
     background-color: #dce7f5;
   }
-
 
   .selector-section {
     padding: 22px 18px 24px;
@@ -243,7 +242,7 @@
   }
 </style>
 </head>
- <body>
+<body>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -284,7 +283,6 @@
     </symbol>
   </defs>
 </svg>
-
 <div class="card">
   <div class="top-header">
     <div class="brand-row">
@@ -303,7 +301,30 @@
   </div>
 
   <div class="hero">
-    <img src="Carib.jpg" alt="Caribbean students preparing for exams with Carib Prep">
+    <div class="hero-split">
+      <div class="hero-video-col">
+        <video
+          id="welcomeVideo"
+          src="welcome-video.mp4"
+          controls
+          playsinline
+          preload="metadata"
+        >
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="hero-photo-col">
+        <img src="Carib.jpg" alt="Caribbean students preparing for exams with Carib Prep">
+        <button
+          type="button"
+          class="watch-welcome-btn"
+          onclick="const v = document.getElementById('welcomeVideo'); v.play();"
+        >
+          ▶ Watch Welcome
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="selector-section">
@@ -383,4 +404,3 @@
 
 </body>
 </html>
-
