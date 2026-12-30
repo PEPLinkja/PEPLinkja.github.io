@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Child Progress Report - Carib Prep</title>
+<title>Child's Progress Report &amp; Registration - Carib Prep</title>
 <style>
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f7;color:#1e293b}
   .header{background:#0a2a4d;color:white;padding:34px 20px 26px;text-align:center;border-radius:0 0 20px 20px}
@@ -20,7 +20,11 @@
   .bar{background:#e2e8f0;height:10px;border-radius:10px;margin-top:6px;overflow:hidden}
   .fill{height:100%;border-radius:10px}
   input,select{width:100%;border:2px solid #0a2a4d;border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:10px;box-sizing:border-box}
+  .duration-box{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .duration-label{font-size:14px;font-weight:600;color:#475569}
+  .duration-time{font-size:18px;font-weight:800;color:#0a2a4d;font-variant-numeric:tabular-nums}
   .btn{background:#2E8B3A;color:white;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+  .btn-wa{background:#25D366;color:white;border:none;width:100%;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
   .btn2{background:#0a2a4d;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
   .small{font-size:13px;color:#666}
   .back{display:block;text-align:center;background:#0a2a4d;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0}
@@ -28,31 +32,36 @@
 </head>
 <body>
 <div class="header">
-  <h1 id="mainHeader">🇯🇲 PEPLink JA</h1>
-  <p id="subHeader">Child Progress Report • PEP</p>
+  <h1 id="mainHeader">🇯🇲 Carib Prep</h1>
+  <p id="subHeader">Child's Progress Report &amp; Registration • PEP</p>
 </div>
 <div class="wrap">
   <div class="card">
-    <span class="badge">📊 PROGRESS REPORT</span>
-    <h2>Find Your Child's Report</h2>
-    <p id="promptText">Enter full name and grade. It will remember them on this phone.</p>
-    <input type="text" id="childName" placeholder="e.g. Jayden Brown">
+    <span class="badge">📊 PROGRESS REPORT &amp; REGISTRATION</span>
+    <h2>Student Registration &amp; Report</h2>
+    <p id="promptText">Enter child's full name, grade, and parent WhatsApp number. Saved on this phone.</p>
+    <input type="text" id="childName" placeholder="Child's Full Name (e.g. Jayden Brown)">
     <select id="childGrade">
       <option value="Grade 6">Grade 6</option>
       <option value="Grade 5">Grade 5</option>
       <option value="Grade 4">Grade 4</option>
     </select>
-    <button class="btn" onclick="showReport()">View Progress →</button>
+    <input type="tel" id="parentPhone" placeholder="Parent WhatsApp (e.g. 18765551234)">
+    <div class="duration-box">
+      <span class="duration-label">⏱ Session Duration</span>
+      <span class="duration-time" id="liveDuration">00:00:00</span>
+    </div>
+    <button class="btn" onclick="showReport()">Save &amp; View Progress →</button>
+    <button class="btn-wa" onclick="sendDurationWhatsApp()">📲 Send Study Duration to Parent</button>
     <p class="small" id="statusMsg"></p>
   </div>
-
   <div id="report" style="display:none">
     <div class="card">
       <h2 id="reportTitle">Progress</h2>
       <p id="lastUpdated"></p>
       <div id="overallBox" style="background:#eaf7ec;border-left:4px solid #2E8B3A;padding:14px;border-radius:10px;margin-top:14px"></div>
       <p style="margin-top:12px"><strong id="batchText">0 / 20 Batches Done</strong></p>
-      <button class="btn" style="background:#25D366;color:#fff" onclick="sendWhatsApp()">Send Full Report on WhatsApp</button>
+      <button class="btn-wa" onclick="sendWhatsApp()">📲 Send Full Report on WhatsApp</button>
       <button class="btn2" style="background:#c00" onclick="clearData()">Clear My Progress</button>
     </div>
     <div class="card">
@@ -64,13 +73,14 @@
       <div id="weakTopics"><p>No data yet.</p></div>
     </div>
     <div class="card">
-      <h2>Study Time & History</h2>
+      <h2>Study Time &amp; History</h2>
       <div id="studyInfo"></div>
       <div id="historyList" style="font-size:14px;line-height:1.6"></div>
     </div>
   </div>
   <a href="javascript:history.back()" class="back">← Go Back</a>
 </div>
+
 <script>
 const params = new URLSearchParams(location.search);
 const c = (params.get('c') || localStorage.getItem('caribprep_country') || 'jm').toLowerCase();
@@ -78,36 +88,41 @@ const c = (params.get('c') || localStorage.getItem('caribprep_country') || 'jm')
 const COUNTRY_PROFILES = {
   jm: {
     brand: "🇯🇲 Carib Prep",
-    shareBrand: "PEPLink JA",
-    sub: "Child Progress Report • PEP",
+    shareBrand: "Carib Prep Jamaica",
+    sub: "Child's Progress Report & Registration • PEP",
+    phoneHint: "Parent WhatsApp (e.g. 18765551234)",
     levels: ["Grade 6", "Grade 5", "Grade 4"],
     subjects: ["Mathematics", "Language Arts", "Science", "Social Studies", "Ability Test"]
   },
   tt: {
     brand: "🇹🇹 Carib Prep",
     shareBrand: "Carib Prep Trinidad & Tobago",
-    sub: "Child Progress Report • SEA",
+    sub: "Child's Progress Report & Registration • SEA",
+    phoneHint: "Parent WhatsApp (e.g. 18685551234)",
     levels: ["Standard 5", "Standard 4"],
     subjects: ["Mathematics", "English Language Arts", "Creative Writing"]
   },
   bb: {
     brand: "🇧🇧 Carib Prep",
     shareBrand: "Carib Prep Barbados",
-    sub: "Child Progress Report • Common Entrance (BSSEE)",
+    sub: "Child's Progress Report & Registration • Common Entrance (BSSEE)",
+    phoneHint: "Parent WhatsApp (e.g. 12465551234)",
     levels: ["Class 4", "Class 3"],
     subjects: ["Mathematics", "English", "Comprehension"]
   },
   gd: {
     brand: "🇬🇩 Carib Prep",
     shareBrand: "Carib Prep Grenada",
-    sub: "Child Progress Report • CPEA",
+    sub: "Child's Progress Report & Registration • CPEA",
     levels: ["Grade 6", "Grade 5"],
+    phoneHint: "Parent WhatsApp (e.g. 14735551234)",
     subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
   },
   lc: {
     brand: "🇱🇨 Carib Prep",
     shareBrand: "Carib Prep Saint Lucia",
-    sub: "Child Progress Report • CPEA",
+    sub: "Child's Progress Report & Registration • CPEA",
+    phoneHint: "Parent WhatsApp (e.g. 17585551234)",
     levels: ["Grade 6", "Grade 5"],
     subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
   }
@@ -116,11 +131,13 @@ const COUNTRY_PROFILES = {
 const profile = COUNTRY_PROFILES[c] || COUNTRY_PROFILES.jm;
 document.getElementById('mainHeader').textContent = profile.brand;
 document.getElementById('subHeader').textContent = profile.sub;
-document.title = "Child Progress Report - " + profile.shareBrand;
+document.title = "Child's Progress Report & Registration - " + profile.shareBrand;
+document.getElementById('parentPhone').placeholder = profile.phoneHint;
 
 const gradeSelect = document.getElementById('childGrade');
 gradeSelect.innerHTML = profile.levels.map(lvl => `<option value="${lvl}">${lvl}</option>`).join('');
 
+// Load saved student details
 const urlName = params.get('name');
 const savedName = urlName || localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name') || "";
 if (savedName) {
@@ -132,6 +149,26 @@ if (savedGrade && profile.levels.includes(savedGrade)) {
   gradeSelect.value = savedGrade;
 }
 
+const savedPhone = localStorage.getItem('peplink_parent_phone') || "";
+if (savedPhone) {
+  document.getElementById('parentPhone').value = savedPhone;
+}
+
+// Continuous Session Duration Tracker (shared across pages via localStorage)
+let sessionSeconds = parseInt(localStorage.getItem('caribprep_study_seconds') || '0', 10);
+function formatDuration(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+document.getElementById('liveDuration').textContent = formatDuration(sessionSeconds);
+setInterval(() => {
+  sessionSeconds++;
+  localStorage.setItem('caribprep_study_seconds', sessionSeconds);
+  document.getElementById('liveDuration').textContent = formatDuration(sessionSeconds);
+}, 1000);
+
 let currentChild = "";
 let currentGrade = profile.levels[0];
 let lastQuizzes = [];
@@ -139,6 +176,25 @@ let lastOverall = 0;
 
 function normName(n){ return (n||"").trim().replace(/\s+/g," ").toLowerCase(); }
 function displayName(){ return currentChild + " - " + currentGrade; }
+function cleanPhone(p){ return (p||"").replace(/\D/g, ""); }
+
+function saveStudentDetails(){
+  let name = document.getElementById('childName').value.trim().replace(/\s+/g," ");
+  let grade = document.getElementById('childGrade').value;
+  let phone = cleanPhone(document.getElementById('parentPhone').value);
+  if(!name){
+    alert('Please enter child\'s full name first. Example: Jayden Brown');
+    return false;
+  }
+  currentChild = name;
+  currentGrade = grade;
+  localStorage.setItem('peplink_last_child', name);
+  localStorage.setItem('peplink_student_name', name);
+  localStorage.setItem('peplink_last_grade', grade);
+  if(phone) localStorage.setItem('peplink_parent_phone', phone);
+  document.getElementById('statusMsg').textContent = "✔ Saved on this phone" + (phone ? " • Parent WhatsApp linked" : "");
+  return true;
+}
 
 function getAllFrom(key){
   try{ let v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
@@ -166,14 +222,7 @@ function getChildQuizzes(name, grade){
 }
 
 function showReport(){
-  let name = document.getElementById('childName').value.trim().replace(/\s+/g," ");
-  let grade = document.getElementById('childGrade').value;
-  if(!name){ alert('Please enter full name first. Example: Jayden Brown'); return; }
-  currentChild = name;
-  currentGrade = grade;
-  localStorage.setItem('peplink_last_child', name);
-  localStorage.setItem('peplink_student_name', name);
-  localStorage.setItem('peplink_last_grade', grade);
+  if(!saveStudentDetails()) return;
   document.getElementById('report').style.display = 'block';
   render();
   document.getElementById('report').scrollIntoView({behavior:'smooth'});
@@ -182,9 +231,12 @@ function showReport(){
 function render(){
   let quizzes = getChildQuizzes(currentChild, currentGrade);
   lastQuizzes = quizzes;
-  let minutes = quizzes.reduce((a,b)=>a+(b.minutes||0),0);
+  let quizMins = quizzes.reduce((a,b)=>a+(b.minutes||0),0);
+  let activeMins = Math.floor(sessionSeconds / 60);
+  let totalMins = Math.max(quizMins, activeMins);
+
   document.getElementById('reportTitle').textContent = 'Progress for ' + displayName();
-  document.getElementById('lastUpdated').textContent = 'Quizzes done: ' + quizzes.length + ' • Total study time: ' + minutes + ' mins';
+  document.getElementById('lastUpdated').textContent = 'Quizzes done: ' + quizzes.length + ' • Total study time: ' + totalMins + ' mins';
   document.getElementById('batchText').textContent = quizzes.length + ' / 20 Batches Done';
 
   let subjects = profile.subjects;
@@ -206,29 +258,25 @@ function render(){
   lastOverall = overall;
   document.getElementById('overallBox').innerHTML = counted ? `<strong>Overall: ${overall}%</strong>` : `<strong>Overall: 0%</strong> - No quizzes yet. Do a quiz to start!`;
   document.getElementById('weakTopics').innerHTML = weak.length ? `<ul>${weak.join('')}</ul>` : `<p>No weak topics yet.</p>`;
-  document.getElementById('studyInfo').innerHTML = `<p><strong>${minutes} mins</strong> total • <strong>${quizzes.length}</strong> quizzes completed</p>`;
+  document.getElementById('studyInfo').innerHTML = `<p><strong>${totalMins} mins</strong> total • <strong>${quizzes.length}</strong> quizzes completed</p>`;
   document.getElementById('historyList').innerHTML = quizzes.length ? quizzes.slice().reverse().map(q=>`✅ ${q.date} - ${q.subject} - ${q.topic} - <strong>${q.score}%</strong>`).join('<br>') : 'No history yet.';
 }
 
-function sendWhatsApp(){
-  if(!currentChild){ alert('Enter name and tap View Progress first.'); return; }
-  let lines = [];
-  lines.push("*" + profile.shareBrand + " - Progress for " + displayName() + "*");
-  lines.push("Overall: " + lastOverall + "%");
-  lines.push("Batches Done: " + lastQuizzes.length + " / 20");
-  let text = encodeURIComponent(lines.join("\n"));
-  window.open("https://wa.me" + text, "_blank");
+function buildWhatsAppUrl(phone, text) {
+  const encoded = encodeURIComponent(text);
+  return phone ? `https://wa.me{phone}?text=${encoded}` : `https://wa.me{encoded}`;
 }
 
-function clearData(){
-  if(confirm("Clear all saved progress for " + currentChild + "?")){
-    localStorage.removeItem('peplink_progress');
-    localStorage.removeItem('peplink_mock_progress');
-    localStorage.removeItem('peplink_grade6_mock');
-    localStorage.removeItem('caribprep_progress_' + c);
-    render();
-  }
+function sendDurationWhatsApp(){
+  if(!saveStudentDetails()) return;
+  let phone = cleanPhone(document.getElementById('parentPhone').value);
+  let mins = Math.max(1, Math.round(sessionSeconds / 60));
+  let lines = [
+    "*" + profile.shareBrand + " - Study Session Update*",
+    "Student: " + displayName(),
+    "Study Duration: " + formatDuration(sessionSeconds) + " (" + mins + " mins)"
+  ];
+  window.open(buildWhatsAppUrl(phone, lines.join("\n")), "_blank");
 }
-</script>
-</body>
-</html>
+
+function sendWhatsApp(){
