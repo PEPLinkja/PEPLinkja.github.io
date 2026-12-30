@@ -38,7 +38,7 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <div class="card">
 <div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Mathematics (Saint Lucia)<br>200 Questions - 10 Tests</p></div>
 <div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
-<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Denzel Hippolyte"></div>
+<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Denzel Morgan"></div>
 <div class="tabs" id="tabs"></div>
 <div class="qhead" id="qhead"></div>
 <div class="qtext" id="qtext"></div>
@@ -47,11 +47,10 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
 <div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (758) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child-progress.html?c=lc&subject=Mathematics" onclick="this.href='child-progress.html?c=lc&subject=Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<a href="child-progress.html?c=lc&subject=Language Arts" onclick="this.href='child-progress.html?c=lc&subject=Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
 <a href="javascript:history.back()" class="homeBtn">← Back to CPEA Centre</a>
 </div>
 <script>
-const T1=[
 const T1=[
 ["Choose the word closest in meaning to 'rapid'.",["slow","fast","weak","late"],1],
 ["Choose the opposite of 'ancient'.",["old","modern","broken","early"],1],
@@ -130,7 +129,16 @@ const T4=[
 ["'Cannot' shortened is:",["can'nt","can't","cant'","ca'n't"],1],
 ["Which word needs an apostrophe?",["dogs (more than one dog)","dog's (belonging to dog)","dogs (verb)","dog (one dog)"],1],
 ["Choose the correctly punctuated sentence.",["Its a sunny day.","It's a sunny day.","Its' a sunny day.","It a sunny day."],1],
-["'Its' without
+["'Its' without an apostrophe means:",["It is","Belonging to it","It has","Plural"],1],
+["Which sentence is correct?",["The childrens' toys are here.","The children's toys are here.","The childrens toys are here.","The childrens toy's are here."],1],
+["Where does the full stop go in an abbreviation?",["Dr Smith","Dr. Smith","D.r Smith","Dr Smith."],1],
+["Choose the correct sentence.",["My favourite subjects are Maths, English and Science.","My favourite subjects are, Maths English and Science.","My favourite subjects, are Maths English and Science.","My favourite subjects are Maths English, and Science."],0],
+["Which mark ends a command?",["Question mark","Full stop or exclamation mark","Comma","Apostrophe"],1],
+["Choose the correct punctuation: 'Wow ___ that is a huge breadfruit'",[".","?","!",","],2],
+["Which sentence uses a colon correctly?",["Bring: a pen, a ruler and a book.","Bring a pen: a ruler and a book.","Bring the following: a pen, a ruler and a book.","Bring the following a pen: a ruler and a book."],2],
+["Speech marks are used to show:",["A question","Exact words spoken","A list","Possession"],1],
+["Choose the correctly punctuated sentence.",["\"Hurry up!\" shouted Devon.","\"Hurry up\"! shouted Devon.","Hurry up! \"shouted Devon.\"","\"Hurry up!\" Shouted Devon."],0]
+];
 const T5=[
 ["'The wind whispered through the palm trees.' This is:",["Simile","Personification","Alliteration","Hyperbole"],1],
 ["'He is as brave as a lion.' This is:",["Metaphor","Simile","Personification","Onomatopoeia"],1],
