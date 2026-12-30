@@ -32,8 +32,8 @@
 </head>
 <body>
 <div class="header">
-  <h1 id="mainHeader">📚 Carib Prep</h1>
-  <p id="subHeader">Child's Progress Report &amp; Registration</p>
+  <h1 id="mainHeader">🇯🇲 Carib Prep</h1>
+  <p id="subHeader">Child's Progress Report &amp; Registration • PEP</p>
 </div>
 <div class="wrap">
   <div class="card">
@@ -55,6 +55,7 @@
     <button class="btn-wa" onclick="sendDurationWhatsApp()">📲 Send Study Duration to Parent</button>
     <p class="small" id="statusMsg"></p>
   </div>
+
   <div id="report" style="display:none">
     <div class="card">
       <h2 id="reportTitle">Progress</h2>
@@ -114,8 +115,8 @@ const COUNTRY_PROFILES = {
     brand: "🇬🇩 Carib Prep",
     shareBrand: "Carib Prep Grenada",
     sub: "Child's Progress Report & Registration • CPEA",
-    levels: ["Grade 6", "Grade 5"],
     phoneHint: "Parent WhatsApp (e.g. 14735551234)",
+    levels: ["Grade 6", "Grade 5"],
     subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
   },
   lc: {
@@ -127,7 +128,6 @@ const COUNTRY_PROFILES = {
     subjects: ["Mathematics", "Language Arts", "Science", "Social Studies"]
   }
 };
-
 const profile = COUNTRY_PROFILES[c] || COUNTRY_PROFILES.jm;
 document.getElementById('mainHeader').textContent = profile.brand;
 document.getElementById('subHeader').textContent = profile.sub;
@@ -137,7 +137,6 @@ document.getElementById('parentPhone').placeholder = profile.phoneHint;
 const gradeSelect = document.getElementById('childGrade');
 gradeSelect.innerHTML = profile.levels.map(lvl => `<option value="${lvl}">${lvl}</option>`).join('');
 
-// Load saved student details
 const urlName = params.get('name');
 const savedName = urlName || localStorage.getItem('peplink_last_child') || localStorage.getItem('peplink_student_name') || "";
 if (savedName) {
@@ -154,7 +153,6 @@ if (savedPhone) {
   document.getElementById('parentPhone').value = savedPhone;
 }
 
-// Continuous Session Duration Tracker (shared across pages via localStorage)
 let sessionSeconds = parseInt(localStorage.getItem('caribprep_study_seconds') || '0', 10);
 function formatDuration(sec) {
   const h = String(Math.floor(sec / 3600)).padStart(2, '0');
@@ -206,13 +204,14 @@ function getChildQuizzes(name, grade){
   raw = raw.concat(getAllFrom('peplink_mock_progress'));
   raw = raw.concat(getAllFrom('peplink_grade6_mock'));
   raw = raw.concat(getAllFrom('caribprep_progress_' + c));
+  raw = raw.concat(getAllFrom('caribprep_progress'));
   let low = normName(name);
   let out = [];
   raw.forEach(r=>{
     let rName = normName(r.name || r.displayName || r.student || "");
     let rGrade = r.grade || "";
     let cleanNum = grade.replace(/^(Grade|Standard|Class)\s+/i, "");
-    let gradeMatch = !rGrade || rGrade === grade || rGrade === cleanNum;
+    let gradeMatch = !rGrade || rGrade === grade || rGrade === cleanNum || rGrade.startsWith(grade);
     if(rName === low && gradeMatch){
       let pct = r.total ? Math.round((r.score/r.total)*100) : (r.score||0);
       out.push({subject: r.subject || profile.subjects[0], topic: r.test || r.topic || r.subject || "Quiz", score: pct, minutes: r.minutes||0, date: r.date||""});
@@ -280,3 +279,31 @@ function sendDurationWhatsApp(){
 }
 
 function sendWhatsApp(){
+  if(!saveStudentDetails()) return;
+  let phone = cleanPhone(document.getElementById('parentPhone').value);
+  let mins = Math.max(Math.round(sessionSeconds / 60), lastQuizzes.reduce((a,b)=>a+(b.minutes||0),0));
+  let lines = [
+    "*" + profile.shareBrand + " - Progress for " + displayName() + "*",
+    "Overall: " + lastOverall + "%",
+    "Batches Done: " + lastQuizzes.length + " / 20",
+    "Study Duration: " + mins + " mins"
+  ];
+  window.open(buildWhatsAppUrl(phone, lines.join("\n")), "_blank");
+}
+
+function clearData(){
+  if(confirm("Clear all saved progress and reset study timer for " + currentChild + "?")){
+    localStorage.removeItem('peplink_progress');
+    localStorage.removeItem('peplink_mock_progress');
+    localStorage.removeItem('peplink_grade6_mock');
+    localStorage.removeItem('caribprep_progress_' + c);
+    localStorage.removeItem('caribprep_progress');
+    sessionSeconds = 0;
+    localStorage.setItem('caribprep_study_seconds', '0');
+    document.getElementById('liveDuration').textContent = "00:00:00";
+    render();
+  }
+}
+</script>
+</body>
+</html>
