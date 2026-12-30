@@ -46,7 +46,7 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
-<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 17585551234"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (758) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
 <a href="child-progress.html?c=lc&subject=Mathematics" onclick="this.href='child-progress.html?c=lc&subject=Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
 <a href="javascript:history.back()" class="homeBtn">← Back to CPEA Centre</a>
 </div>
@@ -73,7 +73,6 @@ const T1=[
 ["Share 84 bananas between Amara and Kyle in the ratio 4:3. How many does Amara get?",["36","42","48","63"],2],
 ["If 5 cocoa sticks cost $12.50, how much will 8 cocoa sticks cost?",["$18.00","$20.00","$22.50","$25.00"],1]
 ];
-
 const T2=[
 ["How many 25-cent coins make $8.25?",["31","32","33","35"],2],
 ["Kiana buys a notebook for $14.25 and markers for $18.50. How much change does she get from $50.00?",["$16.75","$17.25","$17.75","$18.25"],1],
@@ -96,7 +95,6 @@ const T2=[
 ["A boat travels 120 km in 2.5 hours. What is its average speed?",["40 km/h","48 km/h","50 km/h","300 km/h"],1],
 ["How many square tiles of side 1 m are needed to cover a patio 11 m long by 6 m wide?",["17","34","66","132"],2]
 ];
-
 const T3=[
 ["How many faces, edges, and vertices does a square-based pyramid have?",["5 faces, 8 edges, 5 vertices","5 faces, 5 edges, 8 vertices","4 faces, 8 edges, 5 vertices","6 faces, 12 edges, 8 vertices"],0],
 ["Which 3D solid has 2 flat circular faces and 1 curved surface?",["Cone","Cylinder","Sphere","Cube"],1],
@@ -119,13 +117,51 @@ const T3=[
 ["How many vertices does a cylinder have?",["0","1","2","3"],0],
 ["Find the next number in the pattern: 4, 8, 16, 32, ...?",["48","56","64","72"],2]
 ];
-
 const T4=[
 ["Find the mean (average) of 16, 20, 24, and 36.",["20","24","26","96"],1],
 ["The scores of 6 pupils are 15, 19, 15, 22, 18, 15. What is the mode?",["15","18","19","22"],0],
 ["What is the range of the numbers: 12, 41, 19, 53, 15?",["29","34","41","53"],2],
 ["The mean of 3 numbers is 20. Two of the numbers are 16 and 23. What is the third number?",["19","20","21","60"],2],
-const T6=[
+["Find the median of 8, 13, 10, 19, 15.",["10","13","15","19"],1],
+["What is the mode of 7, 9, 7, 12, 9, 7, 14?",["7","9","12","14"],0],
+["A bar chart shows 40 pupils. 10 chose football. What fraction chose football?",["1/10","1/4","1/3","1/2"],1],
+["In a pie chart, an angle of 180° represents what fraction?",["1/4","1/3","1/2","3/4"],2],
+["A bag has 4 red and 6 blue counters. Probability of red is:",["4/6","2/5","6/10","1/4"],1],
+["A coin is tossed. Probability of getting heads is:",["0","1/4","1/2","1"],2],
+["Simplify: 5x + 3x",["8","8x","15x","5x3x"],1],
+["Simplify: 9y - 4y + 2y",["3y","7y","11y","15y"],1],
+["If a = 6, find 4a + 5.",["15","24","29","45"],2],
+["If b = 9, find b² - 11.",["7","70","81","92"],1],
+["Solve: x + 17 = 35",["12","18","22","52"],1],
+["Solve: 5x = 45",["5","8","9","40"],2],
+["Solve: x - 13 = 20",["7","23","33","40"],2],
+["Solve: x ÷ 4 = 12",["3","16","36","48"],3],
+["What is next? 5, 10, 20, 40, ...",["50","60","80","100"],2],
+["What is next? 100, 90, 81, 73, ...",["64","65","66","67"],2]
+];
+const T5=[
+["What is 608,405 rounded to nearest ten thousand?",["600,000","610,000","608,000","620,000"],1],
+["Calculate: 4,806 + 2,975",["7,681","7,781","7,871","8,781"],1],
+["Calculate: 9,000 - 3,648",["5,352","5,452","6,352","5,342"],0],
+["Calculate: 36 × 25",["800","850","900","950"],2],
+["Calculate: 864 ÷ 12",["62","68","72","76"],2],
+["Which is a factor of 48?",["5","7","9","16"],3],
+["What is 5/6 - 1/3?",["1/2","2/3","4/3","1/3"],0],
+["What is 2/7 × 21?",["3","6","7","14"],1],
+["Write 0.625 as a percentage.",["6.25%","62.5%","625%","0.625%"],1],
+["What is 60% of 250?",["60","120","150","190"],2],
+["A jacket $120 reduced by 25%. Sale price?",["$30","$90","$95","$100"],1],
+["Share $96 in ratio 5:3. Larger share?",["$36","$48","$60","$64"],2],
+["Convert 4.2 m to cm.",["42 cm","420 cm","4,200 cm","0.42 cm"],1],
+["Perimeter of rectangle 17 cm by 9 cm?",["26 cm","43 cm","52 cm","153 cm"],2],
+["Area of triangle base 14 cm height 10 cm?",["24 cm²","70 cm²","140 cm²","280 cm²"],1],
+["Volume of cuboid 9 cm × 4 cm × 5 cm?",["18 cm³","90 cm³","180 cm³","360 cm³"],2],
+["Train leaves 13:25, journey 2 hrs 40 mins. Arrival?",["15:05","16:05","16:15","15:65"],1],
+["How many minutes in 3.5 hours?",["180","200","210","350"],2],
+["Mean of 12, 18, 24, 30?",["18","20","21","24"],2],
+["Solve: 2x + 6 = 20",["6","7","10","13"],1]
+];
+  const T6=[
 ["What is the value of the digit 8 in 3,842,109?",["8,000","80,000","800,000","8,000,000"],2],
 ["Which of the following is a prime number?",["21","27","29","33"],2],
 ["Find the square root of 144.",["11","12","14","72"],1],
@@ -147,7 +183,6 @@ const T6=[
 ["Find the LCM of 8, 12, and 16.",["24","32","48","96"],2],
 ["What is the next prime number after 47?",["49","51","53","57"],2]
 ];
-
 const T7=[
 ["Convert 3.75 tonnes to kilograms.",["37.5 kg","375 kg","3,750 kg","37,500 kg"],2],
 ["A bottle holds 1.5 litres of juice. How many 125 mL glasses can be filled from it?",["8","10","12","15"],2],
@@ -170,7 +205,6 @@ const T7=[
 ["A tank is 3/4 full and holds 450 litres of water. What is the full capacity of the tank?",["500 L","550 L","600 L","675 L"],2],
 ["How many leap years occur between 2019 and 2030?",["2","3","4","5"],1]
 ];
-
 const T8=[
 ["What is the sum of interior angles in a regular hexagon?",["360°","540°","720°","900°"],2],
 ["Each interior angle of an equilateral triangle measures:",["45°","60°","90°","120°"],1],
@@ -193,7 +227,6 @@ const T8=[
 ["If a shape is reflected across a mirror line, what changes?",["Its size","Its area","Its orientation (flip)","Its side lengths"],2],
 ["A bicycle wheel makes 5 full rotations. Through how many degrees does it turn in total?",["360°","720°","1,440°","1,800°"],3]
 ];
-
 const T9=[
 ["Find the median of the following numbers: 14, 9, 22, 17, 11, 25, 19.",["14","17","19","22"],1],
 ["The mean of 5 numbers is 18. Four of the numbers are 12, 15, 20, and 25. What is the fifth number?",["16","18","20","22"],1],
@@ -216,7 +249,6 @@ const T9=[
 ["A spinner has sections numbered 1 to 8. What is the probability of landing on a multiple of 3?",["1/8","1/4","3/8","1/2"],1],
 ["The sum of three consecutive whole numbers is 54. What is the largest of the three numbers?",["17","18","19","20"],2]
 ];
-
 const T10=[
 ["Denzel saved $15.50 each week for 8 weeks, then spent $48.75 on school supplies. How much money does he have left?",["$75.25","$76.25","$85.25","$124.00"],0],
 ["A bus ticket costs $2.75 for adults and $1.50 for children. How much do 2 adults and 3 children pay in total?",["$8.50","$9.50","$10.00","$11.50"],2],
@@ -239,124 +271,103 @@ const T10=[
 ["Find the value of x if the mean of 14, 19, x, and 27 is 21.",["20","22","24","26"],2],
 ["A clock gains 4 minutes every hour. If it is set correctly at 8:00 a.m., what time will it show when the true time is 2:30 p.m.?",["2:52 p.m.","2:54 p.m.","2:56 p.m.","3:00 p.m."],2]
 ];
-
-const tests=[
+  const tests=[
 {name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
 {name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
 ];
 let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
-
-let sessionSeconds = parseInt(localStorage.getItem('caribprep_study_seconds') || '0', 10);
-function formatDuration(sec) {
-  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-  const s = String(sec % 60).padStart(2, '0');
-  return `${h}:${m}:${s}`;
-}
-setInterval(() => {
-  sessionSeconds++;
-  localStorage.setItem('caribprep_study_seconds', sessionSeconds);
-}, 1000);
-
+let sessionSeconds=parseInt(localStorage.getItem('caribprep_study_seconds')||'0',10);
+setInterval(()=>{sessionSeconds++;localStorage.setItem('caribprep_study_seconds',sessionSeconds);},1000);
 function saveToProgress(){
-  let nameEl=document.getElementById('studentName');
-  let name=(nameEl.value||'').trim().replace(/\s+/g," ");
-  if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
-  if(!name){
-    name=prompt("Enter student full name for Progress Report:");
-    if(!name) return;
-    name=name.trim().replace(/\s+/g," ");
-    nameEl.value=name;
-  }
-  localStorage.setItem('peplink_last_child',name);
-  localStorage.setItem('peplink_student_name',name);
-  localStorage.setItem('caribprep_student_name',name);
-  localStorage.setItem('peplink_last_grade',"Grade 6");
-  localStorage.setItem('caribprep_country',"lc");
-
-  let weak=[];
-  tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2]) weak.push(q[0]);});
-  let mins=Math.max(1, Math.round(sessionSeconds / 60));
-  let entry={
-    name:name.toLowerCase(),
-    displayName:name,
-    grade:"Grade 6",
-    subject:"Mathematics",
-    test:tests[curTest].name,
-    score:finalScore,
-    total:20,
-    minutes:mins,
-    weak:weak.slice(0,5),
-    date:new Date().toLocaleDateString()
-  };
-
-  let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
-  lcAll.push(entry);
-  localStorage.setItem('caribprep_progress_lc',JSON.stringify(lcAll));
-
-  let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
-  all.push(entry);
-  localStorage.setItem('caribprep_progress',JSON.stringify(all));
+let nameEl=document.getElementById('studentName');
+let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
+if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
+localStorage.setItem('peplink_last_child',name);
+localStorage.setItem('peplink_student_name',name);
+localStorage.setItem('caribprep_student_name',name);
+localStorage.setItem('peplink_last_grade',"Grade 6");
+localStorage.setItem('caribprep_country',"lc");
+let weak=[];
+tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
+let mins=Math.max(1,Math.round(sessionSeconds/60));
+let entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,minutes:mins,weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
+let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
+lcAll.push(entry);
+  const tests=[
+{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
+{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
+];
+let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
+const letters=["A","B","C","D"];
+let sessionSeconds=parseInt(localStorage.getItem('caribprep_study_seconds')||'0',10);
+setInterval(()=>{sessionSeconds++;localStorage.setItem('caribprep_study_seconds',sessionSeconds);},1000);
+function saveToProgress(){
+let nameEl=document.getElementById('studentName');
+let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
+if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
+localStorage.setItem('peplink_last_child',name);
+localStorage.setItem('peplink_student_name',name);
+localStorage.setItem('caribprep_student_name',name);
+localStorage.setItem('peplink_last_grade',"Grade 6");
+localStorage.setItem('caribprep_country',"lc");
+let weak=[];
+tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
+let mins=Math.max(1,Math.round(sessionSeconds/60));
+let entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,minutes:mins,weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
+let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
+lcAll.push(entry);
+localStorage.setItem('caribprep_progress_lc',JSON.stringify(lcAll));
+let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
+all.push(entry);
+localStorage.setItem('caribprep_progress',JSON.stringify(all));
+       }
+  function renderTabs(){
+document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
 }
-
-function renderTabs(){
-  document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
-}
-
 function renderQ(){
-  renderTabs();
-  let q=tests[curTest].qs[curQ];
-  document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
-  document.getElementById('qtext').innerText=q[0];
-  document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
-  document.getElementById('backBtn').style.display=curQ===0?'none':'block';
-  document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
-  document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
-  document.getElementById('waBox').style.display=locked?'block':'none';
+renderTabs();
+let q=tests[curTest].qs[curQ];
+document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
+document.getElementById('qtext').innerText=q[0];
+document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
+document.getElementById('backBtn').style.display=curQ===0?'none':'block';
+document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
+document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
+document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
+document.getElementById('waBox').style.display=locked?'block':'none';
 }
-
-function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
-function nextQ(){if(curQ<19){curQ++; renderQ();}}
-function prevQ(){if(curQ>0){curQ--; renderQ();}}
+function pick(i){if(locked)return;answers[curQ]=i;renderQ();}
+function nextQ(){if(curQ<19){curQ++;renderQ();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();}}
 function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
-
 function submitTest(){
-  if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
-  if(locked&&alreadySaved){alert('Already saved to Progress');return;}
-  locked=true;
-  finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
-  if(!alreadySaved){saveToProgress(); alreadySaved=true;}
-  renderQ();
+if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
+if(locked&&alreadySaved){alert('Already saved to Progress');return;}
+locked=true;
+finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+if(!alreadySaved){saveToProgress();alreadySaved=true;}
+renderQ();
 }
-
-function sendWA(){
-  let name=(document.getElementById('studentName').value||localStorage.getItem('peplink_last_child')||'Student').trim();
-  let raw=document.getElementById('parentNum').value;
-  let num=raw.replace(/\D/g,'');
-  if(num){
-    localStorage.setItem('peplink_parent_phone',num);
-    localStorage.setItem('caribprep_parent_num',raw);
-  }
-  let mins=Math.max(1, Math.round(sessionSeconds / 60));
-  let lines=[
-    "*Carib Prep Saint Lucia - CPEA Mathematics*",
-    "Student: "+name+" (Grade 6)",
-    "Test: "+tests[curTest].name,
-    "Score: "+finalScore+" / 20 ("+Math.round((finalScore/20)*100)+"%)",
-    "Study Time: "+mins+" mins",
-    "Date: "+new Date().toLocaleDateString()
-  ];
-  let url="https://wa.me"+num+"?text="+encodeURIComponent(lines.join("\n"));
-  window.open(url,"_blank");
+  function sendWA(){
+let name=(document.getElementById('studentName').value||localStorage.getItem('peplink_last_child')||'Student').trim();
+let raw=document.getElementById('parentNum').value;
+let num=raw.replace(/\D/g,'');
+if(num.length===7)num='1758'+num;
+if(num){localStorage.setItem('peplink_parent_phone',num);localStorage.setItem('caribprep_parent_num',raw);}
+let mins=Math.max(1,Math.round(sessionSeconds/60));
+let lines=["*Carib Prep Saint Lucia - CPEA Mathematics*","Student: "+name+" (Grade 6)","Test: "+tests[curTest].name,"Score: "+finalScore+" / 20 ("+Math.round((finalScore/20)*100)+"%)","Study Time: "+mins+" mins","Date: "+new Date().toLocaleDateString()];
+let url="https://wa.me/"+num+"?text="+encodeURIComponent(lines.join("\n"));
+window.open(url,"_blank");
 }
-
 let savedName=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';
-if(savedName) document.getElementById('studentName').value=savedName;
+if(savedName)document.getElementById('studentName').value=savedName;
 let savedNum=localStorage.getItem('caribprep_parent_num')||localStorage.getItem('peplink_parent_phone')||'';
-if(savedNum) document.getElementById('parentNum').value=savedNum;
+if(savedNum)document.getElementById('parentNum').value=savedNum;
 renderQ();
 </script>
 </body>
 </html>
+  
