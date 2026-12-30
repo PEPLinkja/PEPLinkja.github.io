@@ -47,7 +47,7 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
 <div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 17585551234"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child-progress.html?subject=Saint%20Lucia%20CPEA%20Mathematics" onclick="this.href='child-progress.html?subject=Saint%20Lucia%20CPEA%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<a href="child-progress.html?c=lc&subject=Mathematics" onclick="this.href='child-progress.html?c=lc&subject=Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
 <a href="javascript:history.back()" class="homeBtn">← Back to CPEA Centre</a>
 </div>
 <script>
@@ -96,7 +96,6 @@ const T2=[
 ["A boat travels 120 km in 2.5 hours. What is its average speed?",["40 km/h","48 km/h","50 km/h","300 km/h"],1],
 ["How many square tiles of side 1 m are needed to cover a patio 11 m long by 6 m wide?",["17","34","66","132"],2]
 ];
-
 const T3=[
 ["How many faces, edges, and vertices does a square-based pyramid have?",["5 faces, 8 edges, 5 vertices","5 faces, 5 edges, 8 vertices","4 faces, 8 edges, 5 vertices","6 faces, 12 edges, 8 vertices"],0],
 ["Which 3D solid has 2 flat circular faces and 1 curved surface?",["Cone","Cylinder","Sphere","Cube"],1],
@@ -119,6 +118,7 @@ const T3=[
 ["How many vertices does a cylinder have?",["0","1","2","3"],0],
 ["Find the next number in the pattern: 4, 8, 16, 32, ...?",["48","56","64","72"],2]
 ];
+
 const T4=[
 ["Find the mean (average) of 16, 20, 24, and 36.",["20","24","26","96"],1],
 ["The scores of 6 pupils are 15, 19, 15, 22, 18, 15. What is the mode?",["15","18","19","22"],0],
@@ -166,55 +166,103 @@ const T5=[
 ];
 
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
-let curTest=0,curQ=0,answers=new Array(),locked=false,finalScore=0,alreadySaved=false;
+let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
+
+// Shared Study Duration Timer (syncs with Child's Progress Report & Registration)
+let sessionSeconds = parseInt(localStorage.getItem('caribprep_study_seconds') || '0', 10);
+function formatDuration(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+setInterval(() => {
+  sessionSeconds++;
+  localStorage.setItem('caribprep_study_seconds', sessionSeconds);
+}, 1000);
+
 function saveToProgress(){
   let nameEl=document.getElementById('studentName');
   let name=(nameEl.value||'').trim().replace(/\s+/g," ");
-  if(!name){name=localStorage.getItem('caribprep_student_name')||'';}
-  if(!name){name=prompt("Enter student full name for Progress Report:"); if(!name) return; name=name.trim().replace(/\s+/g," "); nameEl.value=name;}
+  if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
+  if(!name){
+    name=prompt("Enter student full name for Progress Report:");
+    if(!name) return;
+    name=name.trim().replace(/\s+/g," ");
+    nameEl.value=name;
+  }
+  localStorage.setItem('peplink_last_child',name);
+  localStorage.setItem('peplink_student_name',name);
   localStorage.setItem('caribprep_student_name',name);
-  localStorage.setItem('caribprep_last_child',name);
-  localStorage.setItem('caribprep_last_grade',"Grade 6 CPEA");
-  let weak=new Array();
-  tests.at(curTest).qs.forEach((q,i)=>{if(answers.at(i)!==q.at(2)) weak.push(q.at(0));});
+  localStorage.setItem('peplink_last_grade',"Grade 6");
+  localStorage.setItem('caribprep_country',"lc");
+
+  let weak=[];
+  tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2]) weak.push(q[0]);});
+  let mins=Math.max(1, Math.round(sessionSeconds / 60));
+  let entry={
+    name:name.toLowerCase(),
+    displayName:name,
+    grade:"Grade 6",
+    subject:"Mathematics",
+    test:tests[curTest].name,
+    score:finalScore,
+    total:20,
+    minutes:mins,
+    weak:weak.slice(0,5),
+    date:new Date().toLocaleDateString()
+  };
+
+  let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
+  lcAll.push(entry);
+  localStorage.setItem('caribprep_progress_lc',JSON.stringify(lcAll));
+
   let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
-  all.push({name:name.toLowerCase(),displayName:name,grade:"Grade 6 CPEA",subject:"Mathematics",test:tests.at(curTest).name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
+  all.push(entry);
   localStorage.setItem('caribprep_progress',JSON.stringify(all));
 }
-function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
+}
+
 function renderQ(){
   renderTabs();
-  let q=tests.at(curTest).qs.at(curQ);
-  document.getElementById('qhead').innerText=tests.at(curTest).name+" - Question "+(curQ+1)+" of 20";
-  document.getElementById('qtext').innerText=q.at(0);
-  document.getElementById('opts').innerHTML=q.at(1).map((o,i)=>`<button class="opt ${answers.at(curQ)===i?'selected':''}" onclick="pick(${i})">${letters.at(i)}. ${o}</button>`).join('');
+  let q=tests[curTest].qs[curQ];
+  document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
+  document.getElementById('qtext').innerText=q[0];
+  document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
   document.getElementById('backBtn').style.display=curQ===0?'none':'block';
   document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
   document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
   document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):''; 
   document.getElementById('waBox').style.display=locked?'block':'none';
 }
+
 function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
 function nextQ(){if(curQ<19){curQ++; renderQ();}}
 function prevQ(){if(curQ>0){curQ--; renderQ();}}
-function switchTest(i){curTest=i;curQ=0;answers=new Array();locked=false;finalScore=0;alreadySaved=false;renderQ();}
+function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
+
 function submitTest(){
   if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
   if(locked&&alreadySaved){alert('Already saved to Progress');return;}
-  locked=true; finalScore=answers.filter((a,i)=>a===tests.at(curTest).qs.at(i).at(2)).length;
+  locked=true;
+  finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
   if(!alreadySaved){saveToProgress(); alreadySaved=true;}
   renderQ();
 }
+
 function sendWA(){
-  let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,'');
-  if(num) localStorage.setItem('caribprep_parent_num',raw);
-  let msg="Carib Prep - Saint Lucia CPEA Mathematics - "+tests.at(curTest).name+" - Score: "+finalScore+"/20";
-  window.open("https://wa.me"+num+"?text="+encodeURIComponent(msg));
-}
-document.getElementById('parentNum').value=localStorage.getItem('caribprep_parent_num')||'';
-document.getElementById('studentName').value=localStorage.getItem('caribprep_student_name')||'';
-switchTest(0);
-</script>
-</body>
-</html>
+  let name=(document.getElementById('studentName').value||localStorage.getItem('peplink_last_child')||'Student').trim();
+  let raw=document.getElementById('parentNum').value;
+  let num=raw.replace(/\D/g,'');
+  if(num){
+    localStorage.setItem('peplink_parent_phone',num);
+    localStorage.setItem('caribprep_parent_num',raw);
+  }
+  let mins=Math.max(1, Math.round(sessionSeconds / 60));
+  let lines=[
+    "*Carib Prep Saint Lucia - CPEA Mathematics*",
+    "Student: "+name+" (Grade 6)",
