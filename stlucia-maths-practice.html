@@ -13,7 +13,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding
 .top p{margin:8px 0 0;font-size:15px;color:#cbd5e1}
 .sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 16px}
-.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 18px;border-radius:20px;font-size:15px;cursor:pointer}
+.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 14px;border-radius:20px;font-size:14px;cursor:pointer}
 .tab.active{background:#0b5ed7;color:#fff}
 .qhead{padding:14px 18px 4px;color:#475569;font-size:15px;font-weight:600}
 .qtext{padding:4px 18px 12px;font-size:19px;font-weight:700;line-height:1.35}
@@ -36,8 +36,8 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 </head>
 <body>
 <div class="card">
-<div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Mathematics (Saint Lucia)<br>100 Questions - 5 Tests</p></div>
-<div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
+<div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Mathematics (Saint Lucia)<br>200 Questions - 10 Tests</p></div>
+<div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
 <div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Denzel Hippolyte"></div>
 <div class="tabs" id="tabs"></div>
 <div class="qhead" id="qhead"></div>
@@ -96,6 +96,7 @@ const T2=[
 ["A boat travels 120 km in 2.5 hours. What is its average speed?",["40 km/h","48 km/h","50 km/h","300 km/h"],1],
 ["How many square tiles of side 1 m are needed to cover a patio 11 m long by 6 m wide?",["17","34","66","132"],2]
 ];
+
 const T3=[
 ["How many faces, edges, and vertices does a square-based pyramid have?",["5 faces, 8 edges, 5 vertices","5 faces, 5 edges, 8 vertices","4 faces, 8 edges, 5 vertices","6 faces, 12 edges, 8 vertices"],0],
 ["Which 3D solid has 2 flat circular faces and 1 curved surface?",["Cone","Cylinder","Sphere","Cube"],1],
@@ -124,52 +125,128 @@ const T4=[
 ["The scores of 6 pupils are 15, 19, 15, 22, 18, 15. What is the mode?",["15","18","19","22"],0],
 ["What is the range of the numbers: 12, 41, 19, 53, 15?",["29","34","41","53"],2],
 ["The mean of 3 numbers is 20. Two of the numbers are 16 and 23. What is the third number?",["19","20","21","60"],2],
-["In a pictograph, 1 banana bunch represents 6 boxes. How many symbols represent 54 boxes?",["7","8","9","48"],2],
-["A bar graph shows tourists visiting Pigeon Island: Mon=25, Tue=30, Wed=20, Thu=35. What is the total?",["100","105","110","115"],2],
-["If 5x - 6 = 29, what is the value of x?",["4.6","6","7","35"],2],
-["Solve for k: k / 6 = 9",["3","15","45","54"],3],
-["What is the value of 4a + 3b when a = 6 and b = 2?",["18","24","30","36"],2],
-["Express 3/8 as a decimal.",["0.38","0.375","0.35","0.83"],1],
-["A crate holds 50 mangoes. 1/5 are ripe, 2/5 are half-ripe, and the rest are green. How many are green?",["10","15","20","30"],2],
-["What is 20% of $240?",["$20","$40","$48","$192"],2],
-["How many minutes are there in 3 1/4 hours?",["185","195","205","315"],1],
-["A square garden has an area of 100 m². What is its perimeter?",["20 m","25 m","40 m","50 m"],2],
-["Which fraction is greater than 3/4?",["1/2","2/3","5/8","4/5"],3],
-["Share $110 between Nia and Liam so Liam gets $18 more than Nia. How much does Liam get?",["$46","$55","$64","$74"],2],
-["What is 6.3 divided by 7?",["0.9","9","0.09","90"],0],
-["How many edges does a pentagonal prism have?",["5","10","15","20"],2],
-["87.5% is equal to which fraction?",["3/4","5/6","7/8","9/10"],2],
-["A minibus holds 18 passengers. How many minibuses are needed to carry 85 students?",["4","5","6","18"],1]
+const T6=[
+["What is the value of the digit 8 in 3,842,109?",["8,000","80,000","800,000","8,000,000"],2],
+["Which of the following is a prime number?",["21","27","29","33"],2],
+["Find the square root of 144.",["11","12","14","72"],1],
+["Calculate: 24 + 18 ÷ 3 × 2",["28","36","42","27"],1],
+["Express 45 as a product of its prime factors.",["3 × 15","5 × 9","3² × 5","3 × 5²"],2],
+["What is 2 1/3 × 1 1/2?",["2 1/6","3 1/2","3 5/6","4"],1],
+["Divide 4/5 by 2/15.",["8/75","3","6","1/6"],2],
+["Arrange in ascending order: 0.45, 2/5, 42%, 0.405",["2/5, 0.405, 42%, 0.45","0.405, 2/5, 42%, 0.45","42%, 2/5, 0.405, 0.45","2/5, 42%, 0.405, 0.45"],0],
+["Find 15% of $480.",["$48","$60","$72","$80"],2],
+["A shirt originally priced at $60 is sold for $45. What is the percentage discount?",["15%","20%","25%","30%"],2],
+["The ratio of boys to girls in a class of 36 is 5:4. How many girls are there?",["16","18","20","24"],0],
+["If 3 packets of biscuits cost $11.25, what is the cost of 7 packets?",["$22.50","$25.25","$26.25","$33.75"],2],
+["Write 7/8 as a percentage.",["78%","85%","87.5%","88.5%"],2],
+["What is 0.04 × 0.3?",["0.12","0.012","0.0012","1.2"],1],
+["Round 46.874 to two decimal places.",["46.87","46.88","46.90","47.00"],0],
+["A vendor buys 60 mangoes for $90 and sells them at $2.50 each. What is her profit?",["$45","$50","$60","$150"],2],
+["How many fifths are there in 4 3/5?",["15","19","23","43"],2],
+["Find the HCF of 36, 54, and 72.",["6","9","18","36"],2],
+["Find the LCM of 8, 12, and 16.",["24","32","48","96"],2],
+["What is the next prime number after 47?",["49","51","53","57"],2]
 ];
 
-const T5=[
-["Calculate: 145 x 16",["2,220","2,320","2,420","2,520"],1],
-["Round 7.849 to the nearest tenth.",["7.8","7.9","7.85","8.0"],0],
-["What is 5/6 - 1/4?",["4/2","7/12","2/5","1/2"],1],
-["Increase $250 by 12%.",["$30","$220","$262","$280"],3],
-["A pizza is cut into 16 slices. Kiana eats 1/4 and Malik eats 3/8. How many slices are left?",["4","6","8","10"],1],
-["Convert 415 cm to metres.",["0.415 m","4.15 m","41.5 m","4150 m"],1],
-["Find the perimeter of a regular hexagon with side 8.5 cm.",["42.5 cm","50 cm","51 cm","68 cm"],2],
-["A water tank holds 800 litres. If 365.5 litres are used, how much water remains?",["434.5 L","435.5 L","444.5 L","534.5 L"],0],
-["How many seconds are in 3 1/2 minutes?",["180","200","210","350"],2],
-["What is the area of a triangle with base 14 cm and height 9 cm?",["23 cm²","63 cm²","126 cm²","46 cm²"],1],
-["Which solid has 5 faces, 9 edges, and 6 vertices?",["Triangular prism","Square-based pyramid","Cuboid","Cylinder"],0],
-["An angle of 118° is classified as:",["Acute","Right","Obtuse","Reflex"],2],
-["How many lines of symmetry does a rectangle (not a square) have?",["0","1","2","4"],2],
-["If you face West and turn 180°, which direction are you facing?",["North","South","East","West"],2],
-["The mean of 4 tests is 85. What is the total mark across all 4 tests?",["320","340","360","89"],1],
-["In a class of 25 pupils, 18 walk to school. What percentage walk to school?",["18%","64%","72%","80%"],2],
-["Solve for y: 4y + 7 = 35",["5","7","9","28"],1],
-["What is 0.6 x 0.7?",["4.2","0.42","0.042","1.3"],1],
-["A television priced at $1,200 has 12.5% VAT added. What is the final price?",["$1,212.50","$1,320.00","$1,350.00","$1,400.00"],2],
-["Complete the sequence: 1, 4, 9, 16, 25, ...?",["30","32","36","49"],2]
+const T7=[
+["Convert 3.75 tonnes to kilograms.",["37.5 kg","375 kg","3,750 kg","37,500 kg"],2],
+["A bottle holds 1.5 litres of juice. How many 125 mL glasses can be filled from it?",["8","10","12","15"],2],
+["Find the perimeter of a regular pentagon with side 12.4 cm.",["49.6 cm","60 cm","62 cm","74.4 cm"],2],
+["The area of a rectangle is 108 cm². If its length is 12 cm, what is its perimeter?",["21 cm","36 cm","42 cm","96 cm"],2],
+["Calculate the area of a parallelogram with base 15 cm and perpendicular height 8 cm.",["23 cm²","46 cm²","60 cm²","120 cm²"],3],
+["A circular track has a radius of 14 m. Using π = 22/7, find its circumference.",["44 m","88 m","154 m","616 m"],1],
+["Find the area of a circle with radius 7 cm (use π = 22/7).",["22 cm²","44 cm²","154 cm²","308 cm²"],2],
+["A cuboid has a volume of 360 cm³. If its length is 10 cm and width is 6 cm, find its height.",["4 cm","6 cm","12 cm","60 cm"],1],
+["How many 2 cm cubes can fit inside a box measuring 10 cm by 8 cm by 6 cm?",["40","60","120","240"],1],
+["A flight leaves Hewanorra Airport at 14:40 and lands in Miami 3 hours 35 minutes later. What time does it land?",["17:15","18:05","18:15","18:25"],2],
+["How many hours are there in 5 days and 14 hours?",["114","120","134","144"],2],
+["A car travels 195 km at an average speed of 65 km/h. How long does the journey take?",["2.5 hours","3 hours","3.5 hours","4 hours"],1],
+["A runner completes a 400 m lap in 50 seconds. What is his speed in metres per second?",["6 m/s","8 m/s","10 m/s","20 m/s"],1],
+["How many square centimetres are in 1 square metre?",["100","1,000","10,000","100,000"],2],
+["A rectangular lawn 18 m by 12 m has a 1 m wide path all around the inside edge. What is the area of the remaining grass?",["160 m²","186 m²","200 m²","216 m²"],0],
+["Convert 245 minutes into hours and minutes.",["3 hrs 45 mins","4 hrs 05 mins","4 hrs 15 mins","4 hrs 25 mins"],1],
+["A shop opens at 8:15 a.m. and closes at 5:30 p.m. How long is it open?",["8 hrs 15 mins","9 hrs 15 mins","9 hrs 45 mins","10 hrs 15 mins"],1],
+["If 1 inch ≈ 2.5 cm, how many centimetres are in 14 inches?",["30 cm","32.5 cm","35 cm","37.5 cm"],2],
+["A tank is 3/4 full and holds 450 litres of water. What is the full capacity of the tank?",["500 L","550 L","600 L","675 L"],2],
+["How many leap years occur between 2019 and 2030?",["2","3","4","5"],1]
 ];
 
-const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
+const T8=[
+["What is the sum of interior angles in a regular hexagon?",["360°","540°","720°","900°"],2],
+["Each interior angle of an equilateral triangle measures:",["45°","60°","90°","120°"],1],
+["In an isosceles triangle, the unequal angle measures 40°. What is the size of each of the two equal angles?",["40°","70°","80°","140°"],1],
+["Two angles on a straight line are (2x + 10)° and 70°. Find the value of x.",["40","50","55","100"],1],
+["Which quadrilateral has only one pair of parallel sides?",["Parallelogram","Rhombus","Rectangle","Trapezium"],3],
+["How many faces does a hexagonal prism have?",["6","7","8","12"],2],
+["How many edges does a triangular-based pyramid (tetrahedron) have?",["4","6","8","9"],1],
+["Which 3D shape has 1 circular flat face, 1 curved surface, and 1 vertex?",["Cylinder","Sphere","Cone","Prism"],2],
+["A compass needle points North-East. Through how many degrees clockwise must it turn to point South-East?",["45°","90°","135°","180°"],1],
+["Which capital letter has both a vertical and a horizontal line of symmetry?",["A","E","H","T"],2],
+["How many lines of symmetry does an equilateral triangle have?",["0","1","2","3"],3],
+["Angles around a single point always add up to:",["90°","180°","270°","360°"],3],
+["What type of angle is formed by the hands of a clock at 4:00?",["Acute","Right","Obtuse","Reflex"],2],
+["Two lines in the same plane that never meet are called:",["Perpendicular","Intersecting","Parallel","Bisectors"],2],
+["A right-angled triangle has angles 90° and 37°. What is the third angle?",["43°","53°","63°","143°"],1],
+["How many vertices does an octagonal prism have?",["8","10","16","24"],2],
+["Which of the following is NOT a polygon?",["Triangle","Circle","Pentagon","Decagon"],1],
+["What is the name of a 9-sided polygon?",["Heptagon","Octagon","Nonagon","Decagon"],2],
+["If a shape is reflected across a mirror line, what changes?",["Its size","Its area","Its orientation (flip)","Its side lengths"],2],
+["A bicycle wheel makes 5 full rotations. Through how many degrees does it turn in total?",["360°","720°","1,440°","1,800°"],3]
+];
+
+const T9=[
+["Find the median of the following numbers: 14, 9, 22, 17, 11, 25, 19.",["14","17","19","22"],1],
+["The mean of 5 numbers is 18. Four of the numbers are 12, 15, 20, and 25. What is the fifth number?",["16","18","20","22"],1],
+["In a bag, there are 5 red, 3 blue, and 2 green marbles. What is the probability of picking a blue marble?",["1/5","3/10","3/7","1/3"],1],
+["A fair six-sided die is rolled once. What is the probability of rolling an even number?",["1/6","1/3","1/2","2/3"],2],
+["In a pie chart, 25% of students prefer cricket. What angle represents cricket on the chart?",["25°","45°","90°","180°"],2],
+["A pie chart shows 120 students' favorite fruits. If Mangoes take up 150°, how many students chose Mangoes?",["40","50","60","75"],1],
+["Simplify: 7a + 4b - 2a + 3b",["5a + 7b","9a + 7b","5a + b","12ab"],0],
+["If m = 5 and n = 3, find the value of m² - 2n.",["4","19","21","31"],1],
+["Solve for x: 3(x + 4) = 27",["5","7","9","11"],0],
+["When a number is doubled and 9 is subtracted, the result is 23. What is the number?",["7","14","16","32"],2],
+["Write an algebraic expression for: '6 less than 4 times a number y'.",["6 - 4y","4y - 6","4(y - 6)","6y - 4"],1],
+["If 2x + 5 = 3x - 4, what is the value of x?",["1","5","9","11"],2],
+["Complete the number pattern: 2, 5, 11, 23, 47, ...?",["71","84","94","95"],3],
+["What is the 8th term in the sequence: 3, 7, 11, 15, ...?",["27","31","35","39"],1],
+["A line graph shows rainfall in Castries: Jan=80mm, Feb=60mm, Mar=50mm, Apr=90mm. What is the average monthly rainfall?",["65 mm","70 mm","75 mm","280 mm"],1],
+["The range of a set of scores is 28. If the lowest score is 14, what is the highest score?",["14","28","42","56"],2],
+["If p / 4 + 3 = 10, what is p?",["7","16","28","52"],2],
+["Expand: 5(2k - 3)",["10k - 3","7k - 8","10k - 15","10k + 15"],2],
+["A spinner has sections numbered 1 to 8. What is the probability of landing on a multiple of 3?",["1/8","1/4","3/8","1/2"],1],
+["The sum of three consecutive whole numbers is 54. What is the largest of the three numbers?",["17","18","19","20"],2]
+];
+
+const T10=[
+["Denzel saved $15.50 each week for 8 weeks, then spent $48.75 on school supplies. How much money does he have left?",["$75.25","$76.25","$85.25","$124.00"],0],
+["A bus ticket costs $2.75 for adults and $1.50 for children. How much do 2 adults and 3 children pay in total?",["$8.50","$9.50","$10.00","$11.50"],2],
+["A farmer harvested 240 dasheen. He sold 3/5 of them at the market and gave 1/4 of the remainder to his neighbour. How many dasheen does he have left?",["24","72","96","144"],1],
+["Simple Interest: Find the interest on $800 at 5% per annum for 3 years.",["$40","$80","$120","$920"],2],
+["A dress costs $140 before tax. If VAT is 12.5%, how much is the VAT alone?",["$12.50","$14.00","$17.50","$157.50"],2],
+["Two bells ring at intervals of 12 minutes and 18 minutes. If they ring together at 9:00 a.m., when will they next ring together?",["9:18 a.m.","9:30 a.m.","9:36 a.m.","10:00 a.m."],2],
+["A rectangular water tank measures 2 m long, 1.5 m wide, and 1 m high. How many litres of water can it hold? (1 m³ = 1,000 L)",["300 L","1,500 L","3,000 L","30,000 L"],2],
+["Maria scored 18/25 on her first test and 34/40 on her second test. By how many percentage points did her score improve?",["10%","12%","13%","16%"],2],
+["A recipe for 6 servings uses 450 g of flour. How much flour is needed for 10 servings?",["600 g","700 g","750 g","900 g"],2],
+["An airplane flew 1,620 km in 2 hours 15 minutes. What was its average speed?",["680 km/h","720 km/h","740 km/h","810 km/h"],1],
+["Share $360 among Tia, Devon, and Maya in the ratio 2:3:4. How much more does Maya get than Tia?",["$40","$80","$120","$160"],1],
+["A shopkeeper bought 50 pens for $75 and sold all of them at $2.00 each. What was his percentage profit?",["25%","30%","33 1/3%","50%"],2],
+["How many tiles measuring 20 cm by 20 cm are needed to cover a square floor of side 4 m?",["100","200","400","800"],2],
+["In a school of 450 pupils, 48% are boys. How many girls attend the school?",["216","224","234","252"],2],
+["A cyclist leaves Vieux Fort at 7:45 a.m. riding at 18 km/h. How far has she travelled by 10:15 a.m.?",["36 km","42 km","45 km","54 km"],2],
+["The perimeter of a rectangle is 64 cm. If its length is 3 times its width, find its area.",["144 cm²","192 cm²","240 cm²","256 cm²"],1],
+["Evaluate: (3/4 + 1/2) ÷ 5/8",["25/32","1 1/4","2","2 1/2"],2],
+["A cinema has 18 rows with 24 seats in each row. If 389 tickets are sold, how many seats are empty?",["33","43","53","63"],1],
+["Find the value of x if the mean of 14, 19, x, and 27 is 21.",["20","22","24","26"],2],
+["A clock gains 4 minutes every hour. If it is set correctly at 8:00 a.m., what time will it show when the true time is 2:30 p.m.?",["2:52 p.m.","2:54 p.m.","2:56 p.m.","3:00 p.m."],2]
+];
+
+const tests=[
+{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
+{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
+];
 let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
 
-// Shared Study Duration Timer (syncs with Child's Progress Report & Registration)
 let sessionSeconds = parseInt(localStorage.getItem('caribprep_study_seconds') || '0', 10);
 function formatDuration(sec) {
   const h = String(Math.floor(sec / 3600)).padStart(2, '0');
@@ -236,7 +313,7 @@ function renderQ(){
   document.getElementById('backBtn').style.display=curQ===0?'none':'block';
   document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
   document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):''; 
+  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
   document.getElementById('waBox').style.display=locked?'block':'none';
 }
 
@@ -266,3 +343,20 @@ function sendWA(){
   let lines=[
     "*Carib Prep Saint Lucia - CPEA Mathematics*",
     "Student: "+name+" (Grade 6)",
+    "Test: "+tests[curTest].name,
+    "Score: "+finalScore+" / 20 ("+Math.round((finalScore/20)*100)+"%)",
+    "Study Time: "+mins+" mins",
+    "Date: "+new Date().toLocaleDateString()
+  ];
+  let url="https://wa.me"+num+"?text="+encodeURIComponent(lines.join("\n"));
+  window.open(url,"_blank");
+}
+
+let savedName=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';
+if(savedName) document.getElementById('studentName').value=savedName;
+let savedNum=localStorage.getItem('caribprep_parent_num')||localStorage.getItem('peplink_parent_phone')||'';
+if(savedNum) document.getElementById('parentNum').value=savedNum;
+renderQ();
+</script>
+</body>
+</html>
