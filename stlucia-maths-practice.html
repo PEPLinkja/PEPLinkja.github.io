@@ -271,30 +271,8 @@ const T10=[
 ["Find the value of x if the mean of 14, 19, x, and 27 is 21.",["20","22","24","26"],2],
 ["A clock gains 4 minutes every hour. If it is set correctly at 8:00 a.m., what time will it show when the true time is 2:30 p.m.?",["2:52 p.m.","2:54 p.m.","2:56 p.m.","3:00 p.m."],2]
 ];
-  const tests=[
-{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
-{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
-];
-let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
-const letters=["A","B","C","D"];
-let sessionSeconds=parseInt(localStorage.getItem('caribprep_study_seconds')||'0',10);
-setInterval(()=>{sessionSeconds++;localStorage.setItem('caribprep_study_seconds',sessionSeconds);},1000);
-function saveToProgress(){
-let nameEl=document.getElementById('studentName');
-let name=(nameEl.value||'').trim().replace(/\s+/g," ");
-if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
-if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
-localStorage.setItem('peplink_last_child',name);
-localStorage.setItem('peplink_student_name',name);
-localStorage.setItem('caribprep_student_name',name);
-localStorage.setItem('peplink_last_grade',"Grade 6");
-localStorage.setItem('caribprep_country',"lc");
-let weak=[];
-tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
-let mins=Math.max(1,Math.round(sessionSeconds/60));
-let entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,minutes:mins,weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
-let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
-lcAll.push(entry);
+
+
   const tests=[
 {name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
 {name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
