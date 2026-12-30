@@ -1,1 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - Saint Lucia CPEA Science<title>
+<style>
+*{box-sizing:border-box}<
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
+.card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
+.top{background:#16324f;color:#fff;text-align:center;padding:22px 15px}
+.top h1{margin:0;font-size:24px}
+.top p{margin:8px 0 0;font-size:15px;color:#cbd5e1}
+.sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 16px}
+.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+.tab.active{background:#0b5ed7;color:#fff}
+.qhead{padding:14px 18px 4px;color:#475569;font-size:15px;font-weight:600}
+.qtext{padding:4px 18px 12px;font-size:19px;font-weight:700;line-height:1.35}
+#opts{padding:0 18px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-weight:500}
+.opt.selected{background:#dbeafe;border-color:#0b5ed7;font-weight:700}
+.nav{display:flex;gap:12px;padding:10px 18px}
+.btn{flex:1;background:#16324f;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+#backBtn{background:#e2e8f0;color:#1e293b}
+#submitBtn{background:#219653;margin:8px 18px;width:calc(100% - 36px)}
+#result{text-align:center;font-size:19px;font-weight:800;color:#16324f;padding:10px 18px}
+#waBox{padding:6px 18px}
+input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:10px}
+#waBtn{background:#25d366}
+.small{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
+.homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+.nameBox{padding:0 18px}
+.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Science(Saint Lucia)<br>200 Questions - 10 Tests</p></div>
+<div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
+<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Denzel Morgan"></div>
+<div class="tabs" id="tabs"></div>
+<div class="qhead" id="qhead"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
+<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (758) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<a href="child-progress.html?c=lc&subject=Language Arts" onclick="this.href='child-progress.html?c=lc&subject=Science&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<a href="javascript:history.back()" class="homeBtn">← Back to CPEA Centre</a>
+</div>
+<script>
+const T1=[
+["Which is a living thing?",["Rock","Mango tree","Water","Sand"],1],
+["All living things need:",["Food, water and air","Plastic","Electricity","Glass"],0],
+["Photosynthesis takes place mainly in the:",["Root","Stem","Leaf","Flower"],2],
+["Plants need ___ for photosynthesis.",["Sunlight, water and carbon dioxide","Soil only","Oxygen only","Darkness"],0],
+["Gas released by plants in photosynthesis is:",["Carbon dioxide","Oxygen","Nitrogen","Smoke"],1],
+["Function of roots is to:",["Make seeds","Absorb water and anchor plant","Make food","Attract bees"],1],
+["Function of stem is to:",["Support plant and carry water","Make pollen","Absorb sunlight only","Store seeds"],0],
+["Pollination is transfer of pollen from:",["Leaf to root","Anther to stigma","Seed to soil","Flower to leaf"],1],
+["Bees help plants by:",["Eating leaves","Pollinating flowers","Making rain","Digging soil"],1],
+["Seed dispersal by wind: example is:",["Coconut","Dandelion / silk cotton seed","Mango","Peanut"],1],
+["Coconut is dispersed mainly by:",["Wind","Water","Animals eating it","Explosion"],1],
+["Which animal is a herbivore?",["Lion","Goat","Eagle","Snake"],1],
+["Which animal is a carnivore?",["Cow","Rabbit","Shark","Goat"],2],
+["Animal that eats plants and animals is:",["Herbivore","Carnivore","Omnivore","Producer"],2],
+["In food chain grass → grasshopper → frog → snake, producer is:",["Grasshopper","Grass","Frog","Snake"],1],
+["In that chain, frog is a:",["Producer","Prey of snake and predator of grasshopper","Decomposer","Herbivore"],1],
+["Decomposers such as fungi:",["Make food from sunlight","Break down dead matter","Hunt animals","Make oxygen only"],1],
+["Habitat is:",["Food an animal eats","Place where organism lives","How animal moves","Young animal"],1],
+["Saint Lucia parrot is:",["Endemic / found naturally only in Saint Lucia","Found everywhere","Extinct","A fish"],0],
+["Protecting mangroves helps because they:",["Cause erosion","Shelter young fish and protect coast","Block rain","Make sand"],1]
+];
+const T2=[
+["Organ that pumps blood around body is:",["Liver","Heart","Lung","Kidney"],1],
+["Lungs are used for:",["Digestion","Breathing / gas exchange","Pumping blood","Filtering urine"],1],
+["Gas we breathe in for respiration is:",["Carbon dioxide","Oxygen","Nitrogen only","Helium"],1],
+["Gas we breathe out most is:",["Oxygen","Carbon dioxide","Hydrogen","Smoke"],1],
+["Digestion begins in the:",["Stomach","Mouth","Intestine","Liver"],1],
+["Food is broken down and nutrients absorbed mainly in:",["Small intestine","Heart","Lung","Bone"],0],
+["Skeleton helps to:",["Support and protect body","Digest food","Pump blood","Make urine"],0],
+["Skull protects:",["Heart","Brain","Lungs","Stomach"],1],
+["Ribs protect:",["Heart and lungs","Brain","Kidneys only","Legs"],0],
+["Muscles work in pairs to:",["Move bones","Make blood","Digest food","See"],0],
+["Sense organ for sight is:",["Ear","Eye","Tongue","Skin"],1],
+["Balanced diet should contain:",["Only carbohydrates","Carbohydrates, proteins, fats, vitamins, minerals and water","Only sugar","Only meat"],1],
+["Protein foods help mainly for:",["Growth and repair","Energy only","Seeing","Breathing"],0],
+["Carbohydrate foods such as yam and breadfruit give mainly:",["Energy","Bones","Blood","Vitamins only"],0],
+["Vitamin C in oranges helps prevent:",["Scurvy / keeps gums healthy","Broken bones","Blindness only","Fever"],0],
+["Drinking clean water helps:",["Dehydration","Keep body hydrated and healthy","Make teeth fall out","Stop breathing"],1],
+["Exercise helps heart by:",["Weakening it","Making it stronger","Stopping it","Making blood dirty"],1],
+["Smoking harms mainly:",["Lungs and heart","Hair only","Nails","Teeth only"],0],
+["Germs can spread by:",["Washing hands","Coughing without covering mouth","Clean water","Cooking food"],1],
+["Washing hands with soap helps prevent:",["Disease","Growth","Hunger","Sleep"],0]
+];
+  const T3=[
+["Three states of matter are:",["Solid, liquid, gas","Hard, soft, wet","Ice, water, steam only","Metal, wood, plastic"],0],
+["Ice melting to water is:",["Freezing","Melting","Evaporation","Condensation"],1],
+["Water turning to vapour is:",["Condensation","Evaporation","Freezing","Melting"],1],
+["Vapour turning to liquid on cold glass is:",["Evaporation","Condensation","Melting","Boiling"],1],
+["Water freezes at:",["0°C","10°C","50°C","100°C"],0],
+["Water boils at sea level at:",["50°C","80°C","100°C","120°C"],2],
+["Which material is a good conductor of heat?",["Wood","Metal spoon","Plastic","Rubber"],1],
+["Which material is an insulator?",["Copper","Iron","Foam / rubber","Aluminium"],2],
+["To separate sand from water, use:",["Magnet","Filtration","Evaporation only","Sieving large stones"],1],
+["To separate iron nails from sand, use:",["Filter","Magnet","Water","Heat"],1],
+["To get salt from seawater, use:",["Filtration","Evaporation","Magnet","Sieving"],1],
+["Sugar dissolving in water forms a:",["Mixture that is a solution","New solid","Gas","Suspension only"],0],
+["Which change is reversible?",["Burning wood","Melting ice","Cooking egg","Rusting iron"],1],
+["Which change is irreversible?",["Freezing water","Burning paper","Melting wax","Dissolving sugar"],1],
+["Rusting of iron needs:",["Air and water","Dry air only","Oil","Paint"],0],
+["Painting iron helps prevent:",["Melting","Rusting","Magnetism","Conducting"],1],
+["Which material floats on water?",["Stone","Wood","Iron nail","Coin"],1],
+["Air is a mixture mainly of:",["Oxygen only","Nitrogen and oxygen","Carbon dioxide only","Water vapour only"],1],
+["Which is transparent?",["Wood","Clear glass","Cardboard","Metal"],1],
+["Soil with much humus is good for plants because it is:",["Dry and sandy","Rich in nutrients","Full of stones","Salty"],1]
+];
+const T4=[
+["Main source of energy for Earth is:",["Moon","Sun","Wind","Coal"],1],
+["Solar panel changes sunlight to:",["Sound","Electricity","Heat only","Food"],1],
+["Which is renewable energy?",["Coal","Oil","Solar / wind","Natural gas"],2],
+["Which is non-renewable?",["Wind","Solar","Coal","Water power"],2],
+["Light travels in:",["Curved lines","Straight lines","Circles","Zigzag only"],1],
+["Shadow forms when light is:",["Reflected","Blocked by opaque object","Bent by water","Turned off"],1],
+["Mirror image is due to:",["Refraction","Reflection","Absorption","Shadow"],1],
+["Straw looks bent in water due to:",["Reflection","Refraction","Shadow","Magnetism"],1],
+["Sound is made by:",["Vibrations","Light","Heat","Magnetism"],0],
+["Sound travels fastest through:",["Vacuum","Air","Water","Solid such as metal"],3],
+["Sound cannot travel through:",["Air","Water","Vacuum / empty space","Wood"],2],
+["Pitch of sound depends on how ___ vibrations are.",["Loud","Fast / frequency","Long","Heavy"],1],
+["Complete circuit needs:",["Battery, wire and bulb in closed loop","Open switch","Broken wire","No battery"],0],
+["Switch in circuit:",["Makes electricity","Opens or closes circuit","Stores light","Changes colour"],1],
+["Which material conducts electricity?",["Rubber","Copper wire","Wood","Plastic"],1],
+["Which is electrical insulator?",["Iron","Copper","Rubber coating","Aluminium"],2],
+["Adding more batteries in simple circuit makes bulb:",["Dimmer","Brighter","Go out always","Same"],1],
+["Adding more bulbs in series makes each bulb:",["Brighter","Dimmer","Explode","Same"],1],
+["Heat travels through metal spoon by:",["Conduction","Reflection","Evaporation","Magnetism"],0],
+["Dark surfaces in sunlight become hotter because they:",["Reflect heat","Absorb heat","Make cold","Block air"],1]
+];
+const T5=[
+["Force that pulls objects to Earth is:",["Friction","Gravity","Magnetism","Push"],1],
+["Friction acts to:",["Speed up sliding","Oppose motion / slow sliding","Make objects float","Attract iron"],1],
+["Rough surface gives ___ friction than smooth.",["Less","More","No","Same"],1],
+["Oil on bicycle chain reduces:",["Gravity","Friction","Weight","Magnetism"],1],
+["Magnet attracts:",["Wood","Iron / steel","Plastic","Paper"],1],
+["Like poles of magnets:",["Attract","Repel","Stick always","Do nothing"],1],
+["Unlike poles of magnets:",["Repel","Attract","Break","Heat up"],1],
+["Compass needle points north because Earth acts like a:",["Battery","Giant magnet","Mirror","Spring"],1],
+["Lever example is:",["Seesaw / crowbar","Wheel","Screw","Pulley only"],0],
+["Inclined plane / ramp helps to:",["Lift load with less force","Make load heavier","Stop gravity","Make heat"],0],
+["Pulley helps to:",["Change direction of force to lift load","Make electricity","Cut wood","Measure temperature"],0],
+["Wheel and axle example is:",["Bicycle wheel","Wedge","Lever","Ramp"],0],
+["Wedge example is:",["Knife / axe blade","Pulley","Wheel","Spring"],0],
+["Screw is like a wrapped:",["Lever","Inclined plane","Pulley","Magnet"],1],
+["Push or pull is a:",["Energy","Force","Material","Circuit"],1],
+["Object moves faster when force is:",["Smaller","Greater in direction of motion","Opposite only","Removed"],1],
+["Floating depends on shape and material; boat floats because it:",["Is heavy","Displaces water / traps air","Is metal only","Has engine"],1],
+["Air resistance slows:",["Falling parachute","Stone in vacuum","Magnet","Light"],0],
+["Streamlined fish shape reduces:",["Gravity","Water resistance","Weight","Friction in air only"],1],
+["Measuring force instrument is:",["Thermometer","Spring balance / newton meter","Ruler","Balance scale only"],1]
+];
+const T6=[
+["Water cycle order is:",["Evaporation → condensation → precipitation","Precipitation → evaporation → condensation only","Condensation → evaporation → collection only","Rain → sun → cloud only"],0],
+["Clouds form by:",["Evaporation","Condensation of vapour","Freezing soil","Rain falling"],1],
+["Precipitation means:",["Sunshine","Rain, snow or hail falling","Wind","Evaporation"],1],
+["Hurricane season in Caribbean is mainly:",["December to February","June to November","March only","All year equally"],1],
+["Instrument to measure temperature is:",["Barometer","Thermometer","Rain gauge","Anemometer"],1],
+["Rain gauge measures:",["Wind speed","Rainfall amount","Temperature","Pressure"],1],
+["Anemometer measures:",["Rain","Wind speed","Heat","Earthquakes"],1],
+["Soufrière in Saint Lucia is known for:",["Snow","Volcanic sulphur springs","Desert","Glacier"],1],
+["Volcano forms when ___ reaches surface.",["Water","Magma / lava","Sand","Ice"],1],
+["Earthquake is caused by:",["Wind","Movement of rocks under Earth","Rain","Tides"],1],
+["Soil erosion is increased by:",["Planting trees","Removing vegetation / deforestation","Terracing","Grass cover"],1],
+["Planting trees on hillside helps prevent:",["Erosion and landslides","Rain","Sunlight","Growth"],0],
+["Rock formed from cooled lava is:",["Sedimentary","Igneous","Metamorphic","Soil"],1],
+["Fossils are found mainly in ___ rocks.",["Igneous","Sedimentary","Volcanic glass","Metal"],1],
+["Earth rotates on its axis once in:",["1 hour","24 hours / 1 day","30 days","365 days"],1],
+["Day and night are caused by:",["Moon moving","Earth rotating","Sun moving around Earth","Clouds"],1],
+["Earth orbits Sun once in:",["1 day","1 month","1 year","10 years"],2],
+["Moon shines because it:",["Makes own light","Reflects sunlight","Is on fire","Reflects Earth heat"],1],
+["Phases of Moon are caused by:",["Clouds","Changing view of sunlit part as Moon orbits Earth","Earth shadow every night","Sun turning off"],1],
+["Planet closest to Sun is:",["Venus","Mercury","Earth","Mars"],1]
+];
+ const T7=[
+["Ecosystem includes:",["Living things only","Living things and their environment","Rocks only","Weather only"],1],
+["Producer in ocean food chain is:",["Shark","Phytoplankton / algae","Tuna","Whale"],1],
+["If frogs decrease, grasshoppers may:",["Decrease","Increase because fewer predators","Disappear","Become producers"],1],
+["Adaptation of cactus to dry place is:",["Large thin leaves","Thick stem storing water","No roots","Soft fruit"],1],
+["Fish adaptation for water is:",["Lungs","Gills and streamlined body","Feathers","Hooves"],1],
+["Bird beak shape is adapted to:",["Colour","Type of food it eats","Age","Sex only"],1],
+["Camouflage helps animal to:",["Be seen","Hide from predators / prey","Run faster","Make sound"],1],
+["Pollution of rivers by sewage can cause:",["More oxygen","Disease and death of fish","Cleaner water","More plants only"],1],
+["Plastic in sea harms turtles because they may:",["Eat it mistaking for jellyfish","Use it as shell","Grow faster","Swim better"],0],
+["Recycling helps to:",["Use more resources","Reduce waste and save resources","Pollute land","Cut trees"],1],
+["Reduce, reuse, recycle means first try to:",["Buy more","Use less / reduce waste","Throw away","Burn plastic"],1],
+["Composting food scraps makes:",["Plastic","Rich soil / humus","Glass","Smoke only"],1],
+["Greenhouse gases trap:",["Light only","Heat in atmosphere","Rain","Sound"],1],
+["Burning fossil fuels increases:",["Oxygen","Carbon dioxide","Rain only","Soil"],1],
+["Sea level rise threatens Saint Lucia coast by:",["Flooding and erosion","Snow","More land","Colder sea"],0],
+["Coral reefs are important because they:",["Shelter marine life and protect coast","Cause hurricanes","Block boats only","Make sand dirty"],0],
+["Overfishing means:",["Fishing too much so stocks decline","Fishing once","Protecting fish","Using nets"],0],
+["Closed season for lobster helps:",["Catch more babies","Allow breeding and stock recovery","Raise price only","Stop fishing forever"],1],
+["Endangered species is one that:",["Is common","Is at risk of extinction","Is dangerous","Lives in sea"],1],
+["Extinct means:",["Rare","No longer exists","Sleeping","Migrating"],1]
+];
+const T8=[
+["First step in investigation is to:",["Draw conclusion","Ask question / observe problem","Make graph","Write report only"],1],
+["Hypothesis is:",["Proven fact","Prediction to test","Result table","Conclusion"],1],
+["Fair test means change ___ variable at a time.",["All","One","No","Two or more"],1],
+["Variable you change is:",["Controlled variable","Independent / changed variable","Result","Constant only"],1],
+["Variable you measure is:",["Dependent / measured variable","Changed variable","Control","Hypothesis"],0],
+["To test if plants need light, keep same:",["Water, soil and type of plant","Light only different, all else same","Everything different","Nothing same"],1],
+["Control plant in experiment is used to:",["Compare results","Make graph","Water other plant","Hide result"],0],
+["Repeating experiment helps make results:",["Less reliable","More reliable","Faster","Colourful"],1],
+["Table is used to:",["Record results clearly","Make prediction","Ask question","Draw plant"],0],
+["Bar graph is best to compare:",["Amounts in categories","Story order","Temperature over time only","Map places"],0],
+["Line graph is best to show:",["Change over time","Favourite fruit","Names","Shapes"],0],
+["Conclusion should be based on:",["Guess","Evidence / results","Friend opinion","Title"],1],
+["Instrument to measure length accurately is:",["Thermometer","Ruler / metre rule","Scale","Clock"],1],
+["Instrument to measure mass is:",["Ruler","Balance / scale","Thermometer","Measuring cylinder"],1],
+["Measuring cylinder measures:",["Mass","Volume of liquid","Length","Temperature"],1],
+["Unit for temperature is:",["Metres","Degrees Celsius","Grams","Litres"],1],
+["Unit for volume of liquid is:",["Grams","Millilitres / litres","Centimetres","Seconds"],1],
+["Safety rule in science: never ___ unknown substances.",["Look at","Taste","Record","Label"],1],
+["If glass breaks, you should:",["Pick up with hands","Tell teacher","Hide it","Kick it"],1],
+["Observation using senses, example is:",["I think it will grow","Leaf is green and smooth","It will rain tomorrow","Plant needs light"],1]
+];
+  const T9=[
+["Which group are vertebrates?",["Insects","Fish, birds, mammals","Worms","Snails"],1],
+["Mammal young are fed with:",["Eggs","Milk from mother","Leaves","Fish"],1],
+["Birds are covered with:",["Scales","Feathers","Fur","Shell"],1],
+["Amphibian example is:",["Lizard","Frog","Snake","Turtle"],1],
+["Insect has ___ legs.",["6","8","4","10"],0],
+["Spider is not insect because it has:",["6 legs","8 legs","Wings","Antennae only"],1],
+["Life cycle of butterfly is:",["Egg → larva → pupa → adult","Egg → adult → larva","Pupa → egg → adult","Larva → egg → pupa"],0],
+["Tadpole changes into frog by:",["Photosynthesis","Metamorphosis","Pollination","Germination"],1],
+["Seed needs ___ to germinate.",["Light only","Water, air and warmth","Soil always","Fertilizer always"],1],
+["First part to emerge from seed is usually:",["Leaf","Root","Flower","Fruit"],1],
+["Which is inherited trait?",["Scar","Eye colour","Haircut","Language spoken"],1],
+["Offspring look like parents but are:",["Identical always","Not identical, vary","Different species","Clones always"],1],
+["Microorganisms include:",["Bacteria and fungi / yeast","Trees","Fish","Birds"],0],
+["Yeast is used to make bread rise by producing:",["Oxygen","Carbon dioxide","Water","Sugar"],1],
+["Bacteria can be helpful in:",["Making yoghurt / decomposing","Causing all disease only","Making plastic","Burning wood"],0],
+["To prevent mould on bread, keep it:",["Warm and damp","Cool and dry","In water","In sunlight wet"],1],
+["Which food group gives vitamins to fight disease?",["Fruits and vegetables","Oils only","Sugar","Salt"],0],
+["Teeth for tearing meat are:",["Incisors","Canines","Molars","Wisdom only"],1],
+["Molars are for:",["Cutting","Grinding food","Tearing","Holding"],1],
+["Brushing teeth helps prevent:",["Tooth decay / plaque","Growth","Hunger","Bad eyesight"],0]
+];
+const T10=[
+["Sun, Earth, Moon: which is star?",["Earth","Moon","Sun","All"],2],
+["Order of planets from Sun: Mercury, Venus, ___, Mars",["Jupiter","Earth","Saturn","Neptune"],1],
+["Largest planet is:",["Earth","Jupiter","Mars","Venus"],1],
+["Gravity on Moon is ___ than Earth.",["Greater","Less","Same","Zero"],1],
+["Tides are caused mainly by:",["Wind","Moon's gravity","Rain","Earth rotation only"],1],
+["Which material is magnetic?",["Aluminium foil","Steel nail","Copper coin","Wood"],1],
+["Evaporation is faster when:",["Cold and still","Warm and windy","Covered","Humid only"],1],
+["Condensation on mirror after shower is because vapour:",["Freezes","Cools and turns liquid","Evaporates","Burns"],1],
+["Food chain arrow points to:",["Producer","Animal that eats / energy flow","Sun","Decomposer only"],1],
+["If plants die, herbivores will:",["Increase","Decrease / starve","Become carnivores","Make food"],1],
+["Circuit bulb will not light if switch is:",["Closed","Open","Metal","Plastic"],1],
+["Shadow is longest in:",["Midday","Early morning / late evening","Noon","Midnight"],1],
+["Sound pitch higher when string is:",["Longer","Shorter / tighter","Looser","Thicker only"],1],
+["Force to stop moving bicycle is applied by:",["Gravity only","Friction in brakes","Magnetism","Light"],1],
+["Water is conserved by:",["Leaving tap on","Fixing leaks and turning off tap","Washing car daily","Long showers"],1],
+["Saint Lucia's main water source problem in dry season is:",["Too much rain","Low reservoir / river levels","Snow","Sea water in taps"],1],
+["Boiling water kills:",["Minerals","Many germs","Salt","Sand"],1],
+["Filtering water removes:",["Dissolved salt","Dirt / solid particles","Germs all","Colour all"],1],
+["Chlorine in water helps:",["Add taste","Kill germs","Make hard","Colour water"],1],
+["Best conclusion from plant in dark growing pale and weak is plants need:",["Soil only","Light for healthy growth","Music","Bigger pot"],1]
+];
+  const tests=[
+{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},
+{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}
+];
+let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
+const letters=["A","B","C","D"];
+let sessionSeconds=parseInt(localStorage.getItem('caribprep_study_seconds')||'0',10);
+setInterval(()=>{sessionSeconds++;localStorage.setItem('caribprep_study_seconds',sessionSeconds);},1000);
+function saveToProgress(){
+let nameEl=document.getElementById('studentName');
+let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+if(!name){name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';}
+if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
+localStorage.setItem('peplink_last_child',name);
+localStorage.setItem('peplink_student_name',name);
+localStorage.setItem('caribprep_student_name',name);
+localStorage.setItem('peplink_last_grade',"Grade 6");
+localStorage.setItem('caribprep_country',"lc");
+let weak=[];
+tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
+let mins=Math.max(1,Math.round(sessionSeconds/60));
+let entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Mathematics",test:tests[curTest].name,score:finalScore,total:20,minutes:mins,weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
+let lcAll=JSON.parse(localStorage.getItem('caribprep_progress_lc')||'[]');
+lcAll.push(entry);
+localStorage.setItem('caribprep_progress_lc',JSON.stringify(lcAll));
+let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
+all.push(entry);
+localStorage.setItem('caribprep_progress',JSON.stringify(all));
+       }
+  function renderTabs(){
+document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');
+}
+function renderQ(){
+renderTabs();
+let q=tests[curTest].qs[curQ];
+document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
+document.getElementById('qtext').innerText=q[0];
+document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
+document.getElementById('backBtn').style.display=curQ===0?'none':'block';
+document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
+document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
+document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
+document.getElementById('waBox').style.display=locked?'block':'none';
+}
+function pick(i){if(locked)return;answers[curQ]=i;renderQ();}
+function nextQ(){if(curQ<19){curQ++;renderQ();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();}}
+function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
+function submitTest(){
+if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
+if(locked&&alreadySaved){alert('Already saved to Progress');return;}
+locked=true;
+finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
+if(!alreadySaved){saveToProgress();alreadySaved=true;}
+renderQ();
+}
+  function sendWA(){
+let name=(document.getElementById('studentName').value||localStorage.getItem('peplink_last_child')||'Student').trim();
+let raw=document.getElementById('parentNum').value;
+let num=raw.replace(/\D/g,'');
+if(num.length===7)num='1758'+num;
+if(num){localStorage.setItem('peplink_parent_phone',num);localStorage.setItem('caribprep_parent_num',raw);}
+let mins=Math.max(1,Math.round(sessionSeconds/60));
+let lines=["*Carib Prep Saint Lucia - CPEA Mathematics*","Student: "+name+" (Grade 6)","Test: "+tests[curTest].name,"Score: "+finalScore+" / 20 ("+Math.round((finalScore/20)*100)+"%)","Study Time: "+mins+" mins","Date: "+new Date().toLocaleDateString()];
+let url="https://wa.me/"+num+"?text="+encodeURIComponent(lines.join("\n"));
+window.open(url,"_blank");
+}
+let savedName=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';
+if(savedName)document.getElementById('studentName').value=savedName;
+let savedNum=localStorage.getItem('caribprep_parent_num')||localStorage.getItem('peplink_parent_phone')||'';
+if(savedNum)document.getElementById('parentNum').value=savedNum;
+renderQ();
+</script>
+</body>
+</html>
+  
+
 
