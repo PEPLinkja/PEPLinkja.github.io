@@ -34,20 +34,16 @@
       <img src="logoo.png" alt="Carib Prep" class="brand-logo">
       <p>Enter Your Access Code to Start</p>
     </div>
-
     <div class="body">
       <div class="already" id="alreadyBox">
         <b style="color:#1a6b2e;font-size:19px;">✅ You already unlocked <span id="alreadyGrade"></span></b>
         <p style="margin:8px 0 14px;color:#444;">No need to type your code again.</p>
         <button class="continue-btn" onclick="goToLanding()">Continue →</button>
       </div>
-
       <div class="divider" id="codeDivider"><span>OR ADD ANOTHER CODE</span></div>
-
       <label>Access Code</label>
       <input id="codeInput" placeholder="PEP4-001-404-BF">
       <button class="btn" onclick="enterCode()">ENTER & START →</button>
-
       <div class="msg ok" id="okMsg"></div>
       <div class="msg err" id="errMsg"></div>
       <button class="back" onclick="location.href='index.html'">← Back to Home</button>
@@ -55,90 +51,76 @@
     </div>
   </div>
 </div>
-
 <script>
 const c = new URLSearchParams(window.location.search).get("c") || "jm";
-
 const COUNTRY_INFO = {
   jm: { sample: "PEP4-001-404-BF", next: "carib-menu.html?c=jm" },
   tt: { sample: "SEA-001-404-BF", next: "carib-menu.html?c=tt" },
   bb: { sample: "CEE-001-404-BF", next: "carib-menu.html?c=bb" },
-  gd: { sample: "CPEA-001-404-BF", next: "carib-menu.html?c=gd" },
-  lc: { sample: "CPEA-001-505-LC", next: "carib-menu.html?c=lc" }
+  gd: { sample: "CPEA5-001-505-GD", next: "carib-menu.html?c=gd" },
+  lc: { sample: "CPEA5-001-505-LC", next: "carib-menu.html?c=lc" }
 };
-
 const activeCountry = COUNTRY_INFO[c] || COUNTRY_INFO.jm;
 document.getElementById("codeInput").placeholder = activeCountry.sample;
 document.title = "Carib Prep - Login";
-
 const VALID_CODES = {
   "PEP4-001-404-BF": { country: "jm", grade: "grade4" },
   "PEP5-001-505-AX": { country: "jm", grade: "grade5" },
   "PEP6-001-606-AA": { country: "jm", grade: "grade6" },
   "SEA-001-404-BF":  { country: "tt", grade: "sea" },
   "CEE-001-404-BF":  { country: "bb", grade: "cee" },
-  "CPEA-001-404-BF": { country: "gd", grade: "cpea" },
-  "CPEA-001-505-LC": { country: "lc", grade: "cpea" }
+  "CPEA5-001-505-GD": { country: "gd", grade: "grade5" },
+  "CPEA6-001-606-GD": { country: "gd", grade: "grade6" },
+  "CPEA-001-404-BF": { country: "gd", grade: "grade6" },
+  "CPEA5-001-505-LC": { country: "lc", grade: "grade5" },
+  "CPEA6-001-606-LC": { country: "lc", grade: "grade6" },
+  "CPEA-001-505-LC": { country: "lc", grade: "grade6" }
 };
-
 let deviceId = localStorage.getItem('peplink_device_id');
 if(!deviceId){
   deviceId = 'TAB-' + Math.random().toString(36).slice(2,10).toUpperCase();
   localStorage.setItem('peplink_device_id', deviceId);
 }
-
 let usedCodes = JSON.parse(localStorage.getItem('peplink_used_codes') || '{}');
 let unlockKey = 'peplink_unlocked_' + c;
 let unlocked = JSON.parse(localStorage.getItem(unlockKey) || '[]');
-
 if(unlocked.length > 0){
   document.getElementById('alreadyBox').style.display = 'block';
   document.getElementById('codeDivider').style.display = 'block';
-  let label = unlocked.map(g => g.replace('grade','Grade ').toUpperCase()).join(' + ');
+  let label = unlocked.map(g => g.replace('grade','Grade ').replace('cpea','Grade 6').toUpperCase()).join(' + ');
   document.getElementById('alreadyGrade').textContent = label;
 }
-
-function goToLanding(){
-  window.location.href = activeCountry.next;
-}
-
+function goToLanding(){ window.location.href = activeCountry.next; }
 function saveUnlock(grade){
   if(!unlocked.includes(grade)){
     unlocked.push(grade);
     localStorage.setItem(unlockKey, JSON.stringify(unlocked));
   }
 }
-
 function enterCode(){
   let code = document.getElementById('codeInput').value.trim().toUpperCase();
   document.getElementById('okMsg').style.display='none';
   document.getElementById('errMsg').style.display='none';
   if(!code){ showErr('Please type your Access Code first.'); return; }
-
   const entry = VALID_CODES[code];
-
   if(!entry){
     showErr('Code not recognized. Check your code or <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>.');
     return;
   }
-
   if(entry.country !== c){
     showErr('This code is for another country. Tap "Back to Home" and select the right island.');
     return;
   }
-
   if(usedCodes[code] && usedCodes[code] !== deviceId){
     showErr('This code is already used on another tablet. <a href="https://wa.me" target="_blank" style="color:#a00;text-decoration:underline;">WhatsApp 876-595-1650</a>');
     return;
   }
-
   usedCodes[code] = deviceId;
   localStorage.setItem('peplink_used_codes', JSON.stringify(usedCodes));
   saveUnlock(entry.grade);
   showOk('Unlocked! Opening...');
   setTimeout(()=>{ goToLanding(); }, 700);
 }
-
 function showOk(t){ let e=document.getElementById('okMsg'); e.textContent=t; e.style.display='block'; }
 function showErr(t){ let e=document.getElementById('errMsg'); e.innerHTML=t; e.style.display='block'; }
 </script>
