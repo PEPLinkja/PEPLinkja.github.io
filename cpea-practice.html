@@ -43,7 +43,7 @@ body{background:#f4f6f9;color:#fff;display:flex;flex-direction:column;align-item
 <div class="card-title"><span>🌍</span><span>Social Studies</span></div>
 <div class="card-subtitle">50-Item Multiple Choice Practice</div>
 </a>
-<a href="cpea-mock.html?c=gd" id="mockBtn" class="card-btn btn-green">
+<a href="grenada-mock.html" id="mockBtn" class="card-btn btn-green">
 <div class="card-title"><span>📋</span><span>Mock Tests</span></div>
 <div class="card-subtitle">4-Subject External Exam • CXC Style</div>
 </a>
@@ -59,7 +59,7 @@ document.getElementById("mathBtn").href=(c==="lc")?"stlucia-maths-practice.html"
 document.getElementById("langBtn").href="cpea-language-arts.html?c="+c;
 document.getElementById("sciBtn").href="cpea-science.html?c="+c;
 document.getElementById("socBtn").href="cpea-social-studies.html?c="+c;
-document.getElementById("mockBtn").href="cpea-mock.html?c="+c;
+document.getElementById("mockBtn").href=(c==="lc")?"cpea-mock.html?c=lc":"grenada-mock.html";
 document.getElementById("backBtn").href=(c==="lc")?"cpea-lc.html?c=lc":"cpea.html?c=gd";
 </script>
 </body>
