@@ -35,13 +35,11 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <div class="pill">All 3 Terms • Offline Ready ✓</div>
 </div>
 
-<!-- Single Exam Card (TT, BB, GD, LC) -->
 <a href="sea.html?c=tt" id="examBtn" class="card-blue">
 <h2 id="examTitle">SEA</h2>
 <p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
 </a>
 
-<!-- Jamaica 3-Grade Section (JM Only) -->
 <div id="jmGrades" style="display:none">
 <a href="grade4.html" id="grade4-link" class="card-blue">
 <h2>GRADE 4</h2>
@@ -54,6 +52,17 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <a href="grade6.html" id="grade6-link" class="card-blue">
 <h2>GRADE 6</h2>
 <p>Final PEP Preparation<br>Full PEP practice, mock exams and test skills</p>
+</a>
+</div>
+
+<div id="cpeaGrades" style="display:none">
+<a href="#" id="cpea-grade5-link" class="card-blue">
+<h2>GRADE 5</h2>
+<p>CPEA Foundation Year<br>Build skills, project, book report &amp; portfolio</p>
+</a>
+<a href="#" id="cpea-grade6-link" class="card-blue">
+<h2>GRADE 6</h2>
+<p>Final CPEA Preparation<br>Full CPEA practice, mock exams and test skills</p>
 </a>
 </div>
 
@@ -78,8 +87,8 @@ let c=new URLSearchParams(window.location.search).get("c")||"tt";
 const CONFIG={
 tt:{flag:"🇹🇹",sub:"Trinidad & Tobago's Digital SEA Learning Platform",examTitle:"SEA",examDesc:"Secondary Entrance Assessment • Lessons, Practice & Mock Exams",examLink:"sea.html",foot:"Carib Prep - Trinidad & Tobago SEA Learning Platform"},
 bb:{flag:"🇧🇧",sub:"Barbados' Digital Common Entrance Learning Platform",examTitle:"COMMON ENTRANCE",examDesc:"BSSEE Preparation • Lessons, Practice & Mock Exams",examLink:"cee.html",foot:"Carib Prep - Barbados Common Entrance Learning Platform"},
-gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
-lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
+gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",grade5Link:"cpea-grade5.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
+lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",grade5Link:"cpea-lc-grade5.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
 jm:{flag:"🇯🇲",sub:"Jamaica's Digital PEP Learning Platform",examTitle:"PEP",examDesc:"Primary Exit Profile • Lessons, Practice & Mock Exams",examLink:"menu.html",foot:"Carib Prep - Jamaica PEP Learning Platform"}
 };
 if(!CONFIG[c])c="tt";
@@ -93,28 +102,37 @@ document.getElementById("homeBtn").href="index.html?c="+c;
 document.getElementById("cFoot").textContent=d.foot;
 document.title="Carib Prep";
 
+function lockGrade(id,grade,unlocked,link){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const badge=document.createElement("div");
+  badge.className="lock-badge";
+  if(!unlocked.includes(grade)){
+    el.classList.add("locked");
+    el.href="login.html?c="+c;
+    badge.textContent="🔒 Locked - Tap to Unlock";
+  }else{
+    el.classList.add("unlocked");
+    el.href=link+"?c="+c;
+    badge.textContent="✅ Unlocked - Tap to Open";
+  }
+  el.appendChild(badge);
+}
+
 if(c==="jm"){
   document.getElementById("examBtn").style.display="none";
   document.getElementById("jmGrades").style.display="block";
   const unlocked=JSON.parse(localStorage.getItem("peplink_unlocked_jm")||"[]");
-  function lockGrade(id,grade){
-    const el=document.getElementById(id);
-    if(!el)return;
-    const badge=document.createElement("div");
-    badge.className="lock-badge";
-    if(!unlocked.includes(grade)){
-      el.classList.add("locked");
-      el.href="login.html?c=jm";
-      badge.textContent="🔒 Locked - Tap to Unlock";
-    }else{
-      el.classList.add("unlocked");
-      badge.textContent="✅ Unlocked - Tap to Open";
-    }
-    el.appendChild(badge);
-  }
-  lockGrade("grade4-link","grade4");
-  lockGrade("grade5-link","grade5");
-  lockGrade("grade6-link","grade6");
+  lockGrade("grade4-link","grade4",unlocked,"grade4.html");
+  lockGrade("grade5-link","grade5",unlocked,"grade5.html");
+  lockGrade("grade6-link","grade6",unlocked,"grade6.html");
+}else if(c==="gd"||c==="lc"){
+  document.getElementById("examBtn").style.display="none";
+  document.getElementById("cpeaGrades").style.display="block";
+  let unlocked=JSON.parse(localStorage.getItem("peplink_unlocked_"+c)||"[]");
+  if(unlocked.includes("cpea")&&!unlocked.includes("grade6"))unlocked.push("grade6");
+  lockGrade("cpea-grade5-link","grade5",unlocked,d.grade5Link);
+  lockGrade("cpea-grade6-link","grade6",unlocked,d.examLink);
 }else{
   document.getElementById("examTitle").textContent=d.examTitle;
   document.getElementById("examDesc").textContent=d.examDesc;
