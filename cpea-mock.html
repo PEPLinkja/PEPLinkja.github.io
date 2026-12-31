@@ -40,6 +40,26 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 .small{font-size:13px;color:#64748b}
 .weak{font-size:13px;color:#b91c1c;background:#fef2f2;padding:8px;border-radius:8px;margin-top:8px}
 .clearBtn{background:#dc3545;color:#fff;border:none;padding:12px;border-radius:12px;width:100%;font-weight:700;font-size:15px;margin-top:10px;cursor:pointer}
+  function showHome(){updateStarPill();var main=document.getElementById("main");main.innerHTML=`
+<input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown" value="${localStorage.getItem('caribprep_student_name')||''}">
+<div class="top-nav"><a class="back-pill" href="index.html">← Home</a></div>
+
+<div class="section-title">📝 Quick Batches • 6 Questions</div><hr class="section-line">
+<button class="btn" onclick="showBatches('maths')"><span>🧮 Mathematics (10 Batches)</span><span>${doneCount('maths')}/10 ➔</span></button>
+<button class="btn blue" onclick="showBatches('language')"><span>📚 Language Arts (10 Batches)</span><span>${doneCount('language')}/10 ➔</span></button>
+<button class="btn purple" onclick="showBatches('science')"><span>🔬 Science (10 Batches)</span><span>${doneCount('science')}/10 ➔</span></button>
+<button class="btn orange" onclick="showBatches('social')"><span>🌍 Social Studies (10 Batches)</span><span>${doneCount('social')}/10 ➔</span></button>
+
+<div class="section-title">⏱️ Timed Full Exams • 50 Questions</div><hr class="section-line">
+<a class="btn exam" href="paper1-math.html"><span>🧮 Full Math Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-la.html"><span>📚 Full Language Arts Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-science.html"><span>🔬 Full Science Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-social.html"><span>🌍 Full Social Studies Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+
+<div class="section-title">🎧 Extra Practice</div><hr class="section-line">
+<a class="btn" href="Trivia.html" style="background:#6d28d9;border-bottom-color:#4c1d95;"><span>🎧 Voice Trivia (5 Batches)</span><span>Play ➔</span></a>
+
+<button class="progressBtn" onclick="showProgress()">📊 View My Progress Report →</button>`;}
 </style>
 </head>
 <body>
@@ -107,15 +127,22 @@ function doneCount(sub){return DATA[sub].batches.filter(function(_,i){return sco
 function showHome(){updateStarPill();var main=document.getElementById("main");main.innerHTML=`
 <input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown" value="${localStorage.getItem('caribprep_student_name')||''}">
 <div class="top-nav"><a class="back-pill" href="index.html">← Home</a></div>
+
+<div class="section-title">📝 Quick Batches • 6 Questions</div><hr class="section-line">
 <button class="btn" onclick="showBatches('maths')"><span>🧮 Mathematics (10 Batches)</span><span>${doneCount('maths')}/10 ➔</span></button>
 <button class="btn blue" onclick="showBatches('language')"><span>📚 Language Arts (10 Batches)</span><span>${doneCount('language')}/10 ➔</span></button>
 <button class="btn purple" onclick="showBatches('science')"><span>🔬 Science (10 Batches)</span><span>${doneCount('science')}/10 ➔</span></button>
 <button class="btn orange" onclick="showBatches('social')"><span>🌍 Social Studies (10 Batches)</span><span>${doneCount('social')}/10 ➔</span></button>
-<a class="btn" href="paper1-math.html" style="background:#1e3a5f;border-bottom-color:#0f172a;"><span>⏱️ Full Math Exam</span><span>50 Qs ➔</span></a>
-<a class="btn" href="paper1-la.html" style="background:#0369a1;border-bottom-color:#075985;"><span>⏱️ Full Language Arts Exam</span><span>50 Qs ➔</span></a>
-<a class="btn" href="paper1-science.html" style="background:#5b21b6;border-bottom-color:#4c1d95;"><span>⏱️ Full Science Exam</span><span>50 Qs ➔</span></a>
-<a class="btn" href="paper1-social.html" style="background:#9a3412;border-bottom-color:#7c2d12;"><span>⏱️ Full Social Studies Exam</span><span>50 Qs ➔</span></a>
+
+<div class="section-title">⏱️ Timed Full Exams • 50 Questions</div><hr class="section-line">
+<a class="btn exam" href="paper1-math.html"><span>🧮 Full Math Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-la.html"><span>📚 Full Language Arts Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-science.html"><span>🔬 Full Science Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+<a class="btn exam" href="paper1-social.html"><span>🌍 Full Social Studies Exam</span><span class="exam-badge">50 Qs ➔</span></a>
+
+<div class="section-title">🎧 Extra Practice</div><hr class="section-line">
 <a class="btn" href="Trivia.html" style="background:#6d28d9;border-bottom-color:#4c1d95;"><span>🎧 Voice Trivia (5 Batches)</span><span>Play ➔</span></a>
+
 <button class="progressBtn" onclick="showProgress()">📊 View My Progress Report →</button>`;}
 function showBatches(sub){var main=document.getElementById("main");main.innerHTML=`
 <input type="text" id="studentName" placeholder="Enter Student Full Name" value="${localStorage.getItem('caribprep_student_name')||''}">
