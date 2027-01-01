@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - Trinidad & Tobago SEA English Language Arts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
+.card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
+.top{background:#16324f;color:#fff;text-align:center;padding:22px 15px}
+.top h1{margin:0;font-size:24px}
+.top p{margin:8px 0 0;font-size:15px;color:#cbd5e1}
+.sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 16px}
+.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 18px;border-radius:20px;font-size:15px;cursor:pointer}
+.tab.active{background:#0b5ed7;color:#fff}
+.qhead{padding:14px 18px 4px;color:#475569;font-size:15px;font-weight:600}
+.qtext{padding:4px 18px 12px;font-size:19px;font-weight:700;line-height:1.35}
+#opts{padding:0 18px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-weight:500}
+.opt.selected{background:#dbeafe;border-color:#0b5ed7;font-weight:700}
+.nav{display:flex;gap:12px;padding:10px 18px}
+.btn{flex:1;background:#16324f;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+#backBtn{background:#e2e8f0;color:#1e293b}
+#submitBtn{background:#219653;margin:8px 18px;width:calc(100% - 36px)}
+#result{text-align:center;font-size:19px;font-weight:800;color:#16324f;padding:10px 18px}
+#waBox{padding:6px 18px}
+input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:10px}
+#waBtn{background:#25d366}
+.small{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
+.homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+.nameBox{padding:0 18px}
+.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top"><h1>Carib Prep</h1><p>Standard 5 SEA - English Language Arts (Trinidad &amp; Tobago)<br>200 Questions - 10 Tests</p></div>
+<div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
+<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Aiden Mohammed"></div>
+<div class="tabs" id="tabs"></div>
+<div class="qhead" id="qhead"></div>
+<div class="qtext" id="qtext"></div>
+<div id="opts"></div>
+<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
+<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 18685551234"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<a href="child-progress.html?subject=SEA%20English%20Language%20Arts" onclick="this.href='child-progress.html?subject=SEA%20English%20Language%20Arts&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<a href="javascript:history.back()" class="homeBtn">← Back to SEA Centre</a>
+</div>
+<script>
+const T1=[
+["Choose correct spelling.",["seperate","separate","separete","separite"],1],
+["Choose correct spelling.",["occured","ocurred","occurred","occurrred"],2],
+["Choose correct spelling.",["neccessary","necessary","necesary","necessery"],1],
+["Choose correct spelling.",["enviroment","environment","envirenment","enviornment"],1],
+["Choose correct spelling.",["goverment","government","governement","govemment"],1],
+["Choose correct spelling.",["accomodate","accommodate","acommodate","accomoddate"],1],
+["Choose correct spelling.",["embarass","embarrass","embarras","embaress"],1],
+["Choose correct spelling.",["definately","definitely","definitly","definetly"],1],
+["Choose correct spelling.",["publically","publicly","publicaly","publisly"],1],
+["Choose correct spelling.",["wierd","weird","weerd","wired"],1],
+["Choose correct spelling.",["recieve","receive","receve","recive"],1],
+["Choose correct spelling.",["believe","beleive","belive","beleve"],0],
+["Choose correct spelling.",["acheive","achieve","achive","acheve"],1],
+["Choose correct spelling.",["questionaire","questionnaire","questionnair","quesionnaire"],1],
+["Choose correct spelling.",["independant","independent","independdent","indipendent"],1],
+["Choose correct spelling.",["existance","existence","existense","existentce"],1],
+["Choose correct spelling.",["occassion","occasion","ocasion","occation"],1],
+["Choose correct spelling.",["tommorrow","tomorrow","tomorow","tommorow"],1],
+["Choose correct spelling.",["until","untill","untile","untilll"],0],
+["Choose correct spelling.",["withing","within","withen","whithin"],1]
+];
+const T2=[
+["Which sentence is punctuated correctly?",["Where are you going.","Where are you going?","Where are you going,","Where are you going!"],1],
+["Which needs a capital letter?",["monday","school","teacher","book"],0],
+["Choose correct punctuation: I bought apples ___ oranges and bananas.",[",",".","?","!"],0],
+["Which is correct?",["Its raining today.","It's raining today.","Its' raining today.","It raining today."],1],
+["Apostrophe shows possession in:",["The dogs bone","The dog's bone","The dogs' bone is","Dogs bone"],1],
+["Which sentence uses commas correctly?",["After lunch, we played football.","After, lunch we played football.","After lunch we, played football.","After lunch we played, football."],0],
+["Direct speech correct:",["He said, I am tired.","He said, 'I am tired.'","He said 'I am tired'","He said, I am tired"],1],
+["Which end mark for exclamation?",[".","?",",","!"],3],
+["Capital letter needed for:",["river","trinidad","island","sea"],1],
+["Which is correct?",["Mr. Smith is here.","mr. Smith is here.","Mr smith is here.","MR. smith is here."],0],
+["Choose correct: ___ going to school today.",["Their","There","They're","Theirs"],2],
+["Choose correct: Put book over ___.",["their","there","they're","theirs"],1],
+["Choose correct: That is ___ house.",["their","there","they're","them"],0],
+["Which sentence is correct?",["The boys' shoes are wet.","The boys shoes are wet.","The boy's shoes is wet.","The boys's shoes are wet."],0],
+["Colon is used to:",["End sentence","Introduce list","Show question","Show possession"],1],
+["Which is correct list punctuation?",["I need: pen, pencil and ruler.","I need pen: pencil and ruler.","I need pen, pencil: and ruler.","I: need pen pencil ruler."],0],
+["Question mark needed after:",["Tell me your name","What is your name","I know your name","Your name is Aiden"],1],
+["Which title capitalisation correct?",["the lion king","The Lion King","The lion King","the Lion king"],1],
+["Apostrophe in don't replaces:",["o","n","t","d"],0],
+["Which sentence correct?",["On Friday, we go to Port of Spain.","on Friday, we go to Port of Spain.","On friday, we go to port of spain.","On Friday we go to port Of Spain."],0]
+];
+const T3=[
+["Noun in sentence: The dog barked loudly.",["dog","barked","loudly","The"],0],
+["Verb in sentence: She sings beautifully.",["She","sings","beautifully",""],1],
+["Adjective in: tall boy",["tall","boy","the","is"],0],
+["Adverb in: He ran quickly.",["He","ran","quickly",""],2],
+["Pronoun in: They are happy.",["They","are","happy",""],0],
+["Preposition in: Book on table.",["Book","on","table","the"],1],
+["Conjunction in: I like tea and coffee.",["I","like","and","tea"],2],
+["Choose correct verb: She ___ to school daily.",["go","goes","going","gone"],1],
+["Choose correct verb: They ___ playing now.",["is","am","are","was"],2],
+["Past tense of go",["goed","went","gone","going"],1],
+["Past tense of teach",["teached","taught","teach","teaching"],1],
+["Plural of child",["childs","childes","children","childrens"],2],
+["Plural of leaf",["leafs","leaves","leafes","leavs"],1],
+["Plural of man",["mans","men","mens","manes"],1],
+["Choose correct: Neither boy ___ present.",["are","were","was","have"],2],
+["Choose correct: The team ___ won.",["have","has","are","were"],1],
+["Comparative of good",["gooder","better","best","more good"],1],
+["Superlative of bad",["worse","worst","baddest","more bad"],1],
+["Choose correct: She is taller ___ me.",["then","than","that","to"],1],
+["Choose correct: I have lived here ___ 2020.",["for","since","from","at"],1]
+];
+const T4=[
+["Synonym for happy",["sad","joyful","angry","tired"],1],
+["Antonym for brave",["strong","cowardly","bold","fearless"],1],
+["Synonym for begin",["end","start","finish","stop"],1],
+["Antonym for ancient",["old","modern","antique","early"],1],
+["Synonym for rapid",["slow","fast","weak","late"],1],
+["Antonym for generous",["kind","selfish","giving","helpful"],1],
+["Word meaning very big",["tiny","enormous","small","narrow"],1],
+["Synonym for scared",["afraid","brave","calm","happy"],0],
+["Antonym for victory",["win","defeat","success","triumph"],1],
+["Synonym for purchase",["sell","buy","borrow","steal"],1],
+["Antonym for transparent",["clear","opaque","bright","thin"],1],
+["Synonym for difficult",["easy","hard","simple","light"],1],
+["Word for person who writes books",["author","actor","artist","editor"],0],
+["Word for group of lions",["pack","pride","herd","flock"],1],
+["Group of birds",["flock","herd","pack","swarm"],0],
+["Female of actor (traditional)",["actress","actoress","she-actor","actors"],0],
+["Young of horse",["calf","foal","kid","cub"],1],
+["Sound made by dog",["meow","bark","roar","bleat"],1],
+["Synonym for noisy",["quiet","loud","silent","calm"],1],
+["Antonym for expand",["grow","contract","stretch","increase"],1]
+];
+const T5=[
+["Passage: Maya planted seeds. She watered them daily. Soon green shoots appeared. What did Maya do daily?",["Planted seeds","Watered seeds","Picked flowers","Sold plants"],1],
+["Passage above: Shoots appeared because Maya",["ignored seeds","watered them","covered them","moved them"],1],
+["Passage: The river flooded after heavy rain. Villagers moved to higher ground. Why did they move?",["For fun","To be safe","To fish","To farm"],1],
+["Main idea of flood passage",["Rain is good","Flood danger","Fishing","Farming"],1],
+["Passage: Tom studied hard. He passed his exam with high marks. Tom passed because he",["was lucky","studied hard","cheated","slept"],1],
+["Word 'high' in passage means",["tall","good","loud","far"],1],
+["Passage: Bees visit flowers. They carry pollen. This helps plants make seeds. Bees help plants by",["eating leaves","carrying pollen","making honey only","stinging"],1],
+["Pollen helps plants to",["make seeds","grow roots","change colour","make shade"],0],
+["Passage: Sara lost her keys. She searched her bag, desk and pockets. Finally she found them under her book. Where were keys?",["In bag","On desk","Under book","In pocket"],2],
+["Sara searched first mentioned place",["desk","bag","pockets","book"],1],
+["Passage: Carnival is colourful. People wear costumes and dance to calypso. Carnival music mentioned is",["reggae","calypso","soca only","jazz"],1],
+["People wear ___ at Carnival.",["uniforms","costumes","suits","pyjamas"],1],
+["Passage: The library is quiet. Students read and borrow books. Library is place to",["play football","read books","cook","swim"],1],
+["Borrow means",["take and return","keep forever","buy","sell"],0],
+["Passage: Rain fell all night. Roads were wet in morning. Roads wet because",["sun shone","rain fell","wind blew","cars passed"],1],
+["Inference: Wet roads in morning suggest",["rain at night","snow","fire","drought"],0],
+["Passage: Grandma told stories. Children listened eagerly. Eagerly means",["bored","keenly","sleepily","angrily"],1],
+["Who told stories?",["Children","Grandma","Teacher","Neighbour"],1],
+["Passage: Aiden trained every day. He won race. Winning was result of",["training","luck only","new shoes","weather"],0],
+["Best title for Aiden passage",["Lazy Boy","Hard Work Pays","Rainy Day","Lost Race"],1]
+];
+  const T6=[
+["Choose correct spelling.",["acident","accident","acciddent","aciddent"],1],
+["Choose correct spelling.",["address","adress","addres","addrress"],0],
+["Choose correct spelling.",["apparantly","apparently","aparently","apparentely"],1],
+["Choose correct spelling.",["basicly","basically","basicaly","bassically"],1],
+["Choose correct spelling.",["begining","beginning","beginnning","beggining"],1],
+["Choose correct spelling.",["cemetary","cemetery","cemetory","cemetry"],1],
+["Choose correct spelling.",["collegue","colleague","coleague","colleage"],1],
+["Choose correct spelling.",["comming","coming","comeing","commin"],1],
+["Choose correct spelling.",["completly","completely","compleetly","completley"],1],
+["Choose correct spelling.",["concious","conscious","consious","consciouse"],1],
+["Choose correct spelling.",["curiousity","curiosity","curiosety","curioisty"],1],
+["Choose correct spelling.",["dissapear","disappear","disapear","dissappear"],1],
+["Choose correct spelling.",["drunkeness","drunkenness","drunkness","drunkenes"],1],
+["Choose correct spelling.",["excellant","excellent","exelent","excelllent"],1],
+["Choose correct spelling.",["experiance","experience","experiense","expereince"],1],
+["Choose correct spelling.",["familar","familiar","familier","familliar"],1],
+["Choose correct spelling.",["finaly","finally","finnaly","finalley"],1],
+["Choose correct spelling.",["foriegn","foreign","forein","foregn"],1],
+["Choose correct spelling.",["fourty","forty","fortey","fourtty"],1],
+["Choose correct spelling.",["freind","friend","frend","friand"],1]
+];
+const T7=[
+["Choose correct verb: The children ___ in yard.",["is","are","am","was"],1],
+["Choose correct: He don't / doesn't like peas.",["don't","doesn't","isn't","aren't"],1],
+["Past tense of bring",["bringed","brought","brang","bringing"],1],
+["Past tense of catch",["catched","caught","catcht","catching"],1],
+["Plural of potato",["potatos","potatoes","potatoe","potaties"],1],
+["Plural of wife",["wifes","wives","wifees","wive"],1],
+["Choose correct: I saw ___ elephant.",["a","an","the a","one a"],1],
+["Choose correct: She is ___ honest girl.",["a","an","the a","one"],1],
+["Pronoun replacing Mary: ___ is my friend.",["He","She","It","They"],1],
+["Possessive pronoun: This book is ___.",["my","mine","me","I"],1],
+["Choose correct: Between you and ___.",["I","me","my","mine"],1],
+["Adverb of time in: We leave tomorrow.",["We","leave","tomorrow",""],2],
+["Choose correct comparative: This is ___ than that.",["more better","better","best","gooder"],1],
+["Choose correct: He runs ___ than me.",["fast","faster","fastest","more fast"],1],
+["Superlative of happy",["happier","happiest","most happy","happyest"],1],
+["Choose correct: I ___ my homework yesterday.",["do","did","done","does"],1],
+["Choose correct: She has ___ her lunch.",["eat","ate","eaten","eating"],2],
+["Choose correct: They were ___ football.",["play","plays","playing","played yesterday now"],2],
+["Conjunction showing reason: I stayed home ___ I was ill.",["but","because","or","and"],1],
+["Conjunction showing contrast: He is poor ___ happy.",["because","but","so","or"],1]
+];
+const T8=[
+["Poem: Sun smiles brightly in sky. Figure of speech?",["Simile","Personification","Metaphor","Alliteration"],1],
+["'As brave as lion' is",["Metaphor","Simile","Personification","Rhyme"],1],
+["'Time is money' is",["Simile","Metaphor","Alliteration","Personification"],1],
+["Peter Piper picked peppers. Device?",["Alliteration","Simile","Metaphor","Rhyme"],0],
+["Words rhyming with light",["dark","bright","lamp","sun"],1],
+["Poet is person who",["writes poems","sings only","paints","acts"],0],
+["Stanza in poem is",["line","verse group","title","rhyme"],1],
+["'Boom! Crash!' words imitating sound are",["Onomatopoeia","Simile","Metaphor","Alliteration"],0],
+["Mood of poem about funeral likely",["joyful","sad","funny","excited"],1],
+["'Her voice is music' suggests voice is",["loud","pleasant","silent","rough"],1],
+["Graphic: Bar chart title 'Favourite Fruit' shows mango tallest. Most popular is",["banana","mango","apple","orange"],1],
+["Advertisement purpose is to",["inform only","persuade to buy","tell story","give exam"],1],
+["Slogan is",["long story","short catchy phrase","poem","letter"],1],
+["Notice: 'No Parking' means",["park here","do not park","free parking","park slowly"],1],
+["Recipe is type of text that",["tells story","gives instructions","persuades","reports news"],1],
+["Headline in newspaper is",["main title","last paragraph","picture","advert"],0],
+["Caption under picture",["explains picture","is title","is story","is poem"],0],
+["Table of contents shows",["chapters and pages","answers","pictures only","author"],0],
+["Index in book helps find",["topics alphabetically","chapters in order","pictures","cover"],0],
+["Glossary gives",["meanings of words","stories","questions","maps"],0]
+];
+const T9=[
+["Passage: Kevin's kite flew high. Wind pulled string. Suddenly string broke and kite drifted away. Why did kite drift?",["Kevin let go","String broke","Rain fell","Kite was heavy"],1],
+["Kevin likely felt",["happy","sad","angry at wind only","sleepy"],1],
+["Passage: Farmers plant in rainy season. Crops need water to grow. Farmers plant then because",["soil dry","rain helps crops","sun hot","wind strong"],1],
+["Crops need ___ to grow.",["water","stones","plastic","smoke"],0],
+["Passage: The museum displays old artefacts. Students learned about history. Artefacts are",["new toys","old objects","books only","pictures only"],1],
+["Students visited museum to learn",["maths","history","music","sport"],1],
+["Passage: Lisa practised piano daily. At concert she played perfectly. Perfect playing due to",["practice","luck","new piano","audience"],0],
+["Concert is",["exam","musical performance","lesson","practice"],1],
+["Passage: Turtle lays eggs on beach. Babies hatch and crawl to sea. Baby turtles go to",["forest","sea","river only","nest"],1],
+["Eggs laid on",["sea","beach","tree","rock"],1],
+["Passage: Firefighters rushed to burning house. They sprayed water and saved family. Firefighters used",["sand","water","oil","blankets only"],1],
+["They saved",["house only","family","furniture","car"],1],
+["Passage: Market vendors sell fruits. Mangoes, oranges and bananas are fresh. Which fruit mentioned?",["Apple","Mango","Grapes","Pear"],1],
+["Fresh means",["old","recently picked","rotten","dried"],1],
+["Passage: Jaden forgot umbrella. Rain soaked his uniform. He was wet because",["he swam","no umbrella in rain","he fell in river","sweat"],1],
+["Soaked means",["dry","very wet","clean","torn"],1],
+["Passage: School garden has tomatoes. Students water and weed it. Weeding removes",["plants","unwanted plants","soil","water"],1],
+["Garden crop mentioned",["carrots","tomatoes","cabbage","peppers"],1],
+["Best title: turtle passage",["Life of Turtle","Fishing","Beach Games","Sea Storm"],0],
+["Inference: Lisa practised daily shows she is",["lazy","disciplined","careless","shy"],1]
+];
+const T10=[
+["Choose correct spelling.",["grammar","grammer","gramar","grammmer"],0],
+["Synonym for courageous",["fearful","brave","weak","shy"],1],
+["Antonym for permanent",["lasting","temporary","forever","fixed"],1],
+["Noun in: Happiness is important.",["Happiness","is","important",""],0],
+["Choose correct: ___ is your name?",["What","Where","When","Why"],0],
+["Punctuation: Wow ___ That is amazing.",[".","?","!"," ,"],2],
+["Past tense of write",["writed","wrote","written yesterday I","writing"],1],
+["Plural of box",["boxs","boxes","boxies","box"],1],
+["Choose correct: She ___ singing yesterday.",["is","was","are","am"],1],
+["Word meaning to look quickly",["stare","glance","gaze","watch long"],1],
+["Group of fish",["school","herd","pack","flock"],0],
+["Choose correct: I have ___ finished.",["yet","already","still not","ever"],1],
+["Adjective in: beautiful flower",["beautiful","flower","the","is"],0],
+["Choose correct spelling.",["separate","seperate","separete","separite"],0],
+["Antonym for expand",["contract","grow","stretch","widen"],0],
+["Choose correct: Neither of them ___ here.",["are","is","were","have"],1],
+["Simile example",["He is lion","He is like lion","Lion roars","Brave lion"],1],
+["Capital letter needed:",["spanish","english subject","monday","all of these"],3],
+["Choose correct: Your / You're welcome.",["Your","You're","Yours","Youre"],1],
+["Main idea is",["detail","central point","example","title only"],1]
+];
+const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}];
+let curTest=0,curQ=0,answers=new Array(),locked=false,finalScore=0,alreadySaved=false;
+const letters=["A","B","C","D"];
+function saveToProgress(){
+  let nameEl=document.getElementById('studentName');
+  let name=(nameEl.value||'').trim().replace(/\s+/g," ");
+  if(!name){name=localStorage.getItem('caribprep_student_name')||'';}
+  if(!name){name=prompt("Enter student full name for Progress Report:"); if(!name) return; name=name.trim().replace(/\s+/g," "); nameEl.value=name;}
+  localStorage.setItem('caribprep_student_name',name);
+  localStorage.setItem('caribprep_last_child',name);
+  localStorage.setItem('caribprep_last_grade',"Standard 5 SEA");
+  let weak=new Array();
+  tests.at(curTest).qs.forEach((q,i)=>{if(answers.at(i)!==q.at(2)) weak.push(q.at(0));});
+  let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
+  all.push({name:name.toLowerCase(),displayName:name,grade:"Standard 5 SEA",subject:"English Language Arts",test:tests.at(curTest).name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
+  localStorage.setItem('caribprep_progress',JSON.stringify(all));
+}
+function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
+function renderQ(){
+  renderTabs();
+  let q=tests.at(curTest).qs.at(curQ);
+  document.getElementById('qhead').innerText=tests.at(curTest).name+" - Question "+(curQ+1)+" of 20";
+  document.getElementById('qtext').innerText=q.at(0);
+  document.getElementById('opts').innerHTML=q.at(1).map((o,i)=>`<button class="opt ${answers.at(curQ)===i?'selected':''}" onclick="pick(${i})">${letters.at(i)}. ${o}</button>`).join('');
+  document.getElementById('backBtn').style.display=curQ===0?'none':'block';
+  document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
+  document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
+  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):''; 
+  document.getElementById('waBox').style.display=locked?'block':'none';
+}
+function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
+function nextQ(){if(curQ<19){curQ++; renderQ();}}
+function prevQ(){if(curQ>0){curQ--; renderQ();}}
+function switchTest(i){curTest=i;curQ=0;answers=new Array();locked=false;finalScore=0;alreadySaved=false;renderQ();}
+function submitTest(){
+  if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
+  if(locked&&alreadySaved){alert('Already saved to Progress');return;}
+  locked=true; finalScore=answers.filter((a,i)=>a===tests.at(curTest).qs.at(i).at(2)).length;
+  if(!alreadySaved){saveToProgress(); alreadySaved=true;}
+  renderQ();
+}
+function sendWA(){
+  let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,'');
+  if(num) localStorage.setItem('caribprep_parent_num',raw);
+  let msg="Carib Prep - Trinidad & Tobago SEA English Language Arts - "+tests.at(curTest).name+" - Score: "+finalScore+"/20";
+  window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg));
+}
+document.getElementById('parentNum').value=localStorage.getItem('caribprep_parent_num')||'';
+document.getElementById('studentName').value=localStorage.getItem('caribprep_student_name')||'';
+switchTest(0);
+</script>
+</body>
+</html>
