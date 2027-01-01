@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - SEA Mock Tests</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.header{background:#1a365d;color:#fff;text-align:center;padding:22px 15px;border-radius:0 0 22px 22px}
+.header h1{margin:0;font-size:24px}
+.header p{margin:7px 0;color:#cbd5e1}
+.star-pill{display:inline-block;background:#fed100;color:#1a365d;font-weight:800;padding:5px 13px;border-radius:20px;margin-top:8px}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.btn{display:flex;align-items:center;justify-content:space-between;background:#219653;color:white;padding:17px;border-radius:14px;font-weight:700;font-size:17px;margin:12px 0;border:0;border-bottom:4px solid #166534;width:100%;text-align:left;cursor:pointer}
+.btn.blue{background:#007bff;border-bottom-color:#0056b3}
+.btn.purple{background:#7c3aed;border-bottom-color:#5b21b6}
+.btn.orange{background:#ea580c;border-bottom-color:#9a3412}
+.btn.black{background:#000;border-bottom-color:#333}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.back-pill{background:#000;color:white;border:0;padding:10px 15px;border-radius:20px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.section-title{font-size:18px;font-weight:800;margin:18px 0 8px}
+.card{background:white;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 6px #0000000c}
+#studentName{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin:8px 0}
+.batch-row{display:flex;justify-content:space-between;align-items:center;background:white;border-left:6px solid #219653;padding:16px;border-radius:12px;margin:10px 0;width:100%;text-align:left;font-weight:700;font-size:16px;cursor:pointer}
+.batch-row.blue{border-left-color:#007bff}
+.batch-row.purple{border-left-color:#7c3aed}
+.badge{background:#e2e8f0;padding:4px 9px;border-radius:10px;font-size:12px;white-space:nowrap}
+.badge.done{background:#d4edda;color:#155724}
+.q-num{font-size:13px;color:#64748b;font-weight:700;margin-bottom:7px}
+.q-text{font-size:17px;font-weight:700;line-height:1.45;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:12px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt.selected{background:#dbeafe;border-color:#2563eb}
+.opt.correct{background:#d4edda;border-color:#28a745}
+.opt.wrong{background:#f8d7da;border-color:#dc3545}
+.exp{display:none;background:#fff3cd;padding:10px;border-radius:8px;margin-top:8px;font-size:14px}
+.action{width:100%;padding:14px;border:0;border-radius:11px;background:#007bff;color:white;font-weight:700;font-size:16px;margin-top:10px;cursor:pointer}
+.action.green{background:#198754}
+.action.orange{background:#e67e22}
+.score-box{display:none;background:#1a365d;color:white;text-align:center;padding:20px;border-radius:14px;margin-top:15px}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:16px Arial;line-height:1.5}
+.small{font-size:13px;color:#64748b}
+.report-card{background:white;padding:14px;border-radius:12px;margin:10px 0;border-left:5px solid #e67e22}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<div class="header">
+<h1>🇹🇹 Carib Prep SEA Mock Tests</h1>
+<p>Trinidad and Tobago · Standard 5</p>
+<div class="star-pill" id="totalProgress">⭐ 0 / 20 Batches Done</div>
+</div>
+
+<div class="wrap" id="main"></div>
+
+<script>
+const BACK_URL="https://peplinkja.github.io/cpea-practice.html?c=lc";
+const STORAGE_KEY="caribprep_sea_mock_progress";
+
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){saved={};}
+
+let currentSubject="";
+let currentBatch=0;
+let answers={};
+
+const DATA={
+maths:{
+title:"Mathematics",
+batches:[
+{name:"Batch 1 - Number Concepts",qs:[
+{q:"What is the value of 7 in 472,815?",o:["7,000","70,000","700","700,000"],a:1,e:"The 7 is in the ten-thousands place."},
+{q:"What is 48,675 rounded to the nearest thousand?",o:["48,000","49,000","48,700","50,000"],a:1,e:"675 rounds the number up to 49,000."},
+{q:"Which is the greatest number?",o:["0.65","0.605","0.56","0.506"],a:0,e:"0.650 is greater than the other decimals."}]},
+{name:"Batch 2 - Operations",qs:[
+{q:"What is 3,485 + 2,769?",o:["6,154","6,254","6,354","6,204"],a:1,e:"3,485 + 2,769 = 6,254."},
+{q:"Calculate 8,000 - 3,675.",o:["4,325","4,425","4,225","4,375"],a:0,e:"8,000 - 3,675 = 4,325."},
+{q:"What is 36 × 24?",o:["824","864","846","884"],a:1,e:"36 × 24 = 864."}]},
+{name:"Batch 3 - Fractions and Decimals",qs:[
+{q:"What is 2/5 + 1/5?",o:["3/10","3/5","2/10","1/5"],a:1,e:"The denominators are the same, so add the numerators."},
+{q:"What is 3/4 of 64?",o:["16","32","48","56"],a:2,e:"64 ÷ 4 = 16; 16 × 3 = 48."},
+{q:"Write 0.25 as a fraction in its simplest form.",o:["1/2","1/3","1/4","1/5"],a:2,e:"0.25 = 25/100 = 1/4."}]},
+{name:"Batch 4 - Percentages and Ratio",qs:[
+{q:"What is 25% of 240?",o:["40","50","60","80"],a:2,e:"One-quarter of 240 is 60."},
+{q:"Simplify the ratio 12:18.",o:["2:3","3:2","4:5","6:9"],a:0,e:"Divide both terms by 6."},
+{q:"A shirt costs $200 and is reduced by 10%. What is the sale price?",o:["$180","$190","$170","$160"],a:0,e:"10% of $200 is $20; $200 - $20 = $180."}]},
+{name:"Batch 5 - Measurement",qs:[
+{q:"How many centimetres are in 3.5 metres?",o:["35","350","3,500","305"],a:1,e:"1 metre = 100 centimetres."},
+{q:"How many minutes are in 2 hours 45 minutes?",o:["145","155","165","175"],a:2,e:"120 + 45 = 165 minutes."},
+{q:"Convert 2.4 kilograms to grams.",o:["240","2,040","2,400","24,000"],a:2,e:"1 kilogram = 1,000 grams."}]},
+{name:"Batch 6 - Geometry",qs:[
+{q:"How many degrees are in a right angle?",o:["45°","90°","180°","360°"],a:1,e:"A right angle measures 90 degrees."},
+{q:"A rectangle is 12 cm long and 5 cm wide. What is its area?",o:["17 cm²","34 cm²","60 cm²","120 cm²"],a:2,e:"Area = length × width = 12 × 5."},
+{q:"How many lines of symmetry does a square have?",o:["2","3","4","6"],a:2,e:"A square has four lines of symmetry."}]},
+{name:"Batch 7 - Perimeter and Area",qs:[
+{q:"Find the perimeter of a square with sides of 8 cm.",o:["16 cm","24 cm","32 cm","64 cm"],a:2,e:"Perimeter = 4 × 8 = 32 cm."},
+{q:"A rectangle has length 9 cm and width 4 cm. Find its perimeter.",o:["13 cm","26 cm","36 cm","18 cm"],a:1,e:"9 + 4 + 9 + 4 = 26 cm."},
+{q:"What is the area of a square with side 7 cm?",o:["14 cm²","28 cm²","49 cm²","56 cm²"],a:2,e:"Area = 7 × 7 = 49 cm²."}]},
+{name:"Batch 8 - Data and Statistics",qs:[
+{q:"Find the mean of 4, 6, 8 and 10.",o:["6","7","8","9"],a:1,e:"28 ÷ 4 = 7."},
+{q:"Find the mode of 2, 4, 4, 5, 6.",o:["2","4","5","6"],a:1,e:"4 appears most often."},
+{q:"Find the range of 12, 18, 7 and 20.",o:["11","12","13","14"],a:2,e:"20 - 7 = 13."}]},
+{name:"Batch 9 - Word Problems",qs:[
+{q:"A school buys 18 boxes of pencils. Each box contains 24 pencils. How many pencils are there?",o:["412","422","432","442"],a:2,e:"18 × 24 = 432."},
+{q:"A bus carries 48 students. How many students can 5 such buses carry?",o:["220","230","240","250"],a:2,e:"48 × 5 = 240."},
+{q:"A family spends $375 from $1,000. How much remains?",o:["$525","$625","$675","$725"],a:1,e:"1,000 - 375 = 625."}]},
+{name:"Batch 10 - Mixed Mathematics",qs:[
+{q:"What is 15% of 300?",o:["30","35","45","60"],a:2,e:"10% is 30 and 5% is 15; total 45."},
+{q:"What is the next number: 3, 6, 12, 24, ...?",o:["30","36","42","48"],a:3,e:"Each number is doubled."},
+{q:"A journey begins at 8:35 a.m. and ends at 10:05 a.m. How long is it?",o:["1 hour 20 minutes","1 hour 30 minutes","1 hour 40 minutes","2 hours"],a:1,e:"The journey lasts 90 minutes."}]}
+],
+},
+language:{
+title:"English Language Arts",
+batches:[
+{name:"Batch 1 - Reading Comprehension",qs:[
+{q:"Read: 'Maya watered the young plants every morning. After several weeks, bright flowers appeared.' What helped the plants grow?",o:["The wind","Maya's care","The darkness","The stones"],a:1,e:"Maya watered and cared for the plants."},
+{q:"What does the word 'young' mean in the passage?",o:["Old","New or not fully grown","Dry","Colourful"],a:1,e:"Young means not fully grown."},
+{q:"Which is the best title for the passage?",o:["A Rainy Day","Maya's Garden","A School Race","The Lost Puppy"],a:1,e:"The passage is about Maya caring for plants."}]},
+{name:"Batch 2 - Grammar",qs:[
+{q:"Choose the sentence with correct subject-verb agreement.",o:["The boys runs quickly.","The boys run quickly.","The boys running quickly.","The boys is running quickly."],a:1,e:"The plural subject boys agrees with run."},
+{q:"Which word is an adjective?",o:["Carefully","Beautiful","Jump","Happiness"],a:1,e:"Beautiful describes a noun."},
+{q:"Choose the correct pronoun: 'Sarah and ___ went to the library.'",o:["me","I","mine","my"],a:1,e:"I is the subject pronoun."}]},
+{name:"Batch 3 - Punctuation and Capitalisation",qs:[
+{q:"Which sentence is punctuated correctly?",o:["Where are you going.","Where are you going?","Where are you going,","Where are you going!"],a:1,e:"A direct question ends with a question mark."},
+{q:"Which word needs a capital letter?",o:["school","monday","pencil","garden"],a:1,e:"Days of the week begin with capital letters."},
+{q:"Choose the correctly punctuated sentence.",o:["I bought apples oranges and pears.","I bought apples, oranges and pears.","I bought, apples oranges and pears.","I bought apples oranges, and pears"],a:1,e:"Commas separate items in a list."}]},
+{name:"Batch 4 - Vocabulary",qs:[
+{q:"Choose the synonym for 'enormous'.",o:["Tiny","Huge","Narrow","Weak"],a:1,e:"Enormous means very large."},
+{q:"Choose the antonym for 'generous'.",o:["Kind","Helpful","Selfish","Friendly"],a:2,e:"Selfish is the opposite of generous."},
+{q:"What does 'exhausted' mean?",o:["Very tired","Very happy","Very angry","Very hungry"],a:0,e:"Exhausted means extremely tired."}]},
+{name:"Batch 5 - Spelling",qs:[
+{q:"Which word is spelled correctly?",o:["Neccessary","Necessary","Necesary","Neccesary"],a:1,e:"Necessary is the correct spelling."},
+{q:"Choose the correct spelling.",o:["Environment","Enviroment","Environmant","Envirnoment"],a:0,e:"Environment is the correct spelling."},
+{q:"Which word is spelled correctly?",o:["Separate","Seperate","Seperete","Separete"],a:0,e:"Separate is the correct spelling."}]},
+{name:"Batch 6 - Tenses",qs:[
+{q:"Choose the correct verb: 'Yesterday, we ___ to the market.'",o:["go","goes","went","going"],a:2,e:"Yesterday indicates the past tense."},
+{q:"Choose the correct sentence.",o:["She have finished her work.","She has finished her work.","She having finished her work.","She finish her work."],a:1,e:"She takes the verb has."},
+{q:"Complete: 'Tomorrow, they ___ the competition.'",o:["won","wins","will enter","entered"],a:2,e:"Tomorrow indicates future time."}]},
+{name:"Batch 7 - Sentence Structure",qs:[
+{q:"Which is a complete sentence?",o:["Because it was raining.","The children played in the park.","After the long journey.","When the bell rang."],a:1,e:"It expresses a complete thought."},
+{q:"Which sentence is a question?",o:["Please close the door.","The door is open.","Did you close the door?","What a heavy door!"],a:2,e:"It asks for information."},
+{q:"Choose the correct conjunction: 'I was tired, ___ I finished my homework.'",o:["but","because","or","unless"],a:0,e:"But shows contrast."}]},
+{name:"Batch 8 - Figurative Language",qs:[
+{q:"'The wind whispered through the trees' is an example of:",o:["Simile","Personification","Alliteration","Hyperbole"],a:1,e:"The wind is given a human action."},
+{q:"Which sentence contains a simile?",o:["The classroom was a zoo.","She is a shining star.","He ran as fast as a cheetah.","The sun smiled."],a:2,e:"A simile compares using like or as."},
+{q:"'The bees buzzed beside the flowers' uses:",o:["Onomatopoeia","Metaphor","Irony","Hyperbole"],a:0,e:"Buzz imitates a sound."}]},
+{name:"Batch 9 - Comprehension Skills",qs:[
+{q:"A story describes a girl returning a lost wallet. What character trait does she show?",o:["Dishonesty","Honesty","Jealousy","Impatience"],a:1,e:"Returning the wallet shows honesty."},
+{q:"What is the main idea of a passage?",o:["A minor detail","The central message","The last word","The longest sentence"],a:1,e:"The main idea is what the passage is mostly about."},
+{q:"Which question helps identify an author's purpose?",o:["Why was the text written?","How many letters are there?","What colour is the paper?","How long is the title?"],a:0,e:"Author's purpose explains the reason for writing."}]},
+{name:"Batch 10 - Mixed English Language Arts",qs:[
+{q:"Choose the correct homophone: 'The boat sailed across the ___.'",o:["see","sea","say","sew"],a:1,e:"Sea refers to a large body of salt water."},
+{q:"Which word is an adverb in this sentence: 'The athlete ran quickly.'?",o:["athlete","ran","quickly","the"],a:2,e:"Quickly describes how the athlete ran."},
+{q:"Choose the best concluding sentence for a paragraph about protecting forests.",o:["Forests are green.","Trees have leaves.","Therefore, we must protect forests for future generations.","Some birds can fly."],a:2,e:"It brings the paragraph's main point to a close."}]}
+]
+};
+  const WRITING_PROMPTS=[
+"Write a story that begins with the words: It was an ordinary school day until I heard a loud noise.",
+"Describe an exciting adventure you experienced during the school holidays.",
+"Write a story about a time when you helped someone in need.",
+"Imagine that you discovered a mysterious box. Write a story about what happened next.",
+"Write about a day when everything seemed to go wrong.",
+"Describe a person who has made a positive difference in your life.",
+"Write a story about a school trip that you will never forget.",
+"Imagine that you woke up one morning with a special ability. Write a story about what happened.",
+"Write about a time when you showed courage.",
+"Describe an unexpected visitor who arrived at your home."
+];
+
+function saveData(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+}
+
+function updateProgress(){
+ let count=0;
+ ["maths","language"].forEach(s=>{
+  (DATA[s].batches||[]).forEach((b,i)=>{
+   if(saved[s+"_"+i])count++;
+  });
+ });
+ document.getElementById("totalProgress").textContent=
+ "⭐ "+count+" / 20 Batches Done";
+}
+
+function goBack(){
+ window.location.href=BACK_URL;
+}
+
+function showHome(){
+ updateProgress();
+ let name=localStorage.getItem("caribprep_sea_name")||"";
+ document.getElementById("main").innerHTML=`
+ <div class="top-nav">
+  <span><b>SEA Practice Centre</b></span>
+  <button class="back-pill" onclick="goBack()">← Back to Home</button>
+ </div>
+
+ <div class="card">
+  <label><b>Student Full Name</b></label>
+  <input id="studentName" placeholder="Enter student full name"
+   value="${escapeText(name)}">
+  <p class="small">Your name will be saved on this device.</p>
+ </div>
+
+ <div class="section-title">📚 SEA Examination Papers</div>
+
+ <button class="btn" onclick="showBatches('maths')">
+  <span>🧮 Mathematics</span><span>10 Batches ➜</span>
+ </button>
+
+ <button class="btn blue" onclick="showBatches('language')">
+  <span>📖 English Language Arts</span><span>10 Batches ➜</span>
+ </button>
+
+ <button class="btn purple" onclick="showWriting()">
+  <span>✍️ English Language Arts Writing</span><span>10 Prompts ➜</span>
+ </button>
+
+ <button class="action orange" onclick="showProgress()">
+  📊 View My Progress Report
+ </button>
+
+ <p class="small">
+ Carib Prep practice activities are designed to support preparation
+ for the Trinidad and Tobago Secondary Entrance Assessment.
+ </p>
+ `;
+ document.getElementById("studentName").addEventListener("change",saveName);
+}
+
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function saveName(){
+ let el=document.getElementById("studentName");
+ if(el){
+  localStorage.setItem("caribprep_sea_name",el.value.trim());
+ }
+}
+
+function showBatches(subject){
+ saveName();
+ currentSubject=subject;
+ let data=DATA[subject];
+ let html=`
+ <div class="top-nav">
+  <b>${data.title}</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+ <p class="small">Select a practice batch to begin.</p>
+ `;
+
+ data.batches.forEach((batch,i)=>{
+  let done=saved[subject+"_"+i];
+  html+=`
+  <button class="batch-row ${subject==="language"?"blue":""}"
+   onclick="startBatch(${i})">
+   <span>${batch.name}</span>
+   <span class="badge ${done?"done":""}">
+    ${done?"Completed":"Start ➜"}
+   </span>
+  </button>`;
+ });
+
+ document.getElementById("main").innerHTML=html;
+}
+
+function startBatch(index){
+ currentBatch=index;
+ answers={};
+ let batch=DATA[currentSubject].batches[index];
+
+ let html=`
+ <div class="top-nav">
+  <b>${batch.name}</b>
+  <button class="back-pill" onclick="showBatches('${currentSubject}')">
+   ← Batches
+  </button>
+ </div>
+ <div class="card">
+  <p class="small">Choose one answer for each question.</p>
+ `;
+
+ batch.qs.forEach((q,i)=>{
+  html+=`
+  <div class="q-card">
+   <div class="q-num">QUESTION ${i+1} OF ${batch.qs.length}</div>
+   <div class="q-text">${q.q}</div>
+   <div id="options${i}">
+   ${q.o.map((option,j)=>`
+    <button class="opt" id="opt${i}_${j}"
+     onclick="chooseAnswer(${i},${j})">
+     ${String.fromCharCode(65+j)}. ${option}
+    </button>
+   `).join("")}
+   </div>
+   <div class="exp" id="exp${i}"></div>
+  </div>`;
+ });
+
+ html+=`
+ <button class="action green" onclick="submitBatch()">
+  Submit Batch
+ </button>
+ <div class="score-box" id="scoreBox"></div>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+}
+
+function chooseAnswer(question,choice){
+ if(document.getElementById("scoreBox").style.display==="block")return;
+
+ answers[question]=choice;
+
+ let options=document.querySelectorAll("#options"+question+" .opt");
+ options.forEach((button,i)=>{
+  button.classList.toggle("selected",i===choice);
+ });
+}
+
+function submitBatch(){
+ let batch=DATA[currentSubject].batches[currentBatch];
+
+ if(Object.keys(answers).length!==batch.qs.length){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+
+ let score=0;
+
+ batch.qs.forEach((q,i)=>{
+  let selected=answers[i];
+
+  q.o.forEach((option,j)=>{
+   let button=document.getElementById("opt"+i+"_"+j);
+   button.disabled=true;
+
+   if(j===q.a)button.classList.add("correct");
+   else if(j===selected)button.classList.add("wrong");
+  });
+
+  if(selected===q.a)score++;
+
+  let explanation=document.getElementById("exp"+i);
+  explanation.style.display="block";
+  explanation.innerHTML=
+   "<b>"+(selected===q.a?"Correct!":"Not quite.")+"</b> "+q.e;
+ });
+
+ let key=currentSubject+"_"+currentBatch;
+ saved[key]={score:score,total:batch.qs.length};
+ saveData();
+
+ let box=document.getElementById("scoreBox");
+ box.style.display="block";
+ box.innerHTML=`
+  <h2>Batch Completed!</h2>
+  <h1>${score} / ${batch.qs.length}</h1>
+  <p>You answered ${score} questions correctly.</p>
+  <button class="action green" onclick="nextBatch()">Next Batch</button>
+  <button class="action" onclick="showBatches('${currentSubject}')">
+   Back to Batches
+  </button>
+ `;
+
+ updateProgress();
+}
+
+function nextBatch(){
+ let next=currentBatch+1;
+
+ if(next<DATA[currentSubject].batches.length){
+  startBatch(next);
+ }else{
+  showBatches(currentSubject);
+ }
+}
+
+function showWriting(){
+ saveName();
+
+ let html=`
+ <div class="top-nav">
+  <b>English Language Arts Writing</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+
+ <div class="card">
+  <h3>Creative Writing Practice</h3>
+  <p>Choose a writing prompt and develop your own composition.</p>
+  <p class="small">
+   Remember to plan your ideas, organise your paragraphs,
+   use appropriate vocabulary and check your punctuation.
+  </p>
+ `;
+
+ WRITING_PROMPTS.forEach((prompt,i)=>{
+  html+=`
+   <button class="batch-row purple" onclick="openPrompt(${i})">
+    <span>Writing Prompt ${i+1}</span>
+    <span>➜</span>
+   </button>
+  `;
+ });
+
+ html+="</div>";
+ document.getElementById("main").innerHTML=html;
+}
+
+function openPrompt(index){
+ let key="sea_writing_"+index;
+ let draft=localStorage.getItem(key)||"";
+
+ document.getElementById("main").innerHTML=`
+ <div class="top-nav">
+  <b>Writing Prompt ${index+1}</b>
+  <button class="back-pill" onclick="showWriting()">← Prompts</button>
+ </div>
+
+ <div class="card">
+  <div class="q-num">CREATIVE WRITING</div>
+  <div class="q-text">${WRITING_PROMPTS[index]}</div>
+
+  <p class="small">
+   Write your composition below. Remember to use paragraphs.
+  </p>
+
+  <textarea id="writingAnswer"
+   placeholder="Start writing your composition here...">${escapeText(draft)}</textarea>
+
+  <p class="small" id="wordCount">0 words</p>
+
+  <button class="action green" onclick="saveWriting(${index})">
+   Save My Writing
+  </button>
+ </div>
+ `;
+
+ let area=document.getElementById("writingAnswer");
+ let count=document.getElementById("wordCount");
+
+ function updateWords(){
+  let words=area.value.trim()?area.value.trim().split(/\s+/).length:0;
+  count.textContent=words+" words";
+ }
+
+ area.addEventListener("input",updateWords);
+ updateWords();
+}
+
+function saveWriting(index){
+ let answer=document.getElementById("writingAnswer").value;
+ localStorage.setItem("sea_writing_"+index,answer);
+ alert("Your writing has been saved on this device.");
+}
+
+function showProgress(){
+ let html=`
+ <div class="top-nav">
+  <b>My SEA Progress Report</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+ <div class="card">
+  <h3>${escapeText(localStorage.getItem("caribprep_sea_name")||"Student")}</h3>
+  <p>Mathematics and English Language Arts practice results.</p>
+ `;
+
+ ["maths","language"].forEach(subject=>{
+  html+=`<h3>${DATA[subject].title}</h3>`;
+
+  DATA[subject].batches.forEach((batch,i)=>{
+   let result=saved[subject+"_"+i];
+
+   html+=`
+    <div class="report-card">
+     <b>${batch.name}</b><br>
+     ${result?
+      "Score: "+result.score+" / "+result.total+" — Completed":
+      "Not completed yet"}
+    </div>
+   `;
+  });
+ });
+
+ html+=`
+  <p class="small">
+   Writing drafts are saved separately on this device.
+   Creative writing is not automatically marked.
+  </p>
+  <button class="action" onclick="showHome()">Back to Practice Centre</button>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+}
+
+showHome();
+</script>
+</body>
+</html>
