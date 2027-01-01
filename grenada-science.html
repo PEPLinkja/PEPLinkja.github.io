@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" Carib Prep - Science</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - Grenada CPEA Science</title>
 <style>
-*{box-sizing:border-box}<
+*{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
 .card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
 .top{background:#16324f;color:#fff;text-align:center;padding:22px 15px}
@@ -35,7 +36,7 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 </head>
 <body>
 <div class="card">
-<div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Science(Grenada)<br>200 Questions - 10 Tests</p></div>
+<div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Science (Grenada)<br>200 Questions - 10 Tests</p></div>
 <div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
 <div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Denzel Morgan"></div>
 <div class="tabs" id="tabs"></div>
@@ -45,11 +46,10 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 <div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
 <button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
 <div id="result"></div>
-<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (758) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child-progress.html?c=lc&subject=Language Arts" onclick="this.href='child-progress.html?c=lc&subject=Science&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (473) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<a href="child-progress.html?c=gd&subject=Science" onclick="this.href='child-progress.html?c=gd&subject=Science&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
 <a href="javascript:history.back()" class="homeBtn">← Back to CPEA Centre</a>
 </div>
-<script>
 const T1=[
 ["Which is a living thing?",["Rock","Mango tree","Water","Sand"],1],
 ["All living things need:",["Food, water and air","Plastic","Electricity","Glass"],0],
