@@ -34,12 +34,10 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <div class="sub" id="cSub">Trinidad &amp; Tobago's Digital SEA Learning Platform</div>
 <div class="pill">All 3 Terms • Offline Ready ✓</div>
 </div>
-
 <a href="sea.html?c=tt" id="examBtn" class="card-blue">
 <h2 id="examTitle">SEA</h2>
 <p id="examDesc">Complete Practice, Study Guides &amp; Mock Exams</p>
 </a>
-
 <div id="jmGrades" style="display:none">
 <a href="grade4.html" id="grade4-link" class="card-blue">
 <h2>GRADE 4</h2>
@@ -54,7 +52,6 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <p>Final PEP Preparation<br>Full PEP practice, mock exams and test skills</p>
 </a>
 </div>
-
 <div id="cpeaGrades" style="display:none">
 <a href="#" id="cpea-grade5-link" class="card-blue">
 <h2>GRADE 5</h2>
@@ -65,7 +62,6 @@ body{background:#0A2A4D;color:#fff;padding:24px 16px;min-height:100vh}
 <p>Final CPEA Preparation<br>Full CPEA practice, mock exams and test skills</p>
 </a>
 </div>
-
 <a href="parents-information-desk.html?c=tt" id="infoBtn" class="card-yellow">
 <h3>🎧 Parent Information Desk</h3>
 <p>Parent Questions • Exam Guidance • Support</p>
@@ -87,8 +83,8 @@ let c=new URLSearchParams(window.location.search).get("c")||"tt";
 const CONFIG={
 tt:{flag:"🇹🇹",sub:"Trinidad & Tobago's Digital SEA Learning Platform",examTitle:"SEA",examDesc:"Secondary Entrance Assessment • Lessons, Practice & Mock Exams",examLink:"sea.html",foot:"Carib Prep - Trinidad & Tobago SEA Learning Platform"},
 bb:{flag:"🇧🇧",sub:"Barbados' Digital Common Entrance Learning Platform",examTitle:"COMMON ENTRANCE",examDesc:"BSSEE Preparation • Lessons, Practice & Mock Exams",examLink:"cee.html",foot:"Carib Prep - Barbados Common Entrance Learning Platform"},
-gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",grade5Link:"cpea-grade5.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
-lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",grade5Link:"cpea-lc-grade5.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
+gd:{flag:"🇬🇩",sub:"Grenada's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea.html",grade5Link:"cpea.html",foot:"Carib Prep - Grenada CPEA Learning Platform"},
+lc:{flag:"🇱🇨",sub:"Saint Lucia's Digital CPEA Learning Platform",examTitle:"CPEA",examDesc:"Caribbean Primary Exit Assessment • Lessons, Practice & Mock Exams",examLink:"cpea-lc.html",grade5Link:"cpea.html",foot:"Carib Prep - Saint Lucia CPEA Learning Platform"},
 jm:{flag:"🇯🇲",sub:"Jamaica's Digital PEP Learning Platform",examTitle:"PEP",examDesc:"Primary Exit Profile • Lessons, Practice & Mock Exams",examLink:"menu.html",foot:"Carib Prep - Jamaica PEP Learning Platform"}
 };
 if(!CONFIG[c])c="tt";
@@ -101,7 +97,6 @@ document.getElementById("noticeBtn").href="notice-board.html?c="+c;
 document.getElementById("homeBtn").href="index.html?c="+c;
 document.getElementById("cFoot").textContent=d.foot;
 document.title="Carib Prep";
-
 function lockGrade(id,grade,unlocked,link){
   const el=document.getElementById(id);
   if(!el)return;
@@ -113,12 +108,11 @@ function lockGrade(id,grade,unlocked,link){
     badge.textContent="🔒 Locked - Tap to Unlock";
   }else{
     el.classList.add("unlocked");
-    el.href=link+"?c="+c;
+    el.href=link+"?c="+c+"&grade="+grade;
     badge.textContent="✅ Unlocked - Tap to Open";
   }
   el.appendChild(badge);
 }
-
 if(c==="jm"){
   document.getElementById("examBtn").style.display="none";
   document.getElementById("jmGrades").style.display="block";
@@ -138,7 +132,6 @@ if(c==="jm"){
   document.getElementById("examDesc").textContent=d.examDesc;
   document.getElementById("examBtn").href=d.examLink+"?c="+c;
 }
-
 function logOut(){
 localStorage.removeItem("peplink_unlocked_"+c);
 localStorage.removeItem("peplink_unlocked_tt");
