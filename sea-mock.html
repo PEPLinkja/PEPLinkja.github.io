@@ -17,7 +17,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 #studentName:focus{border-color:#1a365d}
 .home-pill{display:inline-block;background:#1e293b;color:white;border:0;padding:9px 16px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px}
 .sec-label{font-size:16px;font-weight:800;color:#334155;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
-.btn{display:flex;align-items:center;justify-content:space-between;background:#1e8449;color:white;padding:17px 16px;border-radius:14px;font-weight:700;font-size:16px;margin:11px 0;border:0;border-bottom:4px solid #145a32;width:100%;text-align:left;cursor:pointer;gap:10px}
+.btn{display:flex;align-items:center;justify-content:space-between;background:#1e8449;color:white;padding:17px 16px;border-radius:14px;font-weight:700;font-size:16px;margin:11px 0;border:0;border-bottom:4px solid #145a32;width:100%;text-align:left;cursor:pointer;gap:12px}
 .btn.blue{background:#0275d8;border-bottom-color:#01549b}
 .btn.purple{background:#7c3aed;border-bottom-color:#5b21b6}
 .btn.orange{background:#e65100;border-bottom-color:#bf360c}
@@ -33,6 +33,7 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 .badge{background:#e2e8f0;color:#334155;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
 .badge.done{background:#d4edda;color:#155724}
 .timer-bar{background:#fff3cd;color:#856404;border:1px solid #ffeeba;padding:10px 14px;border-radius:12px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.speak-btn{background:#7c3aed;color:white;border:0;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px;display:inline-flex;align-items:center;gap:6px}
 .q-card{padding:12px 0;border-bottom:1px solid #e2e8f0}
 .q-card:last-of-type{border-bottom:0}
 .q-num{font-size:12px;color:#64748b;font-weight:800;margin-bottom:6px;letter-spacing:0.3px}
@@ -57,8 +58,8 @@ textarea{width:100%;min-height:220px;padding:12px;border:1px solid #cbd5e1;borde
 
 <div class="header">
 <h1>🇹🇹 SEA Mock Tests</h1>
-<p>Mathematics · English Language Arts · Creative Writing</p>
-<div class="star-pill" id="totalProgress">⭐ 0 / 20 Batches Done</div>
+<p>Mathematics · Language Arts · Creative Writing</p>
+<div class="star-pill" id="totalProgress">⭐ 0 / 25 Batches Done</div>
 </div>
 
 <div class="wrap" id="main"></div>
@@ -87,47 +88,38 @@ batches:[
 {q:"What is the value of 7 in 472,815?",o:["7,000","70,000","700","700,000"],a:1,e:"The 7 is in the ten-thousands place."},
 {q:"What is 48,675 rounded to the nearest thousand?",o:["48,000","49,000","48,700","50,000"],a:1,e:"675 rounds the number up to 49,000."},
 {q:"Which is the greatest number?",o:["0.65","0.605","0.56","0.506"],a:0,e:"0.650 is greater than the other decimals."}]},
-
 {name:"Batch 2 - Operations",qs:[
 {q:"What is 3,485 + 2,769?",o:["6,154","6,254","6,354","6,204"],a:1,e:"3,485 + 2,769 = 6,254."},
 {q:"Calculate 8,000 - 3,675.",o:["4,325","4,425","4,225","4,375"],a:0,e:"8,000 - 3,675 = 4,325."},
 {q:"What is 36 × 24?",o:["824","864","846","884"],a:1,e:"36 × 24 = 864."}]},
-
 {name:"Batch 3 - Fractions and Decimals",qs:[
 {q:"What is 2/5 + 1/5?",o:["3/10","3/5","2/10","1/5"],a:1,e:"The denominators are the same, so add the numerators."},
 {q:"What is 3/4 of 64?",o:["16","32","48","56"],a:2,e:"64 ÷ 4 = 16; 16 × 3 = 48."},
 {q:"Write 0.25 as a fraction in its simplest form.",o:["1/2","1/3","1/4","1/5"],a:2,e:"0.25 = 25/100 = 1/4."}]},
-
 {name:"Batch 4 - Percentages and Ratio",qs:[
 {q:"What is 25% of 240?",o:["40","50","60","80"],a:2,e:"One-quarter of 240 is 60."},
 {q:"Simplify the ratio 12:18.",o:["2:3","3:2","4:5","6:9"],a:0,e:"Divide both terms by 6."},
 {q:"A shirt costs $200 and is reduced by 10%. What is the sale price?",o:["$180","$190","$170","$160"],a:0,e:"10% of $200 is $20; $200 - $20 = $180."}]},
-
 {name:"Batch 5 - Measurement",qs:[
 {q:"How many centimetres are in 3.5 metres?",o:["35","350","3,500","305"],a:1,e:"1 metre = 100 centimetres."},
 {q:"How many minutes are in 2 hours 45 minutes?",o:["145","155","165","175"],a:2,e:"120 + 45 = 165 minutes."},
 {q:"Convert 2.4 kilograms to grams.",o:["240","2,040","2,400","24,000"],a:2,e:"1 kilogram = 1,000 grams."}]},
-
 {name:"Batch 6 - Geometry",qs:[
 {q:"How many degrees are in a right angle?",o:["45°","90°","180°","360°"],a:1,e:"A right angle measures 90 degrees."},
 {q:"A rectangle is 12 cm long and 5 cm wide. What is its area?",o:["17 cm²","34 cm²","60 cm²","120 cm²"],a:2,e:"Area = length × width = 12 × 5."},
 {q:"How many lines of symmetry does a square have?",o:["2","3","4","6"],a:2,e:"A square has four lines of symmetry."}]},
-
 {name:"Batch 7 - Perimeter and Area",qs:[
 {q:"Find the perimeter of a square with sides of 8 cm.",o:["16 cm","24 cm","32 cm","64 cm"],a:2,e:"Perimeter = 4 × 8 = 32 cm."},
 {q:"A rectangle has length 9 cm and width 4 cm. Find its perimeter.",o:["13 cm","26 cm","36 cm","18 cm"],a:1,e:"9 + 4 + 9 + 4 = 26 cm."},
 {q:"What is the area of a square with side 7 cm?",o:["14 cm²","28 cm²","49 cm²","56 cm²"],a:2,e:"Area = 7 × 7 = 49 cm²."}]},
-
 {name:"Batch 8 - Data and Statistics",qs:[
 {q:"Find the mean of 4, 6, 8 and 10.",o:["6","7","8","9"],a:1,e:"28 ÷ 4 = 7."},
 {q:"Find the mode of 2, 4, 4, 5, 6.",o:["2","4","5","6"],a:1,e:"4 appears most often."},
 {q:"Find the range of 12, 18, 7 and 20.",o:["11","12","13","14"],a:2,e:"20 - 7 = 13."}]},
-
 {name:"Batch 9 - Word Problems",qs:[
 {q:"A school buys 18 boxes of pencils. Each box contains 24 pencils. How many pencils are there?",o:["412","422","432","442"],a:2,e:"18 × 24 = 432."},
 {q:"A bus carries 48 students. How many students can 5 such buses carry?",o:["220","230","240","250"],a:2,e:"48 × 5 = 240."},
 {q:"A family spends $375 from $1,000. How much remains?",o:["$525","$625","$675","$725"],a:1,e:"1,000 - 375 = 625."}]},
-
 {name:"Batch 10 - Mixed Mathematics",qs:[
 {q:"What is 15% of 300?",o:["30","35","45","60"],a:2,e:"10% is 30 and 5% is 15; total 45."},
 {q:"What is the next number: 3, 6, 12, 24, ...?",o:["30","36","42","48"],a:3,e:"Each number is doubled."},
@@ -141,51 +133,67 @@ batches:[
 {q:"Read: 'Maya watered the young plants every morning. After several weeks, bright flowers appeared.' What helped the plants grow?",o:["The wind","Maya's care","The darkness","The stones"],a:1,e:"Maya watered and cared for the plants."},
 {q:"What does the word 'young' mean in the passage?",o:["Old","New or not fully grown","Dry","Colourful"],a:1,e:"Young means not fully grown."},
 {q:"Which is the best title for the passage?",o:["A Rainy Day","Maya's Garden","A School Race","The Lost Puppy"],a:1,e:"The passage is about Maya caring for plants."}]},
-
 {name:"Batch 2 - Grammar",qs:[
 {q:"Choose the sentence with correct subject-verb agreement.",o:["The boys runs quickly.","The boys run quickly.","The boys running quickly.","The boys is running quickly."],a:1,e:"The plural subject boys agrees with run."},
 {q:"Which word is an adjective?",o:["Carefully","Beautiful","Jump","Happiness"],a:1,e:"Beautiful describes a noun."},
 {q:"Choose the correct pronoun: 'Sarah and ___ went to the library.'",o:["me","I","mine","my"],a:1,e:"I is the subject pronoun."}]},
-
 {name:"Batch 3 - Punctuation and Capitalisation",qs:[
 {q:"Which sentence is punctuated correctly?",o:["Where are you going.","Where are you going?","Where are you going,","Where are you going!"],a:1,e:"A direct question ends with a question mark."},
 {q:"Which word needs a capital letter?",o:["school","monday","pencil","garden"],a:1,e:"Days of the week begin with capital letters."},
 {q:"Choose the correctly punctuated sentence.",o:["I bought apples oranges and pears.","I bought apples, oranges and pears.","I bought, apples oranges and pears.","I bought apples oranges, and pears"],a:1,e:"Commas separate items in a list."}]},
-
 {name:"Batch 4 - Vocabulary",qs:[
 {q:"Choose the synonym for 'enormous'.",o:["Tiny","Huge","Narrow","Weak"],a:1,e:"Enormous means very large."},
 {q:"Choose the antonym for 'generous'.",o:["Kind","Helpful","Selfish","Friendly"],a:2,e:"Selfish is the opposite of generous."},
 {q:"What does 'exhausted' mean?",o:["Very tired","Very happy","Very angry","Very hungry"],a:0,e:"Exhausted means extremely tired."}]},
-
 {name:"Batch 5 - Spelling",qs:[
 {q:"Which word is spelled correctly?",o:["Neccessary","Necessary","Necesary","Neccesary"],a:1,e:"Necessary is the correct spelling."},
 {q:"Choose the correct spelling.",o:["Environment","Enviroment","Environmant","Envirnoment"],a:0,e:"Environment is the correct spelling."},
 {q:"Which word is spelled correctly?",o:["Separate","Seperate","Seperete","Separete"],a:0,e:"Separate is the correct spelling."}]},
-
 {name:"Batch 6 - Tenses",qs:[
 {q:"Choose the correct verb: 'Yesterday, we ___ to the market.'",o:["go","goes","went","going"],a:2,e:"Yesterday indicates the past tense."},
 {q:"Choose the correct sentence.",o:["She have finished her work.","She has finished her work.","She having finished her work.","She finish her work."],a:1,e:"She takes the verb has."},
 {q:"Complete: 'Tomorrow, they ___ the competition.'",o:["won","wins","will enter","entered"],a:2,e:"Tomorrow indicates future time."}]},
-
 {name:"Batch 7 - Sentence Structure",qs:[
 {q:"Which is a complete sentence?",o:["Because it was raining.","The children played in the park.","After the long journey.","When the bell rang."],a:1,e:"It expresses a complete thought."},
 {q:"Which sentence is a question?",o:["Please close the door.","The door is open.","Did you close the door?","What a heavy door!"],a:2,e:"It asks for information."},
 {q:"Choose the correct conjunction: 'I was tired, ___ I finished my homework.'",o:["but","because","or","unless"],a:0,e:"But shows contrast."}]},
-
 {name:"Batch 8 - Figurative Language",qs:[
 {q:"'The wind whispered through the trees' is an example of:",o:["Simile","Personification","Alliteration","Hyperbole"],a:1,e:"The wind is given a human action."},
 {q:"Which sentence contains a simile?",o:["The classroom was a zoo.","She is a shining star.","He ran as fast as a cheetah.","The sun smiled."],a:2,e:"A simile compares using like or as."},
 {q:"'The bees buzzed beside the flowers' uses:",o:["Onomatopoeia","Metaphor","Irony","Hyperbole"],a:0,e:"Buzz imitates a sound."}]},
-
 {name:"Batch 9 - Comprehension Skills",qs:[
 {q:"A story describes a girl returning a lost wallet. What character trait does she show?",o:["Dishonesty","Honesty","Jealousy","Impatience"],a:1,e:"Returning the wallet shows honesty."},
 {q:"What is the main idea of a passage?",o:["A minor detail","The central message","The last word","The longest sentence"],a:1,e:"The main idea is what the passage is mostly about."},
 {q:"Which question helps identify an author's purpose?",o:["Why was the text written?","How many letters are there?","What colour is the paper?","How long is the title?"],a:0,e:"Author's purpose explains the reason for writing."}]},
-
 {name:"Batch 10 - Mixed English Language Arts",qs:[
 {q:"Choose the correct homophone: 'The boat sailed across the ___.'",o:["see","sea","say","sew"],a:1,e:"Sea refers to a large body of salt water."},
 {q:"Which word is an adverb in this sentence: 'The athlete ran quickly.'?",o:["athlete","ran","quickly","the"],a:2,e:"Quickly describes how the athlete ran."},
 {q:"Choose the best concluding sentence for a paragraph about protecting forests.",o:["Forests are green.","Trees have leaves.","Therefore, we must protect forests for future generations.","Some birds can fly."],a:2,e:"It brings the paragraph's main point to a close."}]}
+]
+},
+trivia:{
+title:"Voice Trivia",
+batches:[
+{name:"Trivia Batch 1 - Mental Maths",qs:[
+{q:"Listen: What is 12 multiplied by 8?",o:["84","92","96","108"],a:2,e:"12 × 8 = 96."},
+{q:"Listen: What is half of 150?",o:["65","70","75","80"],a:2,e:"150 ÷ 2 = 75."},
+{q:"Listen: How many sides does a hexagon have?",o:["5","6","7","8"],a:1,e:"A hexagon has 6 sides."}]},
+{name:"Trivia Batch 2 - Spelling Bee",qs:[
+{q:"Listen and choose the correct spelling for the word: ACCOMMODATE.",o:["Accomodate","Accommodate","Acommodate","Accommodatte"],a:1,e:"Accommodate has double C and double M."},
+{q:"Listen and choose the correct spelling for the word: DEFINITELY.",o:["Definately","Definitly","Definitely","Definetely"],a:2,e:"Definitely is spelled with i-t-e-l-y."},
+{q:"Listen and choose the correct spelling for the word: GOVERNMENT.",o:["Goverment","Government","Governmant","Govarnment"],a:1,e:"Government includes the 'n' before 'ment'."}]},
+{name:"Trivia Batch 3 - Trinidad & Tobago Facts",qs:[
+{q:"Listen: What is the capital city of Trinidad and Tobago?",o:["San Fernando","Arima","Port of Spain","Scarborough"],a:2,e:"Port of Spain is the capital city."},
+{q:"Listen: What is the capital town of Tobago?",o:["Roxborough","Scarborough","Charlotteville","Plymouth"],a:1,e:"Scarborough is the main town and capital of Tobago."},
+{q:"Listen: Which musical instrument was invented in Trinidad and Tobago?",o:["Steelpan","Marimba","Guitar","Tambourine"],a:0,e:"The steelpan was invented in Trinidad and Tobago."}]},
+{name:"Trivia Batch 4 - Vocabulary Challenge",qs:[
+{q:"Listen: Which word means 'to look closely at something'?",o:["Ignore","Inspect","Scatter","Conceal"],a:1,e:"Inspect means to examine closely."},
+{q:"Listen: What is the opposite of 'ancient'?",o:["Historic","Modern","Fragile","Heavy"],a:1,e:"Modern is the opposite of ancient."},
+{q:"Listen: A person who writes books is called an ___.",o:["Illustrator","Author","Editor","Architect"],a:1,e:"An author writes books."}]},
+{name:"Trivia Batch 5 - Mixed SEA Trivia",qs:[
+{q:"Listen: How many hours are in 3 full days?",o:["48 hours","60 hours","72 hours","96 hours"],a:2,e:"3 × 24 = 72 hours."},
+{q:"Listen: What percentage is equal to 3/4?",o:["25%","50%","75%","80%"],a:2,e:"3/4 = 0.75 = 75%."},
+{q:"Listen: Which punctuation mark shows strong feeling?",o:["Comma","Full stop","Exclamation mark","Colon"],a:2,e:"An exclamation mark expresses strong emotion."}]}
 ]
 }
 };
@@ -208,6 +216,18 @@ function clearTimer(){
   clearInterval(examTimer);
   examTimer=null;
  }
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
+
+function speakText(text){
+ if(!("speechSynthesis" in window)){
+  alert("Voice audio is not supported on this browser.");
+  return;
+ }
+ window.speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.rate=0.95;
+ window.speechSynthesis.speak(u);
 }
 
 function saveData(){
@@ -223,8 +243,8 @@ function subjectDoneCount(subject){
 }
 
 function updateProgress(){
- let total=subjectDoneCount("maths")+subjectDoneCount("language");
- document.getElementById("totalProgress").textContent="⭐ "+total+" / 20 Batches Done";
+ let total=subjectDoneCount("maths")+subjectDoneCount("language")+subjectDoneCount("trivia");
+ document.getElementById("totalProgress").textContent="⭐ "+total+" / 25 Batches Done";
 }
 
 function goHome(){
@@ -255,6 +275,7 @@ function showHome(){
  let name=localStorage.getItem("caribprep_sea_name")||"";
  let mathDone=subjectDoneCount("maths");
  let langDone=subjectDoneCount("language");
+ let triviaDone=subjectDoneCount("trivia");
  let writingDone=0;
  WRITING_PROMPTS.forEach((p,i)=>{
   if((localStorage.getItem("sea_writing_"+i)||"").trim().length>0)writingDone++;
@@ -279,23 +300,28 @@ function showHome(){
   <span class="btn-right">${langDone}/10 →</span>
  </button>
 
- <div class="sec-label">⏱️ Timed Full Practice · 30 Questions</div>
+ <button class="btn purple" onclick="showWriting()">
+  <span class="btn-left">✍️ Creative Writing (10 Prompts)</span>
+  <span class="btn-right">${writingDone}/10 →</span>
+ </button>
+
+ <div class="sec-label">⏱️ Timed Full Exams · 30 Questions</div>
 
  <button class="btn green" onclick="startFullExam('maths')">
-  <span class="btn-left">🧮 Full Math Practice</span>
+  <span class="btn-left">🧮 Full Math Exam</span>
   <span class="btn-right">30 Qs →</span>
  </button>
 
  <button class="btn green" onclick="startFullExam('language')">
-  <span class="btn-left">📚 Full Language Arts Practice</span>
+  <span class="btn-left">📚 Full Language Arts Exam</span>
   <span class="btn-right">30 Qs →</span>
  </button>
 
- <div class="sec-label">✍️ Creative Writing · 50 Minutes</div>
+ <div class="sec-label">🎧 Extra Practice</div>
 
- <button class="btn purple" onclick="showWriting()">
-  <span class="btn-left">✍️ Creative Writing (10 Prompts)</span>
-  <span class="btn-right">${writingDone}/10 →</span>
+ <button class="btn purple" onclick="showBatches('trivia')">
+  <span class="btn-left">🎧 Voice Trivia (5 Batches)</span>
+  <span class="btn-right">${triviaDone > 0 ? triviaDone+"/5 →" : "Play →"}</span>
  </button>
 
  <button class="btn orange" onclick="showProgress()">
@@ -323,8 +349,9 @@ function showBatches(subject){
 
  data.batches.forEach((batch,i)=>{
   let done=saved[subject+"_"+i];
+  let colorClass=subject==="language"?"blue":(subject==="trivia"?"purple":"");
   html+=`
-  <button class="batch-row ${subject==="language"?"blue":""}" onclick="startBatch(${i})">
+  <button class="batch-row ${colorClass}" onclick="startBatch(${i})">
    <span>${batch.name}</span>
    <span class="badge ${done?"done":""}">${done?done.score+"/"+done.total+" Done":"Start →"}</span>
   </button>`;
@@ -345,13 +372,15 @@ function startBatch(index){
   <button class="back-pill" onclick="showBatches('${currentSubject}')">← Batches</button>
  </div>
  <div class="card">
-  <p class="small">Choose one answer for each question.</p>
+  <p class="small">${currentSubject==="trivia"?"Tap Listen to hear each question aloud, then choose your answer.":"Choose one answer for each question."}</p>
  `;
 
  batch.qs.forEach((q,i)=>{
+  let spoken=q.q.replace(/^Listen:\s*/i,"").replace(/'/g,"\\'");
   html+=`
   <div class="q-card">
    <div class="q-num">QUESTION ${i+1} OF ${batch.qs.length}</div>
+   ${currentSubject==="trivia"?`<button class="speak-btn" onclick="speakText('${spoken}')">🔊 Listen to Question</button>`:""}
    <div class="q-text">${q.q}</div>
    <div id="options${i}">
    ${q.o.map((option,j)=>`
@@ -371,6 +400,9 @@ function startBatch(index){
 
  document.getElementById("main").innerHTML=html;
  window.scrollTo(0,0);
+ if(currentSubject==="trivia" && batch.qs.length>0){
+  speakText(batch.qs[0].q.replace(/^Listen:\s*/i,""));
+ }
 }
 
 function chooseAnswer(question,choice){
@@ -382,7 +414,6 @@ function chooseAnswer(question,choice){
   button.classList.toggle("selected",i===choice);
  });
 }
-
 function submitBatch(){
  let batch=DATA[currentSubject].batches[currentBatch];
  if(Object.keys(answers).length!==batch.qs.length){
@@ -442,7 +473,7 @@ function startFullExam(subject){
  secondsLeft=45*60;
  let html=`
  <div class="top-nav">
-  <b>Full ${DATA[subject].title} Practice</b>
+  <b>Full ${DATA[subject].title} Exam</b>
   <button class="back-pill" onclick="showHome()">← Exit</button>
  </div>
  <div class="timer-bar">
@@ -469,7 +500,7 @@ function startFullExam(subject){
  });
 
  html+=`
-  <button class="action green" id="submitExamBtn" onclick="submitFullExam(false)">Submit Full Practice</button>
+  <button class="action green" id="submitExamBtn" onclick="submitFullExam(false)">Submit Full Exam</button>
   <div class="score-box" id="scoreBox"></div>
  </div>`;
 
@@ -519,9 +550,9 @@ function submitFullExam(auto){
  let box=document.getElementById("scoreBox");
  box.style.display="block";
  box.innerHTML=`
-  <h2>${auto?"Time's Up!":"Practice Completed!"}</h2>
+  <h2>${auto?"Time's Up!":"Exam Completed!"}</h2>
   <h1>${score} / ${examQuestions.length}</h1>
-  <p>You scored ${Math.round((score/examQuestions.length)*100)}% on Full ${DATA[currentSubject].title}.</p>
+  <p>You scored ${Math.round((score/examQuestions.length)*100)}% on Full ${DATA[currentSubject].title} Exam.</p>
   <button class="action" onclick="showHome()">Back to SEA Mock Tests</button>
  `;
 }
@@ -622,22 +653,23 @@ function showProgress(){
   <p class="small">Trinidad & Tobago SEA Practice Results</p>
  `;
 
- ["maths","language"].forEach(subject=>{
+ ["maths","language","trivia"].forEach(subject=>{
   html+=`<h4>${DATA[subject].title}</h4>`;
-  let fullRes=saved["full_"+subject];
-  html+=`
-   <div class="report-card ${fullRes?"done":""}">
-    <b>Full ${DATA[subject].title} Practice (30 Qs)</b><br>
-    ${fullRes?"Score: "+fullRes.score+" / "+fullRes.total+" ("+Math.round((fullRes.score/fullRes.total)*100)+"%)":"Not completed yet"}
-   </div>`;
-
+  if(subject!=="trivia"){
+   let fullRes=saved["full_"+subject];
+   html+=`
+    <div class="report-card ${fullRes?"done":""}">
+     <b>Full ${DATA[subject].title} Exam (30 Qs)</b><br>
+     ${fullRes?"Score: "+fullRes.score+" / "+fullRes.total+" ("+Math.round((fullRes.score/fullRes.total)*100)+"%)":"Not completed yet"}
+    </div>`;
+  }
   DATA[subject].batches.forEach((batch,i)=>{
    let result=saved[subject+"_"+i];
    html+=`
-   <div class="report-card ${result?"done":""}">
-    <b>${batch.name}</b><br>
-    ${result?"Score: "+result.score+" / "+result.total+" — Completed":"Not completed yet"}
-   </div>`;
+    <div class="report-card ${result?"done":""}">
+     <b>${batch.name}</b><br>
+     ${result?"Score: "+result.score+" / "+result.total+" — Completed":"Not completed yet"}
+    </div>`;
   });
  });
 
