@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carib Prep - SEA Creative Writing</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 15px;
+  background: #f1f3f6;
+  font-family: Arial, sans-serif;
+  color: #263445;
+}
+
+.container {
+  max-width: 680px;
+  margin: auto;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.header {
+  background: #193653;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.header h1 {
+  margin: 0 0 14px;
+  font-size: 34px;
+}
+
+.header p {
+  margin: 5px 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.content { padding: 24px; }
+
+.subtitle {
+  text-align: center;
+  font-size: 18px;
+  color: #596574;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 17px;
+  border: 2px solid #d8dde3;
+  border-radius: 15px;
+  font-size: 18px;
+}
+
+.test-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0 35px;
+}
+
+.test-btn {
+  border: none;
+  background: #e5eaf1;
+  color: #263445;
+  border-radius: 35px;
+  padding: 17px 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.test-btn.active {
+  background: #0860ce;
+  color: white;
+}
+
+.test-btn.completed {
+  border: 2px solid #16834a;
+}
+
+.question-heading {
+  font-size: 21px;
+  font-weight: bold;
+  color: #596574;
+  margin-bottom: 20px;
+}
+
+.info {
+  background: #edf4fb;
+  padding: 16px;
+  border-radius: 12px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.topic {
+  border: 2px solid #dce1e7;
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.topic.selected {
+  border-color: #0860ce;
+  background: #eef5ff;
+}
+
+.topic label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.topic input {
+  margin-top: 5px;
+  transform: scale(1.2);
+}
+
+.topic strong {
+  font-size: 18px;
+}
+
+.topic p {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+.timer {
+  background: #fff2dc;
+  color: #9a5900;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 23px;
+  font-weight: bold;
+  margin: 22px 0 12px;
+}
+
+.timer.warning {
+  background: #ffe5e5;
+  color: #bd2222;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.timer-controls button {
+  flex: 1;
+}
+
+.section-title {
+  font-size: 21px;
+  margin: 25px 0 12px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 300px;
+  border: 2px solid #d9dfe5;
+  border-radius: 13px;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.word-count {
+  text-align: right;
+  color: #687586;
+  margin: 8px 0 15px;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 19px 12px;
+  border: none;
+  border-radius: 14px;
+  background: #193653;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 13px;
+  cursor: pointer;
+}
+
+.orange-btn { background: #e98519; }
+
+.light-btn {
+  background: #e5eaf1;
+  color: #263445;
+}
+
+.notice {
+  text-align: center;
+  color: #16834a;
+  font-weight: bold;
+  margin-top: 12px;
+  min-height: 20px;
+}
+
+.progress-card {
+  background: #f2f5f8;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 15px 0;
+  line-height: 1.8;
+}
+
+.progress-item {
+  border-bottom: 1px solid #d9dfe5;
+  padding: 10px 0;
+}
+
+.hidden { display: none; }
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #77818d;
+  font-size: 13px;
+}
+
+@media(max-width:400px) {
+  .content { padding: 18px; }
+  .test-btn { font-size: 16px; padding: 15px 5px; }
+  .test-buttons { gap: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+  <h1>Carib Prep</h1>
+  <p>Standard 5 SEA - Creative Writing</p>
+  <p>Trinidad &amp; Tobago</p>
+  <p>10 Tests - 30 Writing Prompts</p>
+</header>
+
+<div class="content">
+
+<div class="subtitle">
+  Test 1-10 • 3 topics each • Choose ONE topic
+</div>
+
+<input
+  type="text"
+  id="studentName"
+  class="name-input"
+  placeholder="Enter Student Name"
+>
+
+<div class="test-buttons" id="testButtons"></div>
+
+<div id="examArea">
+
+<div class="question-heading" id="testHeading">
+  Test 1 - Choose Your Writing Topic
+</div>
+
+<div class="info">
+  <strong>Instructions to Students</strong>
+  <ul>
+    <li>Read all three topics carefully.</li>
+    <li>Choose ONE topic only.</li>
+    <li>Plan your writing before you begin.</li>
+    <li>Organise your ideas into paragraphs.</li>
+    <li>Check your spelling, grammar and punctuation.</li>
+    <li>You have 50 minutes to complete your writing.</li>
+  </ul>
+</div>
+
+<div id="topics"></div>
+
+<div class="timer" id="timer">50:00</div>
+
+<div class="timer-controls">
+  <button class="main-btn" onclick="startTimer()">Start Timer</button>
+  <button class="main-btn light-btn" onclick="pauseTimer()">Pause</button>
+</div>
+
+<h3 class="section-title">Write Your Answer Below</h3>
+
+<textarea
+  id="answer"
+  placeholder="Begin writing your response here..."
+></textarea>
+
+<div class="word-count" id="wordCount">Words: 0</div>
+
+<div class="notice" id="saveNotice"></div>
+
+<button class="main-btn" onclick="saveAnswer()">
+  Save My Answer
+</button>
+
+<button class="main-btn orange-btn" onclick="completeTest()">
+  Submit Test
+</button>
+
+<button class="main-btn" onclick="showProgress()">
+  📊 View My Progress Report
+</button>
+
+</div>
+
+<div id="progressArea" class="hidden">
+
+<h2>My Progress Report</h2>
+
+<div class="progress-card" id="progressDetails"></div>
+
+<button class="main-btn" onclick="backToTest()">
+  ← Back to Creative Writing
+</button>
+
+</div>
+
+<button class="main-btn light-btn" onclick="goBack()">
+  ← Back to SEA Centre
+</button>
+
+</div>
+
+<div class="footer">
+  Carib Prep • Preparing Caribbean Students for Examination Success
+</div>
+
+</div>
+
+<script>
+
+const tests = [
+
+{
+type: "Narrative Writing",
+topics: [
+["An Unexpected Visitor",
+"One evening, while your family was having dinner, someone knocked loudly on the front door. When you opened it, you were surprised by what you saw. Write a story about what happened next."],
+["The Day Everything Went Wrong",
+"You were looking forward to an important school event. However, things did not go according to plan. Write a story describing what happened and how everything ended."],
+["A Journey I Will Never Forget",
+"Imagine that you went on a journey with your family or friends. During the journey, something unexpected happened. Write a story about your unforgettable experience."]
+]
+},
+
+{
+type: "Expository Writing",
+topics: [
+["The Importance of Keeping Our Environment Clean",
+"Write an essay explaining why it is important to keep our surroundings clean. Describe problems caused by littering and suggest ways people can help."],
+["Why Children Should Read Every Day",
+"Explain why reading is important for children. Include the benefits of reading and ways students can develop good reading habits."],
+["How to Stay Safe on the Road",
+"Write an essay explaining how children can stay safe when using the roads. Include important road safety practices."]
+]
+},
+
+{
+type: "Narrative Writing",
+topics: [
+["A Strange Discovery",
+"While playing outside with your friends, you discovered something unusual hidden in a place you had never explored before. Write a story about what you discovered and what happened next."],
+["The Most Exciting Day of My Life",
+"Think about a day when something exciting happened to you. Write a story describing the events and explaining why the day was so special."],
+["A Friend in Need",
+"One of your classmates was facing a difficult situation and needed help. Write a story explaining what happened and how you helped your friend."]
+]
+},
+
+{
+type: "Expository Writing",
+topics: [
+["The Benefits of Playing Sports",
+"Explain why children should participate in sports and physical activities. Include benefits for their health, confidence and teamwork."],
+["Why We Should Protect Animals",
+"Write an essay explaining why animals are important and how people can help protect them."],
+["The Importance of Respecting Teachers",
+"Explain why students should respect their teachers and how good relationships between teachers and students can improve learning."]
+]
+},
+
+{
+type: "Narrative Writing",
+topics: [
+["Lost in an Unfamiliar Place",
+"Imagine that you became separated from your family while visiting an unfamiliar place. Write a story describing what happened and how you found your way back."],
+["The Surprise Birthday Party",
+"Your family and friends planned a surprise birthday celebration for someone special. Write a story about how the surprise was organised and what happened."],
+["When I Showed Courage",
+"You found yourself in a situation that made you feel frightened. However, you decided to be brave. Write a story about what happened."]
+]
+},
+
+{
+type: "Expository Writing",
+topics: [
+["How Technology Helps Students Learn",
+"Explain how technology can help students with their schoolwork. Include examples of useful ways students can use technology."],
+["Why Breakfast Is Important",
+"Write an essay explaining why children should eat a healthy breakfast before going to school."],
+["The Importance of Helping Others",
+"Explain why people should help one another in their homes, schools and communities. Give examples of how children can help."]
+]
+},
+
+{
+type: "Narrative Writing",
+topics: [
+["The Missing School Bag",
+"One morning, you arrived at school and discovered that your school bag was missing. Write a story describing what happened and how the problem was solved."],
+["An Unforgettable School Trip",
+"Your class went on an educational trip. Something unexpected happened during the visit. Write a story about the experience."],
+["The Day I Became a Hero",
+"Imagine that you did something special to help another person. Write a story describing what happened and how your actions made a difference."]
+]
+},
+
+{
+type: "Expository Writing",
+topics: [
+["Ways to Keep Our School Clean",
+"Explain how students can work together to keep their school clean and attractive. Include practical suggestions."],
+["The Value of Teamwork",
+"Write an essay explaining why teamwork is important. Describe how working together can help people achieve their goals."],
+["Why Children Should Spend Time Outdoors",
+"Explain the benefits of spending time outdoors. Include examples of healthy activities children can enjoy."]
+]
+},
+
+{
+type: "Narrative Writing",
+topics: [
+["The Mysterious Sound",
+"One night, while everyone was at home, you heard a strange sound coming from outside. Write a story describing what happened when you investigated."],
+["A Kind Act I Will Always Remember",
+"Someone once did something kind that made you feel very happy. Write a story about the experience and explain why you will always remember it."],
+["An Adventure During the Holidays",
+"During your school holidays, you went on an adventure with your family or friends. Write a story describing the adventure and what you learned."]
+]
+},
+
+{
+type: "Expository Writing",
+topics: [
+["The Importance of Saving Water",
+"Explain why water is important in our daily lives and suggest ways families and communities can avoid wasting it."],
+["How to Prepare for an Examination",
+"Write an essay explaining how students can prepare properly for an important examination. Include useful study habits and time management tips."],
+["Why Good Manners Are Important",
+"Explain why good manners are important at home, in school and in public places. Give examples of respectful behaviour."]
+]
+}
+
+];
+
+let currentTest = 0;
+let seconds = 3000;
+let timerInterval = null;
+let timerStarted = false;
+
+let progress = {};
+let selectedTopics = {};
+
+function loadSavedData() {
+  try {
+    const saved = localStorage.getItem("caribPrepCreativeWriting");
+    if (saved) {
+      const data = JSON.parse(saved);
+      progress = data.progress || {};
+      selectedTopics = data.selectedTopics || {};
+
+      document.getElementById("studentName").value =
+        data.studentName || "";
+    }
+  } catch(e) {
+    progress = {};
+    selectedTopics = {};
+  }
+}
+
+function saveData() {
+  const data = {
+    progress,
+    selectedTopics,
+    studentName: document.getElementById("studentName").value
+  };
+
+  try {
+    localStorage.setItem(
+      "caribPrepCreativeWriting",
+      JSON.stringify(data)
+    );
+  } catch(e) {}
+}
+
+function buildButtons() {
+  const area = document.getElementById("testButtons");
+  area.innerHTML = "";
+
+  for (let i = 0; i < tests.length; i++) {
+    const button = document.createElement("button");
+    button.className = "test-btn";
+    button.textContent = "Test " + (i + 1);
+
+    if (i === currentTest) button.classList.add("active");
+    if (progress[i] && progress[i].completed) {
+      button.classList.add("completed");
+    }
+
+    button.onclick = () => selectTest(i);
+    area.appendChild(button);
+  }
+}
+
+function selectTest(index) {
+  saveCurrentAnswer();
+
+  currentTest = index;
+  pauseTimer();
+
+  seconds = 3000;
+  timerStarted = false;
+
+  renderTest();
+}
+
+function renderTest() {
+  const test = tests[currentTest];
+
+  document.getElementById("examArea").classList.remove("hidden");
+  document.getElementById("progressArea").classList.add("hidden");
+
+  document.getElementById("testHeading").textContent =
+    "Test " + (currentTest + 1) + " - " + test.type;
+
+  const topicArea = document.getElementById("topics");
+  topicArea.innerHTML = "";
+
+  const savedChoice = selectedTopics[currentTest];
+
+  test.topics.forEach((topic, index) => {
+    const card = document.createElement("div");
+    card.className = "topic";
+
+    if (savedChoice === index) card.classList.add("selected");
+
+    card.innerHTML = `
+      <label>
+        <input type="radio" name="topicChoice"
+        value="${index}" ${savedChoice === index ? "checked" : ""}>
+        <span><strong>Topic ${index + 1}: ${topic[0]}</strong></span>
+      </label>
+      <p>${topic[1]}</p>
+    `;
+
+    card.querySelector("input").addEventListener("change", () => {
+      selectedTopics[currentTest] = index;
+      saveData();
+      renderTopicsSelection();
+    });
+
+    topicArea.appendChild(card);
+  });
+
+  document.getElementById("answer").value =
+    progress[currentTest]?.answer || "";
+
+  updateWordCount();
+  updateTimerDisplay();
+  buildButtons();
+  renderTopicsSelection();
+
+  document.getElementById("saveNotice").textContent = "";
+}
+
+function renderTopicsSelection() {
+  document.querySelectorAll(".topic").forEach((card, index) => {
+    card.classList.toggle(
+      "selected",
+      selectedTopics[currentTest] === index
+    );
+  });
+}
+
+function updateWordCount() {
+  const text = document.getElementById("answer").value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+
+  document.getElementById("wordCount").textContent =
+    "Words: " + words;
+}
+
+document.getElementById("answer").addEventListener(
+  "input",
+  updateWordCount
+);
+
+function saveCurrentAnswer() {
+  if (!progress[currentTest]) progress[currentTest] = {};
+
+  progress[currentTest].answer =
+    document.getElementById("answer").value;
+
+  saveData();
+}
+
+function saveAnswer() {
+  if (!checkName()) return;
+
+  saveCurrentAnswer();
+
+  document.getElementById("saveNotice").textContent =
+    "Your writing has been saved on this device.";
+}
+
+function checkName() {
+  const name = document.getElementById("studentName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name before continuing.");
+    document.getElementById("studentName").focus();
+    return false;
+  }
+
+  return true;
+}
+
+function startTimer() {
+  if (timerStarted) return;
+
+  if (seconds <= 0) {
+    alert("Your examination time has ended.");
+    return;
+  }
+
+  timerStarted = true;
+
+  timerInterval = setInterval(() => {
+    seconds--;
+
+    updateTimerDisplay();
+
+    if (seconds <= 0) {
+      pauseTimer();
+      alert("Your 50-minute examination time has ended.");
+      saveCurrentAnswer();
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerStarted = false;
+}
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  const display =
+    String(minutes).padStart(2, "0") + ":" +
+    String(remainingSeconds).padStart(2, "0");
+
+  const timer = document.getElementById("timer");
+  timer.textContent = display;
+  timer.classList.toggle("warning", seconds <= 300);
+}
+
+function completeTest() {
+  if (!checkName()) return;
+
+  if (selectedTopics[currentTest] === undefined) {
+    alert("Please select ONE writing topic before submitting.");
+    return;
+  }
+
+  const answer = document.getElementById("answer").value.trim();
+
+  if (answer.length < 20) {
+    alert("Please write your response before submitting.");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to submit this test?")) {
+    return;
+  }
+
+  if (!progress[currentTest]) progress[currentTest] = {};
+
+  progress[currentTest].answer = answer;
+  progress[currentTest].completed = true;
+  progress[currentTest].topic = selectedTopics[currentTest];
+  progress[currentTest].date = new Date().toLocaleDateString();
+
+  pauseTimer();
+  saveData();
+  buildButtons();
+
+  alert("Test " + (currentTest + 1) + " submitted successfully.");
+
+  if (currentTest < 9) {
+    selectTest(currentTest + 1);
+  } else {
+    showProgress();
+  }
+}
+
+function showProgress() {
+  saveCurrentAnswer();
+
+  pauseTimer();
+
+  document.getElementById("examArea").classList.add("hidden");
+  document.getElementById("progressArea").classList.remove("hidden");
+
+  const completed = Object.values(progress).filter(
+    item => item.completed
+  ).length;
+
+  let html = `
+    <strong>Student:</strong> ${escapeHTML(
+      document.getElementById("studentName").value || "Not entered"
+    )}<br>
+    <strong>Tests Completed:</strong> ${completed} out of 10<br>
+    <strong>Tests Remaining:</strong> ${10 - completed} out of 10
+    <hr>
+  `;
+
+  for (let i = 0; i < 10; i++) {
+    const item = progress[i];
+
+    html += `
+      <div class="progress-item">
+        <strong>Test ${i + 1}</strong><br>
+        ${item && item.completed
+          ? "Completed"
+          : "Not completed"}
+      </div>
+    `;
+  }
+
+  html += `
+    <p><strong>Assessment:</strong> Your writing should be reviewed using the four SEA criteria: Content, Language Use, Grammar and Mechanics, and Organisation.</p>
+    <p>This report tracks completion. It does not automatically award a writing score.</p>
+  `;
+
+  document.getElementById("progressDetails").innerHTML = html;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function backToTest() {
+  renderTest();
+}
+
+function goBack() {
+  window.location.href = "sea.html";
+}
+
+document.getElementById("studentName").addEventListener(
+  "input",
+  saveData
+);
+
+loadSavedData();
+renderTest();
+
+</script>
+
+</body>
+</html>
