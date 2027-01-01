@@ -36,8 +36,8 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 </head>
 <body>
 <div class="card">
-<div class="top"><h1>Carib Prep</h1><p>Standard 5 SEA - Mathematics (Trinidad & Tobago)<br>100 Questions - 5 Tests</p></div>
-<div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
+<div class="top"><h1>Carib Prep</h1><p>Standard 5 SEA - Mathematics (Trinidad &amp; Tobago)<br>200 Questions - 10 Tests</p></div>
+<div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
 <div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Aiden Mohammed"></div>
 <div class="tabs" id="tabs"></div>
 <div class="qhead" id="qhead"></div>
@@ -164,7 +164,116 @@ const T5=[
 ["A shirt marked at $120 has 12.5% VAT added. What is the final price?",["$132.50","$135.00","$105.00","$140.00"],1],
 ["Complete the pattern: 1, 3, 6, 10, 15, ...?",["18","20","21","25"],2]
 ];
-
+const T6=[
+["What is value of 8 in 582,419?",["800","8,000","80,000","800,000"],2],
+["Round 46,782 to nearest thousand.",["46,000","46,800","47,000","48,000"],2],
+["Which is prime number?",["21","27","29","33"],2],
+["Next number: 3, 6, 12, 24, ...",["30","36","48","60"],2],
+["Calculate 456 x 23",["10,488","10,588","9,488","11,488"],0],
+["Divide 1,248 by 12",["96","104","112","124"],1],
+["Lowest terms of 18/27",["2/3","3/4","6/9","9/13"],0],
+["Calculate 3 1/4 - 1 1/2",["1 1/4","1 3/4","2 1/4","2 3/4"],1],
+["What is 2/7 of 63?",["9","14","18","21"],2],
+["Convert 0.75 to fraction simplest form.",["3/4","75/10","7/5","4/3"],0],
+["Calculate 9.5 + 3.75",["12.25","13.25","13.15","12.75"],1],
+["Multiply 3.6 by 10",["0.36","3.60","36","360"],2],
+["What is 20% of 350?",["20","50","70","90"],2],
+["Price $80 increased by 10%. New price?",["$82","$88","$90","$98"],1],
+["Ratio 12:18 simplest form",["2:3","3:2","4:6","6:9"],0],
+["Share $90 in ratio 2:3. Larger share?",["$36","$45","$54","$60"],2],
+["LCM of 6 and 8",["12","18","24","48"],2],
+["Factors of 20 are",["1,2,4,5,10,20","1,2,5,20","2,4,5,10","1,4,5,20"],0],
+["Square root of 81",["7","8","9","18"],2],
+["Vendor buys pen $3 sells $5. Profit on 20 pens?",["$20","$40","$60","$100"],1]
+];
+const T7=[
+["Perimeter of rectangle 12cm by 7cm",["19cm","38cm","84cm","42cm"],1],
+["Area of square side 9cm",["18cm2","36cm2","81cm2","90cm2"],2],
+["Area of triangle base 10cm height 6cm",["16cm2","30cm2","60cm2","120cm2"],1],
+["Angles in triangle add to",["90 degrees","180 degrees","270 degrees","360 degrees"],1],
+["Right angle is",["45 degrees","90 degrees","180 degrees","360 degrees"],1],
+["Triangle with all sides equal is",["Scalene","Isosceles","Equilateral","Right-angled"],2],
+["How many sides has hexagon?",["5","6","7","8"],1],
+["Volume of cuboid 5cm x 4cm x 3cm",["12cm3","20cm3","60cm3","120cm3"],2],
+["Convert 2.5km to metres",["25m","250m","2,500m","25,000m"],2],
+["Convert 3,400g to kg",["0.34kg","3.4kg","34kg","340kg"],1],
+["Convert 2 hours 15 minutes to minutes",["115","125","135","215"],2],
+["Bus leaves 9:40am arrives 11:05am. Journey time?",["1h 5min","1h 25min","1h 35min","2h 25min"],1],
+["Circle diameter 14cm. Radius?",["7cm","14cm","28cm","44cm"],0],
+["Which shape has 4 equal sides and 4 right angles?",["Rhombus","Square","Trapezium","Kite"],1],
+["Parallel lines",["Meet at right angle","Never meet","Cross once","Form triangle"],1],
+["Coordinates of point 3 right and 5 up from origin",["(5,3)","(3,5)","(3,3)","(5,5)"],1],
+["Convert 450cm to metres",["0.45m","4.5m","45m","450m"],1],
+["Perimeter of square side 15m",["30m","45m","60m","225m"],2],
+["Area of rectangle 14m by 6m",["20m2","40m2","84m2","168m2"],2],
+["Capacity of 2 litres in millilitres",["20ml","200ml","2,000ml","20,000ml"],2]
+];
+const T8=[
+["Mean of 4, 6, 8, 10",["6","7","8","28"],1],
+["Median of 3, 7, 5, 9, 11",["5","7","9","11"],1],
+["Mode of 2,4,4,6,4,8",["2","4","6","8"],1],
+["Range of 15, 22, 9, 30",["9","15","21","30"],2],
+["Probability of heads on coin toss",["0","1/4","1/2","1"],2],
+["Bag has 3 red 2 blue marbles. Probability red?",["2/5","3/5","3/2","1/3"],1],
+["Pictograph key 1 picture = 5 pupils. 4 pictures =",["4","9","20","25"],2],
+["Bar chart shows Mon 12 Tue 18. Difference?",["6","12","18","30"],0],
+["Mean of 5 numbers is 10. Total is",["15","25","50","100"],2],
+["Which is impossible event?",["Roll 7 on normal dice","Roll 6","Toss heads","Pick red marble"],0],
+["Median of 10,20,30,40",["20","25","30","40"],1],
+["Mode of 7,7,8,9,9,9",["7","8","9","No mode"],2],
+["Average of 12,15,18",["12","15","18","45"],1],
+["Spinner equally 4 colours. Probability blue?",["1/2","1/4","3/4","1"],1],
+["Data: 5,5,6,7,7,7. Mode?",["5","6","7","32"],2],
+["Range of 100, 85, 92",["8","15","85","100"],1],
+["If mean is 8 for 4 tests, total marks",["12","24","32","40"],2],
+["Probability of certain event",["0","1/2","1","2"],2],
+["Tally marks |||| with diagonal =",["4","5","6","10"],1],
+["Which graph best shows parts of whole?",["Bar chart","Pie chart","Line graph","Pictograph"],1]
+];
+const T9=[
+["Calculate 7 + 3 x 4",["19","28","40","14"],0],
+["Calculate (7 + 3) x 4",["19","28","40","14"],2],
+["If x + 9 = 17, x =",["6","8","9","26"],1],
+["If 3y = 24, y =",["6","7","8","21"],2],
+["Next term: 5, 8, 11, 14, ...",["15","16","17","18"],2],
+["Rule for 2,5,8,11 is",["Add 2","Add 3","Multiply 2","Add 5"],1],
+["If a=4, value of 3a + 2",["9","12","14","20"],2],
+["Solve x - 6 = 13",["7","13","19","20"],2],
+["Which is equation?",["3x + 2","3x + 2 = 11","x + y","5 + 3"],1],
+["Pattern squares: 1,4,9,16 next",["20","24","25","36"],2],
+["If n=5, n squared =",["10","20","25","55"],2],
+["Solve 2x + 3 = 15",["5","6","7","9"],1],
+["Input 4, rule x3 -1, output",["7","11","12","13"],1],
+["Which number makes 5 x ? = 45 true?",["7","8","9","10"],2],
+["Simplify 4a + 3a",["7a","12a","a","7"],0],
+["Simplify 9b - 4b",["5","5b","13b","36b"],1],
+["If p=10, q=3, p - 2q =",["4","7","13","17"],0],
+["Sequence 20,17,14,11 next",["10","9","8","7"],2],
+["Solve x/4 = 6",["10","20","24","2"],2],
+["Age in 5 years if now x years",["x-5","5x","x+5","x/5"],2]
+];
+const T10=[
+["What is 15% of $400?",["$15","$40","$60","$150"],2],
+["Simple interest on $1,000 at 5% for 2 years",["$50","$100","$150","$200"],1],
+["Discount 20% on $250. Sale price?",["$50","$200","$220","$230"],1],
+["VAT 12.5% on $80 item. VAT amount?",["$8","$10","$12.50","$90"],1],
+["Change from $100 after buying $37.50 item",["$62.50","$63.50","$72.50","$37.50"],0],
+["5 kg rice cost $60. Cost of 1kg?",["$10","$12","$15","$30"],1],
+["Car travels 180km in 3 hours. Speed?",["30km/h","45km/h","60km/h","90km/h"],2],
+["Map scale 1cm = 5km. 4cm represents",["9km","15km","20km","45km"],2],
+["Convert TT$1 = US$0.15 approx. TT$100 =",["US$1.50","US$15","US$150","US$0.15"],1],
+["Profit = selling price -",["Cost price","Discount","VAT","Change"],0],
+["Bought $120 sold $90. Loss?",["$10","$20","$30","$210"],2],
+["Loss percent: bought $200 sold $160",["10%","20%","25%","40%"],1],
+["Hire purchase: deposit $200, 10 payments $50. Total?",["$250","$500","$700","$2,000"],2],
+["Wage $25 per hour, 8 hours pay",["$33","$160","$200","$250"],2],
+["Overtime double time $30/h. 2h overtime pay?",["$30","$60","$90","$120"],3],
+["Electricity bill units used 240 at $0.50 per unit",["$12","$60","$120","$480"],2],
+["Share $600 ratio 1:2:3. Largest share?",["$100","$200","$300","$600"],2],
+["Increase 80 by 25%",["85","100","105","120"],1],
+["Decrease 60 by 10%",["50","54","56","66"],1],
+["Best buy: 4 for $12 or 6 for $15",["4 for $12","6 for $15","Same","Cannot tell"],1]
+];
 const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
 let curTest=0,curQ=0,answers=new Array(),locked=false,finalScore=0,alreadySaved=false;
 const letters=["A","B","C","D"];
