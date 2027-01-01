@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carib Prep - Grenada CPEA Social Studies</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
 .card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
 .top{background:#16324f;color:#fff;text-align:center;padding:22px 15px}.top h1{margin:0;font-size:24px}.top p{margin:8px 0 0;font-size:15px;color:#cbd5e1}
 .sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
@@ -18,162 +18,74 @@ input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font
 .nameBox{padding:0 18px}.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
 </style></head><body><div class="card">
 <div class="top"><h1>Carib Prep</h1><p>Grade 6 CPEA - Social Studies (Grenada)<br>200 Questions - 10 Tests</p></div>
-<div class="sub">Test 1-10 • 20 questions each • Score is locked - no cheating</div>
+<div class="sub">Test 1-10 - 20 questions each - Score is locked - no cheating</div>
 <div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Jayden Brown"></div>
 <div class="tabs" id="tabs"></div><div class="qhead" id="qhead"></div><div class="qtext" id="qtext"></div><div id="opts"></div>
-<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
-<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button><div id="result"></div>
-<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp 1 (473) ___-____"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child
-  const T6=Q([
-"Culture is:|Way of life of a people|Only music|Building|Language only",
-"Oil Down main ingredient is:|Breadfruit|Green fig|Rice|Yam only",
-"Callaloo soup is made with:|Dasheen leaves|Spinach only|Cabbage only|Lettuce",
-"Saraca is a traditional:|Feast / thanksgiving gathering|Dance only|Song only|Game",
-"Big Drum is traditional in:|Carriacou|St. George's only|Grenville only|Point Salines",
-"Steel pan originated in:|Trinidad and Tobago|Jamaica|Grenada|Cuba",
-"Reggae originated in:|Jamaica|Barbados|Grenada|Dominica",
-"Soca is popular at:|Carnival|Funeral only|School only|Church only",
-"Anansi stories teach:|Moral lesson|Science|Dates|Maths",
-"Extended family includes:|Grandparents, aunts, uncles, cousins|Parents and children only|Friends only|Neighbours",
-"Nuclear family is:|Parents and children|Whole village|Grandparents only|Cousins only",
-"Migration is:|Moving to live in another place|Visiting beach|Going school|Trading",
-"Push factor is:|Unemployment at home|Good jobs at home|Family abroad|Better school abroad",
-"Pull factor is:|Better jobs abroad|No jobs|Hurricane|High prices",
-"Population density means:|People per unit area|Total people|Births only|Deaths only",
-"Census is:|Official count of population|Election|Tax|Map",
-"Urban area is:|Town or city area|Farm land|Forest|Beach",
-"Rural area is:|Countryside or village|City centre|Airport|Harbour",
-"Tradition is:|Custom passed down|New law|Invention|Job",
-"Grenada motto begins:|Ever Conscious of God|The Land, The People, The Light|Out of Many One|Forward Ever"]);
-const T7=Q([
-"Democracy means government:|By people through elections|By one king|By army|By judges",
-"Constitution is:|Highest law of country|Story book|School rule|Manifesto",
-"Manifesto is:|Party promises before election|Law|Ballot paper|Census",
-"Ballot paper is used to:|Vote|Pay tax|Travel|Register birth",
-"Secret ballot means:|Your vote is private|No voting|Leader chooses|Vote by phone",
-"Parish council / local services help with:|Community services and markets|National army|Foreign policy|Currency",
-"Ministry of Education is responsible for:|Schools|Hospitals|Roads|Police",
-"Ministry of Health is responsible for:|Hospitals and clinics|Schools|Farms|Ports",
-"United Nations headquarters is in:|New York|London|Paris|St. George's",
-"UN main aim is:|Peace and cooperation|Trade only|Sports|Tourism",
-"Commonwealth countries were formerly linked to:|Britain|France|Spain|USA",
-"CARICOM headquarters is in:|Guyana|Grenada|Jamaica|Barbados",
-"CSME allows:|Free movement of goods, services and skills|No travel|One currency for all|One prime minister",
-"OECS countries share:|Eastern Caribbean dollar and central bank|One prime minister|One parliament|One flag",
-"ECCB means Eastern Caribbean ___ Bank.|Central|Commercial|Community|Cooperative",
-"Human rights include:|Life, education, freedom of speech|Only voting|Stealing|Hurting others",
-"Child rights include:|Education, protection, health|Work all day|Vote at 5|Drive car",
-"Freedom of speech must not:|Harm others or break law|Be used|Be in newspaper|Be in Parliament",
-"A law is:|Rule made by Parliament|Suggestion|Custom|School rule only",
-"Independence means country:|Governs itself|Ruled by another|Has no laws|Has no leader"]);
-const T8=Q([
-"Which is NOT a Grenada town?|Bridgetown|Grenville|Gouyave|Sauteurs",
-"Which island is NOT in OECS?|Jamaica|Dominica|Grenada|Antigua",
-"Barbados capital is:|Bridgetown|Kingstown|Roseau|St. George's",
-"Jamaica capital is:|Kingston|Port of Spain|Nassau|Havana",
-"Trinidad capital is:|Port of Spain|Kingston|Castries|Basseterre",
-"Saint Lucia capital is:|Castries|Kingstown|Roseau|St. John's",
-"Dominica capital is:|Roseau|Castries|Kingstown|Basseterre",
-"Saint Vincent capital is:|Kingstown|Castries|Roseau|Basseterre",
-"Antigua capital is:|St. John's|St. George's|Nassau|Havana",
-"Guyana capital is:|Georgetown|Paramaribo|Kingston|Belize City",
-"Hurricane Ivan hit Grenada in:|2004|1983|1979|2017",
-"Hurricane brings:|Strong wind, heavy rain, storm surge|Snow|Earthquake only|Drought only",
-"Before hurricane people should:|Secure house, store water and food|Go beach|Cut all trees|Open windows",
-"Earthquake is:|Shaking of ground|Big wave only|Strong wind|Flood",
-"Tsunami is:|Large sea wave after undersea earthquake|Wind|Rain|Volcano ash",
-"Underwater volcano near Grenada is:|Kick 'em Jenny|Mount Gimie|La Soufrière only|Piton",
-"Good map must have:|Title, key, compass, scale|Only colours|Only roads|Picture only",
-"Grid reference helps:|Find exact location|Colour map|Measure rain|Count people",
-"Longitude lines run:|North-South|East-West|Horizontal|Equator only",
-"Prime Meridian passes through:|Greenwich, London|New York|St. George's|Equator"]);
-const T9=Q([
-"Stars on Grenada flag represent:|Parishes and sister islands|Tourists|Spices only|Schools",
-"Central star represents:|St. George parish / capital|Carriacou only|Sea|Sun",
-"Nutmeg on flag represents:|Spice industry|Farming only|Sea|People",
-"Armour on coat of arms represents:|Protection / defence|Farming|Sea|Education",
-"Lion on coat of arms represents:|Courage and British link|National bird|Farming|Sea",
-"Bougainvillea on coat of arms represents:|National flower|Sea|Parish|Spice",
-"Grenada Dove represents:|National bird|Tourism only|Farming|Sea",
-"Armadillo on coat of arms represents:|Native animal / fauna|Sea|Spice|Parish",
-"Maize on coat of arms represents:|Agriculture|Sea|Mining|Tourism",
-"National anthem is:|Hail Grenada|Sons and Daughters of Saint Lucia|God Save the King only|Lift Up Your Heads",
-"Independence celebrations include:|Military parade and national awards|Only beach party|Carnival jump up|School only",
-"Thanksgiving Day remembers:|1983 intervention and restoration|Independence|Emancipation|Christmas",
-"Good Friday remembers:|Crucifixion of Jesus|Birth of Jesus|Resurrection|Ascension",
-"Easter Sunday remembers:|Resurrection of Jesus|Crucifixion|Birth|Last Supper",
-"Christmas celebrates:|Birth of Jesus|Resurrection|New Year|Harvest",
-"Harvest festival thanks God for:|Crops and food|Rain only|School|Sea",
-"Main religions include:|Christianity, Rastafari, Hinduism, Islam|Only one|None|Buddhism only",
-"Rastafari originated in:|Jamaica|Grenada|Trinidad|Africa",
-"Hindu festival of lights is:|Diwali|Eid|Christmas|Kwanzaa",
-"Muslim month of fasting is:|Ramadan|Diwali|Lent|Advent"]);
-const T10=Q([
-"Primary industry example:|Fishing and farming|Banking|Teaching|Hotel",
-"Secondary industry example:|Processing cocoa|Fishing|Banking|Transport",
-"Tertiary industry example:|Tourism and banking|Mining|Farming|Fishing",
-"Nutmeg processing is:|Secondary|Primary|Tertiary|None",
-"Hotel worker is in:|Tertiary / service|Primary|Secondary|Mining",
-"Fisherman is in:|Primary|Secondary|Tertiary|Manufacturing",
-"Unemployment means:|Able to work but no job|Part time work|Retired|In school",
-"Inflation means:|General rise in prices|Prices falling|More jobs|Less money",
-"Budget is:|Plan for income and spending|Loan|Tax|Bank account",
-"Saving in bank earns:|Interest|Tax|Fine|Salary",
-"Borrowing from bank is:|Loan, repay with interest|Saving|Gift|Tax",
-"Co-operative is owned by:|Members|One person|Government only|Foreigners",
-"Sole trader is owned by:|One person|Many shareholders|Government|Members",
-"Partnership is owned by:|2 to 20 people|One person|Government|Public",
-"Advertisement aims to:|Persuade people to buy|Teach maths|Make laws|Count population",
-"Consumer is person who:|Buys and uses goods|Makes goods|Sells only|Imports only",
-"Producer is person who:|Makes goods and services|Buys only|Uses only|Taxes",
-"Needs are:|Essential for life|Luxuries|Cars|Toys",
-"Wants are:|Desired but can live without|Essential|Water|Shelter",
-"Scarcity means:|Limited resources, unlimited wants|Plenty for all|No money|Free goods"]);
-const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}];
-let curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false;
-const letters=["A","B","C","D"];
-let sessionSeconds=parseInt(localStorage.getItem('caribprep_study_seconds')||'0',10);
-setInterval(()=>{sessionSeconds++;localStorage.setItem('caribprep_study_seconds',sessionSeconds);},1000);
+<div class="nav"><button class="btn" id="backBtn">Back</button><button class="btn" id="nextBtn">Next</button></div>
+<button class="btn" id="submitBtn">Submit Test</button><div id="result"></div>
+<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent WhatsApp 1 (473) ___-____"><button class="btn" id="waBtn">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
+<a href="#" id="progressLink" class="progressBtn">View My Progress Report</a>
+<a href="javascript:history.back()" class="homeBtn">Back to CPEA Centre</a></div>
+<script>
+function Q(a){return a.map(function(s,i){var p=s.split("|"),o=[p[1],p[2],p[3],p[4]],r=i%4,x=o.splice(0,1)[0];o.splice(r,0,x);return[p[0],o,r];});}
+var T1=Q(["Capital of Grenada is:|St. Georges|Grenville|Gouyave|Sauteurs","Grenada is known as:|Spice Isle|Nature Isle|Helen of West Indies|Land of Flying Fish","Grenada independence date is:|7 February 1974|22 February 1979|1 November 1981|3 November 1978","Grenada became independent from:|Britain|France|Spain|USA","Head of State is represented by:|Governor General|Prime Minister|Mayor|Chief Justice","Head of Government is:|Prime Minister|Governor General|President|Speaker","Parliament is made up of:|House of Representatives and Senate|Only House|Only Senate|Cabinet only","Flag colours are:|Red, gold and green|Blue, yellow, black and white|Red, green and gold only|Blue and white","Green on flag represents:|Vegetation and land|Sea and sky|Sun|People","Gold on flag represents:|Sunshine and warmth|Sea|Mountains|Sand","Red on flag represents:|Courage and vitality|Night|Roads|Volcano","National flower is:|Bougainvillea|Marguerite|Rose|Hibiscus","National bird is:|Grenada Dove|Saint Lucia Parrot|Pelican|Flamingo","Grand Etang is a:|Crater lake|Beach|Waterfall|Island","Highest mountain is:|Mount St. Catherine|Mount Gimie|Gros Piton|Morne Fortune","Main international airport is:|Maurice Bishop International Airport|Hewanorra|George Charles|Grantley Adams","Maurice Bishop Airport is at:|Point Salines|Grenville|Gouyave|Sauteurs","Main spice exported is:|Nutmeg|Vanilla|Black pepper only|Cinnamon only","Sister islands are:|Carriacou and Petite Martinique|Tobago and Union|Martinique and Dominica|Barbados and Saint Vincent","Carriacou main town is:|Hillsborough|Grenville|Gouyave|Victoria"]);
+var T2=Q(["Compass point between South and West is:|South-west|North-east|North-west|South-east","Direction opposite East is:|West|North|South|North-east","On a map, blue usually shows:|Water|Forest|Roads|Towns","Map title tells:|What map shows|Author only|Price|Date only","Scale 1cm = 5km, 4cm represents:|20km|9km|4km|45km","Lines of latitude measure distance from:|Equator|Prime Meridian|Tropic of Cancer|Date line","Grenada is ___ of Equator.|North|South|On|Under","Grenada belongs to which island group?|Windward Islands|Leeward Islands only|Bahamas|Greater Antilles","Island north of Grenada is:|Saint Vincent|Martinique|Dominica|Barbados","Country south across sea from Grenada is:|Trinidad and Tobago|Saint Lucia|Dominica|Antigua","CARICOM headquarters is in:|Guyana|Grenada|Jamaica|Barbados","OECS means Organisation of ___ Caribbean States.|Eastern|English|European|Economic","Currency used in Grenada is:|Eastern Caribbean dollar|US dollar only|Euro|Pound","EC dollar is also used in:|Dominica and Saint Lucia|Jamaica|Cuba|Haiti","Official language is:|English|French|Spanish|Kweyol only","Hurricane season is mainly:|June to November|December to May|January only|All year","Grenada is a ___ island.|Volcanic|Coral flat|Desert|Continental","Atlantic Ocean is on which side of Grenada?|East|West|North only|South only","Caribbean Sea is on which side?|West|East|North only|South only","A parish is:|A local division of country|A church only|A school|A constituency only"]);
+var T3=Q(["First known inhabitants included:|Amerindian people|Europeans|Africans|Indians","Indigenous people who resisted Europeans at Sauteurs were:|Caribs / Kalinago|Maya|Aztec|Taino only","Leapers Hill is in:|Sauteurs, St. Patrick|Grenville|St. Georges|Gouyave","Grenada changed hands between:|Britain and France|Spain and Portugal|Holland and Denmark|USA and Canada","French name La Grenade means:|The pomegranate|The spice|The island|The mountain","Africans were brought to work on:|Plantations as enslaved people|Factories|Ships only|Schools","Slavery abolished in British Caribbean in:|1834|1974|1492|1900","Fedon Rebellion happened in:|1795|1834|1974|1983","Julien Fedon led rebellion against:|British rule|French rule only|Spanish rule|American rule","Main plantation crops included:|Sugar, cocoa and nutmeg|Wheat and apples|Rice only|Cotton only","First Prime Minister at independence was:|Eric Gairy|Maurice Bishop|Keith Mitchell|Herbert Blaize","Maurice Bishop led:|Peoples Revolutionary Government|First independence government|British government|French government","Grenada Revolution began in:|1979|1974|1983|1967","US-led intervention in Grenada was in:|1983|1979|1974|1990","Spicemas Carnival is mainly in:|August|July|December|February","Jab Jab is part of:|Carnival|Christmas|Easter|Independence only","Shortknee is a traditional:|Carnival character|Food|Dance hall|Instrument only","Emancipation Day is in:|August|February|October|July","Thanksgiving Day in Grenada is:|25 October|7 February|1 August|13 December","National dish is:|Oil Down|Green fig and saltfish|Cou-cou|Ackee and saltfish"]);
+var T4=Q(["A citizen is:|Legal member of a country|Visitor|Tourist|Worker only","Voting age in Grenada is:|18|16|21|25","General election chooses:|Members of House of Representatives|Governor General|Judges|Police chief","A constituency elects:|One representative|A senator only|A mayor|A minister only","Grenada has how many constituencies?|15|17|10|21","Cabinet is made up of:|Prime Minister and Ministers|Judges|Senators only|Mayors","Opposition is:|Party not in government|Police|Senate only|Court","Laws are made in:|Parliament|Court|School|Market","Courts mainly:|Interpret laws and settle disputes|Make laws|Collect tax|Build roads","Police duty is:|Maintain law and order|Teach|Make laws|Run hospitals","Tax money pays for:|Roads, schools and hospitals|Private parties|Only salaries|Foreign countries","Tourism brings:|Foreign exchange and jobs|No jobs|Only pollution|Farming stop","Exports include:|Nutmeg, cocoa and bananas|Wheat and apples|Oil and cars|Rice only","Import means goods:|Brought into country|Sent out|Made at home|Given free","Export means goods:|Sent out to other countries|Brought in|Stored|Taxed only","Natural resource example:|Forest and sea|Plastic|Car|Building","Deforestation can cause:|Soil erosion and flooding|Cleaner rivers|More animals|More rain only","Recycling helps:|Reduce waste|Increase waste|Pollute sea|Cut trees","Community means:|People living in same area|One person|A building|A country only","Rights come with:|Responsibilities|No duties|Money|Voting only"]);
+var T5=Q(["Parishes of Grenada include:|St. George, St. Andrew, St. Patrick|Castries, Gros Islet, Soufriere|Kingston only|Bridgetown","Largest town is:|St. Georges|Grenville|Gouyave|Sauteurs","Grenville is in parish:|St. Andrew|St. George|St. Patrick|St. John","Gouyave is in parish:|St. John|St. Andrew|St. David|St. Mark","Sauteurs is in parish:|St. Patrick|St. David|St. John|St. George","Victoria is in parish:|St. Mark|St. Andrew|St. Patrick|St. George","Annandale Falls is in parish:|St. George|St. Andrew|St. Patrick|St. John","Seven Sisters Falls are near:|Grand Etang|Point Salines|Grenville town|Carriacou","Climate is:|Tropical marine|Temperate|Desert|Polar","Wet season is roughly:|June to November|December to May|January to March|All dry","Dry season is roughly:|December to May|June to November|August only|October only","Trade winds blow mainly from:|North-east|West|South pole|North-west only","A bay is:|Sea partly enclosed by land|Land into sea|River mouth only|Mountain","Grand Anse is famous for:|Beach|Waterfall|Volcano|Airport","Levera is known for:|Turtle nesting beach|Airport|Capital|Mountain","Underwater Sculpture Park is near:|Molinere Bay|Grand Etang|Grenville|Sauteurs","Soil erosion is:|Washing away of topsoil|Sea rising|Rock forming|Sand only","Mangroves protect coast from:|Waves and erosion|Sun|Tourists|Rain","Coral reefs provide:|Fish habitat and coast protection|Roads|Farming|Mining","Richmond Hill overlooks:|St. Georges|Grenville|Hillsborough|Gouyave"]);
+  var T6=Q(["Culture is:|Way of life of a people|Only music|Building|Language only","Oil Down main ingredient is:|Breadfruit|Green fig|Rice|Yam only","Callaloo soup is made with:|Dasheen leaves|Spinach only|Cabbage only|Lettuce","Saraca is a traditional:|Feast and thanksgiving gathering|Dance only|Song only|Game","Big Drum is traditional in:|Carriacou|St. Georges only|Grenville only|Point Salines","Steel pan originated in:|Trinidad and Tobago|Jamaica|Grenada|Cuba","Reggae originated in:|Jamaica|Barbados|Grenada|Dominica","Soca is popular at:|Carnival|Funeral only|School only|Church only","Anansi stories teach:|Moral lesson|Science|Dates|Maths","Extended family includes:|Grandparents, aunts, uncles, cousins|Parents and children only|Friends only|Neighbours","Nuclear family is:|Parents and children|Whole village|Grandparents only|Cousins only","Migration is:|Moving to live in another place|Visiting beach|Going school|Trading","Push factor is:|Unemployment at home|Good jobs at home|Family abroad|Better school abroad","Pull factor is:|Better jobs abroad|No jobs|Hurricane|High prices","Population density means:|People per unit area|Total people|Births only|Deaths only","Census is:|Official count of population|Election|Tax|Map","Urban area is:|Town or city area|Farm land|Forest|Beach","Rural area is:|Countryside or village|City centre|Airport|Harbour","Tradition is:|Custom passed down|New law|Invention|Job","Grenada motto begins:|Ever Conscious of God|The Land, The People, The Light|Out of Many One|Forward Ever"]);
+var T7=Q(["Democracy means government:|By people through elections|By one king|By army|By judges","Constitution is:|Highest law of country|Story book|School rule|Manifesto","Manifesto is:|Party promises before election|Law|Ballot paper|Census","Ballot paper is used to:|Vote|Pay tax|Travel|Register birth","Secret ballot means:|Your vote is private|No voting|Leader chooses|Vote by phone","Local services help with:|Community services and markets|National army|Foreign policy|Currency","Ministry of Education is responsible for:|Schools|Hospitals|Roads|Police","Ministry of Health is responsible for:|Hospitals and clinics|Schools|Farms|Ports","United Nations headquarters is in:|New York|London|Paris|St. Georges","UN main aim is:|Peace and cooperation|Trade only|Sports|Tourism","Commonwealth countries were formerly linked to:|Britain|France|Spain|USA","CARICOM headquarters is in:|Guyana|Grenada|Jamaica|Barbados","CSME allows:|Free movement of goods, services and skills|No travel|One currency for all|One prime minister","OECS countries share:|Eastern Caribbean dollar and central bank|One prime minister|One parliament|One flag","ECCB means Eastern Caribbean ___ Bank.|Central|Commercial|Community|Cooperative","Human rights include:|Life, education, freedom of speech|Only voting|Stealing|Hurting others","Child rights include:|Education, protection, health|Work all day|Vote at 5|Drive car","Freedom of speech must not:|Harm others or break law|Be used|Be in newspaper|Be in Parliament","A law is:|Rule made by Parliament|Suggestion|Custom|School rule only","Independence means country:|Governs itself|Ruled by another|Has no laws|Has no leader"]);
+var T8=Q(["Which is NOT a Grenada town?|Bridgetown|Grenville|Gouyave|Sauteurs","Which island is NOT in OECS?|Jamaica|Dominica|Grenada|Antigua","Barbados capital is:|Bridgetown|Kingstown|Roseau|St. Georges","Jamaica capital is:|Kingston|Port of Spain|Nassau|Havana","Trinidad capital is:|Port of Spain|Kingston|Castries|Basseterre","Saint Lucia capital is:|Castries|Kingstown|Roseau|St. Johns","Dominica capital is:|Roseau|Castries|Kingstown|Basseterre","Saint Vincent capital is:|Kingstown|Castries|Roseau|Basseterre","Antigua capital is:|St. Johns|St. Georges|Nassau|Havana","Guyana capital is:|Georgetown|Paramaribo|Kingston|Belize City","Hurricane Ivan hit Grenada in:|2004|1983|1979|2017","Hurricane brings:|Strong wind, heavy rain, storm surge|Snow|Earthquake only|Drought only","Before hurricane people should:|Secure house, store water and food|Go beach|Cut all trees|Open windows","Earthquake is:|Shaking of ground|Big wave only|Strong wind|Flood","Tsunami is:|Large sea wave after undersea earthquake|Wind|Rain|Volcano ash","Underwater volcano near Grenada is:|Kick em Jenny|Mount Gimie|La Soufriere only|Piton","Good map must have:|Title, key, compass, scale|Only colours|Only roads|Picture only","Grid reference helps:|Find exact location|Colour map|Measure rain|Count people","Longitude lines run:|North-South|East-West|Horizontal|Equator only","Prime Meridian passes through:|Greenwich, London|New York|St. Georges|Equator"]);
+var T9=Q(["Stars on Grenada flag represent:|Parishes and sister islands|Tourists|Spices only|Schools","Central star represents:|St. George parish and capital|Carriacou only|Sea|Sun","Nutmeg on flag represents:|Spice industry|Farming only|Sea|People","Armour on coat of arms represents:|Protection and defence|Farming|Sea|Education","Lion on coat of arms represents:|Courage and British link|National bird|Farming|Sea","Bougainvillea on coat of arms represents:|National flower|Sea|Parish|Spice","Grenada Dove represents:|National bird|Tourism only|Farming|Sea","Armadillo on coat of arms represents:|Native animal|Sea|Spice|Parish","Maize on coat of arms represents:|Agriculture|Sea|Mining|Tourism","National anthem is:|Hail Grenada|Sons and Daughters of Saint Lucia|God Save the King only|Lift Up Your Heads","Independence celebrations include:|Military parade and national awards|Only beach party|Carnival jump up|School only","Thanksgiving Day remembers:|1983 intervention and restoration|Independence|Emancipation|Christmas","Good Friday remembers:|Crucifixion of Jesus|Birth of Jesus|Resurrection|Ascension","Easter Sunday remembers:|Resurrection of Jesus|Crucifixion|Birth|Last Supper","Christmas celebrates:|Birth of Jesus|Resurrection|New Year|Harvest","Harvest festival thanks God for:|Crops and food|Rain only|School|Sea","Main religions include:|Christianity, Rastafari, Hinduism, Islam|Only one|None|Buddhism only","Rastafari originated in:|Jamaica|Grenada|Trinidad|Africa","Hindu festival of lights is:|Diwali|Eid|Christmas|Kwanzaa","Muslim month of fasting is:|Ramadan|Diwali|Lent|Advent"]);
+var T10=Q(["Primary industry example:|Fishing and farming|Banking|Teaching|Hotel","Secondary industry example:|Processing cocoa|Fishing|Banking|Transport","Tertiary industry example:|Tourism and banking|Mining|Farming|Fishing","Nutmeg processing is:|Secondary|Primary|Tertiary|None","Hotel worker is in:|Tertiary and service|Primary|Secondary|Mining","Fisherman is in:|Primary|Secondary|Tertiary|Manufacturing","Unemployment means:|Able to work but no job|Part time work|Retired|In school","Inflation means:|General rise in prices|Prices falling|More jobs|Less money","Budget is:|Plan for income and spending|Loan|Tax|Bank account","Saving in bank earns:|Interest|Tax|Fine|Salary","Borrowing from bank is:|Loan, repay with interest|Saving|Gift|Tax","Co-operative is owned by:|Members|One person|Government only|Foreigners","Sole trader is owned by:|One person|Many shareholders|Government|Members","Partnership is owned by:|2 to 20 people|One person|Government|Public","Advertisement aims to:|Persuade people to buy|Teach maths|Make laws|Count population","Consumer is person who:|Buys and uses goods|Makes goods|Sells only|Imports only","Producer is person who:|Makes goods and services|Buys only|Uses only|Taxes","Needs are:|Essential for life|Luxuries|Cars|Toys","Wants are:|Desired but can live without|Essential|Water|Shelter","Scarcity means:|Limited resources, unlimited wants|Plenty for all|No money|Free goods"]);
+var tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5},{name:"Test 6",qs:T6},{name:"Test 7",qs:T7},{name:"Test 8",qs:T8},{name:"Test 9",qs:T9},{name:"Test 10",qs:T10}];
+var curTest=0,curQ=0,answers=[],locked=false,finalScore=0,alreadySaved=false,letters=["A","B","C","D"];
+var sessionSeconds=parseInt(localStorage.getItem("caribprep_study_seconds")||"0",10);
+setInterval(function(){sessionSeconds++;localStorage.setItem("caribprep_study_seconds",sessionSeconds);},1000);
+function el(id){return document.getElementById(id);}
 function saveToProgress(){
-let nameEl=document.getElementById('studentName');let name=(nameEl.value||'').trim().replace(/\s+/g," ");
-if(!name)name=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';
-if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;name=name.trim().replace(/\s+/g," ");nameEl.value=name;}
-localStorage.setItem('peplink_last_child',name);localStorage.setItem('peplink_student_name',name);localStorage.setItem('caribprep_student_name',name);
-localStorage.setItem('peplink_last_grade',"Grade 6");localStorage.setItem('caribprep_country',"gd");
-let weak=[];tests[curTest].qs.forEach((q,i)=>{if(answers[i]!==q[2])weak.push(q[0]);});
-let mins=Math.max(1,Math.round(sessionSeconds/60));
-let entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Social Studies",test:tests[curTest].name,score:finalScore,total:20,minutes:mins,weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
-let gdAll=JSON.parse(localStorage.getItem('caribprep_progress_gd')||'[]');gdAll.push(entry);localStorage.setItem('caribprep_progress_gd',JSON.stringify(gdAll));
-let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');all.push(entry);localStorage.setItem('caribprep_progress',JSON.stringify(all));}
-function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
-function renderQ(){renderTabs();let q=tests[curTest].qs[curQ];
-document.getElementById('qhead').innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
-document.getElementById('qtext').innerText=q[0];
-document.getElementById('opts').innerHTML=q[1].map((o,i)=>`<button class="opt ${answers[curQ]===i?'selected':''}" onclick="pick(${i})">${letters[i]}. ${o}</button>`).join('');
-document.getElementById('backBtn').style.display=curQ===0?'none':'block';
-document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
-document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):'';
-document.getElementById('waBox').style.display=locked?'block':'none';}
+var name=(el("studentName").value||"").trim();
+if(!name)name=localStorage.getItem("caribprep_student_name")||"";
+if(!name){name=prompt("Enter student full name for Progress Report:");if(!name)return;el("studentName").value=name;}
+localStorage.setItem("caribprep_student_name",name);localStorage.setItem("caribprep_country","gd");
+var weak=[],i;for(i=0;i<20;i++){if(answers[i]!==tests[curTest].qs[i][2])weak.push(tests[curTest].qs[i][0]);}
+var entry={name:name.toLowerCase(),displayName:name,grade:"Grade 6",subject:"Social Studies",test:tests[curTest].name,score:finalScore,total:20,minutes:Math.max(1,Math.round(sessionSeconds/60)),weak:weak.slice(0,5),date:new Date().toLocaleDateString()};
+var gd=JSON.parse(localStorage.getItem("caribprep_progress_gd")||"[]");gd.push(entry);localStorage.setItem("caribprep_progress_gd",JSON.stringify(gd));
+var all=JSON.parse(localStorage.getItem("caribprep_progress")||"[]");all.push(entry);localStorage.setItem("caribprep_progress",JSON.stringify(all));}
+function renderQ(){
+var tabs="",i;for(i=0;i<tests.length;i++){tabs+="<button class='tab"+(i===curTest?" active":"")+"' data-test='"+i+"'>"+tests[i].name+"</button>";}
+el("tabs").innerHTML=tabs;
+var tabBtns=el("tabs").getElementsByTagName("button");
+for(i=0;i<tabBtns.length;i++){tabBtns[i].onclick=function(){switchTest(parseInt(this.getAttribute("data-test"),10));};}
+var q=tests[curTest].qs[curQ];
+el("qhead").innerText=tests[curTest].name+" - Question "+(curQ+1)+" of 20";
+el("qtext").innerText=q[0];
+var html="";for(i=0;i<q[1].length;i++){html+="<button class='opt"+(answers[curQ]===i?" selected":"")+"' data-opt='"+i+"'>"+letters[i]+". "+q[1][i]+"</button>";}
+el("opts").innerHTML=html;
+var optBtns=el("opts").getElementsByTagName("button");
+for(i=0;i<optBtns.length;i++){optBtns[i].onclick=function(){pick(parseInt(this.getAttribute("data-opt"),10));};}
+el("backBtn").style.display=curQ===0?"none":"block";
+el("nextBtn").style.display=curQ===19?"none":"block";
+el("submitBtn").style.display=curQ===19?"block":"none";
+el("result").innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):"";
+el("waBox").style.display=locked?"block":"none";}
 function pick(i){if(locked)return;answers[curQ]=i;renderQ();}
-function nextQ(){if(curQ<19){curQ++;renderQ();}}
-function prevQ(){if(curQ>0){curQ--;renderQ();}}
 function switchTest(i){curTest=i;curQ=0;answers=[];locked=false;finalScore=0;alreadySaved=false;renderQ();}
-function submitTest(){if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
-if(locked&&alreadySaved){alert('Already saved to Progress');return;}
-locked=true;finalScore=answers.filter((a,i)=>a===tests[curTest].qs[i][2]).length;
-if(!alreadySaved){saveToProgress();alreadySaved=true;}renderQ();}
-function sendWA(){let name=(document.getElementById('studentName').value||localStorage.getItem('peplink_last_child')||'Student').trim();
-let raw=document.getElementById('parentNum').value;let num=raw.replace(/\D/g,'');
-if(num.length===7)num='1473'+num;
-if(num){localStorage.setItem('peplink_parent_phone',num);localStorage.setItem('caribprep_parent_num',raw);}
-let mins=Math.max(1,Math.round(sessionSeconds/60));
-let lines=["*Carib Prep Grenada - CPEA Social Studies*","Student: "+name+" (Grade 6)","Test: "+tests[curTest].name,"Score: "+finalScore+" / 20 ("+Math.round((finalScore/20)*100)+"%)","Study Time: "+mins+" mins","Date: "+new Date().toLocaleDateString()];
-window.open("https://wa.me/"+num+"?text="+encodeURIComponent(lines.join("\n")),"_blank");}
-let savedName=localStorage.getItem('peplink_last_child')||localStorage.getItem('caribprep_student_name')||'';
-if(savedName)document.getElementById('studentName').value=savedName;
-let savedNum=localStorage.getItem('caribprep_parent_num')||localStorage.getItem('peplink_parent_phone')||'';
-if(savedNum)document.getElementById('parentNum').value=savedNum;
+el("nextBtn").onclick=function(){if(curQ<19){curQ++;renderQ();}};
+el("backBtn").onclick=function(){if(curQ>0){curQ--;renderQ();}};
+el("submitBtn").onclick=function(){
+var i,count=0;for(i=0;i<20;i++){if(answers[i]===undefined){alert("Please answer all 20 questions!");return;}}
+if(locked&&alreadySaved){alert("Already saved to Progress");return;}
+locked=true;for(i=0;i<20;i++){if(answers[i]===tests[curTest].qs[i][2])count++;}
+finalScore=count;if(!alreadySaved){saveToProgress();alreadySaved=true;}renderQ();};
+el("waBtn").onclick=function(){
+var name=(el("studentName").value||"Student").trim(),raw=el("parentNum").value,num=raw.replace(/\D/g,"");
+if(num.length===7)num="1473"+num;
+if(num)localStorage.setItem("caribprep_parent_num",raw);
+var msg="Carib Prep Grenada - CPEA Social Studies\nStudent: "+name+" (Grade 6)\nTest: "+tests[curTest].name+"\nScore: "+finalScore+" / 20";
+window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");};
+el("progressLink").onclick=function(e){e.preventDefault();window.location.href="child-progress.html?c=gd&subject=Social Studies&name="+encodeURIComponent(el("studentName").value);};
+var savedName=localStorage.getItem("caribprep_student_name")||"";if(savedName)el("studentName").value=savedName;
+var savedNum=localStorage.getItem("caribprep_parent_num")||"";if(savedNum)el("parentNum").value=savedNum;
 renderQ();
 </script></body></html>
