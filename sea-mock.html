@@ -1,135 +1,141 @@
-function showWriting(){
- saveName();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - SEA Mock Tests</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.header{background:#1a365d;color:#fff;text-align:center;padding:24px 16px;border-radius:0 0 24px 24px}
+.header h1{margin:0;font-size:24px;font-weight:800}
+.header p{margin:7px 0;color:#cbd5e1;font-size:14px}
+.star-pill{display:inline-block;background:#fed100;color:#1a365d;font-weight:800;padding:6px 15px;border-radius:20px;margin-top:8px;font-size:14px}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.name-box{background:white;border-radius:14px;padding:12px 14px;margin:6px 0 14px;box-shadow:0 2px 6px #0000000c}
+#studentName{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;outline:none}
+#studentName:focus{border-color:#1a365d}
+.home-pill{display:inline-block;background:#1e293b;color:white;border:0;padding:9px 16px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px}
+.sec-label{font-size:16px;font-weight:800;color:#334155;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
+.btn{display:flex;align-items:center;justify-content:space-between;background:#1e8449;color:white;padding:17px 16px;border-radius:14px;font-weight:700;font-size:16px;margin:11px 0;border:0;border-bottom:4px solid #145a32;width:100%;text-align:left;cursor:pointer;gap:10px}
+.btn.blue{background:#0275d8;border-bottom-color:#01549b}
+.btn.purple{background:#7c3aed;border-bottom-color:#5b21b6}
+.btn.orange{background:#e65100;border-bottom-color:#bf360c}
+.btn.green{background:#219653;border-bottom-color:#166534}
+.btn-left{display:flex;align-items:center;gap:10px}
+.btn-right{font-weight:800;white-space:nowrap;font-size:15px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.back-pill{background:#1e293b;color:white;border:0;padding:9px 15px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.card{background:white;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 6px #0000000c}
+.batch-row{display:flex;justify-content:space-between;align-items:center;background:white;border:0;border-left:6px solid #1e8449;padding:16px;border-radius:12px;margin:10px 0;width:100%;text-align:left;font-weight:700;font-size:16px;cursor:pointer;gap:10px;box-shadow:0 2px 5px #0000000a}
+.batch-row.blue{border-left-color:#0275d8}
+.batch-row.purple{border-left-color:#7c3aed}
+.badge{background:#e2e8f0;color:#334155;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.done{background:#d4edda;color:#155724}
+.timer-bar{background:#fff3cd;color:#856404;border:1px solid #ffeeba;padding:10px 14px;border-radius:12px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-card{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.q-card:last-of-type{border-bottom:0}
+.q-num{font-size:12px;color:#64748b;font-weight:800;margin-bottom:6px;letter-spacing:0.3px}
+.q-text{font-size:16px;font-weight:700;line-height:1.45;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:12px;margin:7px 0;font-size:15px;cursor:pointer;color:#1e293b}
+.opt.selected{background:#dbeafe;border-color:#2563eb;font-weight:700}
+.opt.correct{background:#d4edda;border-color:#28a745;color:#155724;font-weight:700}
+.opt.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24}
+.exp{display:none;background:#fff3cd;color:#664d03;padding:10px 12px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.4}
+.action{width:100%;padding:14px;border:0;border-radius:12px;background:#0275d8;color:white;font-weight:700;font-size:16px;margin-top:10px;cursor:pointer}
+.action.green{background:#198754}
+.action.orange{background:#e65100}
+.score-box{display:none;background:#1a365d;color:white;text-align:center;padding:20px;border-radius:14px;margin-top:15px}
+.score-box h1{margin:8px 0;font-size:34px;color:#fed100}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:16px 'Segoe UI',Arial,sans-serif;line-height:1.5}
+.small{font-size:13px;color:#64748b}
+.report-card{background:#f8fafc;padding:12px 14px;border-radius:12px;margin:8px 0;border-left:5px solid #e65100;font-size:14px}
+.report-card.done{border-left-color:#198754;background:#f0fdf4}
+</style>
+</head>
+<body>
 
- let html=`
- <div class="top-nav">
-  <b>English Language Arts Writing</b>
-  <button class="back-pill" onclick="showHome()">← Back</button>
- </div>
+<div class="header">
+<h1>🇹🇹 SEA Mock Tests</h1>
+<p>Mathematics · English Language Arts · Creative Writing</p>
+<div class="star-pill" id="totalProgress">⭐ 0 / 20 Batches Done</div>
+</div>
 
- <div class="card">
-  <h3>Creative Writing Practice</h3>
-  <p>Choose a writing prompt and develop your own composition.</p>
-  <p class="small">
-   Remember to plan your ideas, organise your paragraphs,
-   use appropriate vocabulary and check your punctuation.
-  </p>
- `;
+<div class="wrap" id="main"></div>
 
- WRITING_PROMPTS.forEach((prompt,i)=>{
-  html+=`
-   <button class="batch-row purple" onclick="openPrompt(${i})">
-    <span>Writing Prompt ${i+1}</span>
-    <span>➜</span>
-   </button>
-  `;
- });
-
- html+="</div>";
- document.getElementById("main").innerHTML=html;
+<script>
+const STORAGE_KEY="caribprep_sea_mock_progress";
+let saved={};
+try{
+ saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
+}catch(e){
+ saved={};
 }
 
-function openPrompt(index){
- if(index<0 || index>=WRITING_PROMPTS.length)return;
+let currentSubject="";
+let currentBatch=0;
+let answers={};
+let examQuestions=[];
+let examTimer=null;
+let secondsLeft=0;
 
- let key="sea_writing_"+index;
- let draft=localStorage.getItem(key)||"";
+const DATA={
+maths:{
+title:"Mathematics",
+batches:[
+{name:"Batch 1 - Number Concepts",qs:[
+{q:"What is the value of 7 in 472,815?",o:["7,000","70,000","700","700,000"],a:1,e:"The 7 is in the ten-thousands place."},
+{q:"What is 48,675 rounded to the nearest thousand?",o:["48,000","49,000","48,700","50,000"],a:1,e:"675 rounds the number up to 49,000."},
+{q:"Which is the greatest number?",o:["0.65","0.605","0.56","0.506"],a:0,e:"0.650 is greater than the other decimals."}]},
 
- document.getElementById("main").innerHTML=`
- <div class="top-nav">
-  <b>Writing Prompt ${index+1}</b>
-  <button class="back-pill" onclick="showWriting()">← Prompts</button>
- </div>
+{name:"Batch 2 - Operations",qs:[
+{q:"What is 3,485 + 2,769?",o:["6,154","6,254","6,354","6,204"],a:1,e:"3,485 + 2,769 = 6,254."},
+{q:"Calculate 8,000 - 3,675.",o:["4,325","4,425","4,225","4,375"],a:0,e:"8,000 - 3,675 = 4,325."},
+{q:"What is 36 × 24?",o:["824","864","846","884"],a:1,e:"36 × 24 = 864."}]},
 
- <div class="card">
-  <div class="q-num">CREATIVE WRITING</div>
-  <div class="q-text">${WRITING_PROMPTS[index]}</div>
+{name:"Batch 3 - Fractions and Decimals",qs:[
+{q:"What is 2/5 + 1/5?",o:["3/10","3/5","2/10","1/5"],a:1,e:"The denominators are the same, so add the numerators."},
+{q:"What is 3/4 of 64?",o:["16","32","48","56"],a:2,e:"64 ÷ 4 = 16; 16 × 3 = 48."},
+{q:"Write 0.25 as a fraction in its simplest form.",o:["1/2","1/3","1/4","1/5"],a:2,e:"0.25 = 25/100 = 1/4."}]},
 
-  <p class="small">
-   Write your composition below. Remember to use paragraphs.
-  </p>
+{name:"Batch 4 - Percentages and Ratio",qs:[
+{q:"What is 25% of 240?",o:["40","50","60","80"],a:2,e:"One-quarter of 240 is 60."},
+{q:"Simplify the ratio 12:18.",o:["2:3","3:2","4:5","6:9"],a:0,e:"Divide both terms by 6."},
+{q:"A shirt costs $200 and is reduced by 10%. What is the sale price?",o:["$180","$190","$170","$160"],a:0,e:"10% of $200 is $20; $200 - $20 = $180."}]},
 
-  <textarea id="writingAnswer"
-   placeholder="Start writing your composition here...">${escapeText(draft)}</textarea>
+{name:"Batch 5 - Measurement",qs:[
+{q:"How many centimetres are in 3.5 metres?",o:["35","350","3,500","305"],a:1,e:"1 metre = 100 centimetres."},
+{q:"How many minutes are in 2 hours 45 minutes?",o:["145","155","165","175"],a:2,e:"120 + 45 = 165 minutes."},
+{q:"Convert 2.4 kilograms to grams.",o:["240","2,040","2,400","24,000"],a:2,e:"1 kilogram = 1,000 grams."}]},
 
-  <p class="small" id="wordCount">0 words</p>
+{name:"Batch 6 - Geometry",qs:[
+{q:"How many degrees are in a right angle?",o:["45°","90°","180°","360°"],a:1,e:"A right angle measures 90 degrees."},
+{q:"A rectangle is 12 cm long and 5 cm wide. What is its area?",o:["17 cm²","34 cm²","60 cm²","120 cm²"],a:2,e:"Area = length × width = 12 × 5."},
+{q:"How many lines of symmetry does a square have?",o:["2","3","4","6"],a:2,e:"A square has four lines of symmetry."}]},
 
-  <button class="action green" onclick="saveWriting(${index})">
-   Save My Writing
-  </button>
- </div>
- `;
+{name:"Batch 7 - Perimeter and Area",qs:[
+{q:"Find the perimeter of a square with sides of 8 cm.",o:["16 cm","24 cm","32 cm","64 cm"],a:2,e:"Perimeter = 4 × 8 = 32 cm."},
+{q:"A rectangle has length 9 cm and width 4 cm. Find its perimeter.",o:["13 cm","26 cm","36 cm","18 cm"],a:1,e:"9 + 4 + 9 + 4 = 26 cm."},
+{q:"What is the area of a square with side 7 cm?",o:["14 cm²","28 cm²","49 cm²","56 cm²"],a:2,e:"Area = 7 × 7 = 49 cm²."}]},
 
- let area=document.getElementById("writingAnswer");
- let count=document.getElementById("wordCount");
+{name:"Batch 8 - Data and Statistics",qs:[
+{q:"Find the mean of 4, 6, 8 and 10.",o:["6","7","8","9"],a:1,e:"28 ÷ 4 = 7."},
+{q:"Find the mode of 2, 4, 4, 5, 6.",o:["2","4","5","6"],a:1,e:"4 appears most often."},
+{q:"Find the range of 12, 18, 7 and 20.",o:["11","12","13","14"],a:2,e:"20 - 7 = 13."}]},
 
- function updateWords(){
-  let words=area.value.trim()?area.value.trim().split(/\s+/).length:0;
-  count.textContent=words+" words";
- }
+{name:"Batch 9 - Word Problems",qs:[
+{q:"A school buys 18 boxes of pencils. Each box contains 24 pencils. How many pencils are there?",o:["412","422","432","442"],a:2,e:"18 × 24 = 432."},
+{q:"A bus carries 48 students. How many students can 5 such buses carry?",o:["220","230","240","250"],a:2,e:"48 × 5 = 240."},
+{q:"A family spends $375 from $1,000. How much remains?",o:["$525","$625","$675","$725"],a:1,e:"1,000 - 375 = 625."}]},
 
- area.addEventListener("input",updateWords);
- updateWords();
-}
-
-function saveWriting(index){
- let area=document.getElementById("writingAnswer");
- if(!area)return;
-
- let answer=area.value;
- localStorage.setItem("sea_writing_"+index,answer);
- alert("Your writing has been saved on this device.");
-}
-
-function showProgress(){
- let html=`
- <div class="top-nav">
-  <b>My SEA Progress Report</b>
-  <button class="back-pill" onclick="showHome()">← Back</button>
- </div>
-
- <div class="card">
-  <h3>${escapeText(localStorage.getItem("caribprep_sea_name")||"Student")}</h3>
-  <p>Mathematics and English Language Arts practice results.</p>
- `;
-
- ["maths","language"].forEach(subject=>{
-  html+=`<h3>${DATA[subject].title}</h3>`;
-
-  DATA[subject].batches.forEach((batch,i)=>{
-   let result=saved[subject+"_"+i];
-
-   html+=`
-   <div class="report-card">
-    <b>${batch.name}</b><br>
-    ${result?
-     "Score: "+result.score+" / "+result.total+" — Completed":
-     "Not completed yet"}
-   </div>`;
-  });
- });
-
- html+=`
-  <p class="small">
-   Writing drafts are saved separately on this device.
-   Creative writing is not automatically marked.
-  </p>
-
-  <button class="action" onclick="showHome()">
-   Back to Practice Centre
-  </button>
- </div>`;
-
- document.getElementById("main").innerHTML=html;
-}
-
-showHome();
-</script>
-
-</body>
- </html>
-  language:{
-title:"English Language Arts",
+{name:"Batch 10 - Mixed Mathematics",qs:[
+{q:"What is 15% of 300?",o:["30","35","45","60"],a:2,e:"10% is 30 and 5% is 15; total 45."},
+{q:"What is the next number: 3, 6, 12, 24, ...?",o:["30","36","42","48"],a:3,e:"Each number is doubled."},
+{q:"A journey begins at 8:35 a.m. and ends at 10:05 a.m. How long is it?",o:["1 hour 20 minutes","1 hour 30 minutes","1 hour 40 minutes","2 hours"],a:1,e:"The journey lasts 90 minutes."}]}
+]
+},
+language:{
+title:"Language Arts",
 batches:[
 {name:"Batch 1 - Reading Comprehension",qs:[
 {q:"Read: 'Maya watered the young plants every morning. After several weeks, bright flowers appeared.' What helped the plants grow?",o:["The wind","Maya's care","The darkness","The stones"],a:1,e:"Maya watered and cared for the plants."},
@@ -197,23 +203,37 @@ const WRITING_PROMPTS=[
 "Describe an unexpected visitor who arrived at your home."
 ];
 
+function clearTimer(){
+ if(examTimer){
+  clearInterval(examTimer);
+  examTimer=null;
+ }
+}
+
 function saveData(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
 }
 
-function updateProgress(){
+function subjectDoneCount(subject){
  let count=0;
- ["maths","language"].forEach(s=>{
-  DATA[s].batches.forEach((b,i)=>{
-   if(saved[s+"_"+i])count++;
-  });
+ DATA[subject].batches.forEach((b,i)=>{
+  if(saved[subject+"_"+i])count++;
  });
- document.getElementById("totalProgress").textContent=
- "⭐ "+count+" / 20 Batches Done";
+ return count;
 }
 
-function goBack(){
- window.location.href=BACK_URL;
+function updateProgress(){
+ let total=subjectDoneCount("maths")+subjectDoneCount("language");
+ document.getElementById("totalProgress").textContent="⭐ "+total+" / 20 Batches Done";
+}
+
+function goHome(){
+ clearTimer();
+ if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){
+  window.history.back();
+ }else{
+  window.location.href="index.html";
+ }
 }
 
 function escapeText(value){
@@ -230,50 +250,65 @@ function saveName(){
 }
 
 function showHome(){
+ clearTimer();
  updateProgress();
  let name=localStorage.getItem("caribprep_sea_name")||"";
+ let mathDone=subjectDoneCount("maths");
+ let langDone=subjectDoneCount("language");
+ let writingDone=0;
+ WRITING_PROMPTS.forEach((p,i)=>{
+  if((localStorage.getItem("sea_writing_"+i)||"").trim().length>0)writingDone++;
+ });
 
  document.getElementById("main").innerHTML=`
- <div class="top-nav">
-  <span><b>SEA Practice Centre</b></span>
-  <button class="back-pill" onclick="goBack()">← Back to Home</button>
+ <div class="name-box">
+  <input id="studentName" placeholder="Enter Student Full Name" value="${escapeText(name)}">
  </div>
 
- <div class="card">
-  <label><b>Student Full Name</b></label>
-  <input id="studentName" placeholder="Enter student full name"
-   value="${escapeText(name)}">
-  <p class="small">Your name will be saved on this device.</p>
- </div>
+ <button class="home-pill" onclick="goHome()">← Home</button>
 
- <div class="section-title">📚 SEA Examination Papers</div>
+ <div class="sec-label">📝 Quick Batches · 3 Questions</div>
 
  <button class="btn" onclick="showBatches('maths')">
-  <span>🧮 Mathematics</span><span>10 Batches ➜</span>
+  <span class="btn-left">🧮 Mathematics (10 Batches)</span>
+  <span class="btn-right">${mathDone}/10 →</span>
  </button>
 
  <button class="btn blue" onclick="showBatches('language')">
-  <span>📖 English Language Arts</span><span>10 Batches ➜</span>
+  <span class="btn-left">📚 Language Arts (10 Batches)</span>
+  <span class="btn-right">${langDone}/10 →</span>
  </button>
+
+ <div class="sec-label">⏱️ Timed Full Practice · 30 Questions</div>
+
+ <button class="btn green" onclick="startFullExam('maths')">
+  <span class="btn-left">🧮 Full Math Practice</span>
+  <span class="btn-right">30 Qs →</span>
+ </button>
+
+ <button class="btn green" onclick="startFullExam('language')">
+  <span class="btn-left">📚 Full Language Arts Practice</span>
+  <span class="btn-right">30 Qs →</span>
+ </button>
+
+ <div class="sec-label">✍️ Creative Writing · 50 Minutes</div>
 
  <button class="btn purple" onclick="showWriting()">
-  <span>✍️ English Language Arts Writing</span><span>10 Prompts ➜</span>
+  <span class="btn-left">✍️ Creative Writing (10 Prompts)</span>
+  <span class="btn-right">${writingDone}/10 →</span>
  </button>
 
- <button class="action orange" onclick="showProgress()">
-  📊 View My Progress Report
+ <button class="btn orange" onclick="showProgress()">
+  <span class="btn-left">📊 View My Progress Report</span>
+  <span class="btn-right">→</span>
  </button>
-
- <p class="small">
- Carib Prep practice activities are designed to support preparation
- for the Trinidad and Tobago Secondary Entrance Assessment.
- </p>
  `;
 
- document.getElementById("studentName").addEventListener("change",saveName);
+ document.getElementById("studentName").addEventListener("input",saveName);
 }
 
 function showBatches(subject){
+ clearTimer();
  saveName();
  currentSubject=subject;
  let data=DATA[subject];
@@ -288,14 +323,10 @@ function showBatches(subject){
 
  data.batches.forEach((batch,i)=>{
   let done=saved[subject+"_"+i];
-
   html+=`
-  <button class="batch-row ${subject==="language"?"blue":""}"
-   onclick="startBatch(${i})">
+  <button class="batch-row ${subject==="language"?"blue":""}" onclick="startBatch(${i})">
    <span>${batch.name}</span>
-   <span class="badge ${done?"done":""}">
-    ${done?"Completed":"Start ➜"}
-   </span>
+   <span class="badge ${done?"done":""}">${done?done.score+"/"+done.total+" Done":"Start →"}</span>
   </button>`;
  });
 
@@ -303,19 +334,16 @@ function showBatches(subject){
 }
 
 function startBatch(index){
+ clearTimer();
  currentBatch=index;
  answers={};
-
  let batch=DATA[currentSubject].batches[index];
 
  let html=`
  <div class="top-nav">
   <b>${batch.name}</b>
-  <button class="back-pill" onclick="showBatches('${currentSubject}')">
-   ← Batches
-  </button>
+  <button class="back-pill" onclick="showBatches('${currentSubject}')">← Batches</button>
  </div>
-
  <div class="card">
   <p class="small">Choose one answer for each question.</p>
  `;
@@ -327,8 +355,7 @@ function startBatch(index){
    <div class="q-text">${q.q}</div>
    <div id="options${i}">
    ${q.o.map((option,j)=>`
-    <button class="opt" id="opt${i}_${j}"
-     onclick="chooseAnswer(${i},${j})">
+    <button class="opt" id="opt${i}_${j}" onclick="chooseAnswer(${i},${j})">
      ${String.fromCharCode(65+j)}. ${option}
     </button>
    `).join("")}
@@ -338,39 +365,186 @@ function startBatch(index){
  });
 
  html+=`
- <button class="action green" onclick="submitBatch()">
-  Submit Batch
- </button>
- <div class="score-box" id="scoreBox"></div>
+  <button class="action green" onclick="submitBatch()">Submit Batch</button>
+  <div class="score-box" id="scoreBox"></div>
  </div>`;
 
  document.getElementById("main").innerHTML=html;
+ window.scrollTo(0,0);
 }
 
 function chooseAnswer(question,choice){
-function showWriting(){
- saveName();
+ let box=document.getElementById("scoreBox");
+ if(box && box.style.display==="block")return;
+ answers[question]=choice;
+ let options=document.querySelectorAll("#options"+question+" .opt");
+ options.forEach((button,i)=>{
+  button.classList.toggle("selected",i===choice);
+ });
+}
 
+function submitBatch(){
+ let batch=DATA[currentSubject].batches[currentBatch];
+ if(Object.keys(answers).length!==batch.qs.length){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+
+ let score=0;
+ batch.qs.forEach((q,i)=>{
+  let selected=answers[i];
+  if(selected===q.a)score++;
+  q.o.forEach((option,j)=>{
+   let button=document.getElementById("opt"+i+"_"+j);
+   button.disabled=true;
+   if(j===q.a)button.classList.add("correct");
+   else if(j===selected)button.classList.add("wrong");
+  });
+  let explanation=document.getElementById("exp"+i);
+  explanation.style.display="block";
+  explanation.innerHTML="<b>"+(selected===q.a?"Correct!":"Not quite.")+"</b> "+q.e;
+ });
+
+ saved[currentSubject+"_"+currentBatch]={score:score,total:batch.qs.length};
+ saveData();
+
+ let box=document.getElementById("scoreBox");
+ box.style.display="block";
+ box.innerHTML=`
+  <h2>Batch Completed!</h2>
+  <h1>${score} / ${batch.qs.length}</h1>
+  <p>You answered ${score} out of ${batch.qs.length} questions correctly.</p>
+  <button class="action green" onclick="nextBatch()">Next Batch →</button>
+  <button class="action" onclick="showBatches('${currentSubject}')">Back to Batches</button>
+ `;
+ updateProgress();
+}
+
+function nextBatch(){
+ let next=currentBatch+1;
+ if(next<DATA[currentSubject].batches.length){
+  startBatch(next);
+ }else{
+  showBatches(currentSubject);
+ }
+}
+
+function startFullExam(subject){
+ clearTimer();
+ saveName();
+ currentSubject=subject;
+ answers={};
+ examQuestions=[];
+ DATA[subject].batches.forEach(b=>{
+  b.qs.forEach(q=>examQuestions.push(q));
+ });
+
+ secondsLeft=45*60;
  let html=`
  <div class="top-nav">
-  <b>English Language Arts Writing</b>
+  <b>Full ${DATA[subject].title} Practice</b>
+  <button class="back-pill" onclick="showHome()">← Exit</button>
+ </div>
+ <div class="timer-bar">
+  <span>⏱️ Time Remaining</span>
+  <span id="timerDisplay">45:00</span>
+ </div>
+ <div class="card">
+ `;
+
+ examQuestions.forEach((q,i)=>{
+  html+=`
+  <div class="q-card">
+   <div class="q-num">QUESTION ${i+1} OF ${examQuestions.length}</div>
+   <div class="q-text">${q.q}</div>
+   <div id="options${i}">
+   ${q.o.map((option,j)=>`
+    <button class="opt" id="opt${i}_${j}" onclick="chooseAnswer(${i},${j})">
+     ${String.fromCharCode(65+j)}. ${option}
+    </button>
+   `).join("")}
+   </div>
+   <div class="exp" id="exp${i}"></div>
+  </div>`;
+ });
+
+ html+=`
+  <button class="action green" id="submitExamBtn" onclick="submitFullExam(false)">Submit Full Practice</button>
+  <div class="score-box" id="scoreBox"></div>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+ window.scrollTo(0,0);
+
+ examTimer=setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft<=0){
+   clearTimer();
+   document.getElementById("timerDisplay").textContent="00:00";
+   submitFullExam(true);
+   return;
+  }
+  let m=Math.floor(secondsLeft/60);
+  let s=secondsLeft%60;
+  document.getElementById("timerDisplay").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+ },1000);
+}
+
+function submitFullExam(auto){
+ if(!auto && Object.keys(answers).length!==examQuestions.length){
+  if(!confirm("You have unanswered questions. Submit anyway?"))return;
+ }
+ clearTimer();
+ let btn=document.getElementById("submitExamBtn");
+ if(btn)btn.style.display="none";
+
+ let score=0;
+ examQuestions.forEach((q,i)=>{
+  let selected=answers[i];
+  if(selected===q.a)score++;
+  q.o.forEach((option,j)=>{
+   let button=document.getElementById("opt"+i+"_"+j);
+   button.disabled=true;
+   if(j===q.a)button.classList.add("correct");
+   else if(j===selected)button.classList.add("wrong");
+  });
+  let explanation=document.getElementById("exp"+i);
+  explanation.style.display="block";
+  explanation.innerHTML="<b>"+(selected===q.a?"Correct!":"Not quite.")+"</b> "+q.e;
+ });
+
+ saved["full_"+currentSubject]={score:score,total:examQuestions.length};
+ saveData();
+
+ let box=document.getElementById("scoreBox");
+ box.style.display="block";
+ box.innerHTML=`
+  <h2>${auto?"Time's Up!":"Practice Completed!"}</h2>
+  <h1>${score} / ${examQuestions.length}</h1>
+  <p>You scored ${Math.round((score/examQuestions.length)*100)}% on Full ${DATA[currentSubject].title}.</p>
+  <button class="action" onclick="showHome()">Back to SEA Mock Tests</button>
+ `;
+}
+
+function showWriting(){
+ clearTimer();
+ saveName();
+ let html=`
+ <div class="top-nav">
+  <b>Creative Writing Practice</b>
   <button class="back-pill" onclick="showHome()">← Back</button>
  </div>
-
  <div class="card">
-  <h3>Creative Writing Practice</h3>
-  <p>Choose a writing prompt and develop your own composition.</p>
-  <p class="small">
-   Remember to plan your ideas, organise your paragraphs,
-   use appropriate vocabulary and check your punctuation.
-  </p>
+  <h3 style="margin-top:0">SEA Creative Writing Prompts</h3>
+  <p class="small">Select a prompt below. In the SEA exam, you have 50 minutes to plan, write, and check your composition.</p>
  `;
 
  WRITING_PROMPTS.forEach((prompt,i)=>{
+  let hasDraft=(localStorage.getItem("sea_writing_"+i)||"").trim().length>0;
   html+=`
    <button class="batch-row purple" onclick="openPrompt(${i})">
-    <span>Writing Prompt ${i+1}</span>
-    <span>➜</span>
+    <span>Prompt ${i+1}</span>
+    <span class="badge ${hasDraft?"done":""}">${hasDraft?"Draft Saved":"Write →"}</span>
    </button>
   `;
  });
@@ -380,94 +554,96 @@ function showWriting(){
 }
 
 function openPrompt(index){
+ clearTimer();
  if(index<0 || index>=WRITING_PROMPTS.length)return;
-
  let key="sea_writing_"+index;
  let draft=localStorage.getItem(key)||"";
+ secondsLeft=50*60;
 
  document.getElementById("main").innerHTML=`
  <div class="top-nav">
   <b>Writing Prompt ${index+1}</b>
   <button class="back-pill" onclick="showWriting()">← Prompts</button>
  </div>
-
+ <div class="timer-bar">
+  <span>⏱️ Writing Timer</span>
+  <span id="timerDisplay">50:00</span>
+ </div>
  <div class="card">
-  <div class="q-num">CREATIVE WRITING</div>
+  <div class="q-num">CREATIVE WRITING PROMPT ${index+1}</div>
   <div class="q-text">${WRITING_PROMPTS[index]}</div>
-
-  <p class="small">
-   Write your composition below. Remember to use paragraphs.
-  </p>
-
-  <textarea id="writingAnswer"
-   placeholder="Start writing your composition here...">${escapeText(draft)}</textarea>
-
+  <p class="small">Organise your ideas into paragraphs and check your spelling, grammar, and punctuation.</p>
+  <textarea id="writingAnswer" placeholder="Start writing your composition here...">${escapeText(draft)}</textarea>
   <p class="small" id="wordCount">0 words</p>
-
-  <button class="action green" onclick="saveWriting(${index})">
-   Save My Writing
-  </button>
+  <button class="action green" onclick="saveWriting(${index})">Save My Writing</button>
  </div>
  `;
 
  let area=document.getElementById("writingAnswer");
  let count=document.getElementById("wordCount");
-
  function updateWords(){
   let words=area.value.trim()?area.value.trim().split(/\s+/).length:0;
   count.textContent=words+" words";
  }
-
  area.addEventListener("input",updateWords);
  updateWords();
+
+ examTimer=setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft<=0){
+   clearTimer();
+   document.getElementById("timerDisplay").textContent="00:00";
+   saveWriting(index);
+   return;
+  }
+  let m=Math.floor(secondsLeft/60);
+  let s=secondsLeft%60;
+  document.getElementById("timerDisplay").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+ },1000);
 }
 
 function saveWriting(index){
  let area=document.getElementById("writingAnswer");
  if(!area)return;
-
- let answer=area.value;
- localStorage.setItem("sea_writing_"+index,answer);
+ localStorage.setItem("sea_writing_"+index,area.value);
  alert("Your writing has been saved on this device.");
 }
 
 function showProgress(){
+ clearTimer();
+ let student=localStorage.getItem("caribprep_sea_name")||"Student";
  let html=`
  <div class="top-nav">
   <b>My SEA Progress Report</b>
   <button class="back-pill" onclick="showHome()">← Back</button>
  </div>
-
  <div class="card">
-  <h3>${escapeText(localStorage.getItem("caribprep_sea_name")||"Student")}</h3>
-  <p>Mathematics and English Language Arts practice results.</p>
+  <h3 style="margin-top:0">${escapeText(student)}</h3>
+  <p class="small">Trinidad & Tobago SEA Practice Results</p>
  `;
 
  ["maths","language"].forEach(subject=>{
-  html+=`<h3>${DATA[subject].title}</h3>`;
+  html+=`<h4>${DATA[subject].title}</h4>`;
+  let fullRes=saved["full_"+subject];
+  html+=`
+   <div class="report-card ${fullRes?"done":""}">
+    <b>Full ${DATA[subject].title} Practice (30 Qs)</b><br>
+    ${fullRes?"Score: "+fullRes.score+" / "+fullRes.total+" ("+Math.round((fullRes.score/fullRes.total)*100)+"%)":"Not completed yet"}
+   </div>`;
 
   DATA[subject].batches.forEach((batch,i)=>{
    let result=saved[subject+"_"+i];
-
    html+=`
-   <div class="report-card">
+   <div class="report-card ${result?"done":""}">
     <b>${batch.name}</b><br>
-    ${result?
-     "Score: "+result.score+" / "+result.total+" — Completed":
-     "Not completed yet"}
+    ${result?"Score: "+result.score+" / "+result.total+" — Completed":"Not completed yet"}
    </div>`;
   });
  });
 
  html+=`
-  <p class="small">
-   Writing drafts are saved separately on this device.
-   Creative writing is not automatically marked.
-  </p>
-
-  <button class="action" onclick="showHome()">
-   Back to Practice Centre
-  </button>
+  <p class="small">Writing drafts are saved separately on this device.</p>
+  <button class="action" onclick="showHome()">Back to SEA Mock Tests</button>
  </div>`;
 
  document.getElementById("main").innerHTML=html;
@@ -475,6 +651,5 @@ function showProgress(){
 
 showHome();
 </script>
-
 </body>
 </html>
