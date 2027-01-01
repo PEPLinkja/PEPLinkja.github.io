@@ -435,7 +435,7 @@ topics: [
 "Imagine that you did something special to help another person. Write a story describing what happened and how your actions made a difference."]
 ]
 },
-
+f
 {
 type: "Expository Writing",
 topics: [
@@ -635,7 +635,7 @@ function saveAnswer() {
 }
 
 function checkName() {
-  const name = document.getElementById("studentName").value.trim();
+   name = document.getElementById("studentName").value.trim();
 
   if (!name) {
     alert("Please enter your name before continuing.");
@@ -674,6 +674,13 @@ function pauseTimer() {
   timerInterval = null;
   timerStarted = false;
 }
+  
+function resetTimer() {
+  pauseTimer();
+  seconds = 3000;
+  updateTimerDisplay();
+}
+
 
 function updateTimerDisplay() {
   const minutes = Math.floor(seconds / 60);
