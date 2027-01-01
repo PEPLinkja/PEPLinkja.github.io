@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,13 +130,20 @@ body {
   transform: scale(1.2);
 }
 
-.topic strong {
-  font-size: 18px;
-}
+.topic strong { font-size: 18px; }
 
 .topic p {
   margin: 12px 0 0;
   font-size: 16px;
+}
+
+.selected-topic {
+  background: #eaf3ff;
+  border-left: 5px solid #0860ce;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 15px 0;
+  line-height: 1.5;
 }
 
 .timer {
@@ -158,11 +164,15 @@ body {
 
 .timer-controls {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .timer-controls button {
   flex: 1;
+  min-width: 0;
+  padding: 14px 5px;
+  font-size: 15px;
+  margin-top: 0;
 }
 
 .section-title {
@@ -208,12 +218,25 @@ textarea {
   color: #263445;
 }
 
+.next-btn { background: #0860ce; }
+
 .notice {
   text-align: center;
   color: #16834a;
   font-weight: bold;
   margin-top: 12px;
   min-height: 20px;
+  line-height: 1.5;
+}
+
+.action-info {
+  background: #f2f5f8;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #596574;
 }
 
 .progress-card {
@@ -242,6 +265,8 @@ textarea {
   .content { padding: 18px; }
   .test-btn { font-size: 16px; padding: 15px 5px; }
   .test-buttons { gap: 9px; }
+  .timer-controls { gap: 6px; }
+  .timer-controls button { font-size: 14px; }
 }
 </style>
 </head>
@@ -291,12 +316,14 @@ textarea {
 </div>
 
 <div id="topics"></div>
+<div id="selectedTopicDisplay" class="selected-topic hidden"></div>
 
 <div class="timer" id="timer">50:00</div>
 
 <div class="timer-controls">
-  <button class="main-btn" onclick="startTimer()">Start Timer</button>
+  <button class="main-btn" onclick="startTimer()">Start</button>
   <button class="main-btn light-btn" onclick="pauseTimer()">Pause</button>
+  <button class="main-btn light-btn" onclick="resetTimer()">Reset</button>
 </div>
 
 <h3 class="section-title">Write Your Answer Below</h3>
@@ -311,16 +338,28 @@ textarea {
 <div class="notice" id="saveNotice"></div>
 
 <button class="main-btn" onclick="saveAnswer()">
-  Save My Answer
+  Save Draft
 </button>
 
 <button class="main-btn orange-btn" onclick="completeTest()">
   Submit Test
 </button>
 
+<button class="main-btn next-btn" onclick="nextTest()">
+  Next Test →
+</button>
+
 <button class="main-btn" onclick="showProgress()">
   📊 View My Progress Report
 </button>
+
+<div class="action-info">
+  <strong>Save Draft:</strong> Saves your writing so you can continue later.
+  <br>
+  <strong>Submit Test:</strong> Marks your test as completed.
+  <br>
+  <strong>Next Test:</strong> Moves to the next test without submitting the current one.
+</div>
 
 </div>
 
@@ -349,8 +388,7 @@ textarea {
 </div>
 
 <script>
-
-const tests = [
+  const tests = [
 
 {
 type: "Narrative Writing",
@@ -435,7 +473,7 @@ topics: [
 "Imagine that you did something special to help another person. Write a story describing what happened and how your actions made a difference."]
 ]
 },
-f
+
 {
 type: "Expository Writing",
 topics: [
@@ -485,6 +523,7 @@ let selectedTopics = {};
 function loadSavedData() {
   try {
     const saved = localStorage.getItem("caribPrepCreativeWriting");
+
     if (saved) {
       const data = JSON.parse(saved);
       progress = data.progress || {};
@@ -511,7 +550,9 @@ function saveData() {
       "caribPrepCreativeWriting",
       JSON.stringify(data)
     );
-  } catch(e) {}
+  } catch(e) {
+    alert("Unable to save. Please check your device storage.");
+  }
 }
 
 function buildButtons() {
@@ -520,25 +561,31 @@ function buildButtons() {
 
   for (let i = 0; i < tests.length; i++) {
     const button = document.createElement("button");
+
     button.className = "test-btn";
     button.textContent = "Test " + (i + 1);
 
-    if (i === currentTest) button.classList.add("active");
+    if (i === currentTest) {
+      button.classList.add("active");
+    }
+
     if (progress[i] && progress[i].completed) {
       button.classList.add("completed");
     }
 
     button.onclick = () => selectTest(i);
+
     area.appendChild(button);
   }
 }
 
 function selectTest(index) {
-  saveCurrentAnswer();
+  if (index < 0 || index >= tests.length) return;
 
-  currentTest = index;
+  saveCurrentAnswer();
   pauseTimer();
 
+  currentTest = index;
   seconds = 3000;
   timerStarted = false;
 
@@ -563,21 +610,21 @@ function renderTest() {
     const card = document.createElement("div");
     card.className = "topic";
 
-    if (savedChoice === index) card.classList.add("selected");
+    if (savedChoice === index) {
+      card.classList.add("selected");
+    }
 
     card.innerHTML = `
       <label>
         <input type="radio" name="topicChoice"
         value="${index}" ${savedChoice === index ? "checked" : ""}>
-        <span><strong>Topic ${index + 1}: ${topic[0]}</strong></span>
+        <span><strong>Topic ${index + 1}: ${escapeHTML(topic[0])}</strong></span>
       </label>
-      <p>${topic[1]}</p>
+      <p>${escapeHTML(topic[1])}</p>
     `;
 
     card.querySelector("input").addEventListener("change", () => {
-      selectedTopics[currentTest] = index;
-      saveData();
-      renderTopicsSelection();
+      changeTopic(index);
     });
 
     topicArea.appendChild(card);
@@ -590,8 +637,48 @@ function renderTest() {
   updateTimerDisplay();
   buildButtons();
   renderTopicsSelection();
+  updateSelectedTopicDisplay();
 
   document.getElementById("saveNotice").textContent = "";
+}
+
+function changeTopic(index) {
+  const previousChoice = selectedTopics[currentTest];
+
+  if (previousChoice === index) return;
+
+  const answer = document.getElementById("answer").value.trim();
+
+  if (answer.length > 0) {
+    const confirmed = confirm(
+      "Changing your topic will clear the writing already entered for this test. Do you want to continue?"
+    );
+
+    if (!confirmed) {
+      renderTopicsSelection();
+      return;
+    }
+
+    document.getElementById("answer").value = "";
+
+    if (progress[currentTest]) {
+      progress[currentTest].answer = "";
+      delete progress[currentTest].completed;
+      delete progress[currentTest].topic;
+      delete progress[currentTest].date;
+    }
+
+    updateWordCount();
+  }
+
+  selectedTopics[currentTest] = index;
+
+  saveData();
+  renderTopicsSelection();
+  updateSelectedTopicDisplay();
+
+  document.getElementById("saveNotice").textContent =
+    "Your writing topic has been selected.";
 }
 
 function renderTopicsSelection() {
@@ -600,7 +687,29 @@ function renderTopicsSelection() {
       "selected",
       selectedTopics[currentTest] === index
     );
+
+    const radio = card.querySelector("input");
+
+    if (radio) {
+      radio.checked = selectedTopics[currentTest] === index;
+    }
   });
+}
+
+function updateSelectedTopicDisplay() {
+  const display = document.getElementById("selectedTopicDisplay");
+  const choice = selectedTopics[currentTest];
+
+  if (choice === undefined) {
+    display.classList.add("hidden");
+    display.textContent = "";
+    return;
+  }
+
+  const topic = tests[currentTest].topics[choice];
+
+  display.classList.remove("hidden");
+  display.textContent = "Your selected topic: " + topic[0];
 }
 
 function updateWordCount() {
@@ -613,11 +722,16 @@ function updateWordCount() {
 
 document.getElementById("answer").addEventListener(
   "input",
-  updateWordCount
+  function() {
+    updateWordCount();
+    saveCurrentAnswer();
+  }
 );
 
 function saveCurrentAnswer() {
-  if (!progress[currentTest]) progress[currentTest] = {};
+  if (!progress[currentTest]) {
+    progress[currentTest] = {};
+  }
 
   progress[currentTest].answer =
     document.getElementById("answer").value;
@@ -631,11 +745,11 @@ function saveAnswer() {
   saveCurrentAnswer();
 
   document.getElementById("saveNotice").textContent =
-    "Your writing has been saved on this device.";
+    "Your draft has been saved on this device.";
 }
 
 function checkName() {
-   name = document.getElementById("studentName").value.trim();
+  const name = document.getElementById("studentName").value.trim();
 
   if (!name) {
     alert("Please enter your name before continuing.");
@@ -650,7 +764,7 @@ function startTimer() {
   if (timerStarted) return;
 
   if (seconds <= 0) {
-    alert("Your examination time has ended.");
+    alert("Your examination time has ended. Please reset the timer.");
     return;
   }
 
@@ -674,13 +788,15 @@ function pauseTimer() {
   timerInterval = null;
   timerStarted = false;
 }
-  
+
 function resetTimer() {
   pauseTimer();
   seconds = 3000;
   updateTimerDisplay();
-}
 
+  document.getElementById("saveNotice").textContent =
+    "Timer reset to 50 minutes.";
+}
 
 function updateTimerDisplay() {
   const minutes = Math.floor(seconds / 60);
@@ -691,6 +807,7 @@ function updateTimerDisplay() {
     String(remainingSeconds).padStart(2, "0");
 
   const timer = document.getElementById("timer");
+
   timer.textContent = display;
   timer.classList.toggle("warning", seconds <= 300);
 }
@@ -714,7 +831,9 @@ function completeTest() {
     return;
   }
 
-  if (!progress[currentTest]) progress[currentTest] = {};
+  if (!progress[currentTest]) {
+    progress[currentTest] = {};
+  }
 
   progress[currentTest].answer = answer;
   progress[currentTest].completed = true;
@@ -734,9 +853,22 @@ function completeTest() {
   }
 }
 
+function nextTest() {
+  if (!checkName()) return;
+
+  if (currentTest >= 9) {
+    alert("You are already on Test 10. View your progress report to see your results.");
+    return;
+  }
+
+  saveCurrentAnswer();
+  pauseTimer();
+
+  selectTest(currentTest + 1);
+}
+
 function showProgress() {
   saveCurrentAnswer();
-
   pauseTimer();
 
   document.getElementById("examArea").classList.add("hidden");
