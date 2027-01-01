@@ -16,7 +16,7 @@ body{background:#f4f6f9;color:#fff;display:flex;flex-direction:column;align-item
 <main class="container">
 <a href="grenada-maths-practice.html" id="mathBtn" class="card-btn btn-blue"><div class="card-title"><span>🔢</span><span>Mathematics</span></div><div class="card-subtitle">100-Item Multiple Choice Practice • 5 Tests</div></a>
 <a href="cpea-language-arts.html?c=gd" id="langBtn" class="card-btn btn-blue"><div class="card-title"><span>📚</span><span>Language Arts</span></div><div class="card-subtitle">50-Item Multiple Choice Practice</div></a>
-<a href="grenada-science.html?c=gd" id="sciBtn" class="card-btn btn-blue"><div class="card-title"><span>🔬</span><span>Science</span></div><div class="card-subtitle">50-Item Multiple Choice Practice</div></a>
+<a href="grenada-science.html" id="sciBtn" class="card-btn btn-blue"><div class="card-title"><span>🔬</span><span>Science</span></div><div class="card-subtitle">50-Item Multiple Choice Practice</div></a>
 <a href="grenada-social-studies.html" id="socBtn" class="card-btn btn-blue"><div class="card-title"><span>🌍</span><span>Social Studies</span></div><div class="card-subtitle">200-Item Multiple Choice Practice • 10 Tests</div></a>
 <a href="grenada-mock.html" id="mockBtn" class="card-btn btn-green"><div class="card-title"><span>📋</span><span>Mock Tests</span></div><div class="card-subtitle">4-Subject External Exam • CXC Style</div></a>
 <a href="cpea.html?c=gd" id="backBtn" class="btn-back-bottom"><span>←</span><span>Back to Menu</span></a>
@@ -27,7 +27,7 @@ if(c!=="gd"&&c!=="lc")c="gd";
 document.getElementById("cFlag").textContent=(c==="lc")?"🇱🇨":"🇬🇩";
 document.getElementById("mathBtn").href=(c==="lc")?"stlucia-maths-practice.html":"grenada-maths-practice.html";
 document.getElementById("langBtn").href="cpea-language-arts.html?c="+c;
-document.getElementById("sciBtn").href="cpea-science.html?c="+c;
+document.getElementById("sciBtn").href=(c==="lc")?"cpea-science.html?c=lc":"grenada-science.html";
 document.getElementById("socBtn").href=(c==="lc")?"cpea-social-studies.html?c=lc":"grenada-social-studies.html";
 document.getElementById("mockBtn").href=(c==="lc")?"cpea-mock.html?c=lc":"grenada-mock.html";
 document.getElementById("backBtn").href=(c==="lc")?"cpea-lc.html?c=lc":"cpea.html?c=gd";
