@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carib Prep - Barbados Common Entrance Mock Tests</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.header{background:#1a365d;color:#fff;text-align:center;padding:24px 16px;border-radius:0 0 24px 24px}
+.header h1{margin:0;font-size:23px;font-weight:800}
+.header p{margin:7px 0;color:#cbd5e1;font-size:14px}
+.star-pill{display:inline-block;background:#fed100;color:#1a365d;font-weight:800;padding:6px 15px;border-radius:20px;margin-top:8px;font-size:14px}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.name-box{background:white;border-radius:14px;padding:12px 14px;margin:6px 0 14px;box-shadow:0 2px 6px #0000000c}
+#studentName{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;outline:none}
+#studentName:focus{border-color:#1a365d}
+.home-pill{display:inline-block;background:#1e293b;color:white;border:0;padding:9px 16px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px}
+.sec-label{font-size:16px;font-weight:800;color:#334155;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
+.btn{display:flex;align-items:center;justify-content:space-between;background:#1e8449;color:white;padding:17px 16px;border-radius:14px;font-weight:700;font-size:16px;margin:11px 0;border:0;border-bottom:4px solid #145a32;width:100%;text-align:left;cursor:pointer;gap:12px}
+.btn.blue{background:#0275d8;border-bottom-color:#01549b}
+.btn.purple{background:#7c3aed;border-bottom-color:#5b21b6}
+.btn.orange{background:#e65100;border-bottom-color:#bf360c}
+.btn.green{background:#219653;border-bottom-color:#166534}
+.btn-left{display:flex;align-items:center;gap:10px}
+.btn-right{font-weight:800;white-space:nowrap;font-size:15px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.back-pill{background:#1e293b;color:white;border:0;padding:9px 15px;border-radius:20px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.card{background:white;border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 2px 6px #0000000c}
+.batch-row{display:flex;justify-content:space-between;align-items:center;background:white;border:0;border-left:6px solid #1e8449;padding:16px;border-radius:12px;margin:10px 0;width:100%;text-align:left;font-weight:700;font-size:16px;cursor:pointer;gap:10px;box-shadow:0 2px 5px #0000000a}
+.batch-row.blue{border-left-color:#0275d8}
+.batch-row.purple{border-left-color:#7c3aed}
+.badge{background:#e2e8f0;color:#334155;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.done{background:#d4edda;color:#155724}
+.timer-bar{background:#fff3cd;color:#856404;border:1px solid #ffeeba;padding:10px 14px;border-radius:12px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.speak-btn{background:#7c3aed;color:white;border:0;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px;display:inline-flex;align-items:center;gap:6px}
+.q-card{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.q-card:last-of-type{border-bottom:0}
+.q-num{font-size:12px;color:#64748b;font-weight:800;margin-bottom:6px;letter-spacing:0.3px}
+.q-text{font-size:16px;font-weight:700;line-height:1.45;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:12px;margin:7px 0;font-size:15px;cursor:pointer;color:#1e293b}
+.opt.selected{background:#dbeafe;border-color:#2563eb;font-weight:700}
+.opt.correct{background:#d4edda;border-color:#28a745;color:#155724;font-weight:700}
+.opt.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24}
+.exp{display:none;background:#fff3cd;color:#664d03;padding:10px 12px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.4}
+.action{width:100%;padding:14px;border:0;border-radius:12px;background:#0275d8;color:white;font-weight:700;font-size:16px;margin-top:10px;cursor:pointer}
+.action.green{background:#198754}
+.action.orange{background:#e65100}
+.score-box{display:none;background:#1a365d;color:white;text-align:center;padding:20px;border-radius:14px;margin-top:15px}
+.score-box h1{margin:8px 0;font-size:34px;color:#fed100}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:16px 'Segoe UI',Arial,sans-serif;line-height:1.5}
+.small{font-size:13px;color:#64748b}
+.report-card{background:#f8fafc;padding:12px 14px;border-radius:12px;margin:8px 0;border-left:5px solid #e65100;font-size:14px}
+.report-card.done{border-left-color:#198754;background:#f0fdf4}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>🇧🇧 Common Entrance Mock Tests</h1>
+<p>Barbados · Class 4 (BSSEE Preparation)</p>
+<div class="star-pill" id="totalProgress">⭐ 0 / 25 Batches Done</div>
+</div>
+
+<div class="wrap" id="main"></div>
+
+<script>
+const STORAGE_KEY="caribprep_bb_mock_progress";
+let saved={};
+try{
+ saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
+}catch(e){
+ saved={};
+}
+
+let currentSubject="";
+let currentBatch=0;
+let answers={};
+let examQuestions=[];
+let examTimer=null;
+let secondsLeft=0;
+
+const DATA={
+maths:{
+title:"Mathematics",
+batches:[
+{name:"Batch 1 - Place Value & Rounding",qs:[
+{q:"What is the value of the digit 6 in 364,912?",o:["600","6,000","60,000","600,000"],a:2,e:"The 6 is in the ten-thousands place (60,000)."},
+{q:"Round 53,489 to the nearest thousand.",o:["53,000","54,000","53,500","50,000"],a:0,e:"Since 489 is less than 500, round down to 53,000."},
+{q:"Which number is a prime number?",o:["9","15","19","21"],a:2,e:"19 has only two factors: 1 and 19."}]},
+{name:"Batch 2 - Four Operations",qs:[
+{q:"Calculate 4,678 + 3,549.",o:["8,127","8,227","8,217","7,227"],a:1,e:"4,678 + 3,549 = 8,227."},
+{q:"Subtract 2,845 from 7,000.",o:["4,155","4,255","5,155","4,165"],a:0,e:"7,000 - 2,845 = 4,155."},
+{q:"Multiply 47 by 23.",o:["1,071","1,081","1,181","981"],a:1,e:"47 × 23 = 1,081."}]},
+{name:"Batch 3 - Fractions & Decimals",qs:[
+{q:"What is 3/8 + 1/4?",o:["4/12","5/8","4/8","1/2"],a:1,e:"1/4 = 2/8, so 3/8 + 2/8 = 5/8."},
+{q:"Find 2/5 of 85.",o:["17","34","42","51"],a:1,e:"85 ÷ 5 = 17; 17 × 2 = 34."},
+{q:"Write 0.75 as a fraction in lowest terms.",o:["3/4","7/5","3/5","75/10"],a:0,e:"0.75 = 75/100 = 3/4."}]},
+{name:"Batch 4 - Percentages & Ratio",qs:[
+{q:"What is 20% of $350?",o:["$35","$50","$70","$80"],a:2,e:"10% of $350 is $35, so 20% is $70."},
+{q:"Express the ratio 18:24 in its simplest form.",o:["2:3","3:4","4:3","6:8"],a:1,e:"Divide both numbers by 6 to get 3:4."},
+{q:"A school bag priced at $120 is discounted by 15%. What is the discount?",o:["$12","$15","$18","$24"],a:2,e:"10% is $12 and 5% is $6; $12 + $6 = $18."}]},
+{name:"Batch 5 - Money & Consumer Maths",qs:[
+{q:"Devon buys 3 notebooks at $4.75 each. How much does he spend?",o:["$13.25","$14.15","$14.25","$15.25"],a:2,e:"3 × $4.75 = $14.25."},
+{q:"Keisha pays with a $50 note for groceries costing $32.65. What is her change?",o:["$17.35","$17.45","$18.35","$27.35"],a:0,e:"$50.00 - $32.65 = $17.35."},
+{q:"If 4 mangoes cost $10.00, how much will 10 mangoes cost?",o:["$20.00","$22.50","$25.00","$40.00"],a:2,e:"1 mango costs $2.50; 10 × $2.50 = $25.00."}]},
+{name:"Batch 6 - Measurement & Time",qs:[
+{q:"Convert 4.25 kilometres into metres.",o:["425 m","4,025 m","4,250 m","42,500 m"],a:2,e:"1 km = 1,000 m; 4.25 × 1,000 = 4,250 m."},
+{q:"A bus leaves Bridgetown at 9:20 a.m. and arrives in Speightstown at 10:05 a.m. How long did the trip take?",o:["35 minutes","45 minutes","55 minutes","1 hour 15 minutes"],a:1,e:"40 minutes to 10:00 a.m. plus 5 minutes = 45 minutes."},
+{q:"How many millilitres are in 3.5 litres?",o:["35 mL","350 mL","3,500 mL","35,000 mL"],a:2,e:"1 litre = 1,000 mL; 3.5 × 1,000 = 3,500 mL."}]},
+{name:"Batch 7 - Geometry & Angles",qs:[
+{q:"How many degrees are in a straight angle?",o:["90°","180°","270°","360°"],a:1,e:"A straight angle measures 180 degrees."},
+{q:"Two angles of a triangle measure 55° and 65°. What is the third angle?",o:["50°","60°","70°","120°"],a:1,e:"180° - (55° + 65°) = 180° - 120° = 60°."},
+{q:"How many faces does a cube have?",o:["4","6","8","12"],a:1,e:"A cube has 6 square faces."}]},
+{name:"Batch 8 - Perimeter, Area & Volume",qs:[
+{q:"Find the area of a rectangle 14 cm long and 6 cm wide.",o:["20 cm²","40 cm²","84 cm²","96 cm²"],a:2,e:"Area = length × width = 14 × 6 = 84 cm²."},
+{q:"The perimeter of a square is 36 cm. What is the length of one side?",o:["6 cm","8 cm","9 cm","12 cm"],a:2,e:"36 cm ÷ 4 sides = 9 cm."},
+{q:"Find the volume of a box measuring 5 cm by 4 cm by 3 cm.",o:["12 cm³","35 cm³","60 cm³","120 cm³"],a:2,e:"Volume = 5 × 4 × 3 = 60 cm³."}]},
+{name:"Batch 9 - Averages & Graphs",qs:[
+{q:"Find the mean (average) of 12, 15, 18, and 23.",o:["15","16","17","18"],a:2,e:"(12 + 15 + 18 + 23) ÷ 4 = 68 ÷ 4 = 17."},
+{q:"What is the median of 8, 3, 11, 5, 9?",o:["5","8","9","11"],a:1,e:"Ordered: 3, 5, 8, 9, 11. The middle number is 8."},
+{q:"In a class of 30 pupils, 2/5 are boys. How many girls are in the class?",o:["12","15","18","20"],a:2,e:"2/5 of 30 = 12 boys; 30 - 12 = 18 girls."}]},
+{name:"Batch 10 - Mixed BSSEE Problem Solving",qs:[
+{q:"What is the next number in the sequence: 2, 5, 11, 23, ___?",o:["35","45","46","47"],a:3,e:"Double the number and add 1: (23 × 2) + 1 = 47."},
+{q:"A farmer packs 144 eggs into trays of 12. How many trays does he fill?",o:["10","11","12","14"],a:2,e:"144 ÷ 12 = 12 trays."},
+{q:"Which fraction is largest?",o:["2/3","3/5","5/8","1/2"],a:0,e:"2/3 ≈ 0.67, which is larger than 0.60, 0.625, and 0.50."}]}
+]
+},
+language:{
+title:"English Language",
+batches:[
+{name:"Batch 1 - Reading Comprehension",qs:[
+{q:"Read: 'At dawn, the fishermen pushed their brightly painted boats across the sand at Oistins, hoping for a calm sea and a good catch of flying fish.' Why did the fishermen set out at dawn?",o:["To clean their boats","To catch flying fish in calm waters","To watch the sunset","To repair their nets"],a:1,e:"The passage states they were hoping for a calm sea and a good catch of flying fish."},
+{q:"Which word is closest in meaning to 'dawn' as used in the passage?",o:["Midnight","Noon","Daybreak","Dusk"],a:2,e:"Dawn means early morning or daybreak."},
+{q:"What is the main setting of this passage?",o:["A mountain village","Oistins beach","A school classroom","A sugar factory"],a:1,e:"The fishermen push their boats across the sand at Oistins."}]},
+{name:"Batch 2 - Subject-Verb Agreement",qs:[
+{q:"Choose the correct verb: 'Neither the teacher nor the pupils ___ late for assembly.'",o:["was","were","is","has been"],a:1,e:"With 'neither...nor', the verb agrees with the closer plural noun 'pupils'."},
+{q:"Choose the correct verb: 'Every one of the athletes ___ trained hard for sports day.'",o:["have","are","has","were"],a:2,e:"'Every one' is singular and takes the singular verb 'has'."},
+{q:"Choose the correct verb: 'A bunch of ripe bananas ___ hanging on the tree.'",o:["were","are","was","have been"],a:2,e:"The singular collective noun 'bunch' takes the singular verb 'was'."}]},
+{name:"Batch 3 - Pronouns & Prepositions",qs:[
+{q:"Choose the correct pronoun: 'Between you and ___, this puzzle is quite tricky.'",o:["I","me","myself","mine"],a:1,e:"Prepositions like 'between' take the object pronoun 'me'."},
+{q:"Choose the correct preposition: 'The library books must be returned ___ Friday afternoon.'",o:["in","by","at","into"],a:1,e:"'By' indicates a deadline."},
+{q:"Choose the correct relative pronoun: 'The girl ___ won the scholarship is from St. Michael.'",o:["which","whom","who","whose"],a:2,e:"'Who' is used for people as the subject of the clause."}]},
+{name:"Batch 4 - Verb Tenses & Conditionals",qs:[
+{q:"Complete the sentence: 'If it rains tomorrow, we ___ the cricket match indoors.'",o:["played","will play","had played","playing"],a:1,e:"First conditional sentences use 'will + base verb' for a likely future result."},
+{q:"Choose the correct past participle: 'By the time we arrived, the bus had already ___.'",o:["went","go","gone","going"],a:2,e:"After 'had', use the past participle 'gone'."},
+{q:"Choose the correct verb form: 'Last week, the class ___ Harrison's Cave.'",o:["visits","visited","will visit","visiting"],a:1,e:"'Last week' signals the simple past tense 'visited'."}]},
+{name:"Batch 5 - Punctuation & Capitalisation",qs:[
+{q:"Which sentence uses the apostrophe correctly?",o:["The childrens' bags were neatly lined up.","The children's bags were neatly lined up.","The childrens bag's were neatly lined up.","The children's bag's were neatly lined up."],a:1,e:"'Children' is already plural, so add apostrophe + s ('children's')."},
+{q:"Choose the correctly punctuated direct speech.",o:["'Please open your books,' said Mr. Clarke.","'Please open your books' said Mr. Clarke.","Please open your books, 'said Mr. Clarke.'","'Please open your books,' Said Mr. Clarke."],a:0,e:"Place the comma inside the closing quotation mark before the reporting clause."},
+{q:"Which word in this sentence must be capitalised: 'My cousin lives in bridgetown near the harbour.'?",o:["cousin","lives","bridgetown","harbour"],a:2,e:"Proper nouns like the capital city Bridgetown must begin with a capital letter."}]},
+{name:"Batch 6 - BSSEE Spelling",qs:[
+{q:"Choose the correctly spelled word.",o:["Occasion","Ocassion","Occassion","Ocasion"],a:0,e:"'Occasion' has two c's and one s."},
+{q:"Choose the correctly spelled word.",o:["Disapoint","Disappoint","Dissapoint","Dissappoint"],a:1,e:"'Disappoint' has one s and two p's."},
+{q:"Choose the correctly spelled word.",o:["Febuary","February","Febraury","Feburary"],a:1,e:"'February' is spelled with 'r-u-a-r-y'."}]},
+{name:"Batch 7 - Synonyms & Antonyms",qs:[
+{q:"Choose the word closest in meaning to 'reluctant'.",o:["Eager","Unwilling","Joyful","Careless"],a:1,e:"'Reluctant' means hesitant or unwilling."},
+{q:"Choose the word opposite in meaning to 'scarce'.",o:["Rare","Abundant","Empty","Costly"],a:1,e:"'Abundant' (plentiful) is the antonym of 'scarce'."},
+{q:"What does 'cautious' mean?",o:["Reckless","Careful","Noisy","Angry"],a:1,e:"'Cautious' means taking care to avoid danger or mistakes."}]},
+{name:"Batch 8 - Homophones & Word Usage",qs:[
+{q:"Choose the correct word: 'The strong wind blew the ___ off the roof.'",o:["peice","peace","piece","pease"],a:2,e:"'Piece' means a portion or part of something."},
+{q:"Choose the correct word: 'Please ___ my apologies for arriving late.'",o:["except","accept","expect","aspect"],a:1,e:"'Accept' means to receive willingly."},
+{q:"Choose the correct word: 'The cyclists checked the brakes on ___ bicycles.'",o:["there","they're","their","thier"],a:2,e:"'Their' is the possessive determiner showing ownership."}]},
+{name:"Batch 9 - Sentence Transformation & Cloze",qs:[
+{q:"Choose the best conjunction: 'She studied diligently ___ she wanted to pass the BSSEE.'",o:["although","because","unless","whereas"],a:1,e:"'Because' introduces the reason for studying diligently."},
+{q:"Identify the adverb in this sentence: 'The choir sang harmoniously at the Independence concert.'",o:["choir","sang","harmoniously","concert"],a:2,e:"'Harmoniously' modifies the verb 'sang'."},
+{q:"Which sentence is grammatically correct?",o:["He didn't do nothing wrong.","He didn't do anything wrong.","He never did nothing wrong.","He don't do nothing wrong."],a:1,e:"Avoid double negatives; use 'didn't do anything'."}]},
+{name:"Batch 10 - Mixed BSSEE English Paper 1",qs:[
+{q:"Identify the collective noun: 'A fleet of ships anchored in Carlisle Bay.'",o:["ships","Carlisle Bay","fleet","anchored"],a:2,e:"'Fleet' is a collective noun for a group of ships."},
+{q:"Choose the correct comparative form: 'Today's breeze is ___ than yesterday's.'",o:["more cool","coolest","cooler","most cool"],a:2,e:"One-syllable adjectives like 'cool' form the comparative with '-er'."},
+{q:"Choose the best word to complete the simile: 'As busy as a ___.'",o:["sloth","bee","stone","turtle"],a:1,e:"'As busy as a bee' is a standard English simile."}]}
+]
+},
+trivia:{
+title:"Voice Trivia",
+batches:[
+{name:"Trivia Batch 1 - Barbados Parishes & Geography",qs:[
+{q:"Listen: How many parishes are there in Barbados?",o:["9","10","11","12"],a:2,e:"Barbados is divided into 11 parishes."},
+{q:"Listen: In which parish is Bridgetown, the capital of Barbados, located?",o:["Christ Church","St. Michael","St. James","St. Philip"],a:1,e:"Bridgetown is located in the parish of St. Michael."},
+{q:"Listen: Which is the highest point in Barbados?",o:["Mount Hillaby","Cherry Tree Hill","Hackleton's Cliff","Chalky Mount"],a:0,e:"Mount Hillaby in St. Andrew is the highest point in Barbados (340 m)."}]},
+{name:"Trivia Batch 2 - National Heroes & Civics",qs:[
+{q:"Listen: Who was the first Prime Minister of an independent Barbados?",o:["Sir Grantley Adams","Errol Walton Barrow","Sir Garfield Sobers","Sir Frank Walcott"],a:1,e:"The Right Excellent Errol Walton Barrow led Barbados to Independence in 1966."},
+{q:"Listen: On what date does Barbados celebrate Independence Day?",o:["August 1","November 30","May 1","October 21"],a:1,e:"Barbados gained independence on November 30, 1966."},
+{q:"Listen: Which Barbadian cricket legend is one of the National Heroes of Barbados?",o:["Sir Garfield Sobers","Sir Viv Richards","Brian Lara","Sir Clyde Walcott"],a:0,e:"The Right Excellent Sir Garfield Sobers is a National Hero of Barbados."}]},
+{name:"Trivia Batch 3 - BSSEE Mental Maths",qs:[
+{q:"Listen: What is 15 multiplied by 6?",o:["75","80","90","95"],a:2,e:"15 × 6 = 90."},
+{q:"Listen: What is 25% of 80?",o:["15","20","25","40"],a:1,e:"One-quarter of 80 is 20."},
+{q:"Listen: How many centimetres are in 2.5 metres?",o:["25","250","2,500","205"],a:1,e:"2.5 × 100 = 250 centimetres."}]},
+{name:"Trivia Batch 4 - BSSEE Spelling Audio",qs:[
+{q:"Listen and choose the correct spelling for: INDEPENDENT.",o:["Independant","Independent","Indipendent","Indepandent"],a:1,e:"'Independent' ends with '-ent'."},
+{q:"Listen and choose the correct spelling for: PARLIAMENT.",o:["Parliment","Parliament","Parlament","Parliamant"],a:1,e:"'Parliament' is spelled with 'i-a' after the 'l'."},
+{q:"Listen and choose the correct spelling for: CARIBBEAN.",o:["Carribean","Caribbean","Caribean","Carribbean"],a:1,e:"'Caribbean' has one 'r' and two 'b's."}]},
+{name:"Trivia Batch 5 - Mixed BSSEE Audio Challenge",qs:[
+{q:"Listen: What is the national dish of Barbados?",o:["Ackee and saltfish","Cou-cou and flying fish","Pelau","Oil down"],a:1,e:"Cou-cou and flying fish is the national dish of Barbados."},
+{q:"Listen: How many minutes are in 1 hour and 45 minutes?",o:["95 minutes","105 minutes","115 minutes","145 minutes"],a:1,e:"60 + 45 = 105 minutes."},
+{q:"Listen: What is the collective noun for a group of cattle?",o:["Flock","Herd","Swarm","Pack"],a:1,e:"A group of cattle is called a herd."}]}
+]
+}
+};
+
+const WRITING_PROMPTS=[
+"Write a composition about an unforgettable Independence Day celebration at your school or in your community.",
+"Write a story that begins with the sentence: 'As soon as I stepped onto the beach, I noticed something unusual half-buried in the sand.'",
+"Imagine you were chosen to represent your school in an island-wide competition. Write a composition describing your experience.",
+"Write a letter to a pen pal in another Caribbean island describing your favourite places to visit in Barbados.",
+"Write a story about a time when a sudden heavy rainstorm changed your plans for the day.",
+"Describe a person in your community whom you admire and explain how they help others.",
+function clearTimer(){
+ if(examTimer){
+  clearInterval(examTimer);
+  examTimer=null;
+ }
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
+
+function speakText(text){
+ if(!("speechSynthesis" in window)){
+  alert("Voice audio is not supported on this browser.");
+  return;
+ }
+ window.speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.rate=0.95;
+ window.speechSynthesis.speak(u);
+}
+
+function saveData(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+}
+
+function subjectDoneCount(subject){
+ let count=0;
+ DATA[subject].batches.forEach((b,i)=>{
+  if(saved[subject+"_"+i])count++;
+ });
+ return count;
+}
+
+function updateProgress(){
+ let total=subjectDoneCount("maths")+subjectDoneCount("language")+subjectDoneCount("trivia");
+ document.getElementById("totalProgress").textContent="⭐ "+total+" / 25 Batches Done";
+}
+
+function goHome(){
+ clearTimer();
+ if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){
+  window.history.back();
+ }else{
+  window.location.href="cee-practice.html";
+ }
+}
+
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function saveName(){
+ let el=document.getElementById("studentName");
+ if(el){
+  localStorage.setItem("caribprep_bb_name",el.value.trim());
+ }
+}
+
+function showHome(){
+ clearTimer();
+ updateProgress();
+ let name=localStorage.getItem("caribprep_bb_name")||"";
+ let mathDone=subjectDoneCount("maths");
+ let langDone=subjectDoneCount("language");
+ let triviaDone=subjectDoneCount("trivia");
+ let writingDone=0;
+ WRITING_PROMPTS.forEach((p,i)=>{
+  if((localStorage.getItem("bb_writing_"+i)||"").trim().length>0)writingDone++;
+ });
+
+ document.getElementById("main").innerHTML=`
+ <div class="name-box">
+  <input id="studentName" placeholder="Enter Student Full Name" value="${escapeText(name)}">
+ </div>
+
+ <button class="home-pill" onclick="goHome()">← Home</button>
+
+ <div class="sec-label">📝 Quick Batches · 3 Questions</div>
+
+ <button class="btn" onclick="showBatches('maths')">
+  <span class="btn-left">🧮 Mathematics (10 Batches)</span>
+  <span class="btn-right">${mathDone}/10 →</span>
+ </button>
+
+ <button class="btn blue" onclick="showBatches('language')">
+  <span class="btn-left">📚 English Language (10 Batches)</span>
+  <span class="btn-right">${langDone}/10 →</span>
+ </button>
+
+ <button class="btn purple" onclick="showWriting()">
+  <span class="btn-left">✍️ Composition Writing (10 Prompts)</span>
+  <span class="btn-right">${writingDone}/10 →</span>
+ </button>
+
+ <div class="sec-label">⏱️ Timed Full Exams · 30 Questions</div>
+
+ <button class="btn green" onclick="startFullExam('maths')">
+  <span class="btn-left">🧮 Full Math Exam</span>
+  <span class="btn-right">30 Qs →</span>
+ </button>
+
+ <button class="btn green" onclick="startFullExam('language')">
+  <span class="btn-left">📚 Full English Exam</span>
+  <span class="btn-right">30 Qs →</span>
+ </button>
+
+ <div class="sec-label">🎧 Extra Practice</div>
+
+ <button class="btn purple" onclick="showBatches('trivia')">
+  <span class="btn-left">🎧 Voice Trivia (5 Batches)</span>
+  <span class="btn-right">${triviaDone > 0 ? triviaDone+"/5 →" : "Play →"}</span>
+ </button>
+
+ <button class="btn orange" onclick="showProgress()">
+  <span class="btn-left">📊 View My Progress Report</span>
+  <span class="btn-right">→</span>
+ </button>
+ `;
+
+ document.getElementById("studentName").addEventListener("input",saveName);
+}
+
+function showBatches(subject){
+ clearTimer();
+ saveName();
+ currentSubject=subject;
+ let data=DATA[subject];
+
+ let html=`
+ <div class="top-nav">
+  <b>${data.title}</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+ <p class="small">Select a practice batch to begin.</p>
+ `;
+
+ data.batches.forEach((batch,i)=>{
+  let done=saved[subject+"_"+i];
+  let colorClass=subject==="language"?"blue":(subject==="trivia"?"purple":"");
+  html+=`
+  <button class="batch-row ${colorClass}" onclick="startBatch(${i})">
+   <span>${batch.name}</span>
+   <span class="badge ${done?"done":""}">${done?done.score+"/"+done.total+" Done":"Start →"}</span>
+  </button>`;
+ });
+
+ document.getElementById("main").innerHTML=html;
+}
+
+function startBatch(index){
+ clearTimer();
+ currentBatch=index;
+ answers={};
+ let batch=DATA[currentSubject].batches[index];
+
+ let html=`
+ <div class="top-nav">
+  <b>${batch.name}</b>
+  <button class="back-pill" onclick="showBatches('${currentSubject}')">← Batches</button>
+ </div>
+ <div class="card">
+  <p class="small">${currentSubject==="trivia"?"Tap Listen to hear each question aloud, then choose your answer.":"Choose one answer for each question."}</p>
+ `;
+
+ batch.qs.forEach((q,i)=>{
+  let spoken=q.q.replace(/^Listen:\s*/i,"").replace(/'/g,"\\'");
+  html+=`
+  <div class="q-card">
+   <div class="q-num">QUESTION ${i+1} OF ${batch.qs.length}</div>
+   ${currentSubject==="trivia"?`<button class="speak-btn" onclick="speakText('${spoken}')">🔊 Listen to Question</button>`:""}
+   <div class="q-text">${q.q}</div>
+   <div id="options${i}">
+   ${q.o.map((option,j)=>`
+    <button class="opt" id="opt${i}_${j}" onclick="chooseAnswer(${i},${j})">
+     ${String.fromCharCode(65+j)}. ${option}
+    </button>
+   `).join("")}
+   </div>
+   <div class="exp" id="exp${i}"></div>
+  </div>`;
+ });
+
+ html+=`
+  <button class="action green" onclick="submitBatch()">Submit Batch</button>
+  <div class="score-box" id="scoreBox"></div>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+ window.scrollTo(0,0);
+ if(currentSubject==="trivia" && batch.qs.length>0){
+  speakText(batch.qs[0].q.replace(/^Listen:\s*/i,""));
+ }
+}
+
+function chooseAnswer(question,choice){
+ let box=document.getElementById("scoreBox");
+ if(box && box.style.display==="block")return;
+ answers[question]=choice;
+ let options=document.querySelectorAll("#options"+question+" .opt");
+ options.forEach((button,i)=>{
+  button.classList.toggle("selected",i===choice);
+ });
+}
+function submitBatch(){
+ let batch=DATA[currentSubject].batches[currentBatch];
+ if(Object.keys(answers).length!==batch.qs.length){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+
+ let score=0;
+ batch.qs.forEach((q,i)=>{
+  let selected=answers[i];
+  if(selected===q.a)score++;
+  q.o.forEach((option,j)=>{
+   let button=document.getElementById("opt"+i+"_"+j);
+   button.disabled=true;
+   if(j===q.a)button.classList.add("correct");
+   else if(j===selected)button.classList.add("wrong");
+  });
+  let explanation=document.getElementById("exp"+i);
+  explanation.style.display="block";
+  explanation.innerHTML="<b>"+(selected===q.a?"Correct!":"Not quite.")+"</b> "+q.e;
+ });
+
+ saved[currentSubject+"_"+currentBatch]={score:score,total:batch.qs.length};
+ saveData();
+
+ let box=document.getElementById("scoreBox");
+ box.style.display="block";
+ box.innerHTML=`
+  <h2>Batch Completed!</h2>
+  <h1>${score} / ${batch.qs.length}</h1>
+  <p>You answered ${score} out of ${batch.qs.length} questions correctly.</p>
+  <button class="action green" onclick="nextBatch()">Next Batch →</button>
+  <button class="action" onclick="showBatches('${currentSubject}')">Back to Batches</button>
+ `;
+ updateProgress();
+}
+
+function nextBatch(){
+ let next=currentBatch+1;
+ if(next<DATA[currentSubject].batches.length){
+  startBatch(next);
+ }else{
+  showBatches(currentSubject);
+ }
+}
+
+function startFullExam(subject){
+ clearTimer();
+ saveName();
+ currentSubject=subject;
+ answers={};
+ examQuestions=[];
+ DATA[subject].batches.forEach(b=>{
+  b.qs.forEach(q=>examQuestions.push(q));
+ });
+
+ secondsLeft=45*60;
+ let html=`
+ <div class="top-nav">
+  <b>Full ${DATA[subject].title} Exam</b>
+  <button class="back-pill" onclick="showHome()">← Exit</button>
+ </div>
+ <div class="timer-bar">
+  <span>⏱️ Time Remaining</span>
+  <span id="timerDisplay">45:00</span>
+ </div>
+ <div class="card">
+ `;
+
+ examQuestions.forEach((q,i)=>{
+  html+=`
+  <div class="q-card">
+   <div class="q-num">QUESTION ${i+1} OF ${examQuestions.length}</div>
+   <div class="q-text">${q.q}</div>
+   <div id="options${i}">
+   ${q.o.map((option,j)=>`
+    <button class="opt" id="opt${i}_${j}" onclick="chooseAnswer(${i},${j})">
+     ${String.fromCharCode(65+j)}. ${option}
+    </button>
+   `).join("")}
+   </div>
+   <div class="exp" id="exp${i}"></div>
+  </div>`;
+ });
+
+ html+=`
+  <button class="action green" id="submitExamBtn" onclick="submitFullExam(false)">Submit Full Exam</button>
+  <div class="score-box" id="scoreBox"></div>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+ window.scrollTo(0,0);
+
+ examTimer=setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft<=0){
+   clearTimer();
+   document.getElementById("timerDisplay").textContent="00:00";
+   submitFullExam(true);
+   return;
+  }
+  let m=Math.floor(secondsLeft/60);
+  let s=secondsLeft%60;
+  document.getElementById("timerDisplay").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+ },1000);
+}
+
+function submitFullExam(auto){
+ if(!auto && Object.keys(answers).length!==examQuestions.length){
+  if(!confirm("You have unanswered questions. Submit anyway?"))return;
+ }
+ clearTimer();
+ let btn=document.getElementById("submitExamBtn");
+ if(btn)btn.style.display="none";
+
+ let score=0;
+ examQuestions.forEach((q,i)=>{
+  let selected=answers[i];
+  if(selected===q.a)score++;
+  q.o.forEach((option,j)=>{
+   let button=document.getElementById("opt"+i+"_"+j);
+   button.disabled=true;
+   if(j===q.a)button.classList.add("correct");
+   else if(j===selected)button.classList.add("wrong");
+  });
+  let explanation=document.getElementById("exp"+i);
+  explanation.style.display="block";
+  explanation.innerHTML="<b>"+(selected===q.a?"Correct!":"Not quite.")+"</b> "+q.e;
+ });
+
+ saved["full_"+currentSubject]={score:score,total:examQuestions.length};
+ saveData();
+
+ let box=document.getElementById("scoreBox");
+ box.style.display="block";
+ box.innerHTML=`
+  <h2>${auto?"Time's Up!":"Exam Completed!"}</h2>
+  <h1>${score} / ${examQuestions.length}</h1>
+  <p>You scored ${Math.round((score/examQuestions.length)*100)}% on Full ${DATA[currentSubject].title} Exam.</p>
+  <button class="action" onclick="showHome()">Back to BSSEE Mock Tests</button>
+ `;
+}
+
+function showWriting(){
+ clearTimer();
+ saveName();
+ let html=`
+ <div class="top-nav">
+  <b>Composition Writing (Paper 2)</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">BSSEE Composition Prompts</h3>
+  <p class="small">Select a prompt below. In the BSSEE English Paper 2 exam, plan your ideas, organise into paragraphs, and check your grammar and punctuation.</p>
+ `;
+
+ WRITING_PROMPTS.forEach((prompt,i)=>{
+  let hasDraft=(localStorage.getItem("bb_writing_"+i)||"").trim().length>0;
+  html+=`
+   <button class="batch-row purple" onclick="openPrompt(${i})">
+    <span>Prompt ${i+1}</span>
+    <span class="badge ${hasDraft?"done":""}">${hasDraft?"Draft Saved":"Write →"}</span>
+   </button>
+  `;
+ });
+
+ html+="</div>";
+ document.getElementById("main").innerHTML=html;
+}
+
+function openPrompt(index){
+ clearTimer();
+ if(index<0 || index>=WRITING_PROMPTS.length)return;
+ let key="bb_writing_"+index;
+ let draft=localStorage.getItem(key)||"";
+ secondsLeft=45*60;
+
+ document.getElementById("main").innerHTML=`
+ <div class="top-nav">
+  <b>Composition Prompt ${index+1}</b>
+  <button class="back-pill" onclick="showWriting()">← Prompts</button>
+ </div>
+ <div class="timer-bar">
+  <span>⏱️ Writing Timer</span>
+  <span id="timerDisplay">45:00</span>
+ </div>
+ <div class="card">
+  <div class="q-num">COMPOSITION PROMPT ${index+1}</div>
+  <div class="q-text">${WRITING_PROMPTS[index]}</div>
+  <p class="small">Organise your composition into clear paragraphs and check your spelling, grammar, and punctuation.</p>
+  <textarea id="writingAnswer" placeholder="Start writing your composition here...">${escapeText(draft)}</textarea>
+  <p class="small" id="wordCount">0 words</p>
+  <button class="action green" onclick="saveWriting(${index})">Save My Composition</button>
+ </div>
+ `;
+
+ let area=document.getElementById("writingAnswer");
+ let count=document.getElementById("wordCount");
+ function updateWords(){
+  let words=area.value.trim()?area.value.trim().split(/\s+/).length:0;
+  count.textContent=words+" words";
+ }
+ area.addEventListener("input",updateWords);
+ updateWords();
+
+ examTimer=setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft<=0){
+   clearTimer();
+   document.getElementById("timerDisplay").textContent="00:00";
+   saveWriting(index);
+   return;
+  }
+  let m=Math.floor(secondsLeft/60);
+  let s=secondsLeft%60;
+  document.getElementById("timerDisplay").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+ },1000);
+}
+
+function saveWriting(index){
+ let area=document.getElementById("writingAnswer");
+ if(!area)return;
+ localStorage.setItem("bb_writing_"+index,area.value);
+ alert("Your composition has been saved on this device.");
+}
+
+function showProgress(){
+ clearTimer();
+ let student=localStorage.getItem("caribprep_bb_name")||"Student";
+ let html=`
+ <div class="top-nav">
+  <b>My BSSEE Progress Report</b>
+  <button class="back-pill" onclick="showHome()">← Back</button>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">${escapeText(student)}</h3>
+  <p class="small">Barbados Common Entrance (BSSEE) Practice Results</p>
+ `;
+
+ ["maths","language","trivia"].forEach(subject=>{
+  html+=`<h4>${DATA[subject].title}</h4>`;
+  if(subject!=="trivia"){
+   let fullRes=saved["full_"+subject];
+   html+=`
+    <div class="report-card ${fullRes?"done":""}">
+     <b>Full ${DATA[subject].title} Exam (30 Qs)</b><br>
+     ${fullRes?"Score: "+fullRes.score+" / "+fullRes.total+" ("+Math.round((fullRes.score/fullRes.total)*100)+"%)":"Not completed yet"}
+    </div>`;
+  }
+  DATA[subject].batches.forEach((batch,i)=>{
+   let result=saved[subject+"_"+i];
+   html+=`
+    <div class="report-card ${result?"done":""}">
+     <b>${batch.name}</b><br>
+     ${result?"Score: "+result.score+" / "+result.total+" — Completed":"Not completed yet"}
+    </div>`;
+  });
+ });
+
+ html+=`
+  <p class="small">Compositions are saved separately on this device.</p>
+  <button class="action" onclick="showHome()">Back to Common Entrance Mock Tests</button>
+ </div>`;
+
+ document.getElementById("main").innerHTML=html;
+}
+
+showHome();
+</script>
+</body>
+</html>
