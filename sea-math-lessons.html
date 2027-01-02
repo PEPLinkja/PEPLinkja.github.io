@@ -18,22 +18,8 @@ body{
 header{
  background:#172554;
  color:white;
- padding:22px 15px 25px;
+ padding:25px 15px;
  text-align:center;
- position:relative;
-}
-
-.top-back{
- display:inline-block;
- color:#93c5fd;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
- margin-bottom:10px;
-}
-
-.top-back:hover{
- color:white;
 }
 
 header h1{
@@ -123,6 +109,11 @@ header p{
 
 .back{
  display:block;
+ width:100%;
+ border:none;
+ cursor:pointer;
+ font-family:inherit;
+ font-size:16px;
  background:#15803d;
  color:white;
  text-align:center;
@@ -152,7 +143,6 @@ footer{
 <body>
 
 <header>
-<a class="top-back back-link" href="standard5.html">← Back to <span class="grade-label">Standard 5</span></a>
 <h1><span class="grade-label">Standard 5</span> Mathematics</h1>
 <p><span class="exam-label">SEA</span> Curriculum & Learning Centre</p>
 </header>
@@ -167,7 +157,7 @@ Trinidad & Tobago Ministry of Education video lessons and tutorials.
 </p>
 <p><strong>Carib Prep – Learn, Understand and Improve.</strong></p>
 <a class="moe-portal-btn" target="_blank" rel="noopener"
-href="https://learn.moe.gov.tt/course/section.php?id=335806">
+href="https://moe.gov.tt">
 Official Trinidad MOE SEA Math Portal →
 </a>
 </div>
@@ -177,7 +167,7 @@ Official Trinidad MOE SEA Math Portal →
 <p>Place value, addition, subtraction, multiplication and division.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics whole numbers"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -187,7 +177,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Equivalent fractions, comparing, adding, subtracting and multiplying fractions.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics fractions"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -197,7 +187,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Decimal place value, operations and converting fractions to decimals.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics decimals"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -207,7 +197,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Understanding percentages, finding percentages and solving problems.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics percentages"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -217,7 +207,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Understanding ratios, equivalent ratios, unequal sharing and proportional reasoning.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics unequal sharing ratio"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -226,7 +216,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Linear measure, mass, capacity, time, perimeter, area and volume.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics measurement area perimeter"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -236,7 +226,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Angles, lines, plane shapes, solids, symmetry and properties of 2D and 3D figures.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics geometry shapes angles"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -246,7 +236,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Number patterns, sequences, missing values and simple equations.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics number patterns"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -256,7 +246,7 @@ Watch Trinidad MOE Video Tutorials
 <p>Tally charts, pictographs, bar graphs, mean, mode and interpreting data.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics statistics mean bar graph"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
@@ -266,14 +256,14 @@ Watch Trinidad MOE Video Tutorials
 <p>Multi-step word problems, reasoning and applying SEA Mathematics to everyday situations.</p>
 <a class="video-btn" target="_blank" rel="noopener"
 data-topic="SEA Mathematics problem solving"
-href="https://youtube.com">
+href="#">
 Watch Trinidad MOE Video Tutorials
 </a>
 </div>
 
-<a class="back back-link" href="standard5.html">
+<button type="button" class="back" onclick="if (history.length > 1) { history.back(); } else { window.location.href = COUNTRY_CONFIG.fallbackUrl; }">
 ← Back to <span class="grade-label">Standard 5</span>
-</a>
+</button>
 
 </div>
 
@@ -291,7 +281,7 @@ const COUNTRY_CONFIG = {
   flag: "🇹🇹",
   exam: "SEA",
   grade: "Standard 5",
-  backUrl: "standard5.html",
+  fallbackUrl: "index.html",
   // Searches directly inside the official Trinidad & Tobago MOE YouTube channel
   channelSearchBase: "https://youtube.com"
 };
@@ -306,10 +296,6 @@ document.querySelectorAll(".grade-label").forEach(el => {
 
 document.querySelectorAll(".exam-label").forEach(el => {
   el.textContent = COUNTRY_CONFIG.exam;
-});
-
-document.querySelectorAll(".back-link").forEach(el => {
-  el.href = COUNTRY_CONFIG.backUrl;
 });
 
 document.getElementById("country-flag").textContent = COUNTRY_CONFIG.flag;
