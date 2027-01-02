@@ -3,218 +3,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carib Prep - Barbados Common Entrance Mathematics</title>
+<title>Carib Prep - Barbados Common Entrance Mathematics (200 Questions)</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;padding:14px;color:#1e293b}
-.card{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);padding-bottom:18px}
-.top{background:#16324f;color:#fff;text-align:center;padding:22px 15px}
-.top h1{margin:0;font-size:24px}
-.top p{margin:8px 0 0;font-size:15px;color:#cbd5e1}
-.sub{text-align:center;color:#475569;font-size:15px;padding:16px 16px 8px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 16px}
-.tab{border:none;background:#e2e8f0;color:#1e293b;font-weight:700;padding:10px 18px;border-radius:20px;font-size:15px;cursor:pointer}
-.tab.active{background:#0b5ed7;color:#fff}
-.qhead{padding:14px 18px 4px;color:#475569;font-size:15px;font-weight:600}
-.qtext{padding:4px 18px 12px;font-size:19px;font-weight:700;line-height:1.35}
-#opts{padding:0 18px}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-weight:500}
-.opt.selected{background:#dbeafe;border-color:#0b5ed7;font-weight:700}
-.nav{display:flex;gap:12px;padding:10px 18px}
-.btn{flex:1;background:#16324f;color:#fff;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
-#backBtn{background:#e2e8f0;color:#1e293b}
-#submitBtn{background:#219653;margin:8px 18px;width:calc(100% - 36px)}
-#result{text-align:center;font-size:19px;font-weight:800;color:#16324f;padding:10px 18px}
-#waBox{padding:6px 18px}
-input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:10px}
-#waBtn{background:#25d366}
-.small{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
-.homeBtn{display:block;text-align:center;background:#16324f;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
-.nameBox{padding:0 18px}
-.progressBtn{display:block;text-align:center;background:#e67e22;color:#fff;text-decoration:none;padding:14px;border-radius:12px;margin:14px 18px 0;font-weight:700;font-size:16px}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+.header{background:#122b49;color:#fff;text-align:center;padding:24px 16px;border-radius:0 0 24px 24px}
+.header h1{margin:0;font-size:24px;font-weight:800}
+.header p{margin:6px 0 0;color:#cbd5e1;font-size:14px;line-height:1.4}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.sub-note{text-align:center;font-size:13px;font-weight:600;color:#475569;margin:4px 0 12px}
+.name-box{background:white;border-radius:12px;padding:4px;margin-bottom:14px;border:1px solid #cbd5e1}
+#studentName{width:100%;padding:12px 14px;border:0;border-radius:10px;font-size:16px;outline:none;color:#1e293b}
+.batch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+.b-pill{background:#e2e8f0;color:#1e293b;border:0;padding:10px 4px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.b-pill.active{background:#0265d2;color:white}
+.b-pill.done{background:#16a34a;color:white}
+.b-pill.active.done{background:#0265d2;color:white;box-shadow:0 0 0 2px #16a34a}
+.q-meta{font-size:14px;font-weight:800;color:#334155;margin-bottom:8px}
+.q-title{font-size:18px;font-weight:800;line-height:1.4;margin:0 0 16px;color:#0f172a}
+.opt{display:block;width:100%;text-align:left;background:white;border:1.5px solid #cbd5e1;border-radius:12px;padding:15px 16px;margin:10px 0;font-size:16px;font-weight:600;cursor:pointer;color:#1e293b}
+.opt.selected{background:#dbeafe;border-color:#0265d2;color:#1e3a8a}
+.btn-next{width:100%;padding:15px;border:0;border-radius:12px;background:#122b49;color:white;font-weight:800;font-size:16px;margin:14px 0 18px;cursor:pointer}
+.btn-report{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#ea580c;color:white;font-weight:800;font-size:16px;margin:10px 0;cursor:pointer;text-align:center}
+.btn-back{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#122b49;color:white;font-weight:800;font-size:15px;margin:10px 0;cursor:pointer;text-align:center}
+.card{background:white;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 8px #0000000d}
+.locked-banner{background:#dcfce7;color:#166534;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;margin-bottom:14px;text-align:center}
+.review-item{padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.45}
+.review-item:last-child{border-bottom:0}
+.tag-ok{color:#15803d;font-weight:800}
+.tag-no{color:#dc2626;font-weight:800}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:#f8fafc;margin:8px 0;border-left:5px solid #cbd5e1;font-size:14px}
+.report-row.done{border-left-color:#16a34a;background:#f0fdf4}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="top"><h1>Carib Prep</h1><p>Class 4 Common Entrance - Mathematics (Barbados)<br>100 Questions - 5 Tests</p></div>
-<div class="sub">Test 1-5 • 20 questions each • Score is locked - no cheating</div>
-<div class="nameBox"><input type="text" id="studentName" placeholder="Enter Student Full Name e.g. Kemar Brathwaite"></div>
-<div class="tabs" id="tabs"></div>
-<div class="qhead" id="qhead"></div>
-<div class="qtext" id="qtext"></div>
-<div id="opts"></div>
-<div class="nav"><button class="btn" id="backBtn" onclick="prevQ()">← Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Next →</button></div>
-<button class="btn" id="submitBtn" onclick="submitTest()">Submit Test</button>
-<div id="result"></div>
-<div id="waBox" style="display:none"><input type="text" id="parentNum" placeholder="Parent/Guardian WhatsApp e.g. 12465551234"><button class="btn" id="waBtn" onclick="sendWA()">Send Report to WhatsApp</button><div class="small">Saved automatically for Mom, Dad, or Auntie next time!</div></div>
-<a href="child-progress.html?subject=Common%20Entrance%20Mathematics" onclick="this.href='child-progress.html?subject=Common%20Entrance%20Mathematics&name='+encodeURIComponent(document.getElementById('studentName').value)" class="progressBtn">📊 View My Progress Report →</a>
-<a href="javascript:history.back()" class="homeBtn">← Back to Common Entrance Centre</a>
+
+<div class="header">
+<h1>Carib Prep</h1>
+<p>Class 4 Common Entrance - Mathematics (Barbados)<br>200 Questions - 10 Batches</p>
 </div>
+
+<div class="wrap" id="app"></div>
+
 <script>
-const T1=[
-["What is the value of the digit 8 in 582,419?",["800","8,000","80,000","800,000"],2],
-["Write 'Four hundred and nine thousand, seventy-two' in figures.",["490,072","409,720","409,072","49,072"],2],
-["Round 64,748 to the nearest thousand.",["64,000","64,700","65,000","70,000"],2],
-["Which of the following is a prime number?",["27","33","37","39"],2],
-["What is the LCM (Lowest Common Multiple) of 6 and 8?",["12","16","24","48"],2],
-["What is the HCF (Highest Common Factor) of 24 and 36?",["6","8","12","72"],2],
-["Calculate: 3 1/4 + 2 3/8",["5 4/12","5 5/8","5 1/2","6 1/8"],1],
-["Subtract 1 2/3 from 4.",["2 1/3","2 2/3","3 1/3","3 2/3"],0],
-["What is 4/7 of 56?",["8","24","32","42"],2],
-["Convert 27/4 to a mixed number.",["5 3/4","6 1/4","6 3/4","7 1/4"],2],
-["Which fraction is the smallest? 2/3, 3/5, 5/6, 7/10",["2/3","3/5","5/6","7/10"],1],
-["Write 0.65 as a fraction in its lowest terms.",["65/10","13/20","6/5","13/50"],1],
-["Calculate: 18.4 - 6.75",["11.65","11.75","12.35","12.65"],0],
-["Multiply 3.6 by 0.4.",["14.4","1.44","0.144","4.0"],1],
-["Divide 4.8 by 0.6.",["0.8","8","80","0.08"],1],
-["What is 40% of $150?",["$40","$50","$60","$90"],2],
-["A school bag costs $85. During a sale, the price is reduced by 20%. What is the sale price?",["$17","$65","$68","$75"],2],
-["Express 18 out of 25 as a percentage.",["18%","36%","72%","75%"],2],
-["Share 63 marbles between Jada and Malik in the ratio 4:5. How many does Jada get?",["21","28","35","36"],1],
-["If 4 flying fish cakes cost $10.00, how much will 10 flying fish cakes cost?",["$20.00","$22.50","$25.00","$40.00"],2]
+const STORAGE_KEY="caribprep_bb_maths_200";
+const NAME_KEY="caribprep_bb_name";
+const CENTRE_URL="cee-practice.html";
+
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){saved={};}
+
+let currentBatch=0;
+let currentQ=0;
+let userChoices={};
+
+function saveStorage(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+}
+
+function getStudentName(){
+ return localStorage.getItem(NAME_KEY)||"";
+}
+
+function setStudentName(val){
+ localStorage.setItem(NAME_KEY,val.trim());
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function goCentre(){
+ if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){
+  window.history.back();
+ }else{
+  window.location.href=CENTRE_URL;
+ }
+}
+
+function selectBatch(idx){
+ currentBatch=idx;
+ currentQ=0;
+ userChoices={};
+ renderQuiz();
+}
+
+function chooseOpt(optIdx){
+ if(saved["b_"+currentBatch])return;
+ userChoices[currentQ]=optIdx;
+ renderQuiz();
+}
+
+function nextStep(){
+ let batch=BATCHES[currentBatch];
+ if(userChoices[currentQ]===undefined){
+  alert("Please select an answer before continuing.");
+  return;
+ }
+ if(currentQ<batch.qs.length-1){
+  currentQ++;
+  renderQuiz();
+  window.scrollTo(0,0);
+ }else{
+  let score=0;
+  let picks=[];
+  batch.qs.forEach((item,i)=>{
+   let p=userChoices[i];
+   picks.push(p);
+   if(p===item.a)score++;
+  });
+  saved["b_"+currentBatch]={score:score,total:batch.qs.length,picks:picks};
+  saveStorage();
+  renderQuiz();
+  window.scrollTo(0,0);
+ }
+}
+
+function renderHeaderControls(){
+ let pills="";
+ for(let i=0;i<BATCHES.length;i++){
+  let isDone=!!saved["b_"+i];
+  let isActive=i===currentBatch;
+  pills+=`<button class="b-pill ${isActive?"active":""} ${isDone?"done":""}" onclick="selectBatch(${i})">Batch ${i+1}${isDone?" ✓":""}</button>`;
+ }
+ return `
+  <div class="sub-note">Batch 1–10 • 20 questions each • Score is locked - no cheating</div>
+  <div class="name-box">
+   <input id="studentName" placeholder="Enter Student Full Name" value="${escapeHTML(getStudentName())}">
+  </div>
+  <div class="batch-grid">${pills}</div>
+ `;
+}
+
+function renderQuiz(){
+ let app=document.getElementById("app");
+ let batch=BATCHES[currentBatch];
+ let locked=saved["b_"+currentBatch];
+ let html=renderHeaderControls();
+
+ if(locked){
+  let pct=Math.round((locked.score/locked.total)*100);
+  html+=`
+   <div class="card">
+    <div class="locked-banner">🔒 Batch ${currentBatch+1} Completed & Locked • Score: ${locked.score} / ${locked.total} (${pct}%)</div>
+    <h3 style="margin:0 0 10px">${batch.title} — Answer Review</h3>
+  `;
+  batch.qs.forEach((item,i)=>{
+   let pick=locked.picks[i];
+   let ok=pick===item.a;
+   html+=`
+    <div class="review-item">
+     <div><b>Q${i+1}.</b> ${item.q}</div>
+     <div class="${ok?"tag-ok":"tag-no"}">Your answer: ${String.fromCharCode(65+pick)}. ${item.o[pick]} ${ok?"✓":"✗"}</div>
+     ${!ok?`<div class="tag-ok">Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</div>`:""}
+     <div style="color:#475569;margin-top:3px">${item.e}</div>
+    </div>
+   `;
+  });
+  html+=`</div>`;
+ }else{
+  let qObj=batch.qs[currentQ];
+  let chosen=userChoices[currentQ];
+  html+=`
+   <div class="q-meta">Batch ${currentBatch+1} - Question ${currentQ+1} of ${batch.qs.length}</div>
+   <div class="q-title">${qObj.q}</div>
+  `;
+  qObj.o.forEach((optText,idx)=>{
+   html+=`<button class="opt ${chosen===idx?"selected":""}" onclick="chooseOpt(${idx})">${String.fromCharCode(65+idx)}. ${optText}</button>`;
+  });
+  html+=`<button class="btn-next" onclick="nextStep()">${currentQ===batch.qs.length-1?"Finish & Lock Score ✓":"Next →"}</button>`;
+ }
+
+ html+=`
+  <button class="btn-report" onclick="renderReport()">📊 View My Progress Report →</button>
+  <button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>
+ `;
+
+ app.innerHTML=html;
+ document.getElementById("studentName").addEventListener("input",e=>setStudentName(e.target.value));
+}
+
+function renderReport(){
+ let app=document.getElementById("app");
+ let name=getStudentName()||"Student";
+ let totalScore=0,totalDone=0;
+ let rows="";
+ BATCHES.forEach((b,i)=>{
+  let res=saved["b_"+i];
+  if(res){totalScore+=res.score;totalDone++;}
+  rows+=`
+   <div class="report-row ${res?"done":""}">
+    <div><b>Batch ${i+1}:</b> ${b.title}</div>
+    <div><b>${res?res.score+"/"+res.total+" 🔒":"Pending"}</b></div>
+   </div>
+  `;
+ });
+ let html=`
+  <div class="card">
+   <h2 style="margin:0 0 6px">📊 BSSEE Maths Progress Report</h2>
+   <p style="margin:0 0 12px;color:#475569"><b>Student:</b> ${escapeHTML(name)} • <b>Completed:</b> ${totalDone}/10 Batches • <b>Total Score:</b> ${totalScore}/${totalDone*20}</p>
+   ${rows}
+  </div>
+  <button class="btn-next" onclick="renderQuiz()">← Back to Questions</button>
+  <button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>
+ `;
+ app.innerHTML=html;
+ window.scrollTo(0,0);
+}
+
+const BATCHES=[
+{title:"Number Concepts & Place Value",qs:[
+{q:"What is the value of the digit 8 in 582,419?",o:["800","8,000","80,000","800,000"],a:2,e:"The 8 is in the ten-thousands place (80,000)."},
+{q:"Write 'four hundred six thousand, ninety-two' in figures.",o:["460,092","406,092","406,920","46,092"],a:1,e:"Four hundred six thousand = 406,000; plus 92 = 406,092."},
+{q:"Round 67,849 to the nearest thousand.",o:["67,000","67,800","68,000","70,000"],a:2,e:"Since 849 is 500 or more, round up to 68,000."},
+{q:"Which of the following is a prime number?",o:["21","27","29","33"],a:2,e:"29 has exactly two factors: 1 and 29."},
+{q:"What is the Highest Common Factor (HCF) of 18 and 24?",o:["3","6","9","12"],a:1,e:"The largest number that divides both 18 and 24 is 6."},
+{q:"What is the Lowest Common Multiple (LCM) of 6 and 8?",o:["12","16","24","48"],a:2,e:"Multiples of 8: 8, 16, 24 (divisible by 6)."},
+{q:"Which number is divisible by both 3 and 5?",o:["25","36","45","50"],a:2,e:"45 ends in 5 (divisible by 5) and 4 + 5 = 9 (divisible by 3)."},
+{q:"Find the square of 12.",o:["24","122","144","1,200"],a:2,e:"12 × 12 = 144."},
+{q:"What is the square root of 81?",o:["7","8","9","18"],a:2,e:"9 × 9 = 81."},
+{q:"Arrange in ascending order: 3,450; 3,045; 3,540; 3,405.",o:["3,045; 3,405; 3,450; 3,540","3,540; 3,450; 3,405; 3,045","3,045; 3,450; 3,405; 3,540","3,405; 3,045; 3,450; 3,540"],a:0,e:"Ascending means smallest to largest."},
+{q:"How many tens are there in 4,500?",o:["45","450","4,500","50"],a:1,e:"4,500 ÷ 10 = 450 tens."},
+{q:"Which Roman numeral represents 49?",o:["IL","XLIX","XXXXIX","LXIX"],a:1,e:"XL (40) + IX (9) = XLIX (49)."},
+{q:"What is the difference between the largest and smallest 3-digit numbers?",o:["899","900","890","999"],a:0,e:"999 - 100 = 899."},
+{q:"List all the factors of 16.",o:["1, 2, 4, 8","1, 2, 4, 8, 16","2, 4, 8, 16","1, 4, 16"],a:1,e:"1×16, 2×8, and 4×4 all equal 16."},
+{q:"Which number is a composite number?",o:["13","17","23","25"],a:3,e:"25 has more than two factors (1, 5, 25)."},
+{q:"What is 700,000 + 40,000 + 500 + 8 in standard form?",o:["740,508","745,008","704,508","740,580"],a:0,e:"Combine each place value: 740,508."},
+{q:"Round 3.846 to the nearest tenth.",o:["3.8","3.9","3.85","4.0"],a:0,e:"The hundredths digit is 4 (less than 5), so keep 3.8."},
+{q:"Which number is a multiple of 9?",o:["56","63","74","82"],a:1,e:"9 × 7 = 63."},
+{q:"What is the next prime number after 31?",o:["33","35","37","39"],a:2,e:"33 and 39 divide by 3; 35 divides by 5; 37 is prime."},
+{q:"In 94,765, how many times greater is the 4 than the 6?",o:["10","60","66.6","4,000"],a:2,e:"Wait: 4,000 ÷ 60 ≈ 66.7; compare place values: 4 is in thousands (4,000)."}
+]},
+
+{title:"Four Operations & Order of Operations",qs:[
+{q:"Calculate: 6,487 + 2,958.",o:["9,345","9,435","9,445","8,445"],a:2,e:"6,487 + 2,958 = 9,445."},
+{q:"Subtract 4,678 from 9,003.",o:["4,325","4,335","4,425","5,325"],a:0,e:"9,003 - 4,678 = 4,325."},
+{q:"Multiply 68 by 35.",o:["2,280","2,360","2,380","2,480"],a:2,e:"68 × 30 = 2,040; 68 × 5 = 340; 2,040 + 340 = 2,380."},
+{q:"Divide 2,952 by 8.",o:["359","368","369","379"],a:2,e:"2,952 ÷ 8 = 369."},
+{q:"Evaluate: 18 + 6 × 4.",o:["96","42","28","76"],a:1,e:"Multiply first (BODMAS): 6 × 4 = 24; 18 + 24 = 42."},
+{q:"Evaluate: (45 - 15) ÷ 5 + 7.",o:["13","49","10","42"],a:0,e:"Brackets first: 30 ÷ 5 = 6; 6 + 7 = 13."},
+{q:"What is the product of 125 and 16?",o:["1,800","1,900","2,000","2,100"],a:2,e:"125 × 8 = 1,000, so 125 × 16 = 2,000."},
+{q:"A number divided by 9 gives 24 with a remainder of 5. What is the number?",o:["211","216","221","225"],a:2,e:"(24 × 9) + 5 = 216 + 5 = 221."},
+{q:"Find the sum of 489, 2,340, and 76.",o:["2,805","2,905","2,915","3,005"],a:1,e:"489 + 2,340 + 76 = 2,905."},
+{q:"What must be added to 3,745 to make 10,000?",o:["6,255","6,355","7,255","6,265"],a:0,e:"10,000 - 3,745 = 6,255."},
+{q:"Divide 4,200 by 60.",o:["7","70","700","60"],a:1,e:"420 ÷ 6 = 70."},
+{q:"Calculate: 25 × 19 × 4.",o:["1,800","1,900","2,000","1,950"],a:1,e:"25 × 4 = 100; 100 × 19 = 1,900."},
+{q:"What is 720 ÷ (12 - 4)?",o:["56","60","80","90"],a:3,e:"12 - 4 = 8; 720 ÷ 8 = 90."},
+{q:"How many groups of 15 can be made from 480?",o:["30","32","34","36"],a:1,e:"480 ÷ 15 = 32."},
+{q:"If 34 × 28 = 952, what is 952 ÷ 28?",o:["24","28","34","38"],a:2,e:"Division is the inverse of multiplication: 34."},
+{q:"Subtract the sum of 240 and 360 from 1,000.",o:["300","400","500","600"],a:1,e:"240 + 360 = 600; 1,000 - 600 = 400."},
+{q:"Multiply 309 by 7.",o:["2,103","2,163","2,173","2,763"],a:1,e:"300×7 = 2,100; 9×7 = 63; total = 2,163."},
+{q:"What is the remainder when 539 is divided by 6?",o:["1","3","5","7"],a:2,e:"6 × 89 = 534; 539 - 534 = 5."},
+{q:"Evaluate: 50 - 3 × 8 + 6.",o:["32","20","382","26"],a:0,e:"50 - 24 + 6 = 26 + 6 = 32."},
+{q:"A bakery bakes 365 loaves of bread each day. How many loaves does it bake in 14 days?",o:["5,010","5,110","5,210","4,110"],a:1,e:"365 × 14 = 5,110 loaves."}
+]},
+
+{title:"Fractions & Mixed Numbers",qs:[
+{q:"Simplify 24/36 to its lowest terms.",o:["4/6","2/3","3/4","6/9"],a:1,e:"Divide numerator and denominator by 12 to get 2/3."},
+{q:"Add: 2/3 + 1/6.",o:["3/9","3/6","5/6","1/2"],a:2,e:"2/3 = 4/6; 4/6 + 1/6 = 5/6."},
+{q:"Subtract: 5/8 - 1/4.",o:["4/4","3/8","1/2","4/8"],a:1,e:"1/4 = 2/8; 5/8 - 2/8 = 3/8."},
+{q:"Convert 23/5 into a mixed number.",o:["4 3/5","3 8/5","5 3/5","4 2/5"],a:0,e:"23 ÷ 5 = 4 remainder 3, so 4 3/5."},
+{q:"Convert 3 4/7 into an improper fraction.",o:["19/7","21/7","25/7","34/7"],a:2,e:"(3 × 7) + 4 = 25, so 25/7."},
+{q:"Find 3/5 of 120.",o:["24","48","72","96"],a:2,e:"120 ÷ 5 = 24; 24 × 3 = 72."},
+{q:"Multiply: 3/4 × 2/9.",o:["1/6","5/13","6/13","2/3"],a:0,e:"(3×2)/(4×9) = 6/36 = 1/6."},
+{q:"Divide: 3/4 ÷ 1/2.",o:["3/8","1 1/2","2/3","3/2"],a:1,e:"3/4 × 2/1 = 6/4 = 1 1/2."},
+{q:"Which fraction is smallest: 3/4, 2/3, 5/6, 7/12?",o:["3/4","2/3","5/6","7/12"],a:3,e:"Convert to twelfths: 9/12, 8/12, 10/12, 7/12. Smallest is 7/12."},
+{q:"Add: 2 1/4 + 1 3/8.",o:["3 4/12","3 5/8","3 1/2","4 1/8"],a:1,e:"2 + 1 = 3; 2/8 + 3/8 = 5/8; total = 3 5/8."},
+{q:"Subtract: 5 - 1 2/5.",o:["4 2/5","3 3/5","3 2/5","4 3/5"],a:1,e:"5 = 4 5/5; 4 5/5 - 1 2/5 = 3 3/5."},
+{q:"If 2/3 of a number is 36, what is the whole number?",o:["24","48","54","72"],a:2,e:"1/3 = 18; 3/3 = 18 × 3 = 54."},
+{q:"What fraction of 1 hour is 45 minutes?",o:["1/4","2/3","3/4","4/5"],a:2,e:"45/60 = 3/4."},
+{q:"Multiply: 2 1/2 × 4.",o:["8 1/2","9","10","12"],a:2,e:"5/2 × 4 = 20/2 = 10."},
+{q:"Which fraction is equivalent to 5/8?",o:["10/24","15/24","20/36","25/48"],a:1,e:"Multiply top and bottom by 3: 15/24."},
+{q:"A ribbon is 4 1/2 m long. If 1 3/4 m is cut off, how much remains?",o:["3 1/4 m","2 3/4 m","2 1/4 m","3 3/4 m"],a:1,e:"4 2/4 - 1 3/4 = 3 6/4 - 1 3/4 = 2 3/4 m."},
+{q:"How many eighths are there in 3 1/4?",o:["13","25","26","28"],a:2,e:"3 1/4 = 13/4 = 26/8 (26 eighths)."},
+{q:"Divide: 4 1/2 ÷ 3.",o:["1 1/2","1 1/3","2 1/2","13 1/2"],a:0,e:"9/2 ÷ 3 = 9/6 = 1 1/2."},
+{q:"In a class of 32 pupils, 3/8 walk to school. How many pupils do NOT walk?",o:["12","16","20","24"],a:2,e:"3/8 of 32 = 12 walk; 32 - 12 = 20 do not walk."},
+{q:"Arrange from largest to smallest: 1/2, 5/8, 3/4.",o:["3/4, 5/8, 1/2","1/2, 5/8, 3/4","5/8, 3/4, 1/2","3/4, 1/2, 5/8"],a:0,e:"In eighths: 6/8 (3/4), 5/8, 4/8 (1/2)."}
+]},
+
+{title:"Decimals & Percentages",qs:[
+{q:"Write 0.35 as a fraction in its simplest form.",o:["3/5","7/20","35/10","7/25"],a:1,e:"0.35 = 35/100; divide top and bottom by 5 to get 7/20."},
+{q:"Convert 7/8 into a decimal.",o:["0.78","0.85","0.875","0.75"],a:2,e:"7 ÷ 8 = 0.875."},
+{q:"Add: 14.6 + 3.85 + 0.4.",o:["18.49","18.85","17.85","18.95"],a:1,e:"14.60 + 3.85 + 0.40 = 18.85."},
+{q:"Subtract: 25 - 6.74.",o:["18.26","18.36","19.26","19.74"],a:0,e:"25.00 - 6.74 = 18.26."},
+{q:"Multiply: 3.4 × 0.6.",o:["20.4","2.04","0.204","2.4"],a:1,e:"34 × 6 = 204; two decimal places give 2.04."},
+{q:"Divide: 9.6 ÷ 0.4.",o:["2.4","24","0.24","240"],a:1,e:"Multiply both by 10: 96 ÷ 4 = 24."},
+{q:"Express 65% as a fraction in lowest terms.",o:["13/20","6/5","13/25","3/5"],a:0,e:"65/100 ÷ 5 = 13/20."},
+{q:"Express 3/20 as a percentage.",o:["12%","15%","20%","30%"],a:1,e:"3/20 × 100% = 15%."},
+{q:"Find 15% of 400.",o:["45","50","60","75"],a:2,e:"10% = 40; 5% = 20; 40 + 20 = 60."},
+{q:"Find 12.5% of 160.",o:["16","20","24","32"],a:1,e:"12.5% is 1/8; 160 ÷ 8 = 20."},
+{q:"In a test of 50 marks, Tanya scored 42. What is her percentage score?",o:["42%","80%","84%","88%"],a:2,e:"(42 ÷ 50) × 100 = 84%."},
+{q:"Increase $250 by 20%.",o:["$270","$280","$300","$320"],a:2,e:"20% of $250 = $50; $250 + $50 = $300."},
+{q:"Decrease 180 by 10%.",o:["162","170","172","198"],a:0,e:"10% of 180 = 18; 180 - 18 = 162."},
+{q:"Which is greatest: 0.72, 70%, 3/4, 0.705?",o:["0.72","70%","3/4","0.705"],a:2,e:"3/4 = 0.75 (75%), which is greater than 0.72, 0.70, and 0.705."},
+{q:"If 30% of a number is 45, what is the number?",o:["120","135","150","180"],a:2,e:"10% = 15; 100% = 15 × 10 = 150."},
+{q:"Write 4.08 as a mixed number in lowest terms.",o:["4 4/5","4 2/25","4 8/10","4 1/8"],a:1,e:"0.08 = 8/100 = 2/25, so 4 2/25."},
+{q:"Multiply 0.045 by 1,000.",o:["4.5","45","450","0.45"],a:1,e:"Move the decimal point 3 places right: 45."},
+{q:"Divide 63.5 by 100.",o:["6.35","0.635","0.0635","635"],a:1,e:"Move the decimal point 2 places left: 0.635."},
+{q:"Out of 200 pupils in a school, 110 are girls. What percentage are boys?",o:["45%","55%","90%","40%"],a:0,e:"90 boys out of 200 = (90 ÷ 200) × 100 = 45%."},
+{q:"A plant grew from 20 cm to 25 cm. What was the percentage increase?",o:["5%","20%","25%","50%"],a:2,e:"Increase = 5 cm; (5 ÷ 20) × 100 = 25%."}
+]},
+
+{title:"Ratio, Proportion & Consumer Maths",qs:[
+{q:"Simplify the ratio 24:36.",o:["2:3","3:4","4:6","6:9"],a:0,e:"Divide both terms by 12 to get 2:3."},
+{q:"Share $140 between Liam and Maya in the ratio 3:4. How much does Maya get?",o:["$60","$70","$80","$100"],a:2,e:"Total parts = 7; 1 part = $20; Maya gets 4 × $20 = $80."},
+{q:"If 5 pens cost $12.50, what is the cost of 8 pens?",o:["$18.00","$20.00","$22.50","$25.00"],a:1,e:"1 pen = $2.50; 8 × $2.50 = $20.00."},
+{q:"A recipe uses 3 cups of flour for every 2 cups of sugar. How much flour is needed for 10 cups of sugar?",o:["12 cups","15 cups","18 cups","20 cups"],a:1,e:"10 ÷ 2 = 5 batches; 5 × 3 = 15 cups of flour."},
+{q:"Malik buys a cricket bat for $85 and sells it for $110. What is his profit?",o:["$15","$20","$25","$35"],a:2,e:"$110 - $85 = $25 profit."},
+{q:"A bicycle bought for $300 is sold at a loss of $45. What is the selling price?",o:["$245","$255","$265","$345"],a:1,e:"$300 - $45 = $255."},
+{q:"A shirt marked $80 is sold at a 25% discount. What is the sale price?",o:["$55","$60","$65","$75"],a:1,e:"25% of $80 = $20; $80 - $20 = $60."},
+{q:"Find the simple interest on $600 for 2 years at 5% per annum.",o:["$30","$50","$60","$120"],a:2,e:"SI = (600 × 5 × 2) ÷ 100 = $60."},
+{q:"If 6 workers can paint a wall in 4 days, how many days will it take 8 workers at the same rate?",o:["2 days","3 days","5 days","6 days"],a:1,e:"Total work = 24 worker-days; 24 ÷ 8 = 3 days."},
+{q:"The ratio of red marbles to blue marbles is 5:3. If there are 35 red marbles, how many blue marbles are there?",o:["15","21","24","28"],a:1,e:"35 ÷ 5 = 7 per part; 3 × 7 = 21 blue marbles."},
+{q:"Mrs. Alleyne buys 2 kg of chicken at $11.50 per kg and rice for $8.75. What is her total bill?",o:["$20.25","$31.75","$32.25","$23.00"],a:1,e:"(2 × $11.50) + $8.75 = $23.00 + $8.75 = $31.75."},
+{q:"How many 25-cent coins make $12.50?",o:["40","48","50","60"],a:2,e:"$1 has 4 quarters; 12.5 × 4 = 50 coins."},
+{q:"A watch costs $160 plus 17.5% VAT. How much is the VAT?",o:["$17.50","$24.00","$28.00","$32.00"],a:2,e:"10% = $16, 5% = $8, 2.5% = $4; $16 + $8 + $4 = $28.00."},
+{q:"Express 45 cm to 1.5 m as a ratio in simplest form.",o:["3:10","45:15","3:1","9:30"],a:0,e:"1.5 m = 150 cm; 45:150 ÷ 15 = 3:10."},
+{q:"A car travels 180 km in 3 hours. At the same speed, how far will it travel in 5 hours?",o:["240 km","270 km","300 km","360 km"],a:2,e:"Speed = 60 km/h; 60 × 5 = 300 km."},
+{q:"If 3 mangoes and 2 bananas cost $9.50, and 1 banana costs $1.00, what is the cost of 1 mango?",o:["$2.00","$2.50","$3.00","$3.50"],a:1,e:"2 bananas = $2.00; 3 mangoes = $7.50; 1 mango = $2.50."},
+{q:"Share 90 sweets in the ratio 2:3:4. What is the largest share?",o:["20","30","40","45"],a:2,e:"Total parts = 9; 1 part = 10; largest share = 4 × 10 = 40."},
+{q:"A shopkeeper buys a box of 20 juices for $30 and sells each juice for $2.00. What is his profit?",o:["$10","$15","$20","$40"],a:0,e:"Sales = 20 × $2 = $40; Profit = $40 - $30 = $10."},
+{q:"Which is the better buy: 4 apples for $6.00 or 6 apples for $8.40?",o:["4 for $6.00","6 for $8.40","Both cost the same","Cannot tell"],a:1,e:"$6.00 ÷ 4 = $1.50 each; $8.40 ÷ 6 = $1.40 each (cheaper)."},
+{q:"Find the principal that earns $45 simple interest in 3 years at 5% per annum.",o:["$250","$300","$350","$450"],a:1,e:"P = (45 × 100) ÷ (3 × 5) = 4,500 ÷ 15 = $300."}
+]},
+
+{title:"Measurement, Mass, Capacity & Time",qs:[
+{q:"How many metres are in 6.4 kilometres?",o:["64 m","640 m","6,400 m","64,000 m"],a:2,e:"6.4 × 1,000 = 6,400 m."},
+{q:"Convert 3,750 grams to kilograms.",o:["0.375 kg","3.75 kg","37.5 kg","375 kg"],a:1,e:"3,750 ÷ 1,000 = 3.75 kg."},
+{q:"A jug holds 2.5 litres of mauby. How many 250 mL cups can be filled from it?",o:["8","10","12","25"],a:1,e:"2.5 L = 2,500 mL; 2,500 ÷ 250 = 10 cups."},
+{q:"How many minutes are in 3 hours 25 minutes?",o:["185","195","205","325"],a:2,e:"(3 × 60) + 25 = 180 + 25 = 205 minutes."},
+{q:"A cricket match starts at 1:45 p.m. and lasts 2 hours 35 minutes. At what time does it end?",o:["3:80 p.m.","4:10 p.m.","4:20 p.m.","4:30 p.m."],a:2,e:"1:45 + 2 hours = 3:45; + 35 minutes = 4:20 p.m."},
+{q:"Write 8:15 p.m. using the 24-hour clock.",o:["08:15","18:15","20:15","22:15"],a:2,e:"Add 12 hours to 8:15 p.m. = 20:15."},
+{q:"How many days are there in a leap year?",o:["364","365","366","367"],a:2,e:"A leap year has 366 days (February has 29 days)."},
+{q:"Subtract 2 m 65 cm from 5 m 20 cm.",o:["2 m 45 cm","2 m 55 cm","3 m 45 cm","3 m 55 cm"],a:1,e:"520 cm - 265 cm = 255 cm = 2 m 55 cm."},
+{q:"A parcel has a mass of 1.8 kg. Another has a mass of 650 g. What is their total mass in kilograms?",o:["2.45 kg","8.3 kg","2.35 kg","1.45 kg"],a:0,e:"1.8 kg + 0.65 kg = 2.45 kg."},
+{q:"How many seconds are in 4 1/2 minutes?",o:["240 s","250 s","270 s","450 s"],a:2,e:"4.5 × 60 = 270 seconds."},
+{q:"Which unit is best for measuring the distance from Bridgetown to Holetown?",o:["Millimetres","Centimetres","Metres","Kilometres"],a:3,e:"Kilometres measure distances between towns."},
+{q:"A bottle contains 1.2 L of water. If 450 mL is drunk, how much water is left?",o:["650 mL","750 mL","850 mL","1,155 mL"],a:1,e:"1,200 mL - 450 mL = 750 mL."},
+{q:"How many weeks are there in 84 days?",o:["10","11","12","14"],a:2,e:"84 ÷ 7 = 12 weeks."},
+{q:"School starts at 8:30 a.m. Rianna arrives 18 minutes early. What time did she arrive?",o:["8:02 a.m.","8:12 a.m.","8:18 a.m.","8:48 a.m."],a:1,e:"8:30 - 18 minutes = 8:12 a.m."},
+{q:"Add: 3 kg 450 g + 2 kg 800 g.",o:["5 kg 250 g","6 kg 150 g","6 kg 250 g","5 kg 125 g"],a:2,e:"3,450 g + 2,800 g = 6,250 g = 6 kg 250 g."},
+{q:"A runner completes a 400 m track 5 times. How many kilometres did she run?",o:["2 km","20 km","200 km","0.2 km"],a:0,e:"400 × 5 = 2,000 m = 2 km."},
+{q:"How many months have exactly 30 days?",o:["4","5","6","7"],a:0,e:"April, June, September, and November (4 months)."},
+{q:"Convert 150 minutes into hours and minutes.",o:["1 hr 50 min","2 hrs 10 min","2 hrs 30 min","2 hrs 50 min"],a:2,e:"120 min = 2 hrs; 150 - 120 = 30 min."},
+{q:"What is the mass of 6 identical books if each book weighs 350 g?",o:["1.8 kg","2.1 kg","2.4 kg","21 kg"],a:1,e:"6 × 350 g = 2,100 g = 2.1 kg."},
+{q:"A plane departed Grantley Adams Airport at 14:50 and landed at 17:15. How long was the flight?",o:["2 hrs 15 min","2 hrs 25 min","2 hrs 35 min","3 hrs 25 min"],a:1,e:"10 min to 15:00 + 2 hrs to 17:00 + 15 min = 2 hrs 25 min."}
+]},
+{title:"Geometry, Lines & Angles",qs:[
+{q:"What type of angle measures 135°?",o:["Acute","Right","Obtuse","Reflex"],a:2,e:"An obtuse angle is greater than 90° and less than 180°."},
+{q:"How many degrees are in a complete turn (full circle)?",o:["90°","180°","270°","360°"],a:3,e:"A full turn measures 360°."},
+{q:"Two angles on a straight line add up to 180°. If one angle is 68°, what is the other?",o:["22°","102°","112°","122°"],a:2,e:"180° - 68° = 112°."},
+{q:"Two complementary angles add up to 90°. Find the complement of 37°.",o:["43°","53°","63°","143°"],a:1,e:"90° - 37° = 53°."},
+{q:"In an isosceles triangle, the two equal angles each measure 50°. What is the third angle?",o:["50°","65°","80°","100°"],a:2,e:"180° - (50° + 50°) = 80°."},
+{q:"How many lines of symmetry does an equilateral triangle have?",o:["1","2","3","6"],a:2,e:"An equilateral triangle has 3 equal sides and 3 lines of symmetry."},
+{q:"Which quadrilateral has only ONE pair of parallel sides?",o:["Square","Rectangle","Rhombus","Trapezium"],a:3,e:"A trapezium has exactly one pair of parallel sides."},
+{q:"How many edges does a cuboid have?",o:["6","8","10","12"],a:3,e:"A cuboid has 6 faces, 8 vertices, and 12 edges."},
+{q:"What is the name of a polygon with 8 sides?",o:["Hexagon","Heptagon","Octagon","Nonagon"],a:2,e:"An octagon has 8 sides."},
+{q:"If you face North and turn 90° clockwise, which direction are you facing?",o:["East","South","West","North-West"],a:0,e:"Turning 90° clockwise from North faces East."},
+{q:"How many right angles are there in 2 1/2 turns?",o:["5","8","10","12"],a:2,e:"1 turn = 4 right angles; 2.5 × 4 = 10 right angles."},
+{q:"What is the sum of the interior angles of any quadrilateral?",o:["180°","270°","360°","540°"],a:2,e:"A quadrilateral can be split into 2 triangles: 2 × 180° = 360°."},
+{q:"A triangle has sides measuring 5 cm, 7 cm, and 9 cm. What type of triangle is it?",o:["Equilateral","Isosceles","Scalene","Right-angled"],a:2,e:"All three sides have different lengths, so it is scalene."},
+{q:"Which 3D shape has a circular base and one vertex (apex)?",o:["Cylinder","Sphere","Cone","Prism"],a:2,e:"A cone has 1 circular face, 1 curved surface, and 1 vertex."},
+{q:"Lines that stay the same distance apart and never meet are called:",o:["Perpendicular","Intersecting","Parallel","Diagonal"],a:2,e:"Parallel lines never intersect."},
+{q:"The radius of a circle is 7.5 cm. What is its diameter?",o:["3.75 cm","14 cm","15 cm","22.5 cm"],a:2,e:"Diameter = 2 × radius = 2 × 7.5 = 15 cm."},
+{q:"Each angle of an equilateral triangle measures:",o:["30°","45°","60°","90°"],a:2,e:"180° ÷ 3 = 60°."},
+{q:"How many vertices does a square-based pyramid have?",o:["4","5","6","8"],a:1,e:"4 vertices on the square base + 1 apex = 5 vertices."},
+{q:"What angle is formed between the hands of a clock at 3:00?",o:["30°","60°","90°","180°"],a:2,e:"At 3:00, the hands form a 90° right angle."},
+{q:"Which letter has BOTH horizontal and vertical lines of symmetry?",o:["A","E","H","T"],a:2,e:"The capital letter H is symmetrical both vertically and horizontally."}
+]},
+
+{title:"Perimeter, Area & Volume",qs:[
+{q:"Find the perimeter of a rectangle 15 cm long and 9 cm wide.",o:["24 cm","48 cm","135 cm","60 cm"],a:1,e:"Perimeter = 2 × (15 + 9) = 2 × 24 = 48 cm."},
+{q:"A square has an area of 64 cm². What is its perimeter?",o:["16 cm","24 cm","32 cm","64 cm"],a:2,e:"Side = √64 = 8 cm; Perimeter = 4 × 8 = 32 cm."},
+{q:"Find the area of a right-angled triangle with base 10 cm and height 6 cm.",o:["16 cm²","30 cm²","60 cm²","120 cm²"],a:1,e:"Area = 1/2 × base × height = 1/2 × 10 × 6 = 30 cm²."},
+{q:"The perimeter of a regular pentagon is 45 cm. What is the length of one side?",o:["5 cm","8 cm","9 cm","15 cm"],a:2,e:"A pentagon has 5 equal sides; 45 ÷ 5 = 9 cm."},
+{q:"A rectangular garden is 12 m long and has an area of 96 m². What is its width?",o:["6 m","8 m","12 m","84 m"],a:1,e:"Width = Area ÷ Length = 96 ÷ 12 = 8 m."},
+{q:"Find the volume of a cube with edges of 4 cm.",o:["12 cm³","16 cm³","48 cm³","64 cm³"],a:3,e:"Volume = 4 × 4 × 4 = 64 cm³."},
+{q:"How many square tiles of side 1 m are needed to cover a floor 7 m long and 5 m wide?",o:["12","24","35","70"],a:2,e:"Area = 7 × 5 = 35 m², so 35 tiles."},
+{q:"A rectangular tank measures 6 m by 3 m by 2 m. What is its volume?",o:["11 m³","18 m³","36 m³","72 m³"],a:2,e:"Volume = 6 × 3 × 2 = 36 m³."},
+{q:"The perimeter of a rectangle is 40 cm. If its length is 13 cm, what is its width?",o:["7 cm","14 cm","27 cm","53 cm"],a:0,e:"Length + Width = 20 cm; 20 - 13 = 7 cm."},
+{q:"Find the area of a square with perimeter 28 cm.",o:["7 cm²","28 cm²","49 cm²","56 cm²"],a:2,e:"Side = 28 ÷ 4 = 7 cm; Area = 7 × 7 = 49 cm²."},
+{q:"How many 2 cm cubes can fit inside a box measuring 6 cm by 4 cm by 2 cm?",o:["6","12","24","48"],a:0,e:"Box volume = 48 cm³; 1 cube = 8 cm³; 48 ÷ 8 = 6 cubes."},
+{q:"A farmer fences a square field of side 25 m. How much wire is needed to go around it twice?",o:["100 m","150 m","200 m","625 m"],a:2,e:"1 round = 4 × 25 = 100 m; 2 rounds = 200 m."},
+{q:"Find the area of a parallelogram with base 11 cm and perpendicular height 5 cm.",o:["16 cm²","32 cm²","55 cm²","27.5 cm²"],a:2,e:"Area = base × height = 11 × 5 = 55 cm²."},
+{q:"What is the total surface area of a cube with side 3 cm?",o:["9 cm²","27 cm²","36 cm²","54 cm²"],a:3,e:"6 faces × (3 × 3) = 6 × 9 = 54 cm²."},
+{q:"A rectangular room is 8 m by 6 m. A carpet 5 m by 4 m is placed in the centre. What area of floor is uncovered?",o:["20 m²","28 m²","48 m²","68 m²"],a:1,e:"48 m² - 20 m² = 28 m²."},
+{q:"If each side of a square is doubled, its area becomes:",o:["2 times larger","3 times larger","4 times larger","8 times larger"],a:2,e:"2 × 2 = 4 times the original area."},
+{q:"Find the perimeter of an equilateral triangle with side 14 cm.",o:["28 cm","42 cm","56 cm","196 cm"],a:1,e:"3 × 14 = 42 cm."},
+{q:"A cuboid has a volume of 120 cm³. If its length is 6 cm and width is 5 cm, find its height.",o:["3 cm","4 cm","5 cm","30 cm"],a:1,e:"Height = 120 ÷ (6 × 5) = 120 ÷ 30 = 4 cm."},
+{q:"Convert 3 m² into square centimetres (cm²).",o:["300 cm²","3,000 cm²","30,000 cm²","300,000 cm²"],a:2,e:"1 m² = 100 cm × 100 cm = 10,000 cm²; 3 × 10,000 = 30,000 cm²."},
+{q:"Find the perimeter of a semicircle with diameter 14 cm (use π = 22/7).",o:["22 cm","36 cm","44 cm","58 cm"],a:1,e:"Curved edge = 1/2 × 22/7 × 14 = 22 cm; + diameter 14 cm = 36 cm."}
+]},
+
+{title:"Data Handling, Averages & Graphs",qs:[
+{q:"Find the mean of 14, 18, 22, 26, and 30.",o:["20","22","24","25"],a:1,e:"Sum = 110; 110 ÷ 5 = 22."},
+{q:"What is the mode of: 7, 9, 5, 9, 8, 7, 9, 6?",o:["7","8","9","5"],a:2,e:"9 occurs three times, more than any other number."},
+{q:"Find the range of: 42, 19, 58, 27, 64, 31.",o:["11","37","45","58"],a:2,e:"Range = highest - lowest = 64 - 19 = 45."},
+{q:"Find the median of: 16, 12, 25, 19, 14.",o:["14","16","19","25"],a:1,e:"Ordered: 12, 14, 16, 19, 25. The middle value is 16."},
+{q:"The mean of 4 numbers is 15. What is their sum?",o:["19","45","60","75"],a:2,e:"Sum = Mean × Count = 15 × 4 = 60."},
+{q:"In a pictograph, 1 symbol represents 6 pupils. How many symbols represent 42 pupils?",o:["6","7","8","36"],a:1,e:"42 ÷ 6 = 7 symbols."},
+{q:"A bag contains 4 red, 5 blue, and 1 green marble. What is the probability of picking a blue marble?",o:["1/2","1/5","4/10","5/9"],a:0,e:"5 blue out of 10 total = 5/10 = 1/2."},
+{q:"On a pie chart, Cricket takes up 1/4 of the circle. How many degrees is that sector?",o:["45°","60°","90°","180°"],a:2,e:"1/4 of 360° = 90°."},
+{q:"Kerry scored 75, 82, and 89 on three tests. What must she score on the 4th test to have a mean of 84?",o:["84","88","90","92"],a:2,e:"Total needed = 84 × 4 = 336; 336 - (75 + 82 + 89) = 336 - 246 = 90."},
+{q:"In a survey of 60 children, 35% chose mangoes. How many children chose mangoes?",o:["18","21","25","35"],a:1,e:"35% of 60 = 0.35 × 60 = 21 children."},
+{q:"A fair 6-sided die is rolled once. What is the probability of rolling an even number?",o:["1/6","1/3","1/2","2/3"],a:2,e:"Even numbers are 2, 4, 6 (3 out of 6 = 1/2)."},
+{q:"If a pie chart represents 120 pupils and the Swimming sector is 120°, how many pupils chose Swimming?",o:["30","40","60","120"],a:1,e:"120°/360° = 1/3; 1/3 of 120 = 40 pupils."},
+{q:"Find the median of the even numbers: 4, 8, 10, 14.",o:["8","9","10","18"],a:1,e:"Average of the two middle numbers: (8 + 10) ÷ 2 = 9."},
+{q:"A bar graph shows rainfall: Mon 12 mm, Tue 18 mm, Wed 9 mm, Thu 21 mm. What is the average daily rainfall?",o:["14 mm","15 mm","16 mm","60 mm"],a:1,e:"(12 + 18 + 9 + 21) ÷ 4 = 60 ÷ 4 = 15 mm."},
+{q:"The mean mass of 5 boys is 40 kg. When a 6th boy joins, the mean becomes 42 kg. What is the 6th boy's mass?",o:["42 kg","44 kg","50 kg","52 kg"],a:3,e:"New total = 6 × 42 = 252 kg; Old total = 5 × 40 = 200 kg; 252 - 200 = 52 kg."},
+{q:"Which average is affected most by an unusually high or low number?",o:["Mode","Median","Mean","Range"],a:2,e:"The mean uses every value in its sum, so extreme values shift it most."},
+{q:"A tally chart shows four groups of five (||||) plus three extra marks (|||). What is the frequency?",o:["18","23","25","43"],a:1,e:"(4 × 5) + 3 = 23."},
+{q:"In a class of 25 pupils, 15 play netball. What is the probability that a pupil chosen at random does NOT play netball?",o:["2/5","3/5","1/5","10/15"],a:0,e:"10 do not play out of 25 = 10/25 = 2/5."},
+{q:"The temperatures recorded over 4 days were 28°C, 30°C, 29°C, and 31°C. What is the range?",o:["2°C","3°C","4°C","29.5°C"],a:1,e:"31°C - 28°C = 3°C."},
+{q:"On a line graph, a flat horizontal line between two points means:",o:["Rapid increase","Rapid decrease","No change","Zero value"],a:2,e:"A horizontal line shows the value stayed constant over time."}
+]},
+
+{title:"Mixed BSSEE Problem Solving & Patterns",qs:[
+{q:"Find the next number in the sequence: 3, 7, 15, 31, ___.",o:["47","62","63","64"],a:2,e:"Double the previous number and add 1: (31 × 2) + 1 = 63."},
+{q:"What is the missing number: 100, 81, 64, ___, 36, 25?",o:["45","48","49","50"],a:2,e:"These are square numbers decreasing: 10², 9², 8², 7² (49), 6², 5²."},
+{q:"If 3x + 5 = 23, what is the value of x?",o:["5","6","9","18"],a:1,e:"3x = 23 - 5 = 18; x = 18 ÷ 3 = 6."},
+{q:"A farmer has chickens and goats. Altogether there are 15 heads and 42 legs. How many goats are there?",o:["6","7","8","9"],a:0,e:"If all 15 were chickens = 30 legs; 12 extra legs ÷ 2 = 6 goats."},
+{q:"In a race, Tariq finished ahead of Nia, and Sam finished ahead of Tariq. Who finished first?",o:["Tariq","Nia","Sam","Cannot tell"],a:2,e:"Order: Sam, then Tariq, then Nia. Sam finished first."},
+{q:"A number is doubled and then 9 is subtracted. The result is 25. What was the original number?",o:["8","16","17","34"],a:2,e:"Work backwards: 25 + 9 = 34; 34 ÷ 2 = 17."},
+{q:"Posts are placed 4 m apart along a straight fence 36 m long (including both ends). How many posts are needed?",o:["8","9","10","11"],a:2,e:"36 ÷ 4 = 9 spaces + 1 end post = 10 posts."},
+{q:"Simplify: 4a + 3b - a + 5b.",o:["3a + 8b","5a + 8b","3a + 2b","11ab"],a:0,e:"(4a - a) + (3b + 5b) = 3a + 8b."},
+{q:"If p = 4 and q = 3, find the value of 2p² - 3q.",o:["7","23","55","13"],a:1,e:"2 × (4²) - (3 × 3) = 2 × 16 - 9 = 32 - 9 = 23."},
+{q:"A book has 180 pages. Jada read 1/3 on Monday and 25% of the remainder on Tuesday. How many pages are left?",o:["60","75","90","105"],a:2,e:"Monday: 60 read (120 left). Tuesday: 25% of 120 = 30 read; 120 - 30 = 90 left."},
+{q:"Three consecutive numbers add up to 48. What is the largest of the three numbers?",o:["15","16","17","18"],a:2,e:"Middle number = 48 ÷ 3 = 16; numbers are 15, 16, 17."},
+{q:"A bus seats 42 passengers. How many buses are needed to carry 265 pupils on a field trip to Folkestone?",o:["6","7","8","5"],a:1,e:"265 ÷ 42 = 6 remainder 13, so 7 buses are needed."},
+{q:"What is the smallest 4-digit even number that can be made using the digits 5, 0, 8, 3 once each?",o:["3,058","3,508","3,085","5,038"],a:0,e:"Start with smallest non-zero digit 3, then 0, 5, and end with even digit 8: 3,058."},
+{q:"A ribbon 3.6 m long is cut into 9 equal pieces. How many centimetres long is each piece?",o:["4 cm","40 cm","400 cm","0.4 cm"],a:1,e:"3.6 m = 360 cm; 360 ÷ 9 = 40 cm."},
+{q:"At a Bridgetown market, 2 pineapples cost the same as 5 mangoes. If 1 pineapple costs $6.00, what is the cost of 1 mango?",o:["$1.20","$2.00","$2.40","$3.00"],a:2,e:"2 pineapples = $12.00; $12.00 ÷ 5 mangoes = $2.40 each."},
+{q:"How many times does the digit 7 appear when writing all numbers from 1 to 80?",o:["8","16","17","18"],a:3,e:"Units place: 7,17,27,37,47,57,67,77 (8) + Tens place: 70–79 (10) = 18 times."},
+{q:"A square and a rectangle have the same perimeter of 32 cm. If the rectangle is 10 cm long, what is its area?",o:["32 cm²","60 cm²","64 cm²","80 cm²"],a:1,e:"Rectangle width = (32 ÷ 2) - 10 = 6 cm; Area = 10 × 6 = 60 cm²."},
+{q:"Which number replaces the star: 7 × ★ + 8 = 64?",o:["6","7","8","9"],a:2,e:"64 - 8 = 56; 56 ÷ 7 = 8."},
+{q:"A clock gains 3 minutes every hour. If it is set right at 8:00 a.m., what time will it show at 1:00 p.m.?",o:["1:03 p.m.","1:12 p.m.","1:15 p.m.","12:45 p.m."],a:2,e:"From 8:00 a.m. to 1:00 p.m. is 5 hours; 5 × 3 = 15 minutes fast (1:15 p.m.)."},
+{q:"In a class of 30 pupils, 18 like cricket, 15 like football, and 5 like neither. How many pupils like BOTH sports?",o:["3","5","8","10"],a:2,e:"30 - 5 = 25 like at least one; (18 + 15) - 25 = 8 like both."}
+]}
 ];
 
-const T2=[
-["How many 50-cent coins are equal to $13.50?",["25","26","27","28"],2],
-["Shania buys a book for $19.75 and pens for $6.50. How much change does she receive from $50.00?",["$23.75","$24.25","$24.75","$26.25"],0],
-["Convert 4.85 kilometres to metres.",["48.5 m","485 m","4,850 m","48,500 m"],2],
-["A ribbon is 5 m 15 cm long. If 2 m 60 cm is used, what length is left?",["2 m 45 cm","2 m 55 cm","3 m 45 cm","3 m 55 cm"],1],
-["Find the perimeter of a rectangle 16 cm long and 7 cm wide.",["23 cm","46 cm","112 cm","92 cm"],1],
-["The perimeter of a square is 68 cm. Find the length of one side.",["16 cm","17 cm","18 cm","34 cm"],1],
-["Calculate the area of a square with side 12 cm.",["24 cm²","48 cm²","144 cm²","120 cm²"],2],
-["A rectangular garden has an area of 108 m². If its length is 12 m, what is its width?",["8 m","9 m","10 m","96 m"],1],
-["Find the area of a triangle with base 14 cm and height 8 cm.",["22 cm²","56 cm²","112 cm²","44 cm²"],1],
-["How many 200 mL glasses can be filled from a 3-litre jug of mauby?",["10","12","15","20"],2],
-["Convert 3,450 grams to kilograms.",["34.5 kg","3.45 kg","0.345 kg","345 kg"],1],
-["A sack of flour weighs 4.5 kg. How many 500 g bags can be filled from it?",["8","9","10","45"],1],
-["Find the volume of a cuboid 6 cm long, 5 cm wide, and 4 cm high.",["15 cm³","30 cm³","60 cm³","120 cm³"],3],
-["A cube has a volume of 27 cm³. What is the length of each edge?",["3 cm","6 cm","9 cm","13.5 cm"],0],
-["A bus leaves Bridgetown at 10:35 a.m. and reaches Oistins 45 minutes later. What time does it arrive?",["11:10 a.m.","11:15 a.m.","11:20 a.m.","11:25 a.m."],2],
-["A movie starts at 2:40 p.m. and ends at 4:25 p.m. How long did the movie last?",["1 hr 35 mins","1 hr 45 mins","1 hr 55 mins","2 hrs 15 mins"],1],
-["How many days are there in a leap year?",["364","365","366","367"],2],
-["Write 7:15 p.m. in 24-hour clock format.",["07:15","17:15","19:15","21:15"],2],
-["A car travels 180 km in 3 hours. What is its average speed?",["50 km/h","60 km/h","90 km/h","540 km/h"],1],
-["How many square tiles of side 2 m are needed to cover a floor 8 m long by 6 m wide?",["12","14","24","48"],0]
-];
-
-const T3=[
-["How many faces, edges, and vertices does a cuboid have?",["6 faces, 12 edges, 8 vertices","6 faces, 8 edges, 12 vertices","8 faces, 12 edges, 6 vertices","4 faces, 12 edges, 8 vertices"],0],
-["Which 3D shape has 2 circular flat faces and 1 curved surface?",["Cone","Sphere","Cylinder","Cuboid"],2],
-["A triangle with all three sides of different lengths is called:",["Equilateral","Isosceles","Scalene","Obtuse"],2],
-["Two angles of a triangle are 55° and 75°. What is the size of the third angle?",["40°","50°","60°","130°"],1],
-["What is the sum of the interior angles of any quadrilateral?",["180°","270°","360°","540°"],2],
-["Which quadrilateral has 4 equal sides and NO right angles?",["Square","Rectangle","Rhombus","Trapezium"],2],
-["How many lines of symmetry does an equilateral triangle have?",["1","2","3","6"],2],
-["An angle measuring 162° is:",["Acute","Right","Obtuse","Reflex"],2],
-["An angle measuring 215° is:",["Acute","Obtuse","Straight","Reflex"],3],
-["Zane is facing East. He turns 270° clockwise. Which direction is he facing now?",["North","South","East","West"],0],
-["How many degrees are there in 1/4 of a full turn?",["45°","90°","180°","270°"],1],
-["If Set A = {2, 4, 6, 8, 10} and Set B = {4, 8, 12, 16}, what is A ∩ B (the intersection)?",["{2, 6, 10}","{4, 8}","{12, 16}","{2, 4, 6, 8, 10, 12, 16}"],1],
-["If Set P = {a, b, c} and Set Q = {c, d, e}, how many elements are in P ∪ Q (the union)?",["1","3","5","6"],2],
-["Which symbol means 'is a subset of'?",["∈","⊂","∪","∩"],1],
-["How many subsets can be formed from the set {1, 2}?",["2","3","4","6"],2],
-["A polygon with 7 sides is called a:",["Hexagon","Heptagon","Octagon","Nonagon"],1],
-["Which solid has 4 triangular faces and 4 vertices?",["Cube","Triangular prism","Tetrahedron","Square pyramid"],2],
-["What is the complement of an angle measuring 35°?",["45°","55°","145°","325°"],1],
-["What is the supplement of an angle measuring 110°?",["20°","70°","80°","250°"],1],
-["Find the next term in the pattern: 2, 6, 18, 54, ...?",["108","112","162","216"],2]
-];
-const T4=[
-["Find the mean (average) of 14, 18, 22, and 26.",["18","20","22","80"],1],
-["The ages of 6 pupils are 10, 11, 10, 9, 10, 11. What is the modal age?",["9","10","11","10.5"],1],
-["What is the range of the scores: 42, 68, 55, 89, 51?",["34","38","47","89"],2],
-["The mean of 4 numbers is 12. Three of the numbers are 10, 11, and 15. What is the fourth number?",["12","13","14","48"],0],
-["In a pictograph, 1 fish icon represents 8 flying fish. How many icons represent 56 flying fish?",["6","7","8","48"],1],
-["A bar chart shows books read: Mon=12, Tue=18, Wed=15, Thu=25. What is the total?",["60","65","70","75"],2],
-["If 3x + 4 = 19, what is the value of x?",["3","5","7","15"],1],
-["Solve for m: m / 4 = 9",["13","24","32","36"],3],
-["What is the value of 5a - 2b when a = 4 and b = 3?",["12","14","16","26"],1],
-["Express 5/8 as a decimal.",["0.58","0.625","0.65","0.85"],1],
-["A basket has 60 mangoes. 1/3 are ripe, 1/4 are half-ripe, and the rest are green. How many are green?",["15","20","25","35"],2],
-["What is 15% of $240?",["$24","$30","$36","$48"],2],
-["How many minutes are there in 3 3/4 hours?",["180","215","225","345"],2],
-["A square patio has an area of 81 m². What is its perimeter?",["18 m","27 m","36 m","40.5 m"],2],
-["Which fraction is closest to 1?",["7/8","5/6","4/5","3/4"],0],
-["Divide $120 between Tariq and Maya so Tariq gets $20 more than Maya. How much does Tariq get?",["$50","$60","$70","$80"],2],
-["What is 7.2 divided by 9?",["0.8","8","0.08","80"],0],
-["How many vertices does a pentagonal prism have?",["5","7","10","15"],2],
-["37.5% is equal to which fraction?",["1/3","3/8","2/5","3/5"],1],
-["A minibus carries 22 passengers. How many minibuses are needed to transport 115 pupils?",["5","6","7","22"],1]
-];
-
-const T5=[
-["Calculate: 245 x 14",["3,230","3,330","3,430","3,530"],2],
-["Round 8.349 to the nearest tenth.",["8.3","8.4","8.35","8.0"],0],
-["What is 5/6 - 1/3?",["4/3","1/2","2/3","1/6"],1],
-["Increase $150 by 20%.",["$30","$120","$170","$180"],3],
-["A cake is cut into 16 slices. Nia eats 3/8 and Leo eats 1/4. How many slices are left?",["4","6","8","10"],1],
-["Convert 275 cm to metres.",["0.275 m","2.75 m","27.5 m","2750 m"],1],
-["Find the perimeter of a regular hexagon with side 7.5 cm.",["37.5 cm","42 cm","45 cm","52.5 cm"],2],
-["A tank contains 400 litres of water. After 185.75 litres are used, how much remains?",["214.25 L","215.25 L","224.25 L","285.75 L"],0],
-["How many seconds are in 3 1/4 minutes?",["185","195","205","315"],1],
-["What is the area of a triangle with base 12 cm and height 9 cm?",["21 cm²","54 cm²","108 cm²","42 cm²"],1],
-["Which solid has 6 faces, 12 edges, and 8 vertices?",["Triangular prism","Square pyramid","Cuboid","Cylinder"],2],
-["An angle of 91° is classified as:",["Acute","Right","Obtuse","Reflex"],2],
-["How many lines of symmetry does a square have?",["2","4","6","8"],1],
-["If you face North-West and turn 180°, which direction are you facing?",["North-East","South-East","South-West","South"],1],
-["The mean of 5 tests is 78. What is the total mark across all 5 tests?",["350","380","390","400"],2],
-["In a class of 25 students, 15 walk to school. What percentage walk to school?",["15%","40%","60%","75%"],2],
-["Solve for k: 4k - 7 = 25",["4.5","6","8","32"],2],
-["What is 0.7 x 0.8?",["5.6","0.56","0.056","1.5"],1],
-["A bicycle priced at $300 has 17.5% VAT added. What is the total cost?",["$317.50","$345.00","$352.50","$375.00"],2],
-["Complete the sequence: 1, 4, 9, 16, 25, ...?",["30","35","36","49"],2]
-];
-
-const tests=[{name:"Test 1",qs:T1},{name:"Test 2",qs:T2},{name:"Test 3",qs:T3},{name:"Test 4",qs:T4},{name:"Test 5",qs:T5}];
-let curTest=0,curQ=0,answers=new Array(),locked=false,finalScore=0,alreadySaved=false;
-const letters=["A","B","C","D"];
-function saveToProgress(){
-  let nameEl=document.getElementById('studentName');
-  let name=(nameEl.value||'').trim().replace(/\s+/g," ");
-  if(!name){name=localStorage.getItem('caribprep_student_name')||'';}
-  if(!name){name=prompt("Enter student full name for Progress Report:"); if(!name) return; name=name.trim().replace(/\s+/g," "); nameEl.value=name;}
-  localStorage.setItem('caribprep_student_name',name);
-  localStorage.setItem('caribprep_last_child',name);
-  localStorage.setItem('caribprep_last_grade',"Class 4 Common Entrance");
-  let weak=new Array();
-  tests.at(curTest).qs.forEach((q,i)=>{if(answers.at(i)!==q.at(2)) weak.push(q.at(0));});
-  let all=JSON.parse(localStorage.getItem('caribprep_progress')||'[]');
-  all.push({name:name.toLowerCase(),displayName:name,grade:"Class 4 Common Entrance",subject:"Mathematics",test:tests.at(curTest).name,score:finalScore,total:20,weak:weak.slice(0,5),date:new Date().toLocaleDateString()});
-  localStorage.setItem('caribprep_progress',JSON.stringify(all));
-}
-function renderTabs(){document.getElementById('tabs').innerHTML=tests.map((t,i)=>`<button class="tab ${i===curTest?'active':''}" onclick="switchTest(${i})">${t.name}</button>`).join('');}
-function renderQ(){
-  renderTabs();
-  let q=tests.at(curTest).qs.at(curQ);
-  document.getElementById('qhead').innerText=tests.at(curTest).name+" - Question "+(curQ+1)+" of 20";
-  document.getElementById('qtext').innerText=q.at(0);
-  document.getElementById('opts').innerHTML=q.at(1).map((o,i)=>`<button class="opt ${answers.at(curQ)===i?'selected':''}" onclick="pick(${i})">${letters.at(i)}. ${o}</button>`).join('');
-  document.getElementById('backBtn').style.display=curQ===0?'none':'block';
-  document.getElementById('nextBtn').style.display=curQ===19?'none':'block';
-  document.getElementById('submitBtn').style.display=curQ===19?'block':'none';
-  document.getElementById('result').innerText=locked?("Score: "+finalScore+" / 20 - Locked - Saved to Progress"):''; 
-  document.getElementById('waBox').style.display=locked?'block':'none';
-}
-function pick(i){if(locked) return; answers[curQ]=i; renderQ();}
-function nextQ(){if(curQ<19){curQ++; renderQ();}}
-function prevQ(){if(curQ>0){curQ--; renderQ();}}
-function switchTest(i){curTest=i;curQ=0;answers=new Array();locked=false;finalScore=0;alreadySaved=false;renderQ();}
-function submitTest(){
-  if(answers.length<20||answers.includes(undefined)){alert('Please answer all 20 questions!');return;}
-  if(locked&&alreadySaved){alert('Already saved to Progress');return;}
-  locked=true; finalScore=answers.filter((a,i)=>a===tests.at(curTest).qs.at(i).at(2)).length;
-  if(!alreadySaved){saveToProgress(); alreadySaved=true;}
-  renderQ();
-}
-function sendWA(){
-  let raw=document.getElementById('parentNum').value; let num=raw.replace(/\D/g,'');
-  if(num) localStorage.setItem('caribprep_parent_num',raw);
-  let msg="Carib Prep - Barbados Common Entrance Mathematics - "+tests.at(curTest).name+" - Score: "+finalScore+"/20";
-  window.open("https://wa.me"+num+"?text="+encodeURIComponent(msg));
-}
-document.getElementById('parentNum').value=localStorage.getItem('caribprep_parent_num')||'';
-document.getElementById('studentName').value=localStorage.getItem('caribprep_student_name')||'';
-switchTest(0);
+renderQuiz();
 </script>
 </body>
 </html>
