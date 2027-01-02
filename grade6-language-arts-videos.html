@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 6 Language Arts Video Tutorials - PEPLink JA</title>
+<title id="page-title">Grade 6 Language Arts Video Tutorials - Carib Prep (PEP)</title>
 
 <style>
 *{box-sizing:border-box}
@@ -46,6 +45,7 @@ header p{
  border-radius:12px;
  margin-bottom:18px;
  text-align:center;
+ box-shadow:0 1px 3px rgba(0,0,0,0.06);
 }
 
 .intro h2{
@@ -59,6 +59,7 @@ header p{
  border-radius:12px;
  margin-bottom:13px;
  border-left:5px solid #2563eb;
+ box-shadow:0 1px 3px rgba(0,0,0,0.06);
 }
 
 .topic h3{
@@ -70,6 +71,7 @@ header p{
  font-size:14px;
  color:#555;
  margin:0 0 14px;
+ line-height:1.45;
 }
 
 .video-btn{
@@ -81,10 +83,21 @@ header p{
  padding:12px;
  border-radius:8px;
  font-weight:bold;
+ transition:background 0.15s ease;
+}
+
+.video-btn:hover,
+.video-btn:active{
+ background:#1e40af;
 }
 
 .back{
  display:block;
+ width:100%;
+ border:none;
+ cursor:pointer;
+ font-family:inherit;
+ font-size:16px;
  background:#15803d;
  color:white;
  text-align:center;
@@ -93,6 +106,12 @@ header p{
  border-radius:9px;
  font-weight:bold;
  margin-top:22px;
+ transition:background 0.15s ease;
+}
+
+.back:hover,
+.back:active{
+ background:#166534;
 }
 
 footer{
@@ -100,6 +119,7 @@ footer{
  padding:20px;
  color:#64748b;
  font-size:12px;
+ line-height:1.5;
 }
 </style>
 </head>
@@ -107,101 +127,170 @@ footer{
 <body>
 
 <header>
-<h1>Grade 6 Language Arts</h1>
-<p>Curriculum & Learning Centre</p>
+<h1><span class="grade-label">Grade 6</span> <span class="subject-label">Language Arts</span></h1>
+<p><span class="exam-label">PEP</span> Curriculum & Learning Centre</p>
 </header>
 
 <div class="container">
 
 <div class="intro">
-<h2>Language Arts Video Tutorials</h2>
+<h2><span class="subject-label">Language Arts</span> Video Tutorials</h2>
 <p>
 Develop reading, grammar, vocabulary and writing skills
 through organized video lessons.
 </p>
-<p><strong>PEPLink JA – Learn, Understand and Improve.</strong></p>
+<p><strong>Carib Prep – Learn, Understand and Improve.</strong></p>
 </div>
 
 <div class="topic">
 <h3>1. Reading Comprehension</h3>
 <p>Understanding passages, identifying main ideas and finding supporting details.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Jamaica+Grade+6+PEP+reading+comprehension">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="reading comprehension"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>2. Parts of Speech</h3>
 <p>Nouns, verbs, adjectives, adverbs, pronouns and prepositions.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+parts+of+speech+Jamaica">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="parts of speech"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>3. Sentence Structure</h3>
 <p>Simple, compound and complex sentences and correct sentence construction.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+sentence+structure+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="sentence structure lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>4. Grammar & Subject-Verb Agreement</h3>
 <p>Correct grammar, verb forms and subject-verb agreement.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+grammar+subject+verb+agreement">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="grammar subject verb agreement"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>5. Punctuation & Capitalization</h3>
 <p>Commas, full stops, apostrophes, quotation marks and capital letters.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+punctuation+capitalization+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="punctuation capitalization lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
-
 <div class="topic">
 <h3>6. Vocabulary & Word Meaning</h3>
 <p>Synonyms, antonyms, homophones, prefixes, suffixes and context clues.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+vocabulary+synonyms+antonyms+context+clues">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="vocabulary synonyms antonyms context clues"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>7. Spelling & Word Formation</h3>
 <p>Spelling rules, syllables, root words and word building.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+spelling+word+formation+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="spelling word formation lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>8. Paragraph Writing</h3>
 <p>Topic sentences, supporting details, organization and paragraph development.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+paragraph+writing+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="paragraph writing lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>9. Creative & Functional Writing</h3>
 <p>Stories, letters, reports and other forms of organized writing.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+creative+functional+writing+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="creative functional writing lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
 <div class="topic">
 <h3>10. Critical Thinking & Language Skills</h3>
 <p>Drawing conclusions, making inferences and interpreting information.</p>
-<a class="video-btn" target="_blank" href="https://www.youtube.com/results?search_query=Grade+6+critical+thinking+language+arts+lessons">
-Watch Video Tutorials</a>
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="critical thinking language arts lessons"
+href="#">
+Watch Video Tutorials
+</a>
 </div>
 
-<a class="back" href="grade6.html">
-← Back to Grade 6
-</a>
+<button type="button" class="back" onclick="if (history.length > 1) { history.back(); } else { window.location.href = COUNTRY_CONFIG.fallbackUrl; }">
+← Back to <span class="grade-label">Grade 6</span>
+</button>
 
 </div>
 
 <footer>
-PEPLink JA 🇯🇲<br>
-One Tablet. One Organized Educational Ecosystem.
+<strong>Carib Prep</strong> <span id="country-flag">🇯🇲</span> <span id="country-name">Jamaica</span><br>
+One Organized Educational Ecosystem for Caribbean Students.
 </footer>
+
+<script>
+// =========================================================
+// JAMAICA (PEP) CONFIGURATION
+// =========================================================
+const COUNTRY_CONFIG = {
+  country: "Jamaica",
+  flag: "🇯🇲",
+  exam: "PEP",
+  grade: "Grade 6",
+  subject: "Language Arts",
+  fallbackUrl: "index.html",
+  searchPrefix: "Jamaica Grade 6 PEP"
+};
+// =========================================================
+
+document.getElementById("page-title").textContent =
+  `${COUNTRY_CONFIG.grade} ${COUNTRY_CONFIG.subject} Video Tutorials - Carib Prep (${COUNTRY_CONFIG.exam})`;
+
+document.querySelectorAll(".grade-label").forEach(el => {
+  el.textContent = COUNTRY_CONFIG.grade;
+});
+
+document.querySelectorAll(".subject-label").forEach(el => {
+  el.textContent = COUNTRY_CONFIG.subject;
+});
+
+document.querySelectorAll(".exam-label").forEach(el => {
+  el.textContent = COUNTRY_CONFIG.exam;
+});
+
+document.getElementById("country-flag").textContent = COUNTRY_CONFIG.flag;
+document.getElementById("country-name").textContent = COUNTRY_CONFIG.country;
+
+document.querySelectorAll(".video-btn").forEach(btn => {
+  const topic = btn.getAttribute("data-topic");
+  const query = encodeURIComponent(`${COUNTRY_CONFIG.searchPrefix} ${topic}`);
+  btn.href = "https://youtube.com" + query;
+});
+</script>
 
 </body>
 </html>
