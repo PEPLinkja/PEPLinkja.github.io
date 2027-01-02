@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Grade 6 Language Arts Video Tutorials - Carib Prep (CPEA)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#1f2937}
+header{background:#172554;color:white;padding:25px 15px;text-align:center}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;font-size:14px;color:#dbeafe}
+.container{max-width:750px;margin:auto;padding:18px}
+.intro{background:white;padding:18px;border-radius:12px;margin-bottom:18px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.intro h2{color:#1e40af;margin-top:0}
+.topic{background:white;padding:17px;border-radius:12px;margin-bottom:13px;border-left:5px solid #2563eb;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.topic h3{margin:0 0 8px;color:#1e3a8a}
+.topic p{font-size:14px;color:#555;margin:0 0 14px;line-height:1.45}
+.video-btn{display:block;background:#2563eb;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:8px;font-weight:bold}
+.back{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:16px;background:#15803d;color:white;text-align:center;padding:14px;border-radius:9px;font-weight:bold;margin-top:22px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+<h1><span class="grade-label">Grade 6</span> <span class="subject-label">Language Arts</span></h1>
+<p><span class="exam-label">CPEA</span> Curriculum & Learning Centre</p>
+</header>
+
+<div class="container">
+
+<div class="intro">
+<h2><span class="subject-label">Language Arts</span> Video Tutorials</h2>
+<p>Develop listening, speaking, reading, writing and viewing skills for Grenada CPEA through organized video lessons.</p>
+<p><strong>Carib Prep – Learn, Understand and Improve.</strong></p>
+</div>
+
+<div class="topic">
+<h3>1. Reading Comprehension</h3>
+<p>Main idea, supporting details, sequence, cause and effect, fact and opinion in passages, poems and notices.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="reading comprehension main idea inference" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>2. Vocabulary & Word Meaning</h3>
+<p>Synonyms, antonyms, homophones, prefixes, suffixes, root words and using context clues.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="vocabulary synonyms antonyms context clues" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>3. Parts of Speech</h3>
+<p>Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="parts of speech grammar" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>4. Sentence Structure & Grammar</h3>
+<p>Simple, compound and complex sentences, subject-verb agreement, verb tenses and correct sentence construction.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="sentence structure subject verb agreement tenses" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>5. Punctuation, Capitalization & Spelling</h3>
+<p>Commas, apostrophes, quotation marks, capital letters, spelling rules, syllables and word formation.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="punctuation capitalization spelling rules" href="#">Watch Video Tutorials</a>
+</div>
+<div class="topic">
+<h3>6. Listening & Speaking</h3>
+<p>Listening for details, following instructions, oral presentation, discussion and Standard English speaking.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="listening speaking oral presentation" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>7. Paragraph Writing</h3>
+<p>Topic sentences, supporting details, sequencing ideas, linking words and paragraph organization.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="paragraph writing topic sentence" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>8. Creative Writing</h3>
+<p>Stories, poems, descriptions and narratives with setting, characters, plot and dialogue.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="creative writing story narrative" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>9. Functional Writing</h3>
+<p>Formal and informal letters, reports, notices, advertisements, invitations and instructions.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="functional writing letters reports notices" href="#">Watch Video Tutorials</a>
+</div>
+
+<div class="topic">
+<h3>10. Critical Thinking & Viewing</h3>
+<p>Drawing conclusions, making inferences, interpreting pictures, charts, advertisements and information.</p>
+<a class="video-btn" target="_blank" rel="noopener" data-topic="critical thinking inference viewing" href="#">Watch Video Tutorials</a>
+</div>
+
+<button type="button" class="back" onclick="history.back()">← Go Back</button>
+
+</div>
+
+<footer>
+<strong>Carib Prep</strong> <span id="country-flag">🇬🇩</span> <span id="country-name">Grenada</span><br>
+One Organized Educational Ecosystem for Caribbean Students.
+</footer>
+
+<script>
+const COUNTRY_CONFIG = {
+  country: "Grenada",
+  flag: "🇬🇩",
+  exam: "CPEA",
+  grade: "Grade 6",
+  subject: "Language Arts",
+  searchPrefix: "Grenada Grade 6 CPEA"
+};
+
+document.getElementById("page-title").textContent =
+  `${COUNTRY_CONFIG.grade} ${COUNTRY_CONFIG.subject} Video Tutorials - Carib Prep (${COUNTRY_CONFIG.exam})`;
+
+document.querySelectorAll(".grade-label").forEach(el => el.textContent = COUNTRY_CONFIG.grade);
+document.querySelectorAll(".subject-label").forEach(el => el.textContent = COUNTRY_CONFIG.subject);
+document.querySelectorAll(".exam-label").forEach(el => el.textContent = COUNTRY_CONFIG.exam);
+
+document.getElementById("country-flag").textContent = COUNTRY_CONFIG.flag;
+document.getElementById("country-name").textContent = COUNTRY_CONFIG.country;
+
+document.querySelectorAll(".video-btn").forEach(btn => {
+  const topic = btn.getAttribute("data-topic");
+  const query = encodeURIComponent(`${COUNTRY_CONFIG.searchPrefix} ${topic}`);
+  btn.href = "https://www.youtube.com/results?search_query=" + query;
+});
+</script>
+
+</body>
+</html>
