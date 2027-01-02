@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grade 6 Mathematics Video Tutorials - PEPLink JA</title>
+<title id="page-title">Grade 6 Mathematics Video Tutorials - Carib Prep (PEP)</title>
 
 <style>
 *{box-sizing:border-box}
@@ -19,8 +18,22 @@ body{
 header{
  background:#172554;
  color:white;
- padding:25px 15px;
+ padding:22px 15px 25px;
  text-align:center;
+ position:relative;
+}
+
+.top-back{
+ display:inline-block;
+ color:#93c5fd;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+
+.top-back:hover{
+ color:white;
 }
 
 header h1{
@@ -46,6 +59,7 @@ header p{
  border-radius:12px;
  margin-bottom:18px;
  text-align:center;
+ box-shadow:0 1px 3px rgba(0,0,0,0.06);
 }
 
 .intro h2{
@@ -59,6 +73,7 @@ header p{
  border-radius:12px;
  margin-bottom:13px;
  border-left:5px solid #2563eb;
+ box-shadow:0 1px 3px rgba(0,0,0,0.06);
 }
 
 .topic h3{
@@ -70,6 +85,7 @@ header p{
  font-size:14px;
  color:#555;
  margin:0 0 14px;
+ line-height:1.45;
 }
 
 .video-btn{
@@ -81,8 +97,10 @@ header p{
  padding:12px;
  border-radius:8px;
  font-weight:bold;
+ transition:background 0.15s ease;
 }
 
+.video-btn:hover,
 .video-btn:active{
  background:#1e40af;
 }
@@ -97,6 +115,12 @@ header p{
  border-radius:9px;
  font-weight:bold;
  margin-top:22px;
+ transition:background 0.15s ease;
+}
+
+.back:hover,
+.back:active{
+ background:#166534;
 }
 
 footer{
@@ -104,6 +128,7 @@ footer{
  padding:20px;
  color:#64748b;
  font-size:12px;
+ line-height:1.5;
 }
 </style>
 </head>
@@ -111,8 +136,9 @@ footer{
 <body>
 
 <header>
-<h1>Grade 6 Mathematics</h1>
-<p>Curriculum & Learning Centre</p>
+<a class="top-back back-link" href="grade6.html">← Back to <span class="grade-label">Grade 6</span></a>
+<h1><span class="grade-label">Grade 6</span> Mathematics</h1>
+<p><span class="exam-label">PEP</span> Curriculum & Learning Centre</p>
 </header>
 
 <div class="container">
@@ -123,14 +149,15 @@ footer{
 Learn important Mathematics concepts through
 organized video lessons and tutorials.
 </p>
-<p><strong>PEPLink JA – Learn, Understand and Improve.</strong></p>
+<p><strong>Carib Prep – Learn, Understand and Improve.</strong></p>
 </div>
 
 <div class="topic">
 <h3>1. Whole Numbers & Number Operations</h3>
 <p>Place value, addition, subtraction, multiplication and division.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Jamaica+Grade+6+PEP+whole+numbers+mathematics">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="whole numbers mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -138,8 +165,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>2. Fractions</h3>
 <p>Equivalent fractions, comparing, adding, subtracting and multiplying fractions.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Jamaica+Grade+6+PEP+fractions+maths">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="fractions mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -147,8 +175,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>3. Decimals</h3>
 <p>Decimal place value, operations and converting fractions to decimals.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+decimal+mathematics+Jamaica">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="decimals mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -156,8 +185,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>4. Percentages</h3>
 <p>Understanding percentages, finding percentages and solving problems.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+percentages+Jamaica">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="percentages mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -165,17 +195,18 @@ Watch Video Tutorials
 <div class="topic">
 <h3>5. Ratio & Proportion</h3>
 <p>Understanding ratios, equivalent ratios and proportional reasoning.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+ratio+proportion+maths">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="ratio and proportion mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
-
 <div class="topic">
 <h3>6. Measurement</h3>
 <p>Length, mass, capacity, time, perimeter, area and volume.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+measurement+mathematics">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="measurement perimeter area volume mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -183,8 +214,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>7. Geometry</h3>
 <p>Angles, lines, shapes, properties of 2D and 3D figures.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+geometry+Jamaica">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="geometry angles shapes mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -192,8 +224,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>8. Algebra & Patterns</h3>
 <p>Number patterns, sequences, expressions and simple equations.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+algebra+patterns+mathematics">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="algebra number patterns equations mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -201,8 +234,9 @@ Watch Video Tutorials
 <div class="topic">
 <h3>9. Data Handling</h3>
 <p>Tables, charts, graphs, averages and interpreting information.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+data+handling+mathematics">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="data handling charts graphs averages mathematics"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
@@ -210,22 +244,62 @@ Watch Video Tutorials
 <div class="topic">
 <h3>10. Mathematical Problem Solving</h3>
 <p>Word problems, reasoning and applying Mathematics to everyday situations.</p>
-<a class="video-btn" target="_blank"
-href="https://www.youtube.com/results?search_query=Grade+6+PEP+mathematics+word+problems+Jamaica">
+<a class="video-btn" target="_blank" rel="noopener"
+data-topic="mathematics word problems"
+href="https://youtube.com">
 Watch Video Tutorials
 </a>
 </div>
 
-<a class="back" href="grade6.html">
-← Back to Grade 6
+<a class="back back-link" href="grade6.html">
+← Back to <span class="grade-label">Grade 6</span>
 </a>
 
 </div>
 
 <footer>
-PEPLink JA 🇯🇲<br>
-One Tablet. One Organized Educational Ecosystem.
+<strong>Carib Prep</strong> <span id="country-flag">🇯🇲</span> <span id="country-name">Jamaica</span><br>
+One Organized Educational Ecosystem for Caribbean Students.
 </footer>
+
+<script>
+// =========================================================
+// EDIT ONLY THIS SECTION FOR EACH COUNTRY PAGE
+// =========================================================
+const COUNTRY_CONFIG = {
+  country: "Jamaica",
+  flag: "🇯🇲",
+  exam: "PEP",
+  grade: "Grade 6",
+  backUrl: "grade6.html",
+  searchPrefix: "Jamaica Grade 6 PEP"
+};
+// =========================================================
+
+document.getElementById("page-title").textContent =
+  `${COUNTRY_CONFIG.grade} Mathematics Video Tutorials - Carib Prep (${COUNTRY_CONFIG.exam})`;
+
+document.querySelectorAll(".grade-label").forEach(el => {
+  el.textContent = COUNTRY_CONFIG.grade;
+});
+
+document.querySelectorAll(".exam-label").forEach(el => {
+  el.textContent = COUNTRY_CONFIG.exam;
+});
+
+document.querySelectorAll(".back-link").forEach(el => {
+  el.href = COUNTRY_CONFIG.backUrl;
+});
+
+document.getElementById("country-flag").textContent = COUNTRY_CONFIG.flag;
+document.getElementById("country-name").textContent = COUNTRY_CONFIG.country;
+
+document.querySelectorAll(".video-btn").forEach(btn => {
+  const topic = btn.getAttribute("data-topic");
+  const query = encodeURIComponent(`${COUNTRY_CONFIG.searchPrefix} ${topic}`);
+  btn.href = "https://youtube.com" + query;
+});
+</script>
 
 </body>
 </html>
