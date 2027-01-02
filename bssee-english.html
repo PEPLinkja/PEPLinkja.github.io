@@ -37,287 +37,146 @@ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#
 </style>
 </head>
 <body>
-
 <div class="header">
 <h1>Carib Prep</h1>
 <p>Class 4 Common Entrance - English (Barbados)<br>200 Questions - 10 Batches</p>
 </div>
-
 <div class="wrap" id="app"></div>
-
 <script>
 const STORAGE_KEY="caribprep_bb_eng_200";
 const NAME_KEY="caribprep_bb_name";
 const CENTRE_URL="cee-practice.html";
-
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){saved={};}
+let currentBatch=0,currentQ=0,userChoices={};
 
-let currentBatch=0;
-let currentQ=0;
-let userChoices={};
-
-function saveStorage(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
-}
-
-function getStudentName(){
- return localStorage.getItem(NAME_KEY)||"";
-}
-
-function setStudentName(val){
- localStorage.setItem(NAME_KEY,val.trim());
-}
-
-function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
+function saveStorage(){localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));}
+function getStudentName(){return localStorage.getItem(NAME_KEY)||"";}
+function setStudentName(val){localStorage.setItem(NAME_KEY,val.trim());}
+function escapeHTML(str){return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function goCentre(){
- if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){
-  window.history.back();
- }else{
-  window.location.href=CENTRE_URL;
- }
+ if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){window.history.back();}
+ else{window.location.href=CENTRE_URL;}
 }
-
-function selectBatch(idx){
- currentBatch=idx;
- currentQ=0;
- userChoices={};
- renderQuiz();
-}
-
-function chooseOpt(optIdx){
- if(saved["b_"+currentBatch])return;
- userChoices[currentQ]=optIdx;
- renderQuiz();
-}
-
+function selectBatch(idx){currentBatch=idx;currentQ=0;userChoices={};renderQuiz();}
+function chooseOpt(optIdx){if(saved["b_"+currentBatch])return;userChoices[currentQ]=optIdx;renderQuiz();}
 function nextStep(){
  let batch=BATCHES[currentBatch];
- if(userChoices[currentQ]===undefined){
-  alert("Please select an answer before continuing.");
-  return;
- }
- if(currentQ<batch.qs.length-1){
-  currentQ++;
-  renderQuiz();
-  window.scrollTo(0,0);
- }else{
-  let score=0;
-  let picks=[];
-  batch.qs.forEach((item,i)=>{
-   let p=userChoices[i];
-   picks.push(p);
-   if(p===item.a)score++;
-  });
+ if(userChoices[currentQ]===undefined){alert("Please select an answer before continuing.");return;}
+ if(currentQ<batch.qs.length-1){currentQ++;renderQuiz();window.scrollTo(0,0);}
+ else{
+  let score=0,picks=[];
+  batch.qs.forEach((item,i)=>{let p=userChoices[i];picks.push(p);if(p===item.a)score++;});
   saved["b_"+currentBatch]={score:score,total:batch.qs.length,picks:picks};
-  saveStorage();
-  renderQuiz();
-  window.scrollTo(0,0);
+  saveStorage();renderQuiz();window.scrollTo(0,0);
  }
 }
-
 function renderHeaderControls(){
  let pills="";
  for(let i=0;i<BATCHES.length;i++){
-  let isDone=!!saved["b_"+i];
-  let isActive=i===currentBatch;
+  let isDone=!!saved["b_"+i],isActive=i===currentBatch;
   pills+=`<button class="b-pill ${isActive?"active":""} ${isDone?"done":""}" onclick="selectBatch(${i})">Batch ${i+1}${isDone?" ✓":""}</button>`;
  }
- return `
-  <div class="sub-note">Batch 1–10 • 20 questions each • Score is locked - no cheating</div>
-  <div class="name-box">
-   <input id="studentName" placeholder="Enter Student Full Name" value="${escapeHTML(getStudentName())}">
-  </div>
-  <div class="batch-grid">${pills}</div>
- `;
+ return `<div class="sub-note">Batch 1–10 • 20 questions each • Score is locked - no cheating</div>
+  <div class="name-box"><input id="studentName" placeholder="Enter Student Full Name" value="${escapeHTML(getStudentName())}"></div>
+  <div class="batch-grid">${pills}</div>`;
 }
-
 function renderQuiz(){
- let app=document.getElementById("app");
- let batch=BATCHES[currentBatch];
- let locked=saved["b_"+currentBatch];
- let html=renderHeaderControls();
-
+ let app=document.getElementById("app"),batch=BATCHES[currentBatch],locked=saved["b_"+currentBatch],html=renderHeaderControls();
  if(locked){
   let pct=Math.round((locked.score/locked.total)*100);
-  html+=`
-   <div class="card">
-    <div class="locked-banner">🔒 Batch ${currentBatch+1} Completed & Locked • Score: ${locked.score} / ${locked.total} (${pct}%)</div>
-    <h3 style="margin:0 0 10px">${batch.title} — Answer Review</h3>
-  `;
+  html+=`<div class="card"><div class="locked-banner">🔒 Batch ${currentBatch+1} Completed & Locked • Score: ${locked.score} / ${locked.total} (${pct}%)</div><h3 style="margin:0 0 10px">${batch.title} — Answer Review</h3>`;
   batch.qs.forEach((item,i)=>{
-   let pick=locked.picks[i];
-   let ok=pick===item.a;
-   html+=`
-    <div class="review-item">
-     <div><b>Q${i+1}.</b> ${item.q}</div>
-     <div class="${ok?"tag-ok":"tag-no"}">Your answer: ${String.fromCharCode(65+pick)}. ${item.o[pick]} ${ok?"✓":"✗"}</div>
-     ${!ok?`<div class="tag-ok">Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</div>`:""}
-     <div style="color:#475569;margin-top:3px">${item.e}</div>
-    </div>
-   `;
+   let pick=locked.picks[i],ok=pick===item.a;
+   html+=`<div class="review-item"><div><b>Q${i+1}.</b> ${item.q}</div><div class="${ok?"tag-ok":"tag-no"}">Your answer: ${String.fromCharCode(65+pick)}. ${item.o[pick]} ${ok?"✓":"✗"}</div>${!ok?`<div class="tag-ok">Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</div>`:""}<div style="color:#475569;margin-top:3px">${item.e}</div></div>`;
   });
   html+=`</div>`;
  }else{
-  let qObj=batch.qs[currentQ];
-  let chosen=userChoices[currentQ];
-  html+=`
-   <div class="q-meta">Batch ${currentBatch+1} - Question ${currentQ+1} of ${batch.qs.length}</div>
-   <div class="q-title">${qObj.q}</div>
-  `;
-  qObj.o.forEach((optText,idx)=>{
-   html+=`<button class="opt ${chosen===idx?"selected":""}" onclick="chooseOpt(${idx})">${String.fromCharCode(65+idx)}. ${optText}</button>`;
-  });
+  let qObj=batch.qs[currentQ],chosen=userChoices[currentQ];
+  html+=`<div class="q-meta">Batch ${currentBatch+1} - Question ${currentQ+1} of ${batch.qs.length}</div><div class="q-title">${qObj.q}</div>`;
+  qObj.o.forEach((optText,idx)=>{html+=`<button class="opt ${chosen===idx?"selected":""}" onclick="chooseOpt(${idx})">${String.fromCharCode(65+idx)}. ${optText}</button>`;});
   html+=`<button class="btn-next" onclick="nextStep()">${currentQ===batch.qs.length-1?"Finish & Lock Score ✓":"Next →"}</button>`;
  }
-
- html+=`
-  <button class="btn-report" onclick="renderReport()">📊 View My Progress Report →</button>
-  <button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>
- `;
-
+ html+=`<button class="btn-report" onclick="renderReport()">📊 View My Progress Report →</button><button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>`;
  app.innerHTML=html;
  document.getElementById("studentName").addEventListener("input",e=>setStudentName(e.target.value));
 }
-
 function renderReport(){
- let app=document.getElementById("app");
- let name=getStudentName()||"Student";
- let totalScore=0,totalDone=0;
- let rows="";
+ let app=document.getElementById("app"),name=getStudentName()||"Student",totalScore=0,totalDone=0,rows="";
  BATCHES.forEach((b,i)=>{
   let res=saved["b_"+i];
   if(res){totalScore+=res.score;totalDone++;}
-  rows+=`
-   <div class="report-row ${res?"done":""}">
-    <div><b>Batch ${i+1}:</b> ${b.title}</div>
-    <div><b>${res?res.score+"/"+res.total+" 🔒":"Pending"}</b></div>
-   </div>
-  `;
+  rows+=`<div class="report-row ${res?"done":""}"><div><b>Batch ${i+1}:</b> ${b.title}</div><div><b>${res?res.score+"/"+res.total+" 🔒":"Pending"}</b></div></div>`;
  });
- let html=`
-  <div class="card">
-   <h2 style="margin:0 0 6px">📊 BSSEE English Progress Report</h2>
-   <p style="margin:0 0 12px;color:#475569"><b>Student:</b> ${escapeHTML(name)} • <b>Completed:</b> ${totalDone}/10 Batches • <b>Total Score:</b> ${totalScore}/${totalDone*20}</p>
-   ${rows}
-  </div>
-  <button class="btn-next" onclick="renderQuiz()">← Back to Questions</button>
-  <button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>
- `;
- app.innerHTML=html;
+ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">📊 BSSEE English Progress Report</h2><p style="margin:0 0 12px;color:#475569"><b>Student:</b> ${escapeHTML(name)} • <b>Completed:</b> ${totalDone}/10 Batches • <b>Total Score:</b> ${totalScore}/${totalDone*20}</p>${rows}</div><button class="btn-next" onclick="renderQuiz()">← Back to Questions</button><button class="btn-back" onclick="goCentre()">← Back to Common Entrance Centre</button>`;
  window.scrollTo(0,0);
 }
-
 const BATCHES=[
 {title:"Parts of Speech & Nouns",qs:[
-{q:"Identify the abstract noun in the sentence: 'The pupils showed great honesty when they returned the lost wallet.'",o:["pupils","showed","honesty","wallet"],a:2,e:"'Honesty' is an abstract noun because it names a quality you cannot see or touch."},
-{q:"Identify the collective noun: 'A fleet of fishing boats anchored in Oistins Bay.'",o:["boats","Oistins Bay","fleet","anchored"],a:2,e:"'Fleet' is a collective noun used for a group of ships or boats."},
-{q:"What is the plural form of 'chief'?",o:["chieves","chiefs","chiefes","chievs"],a:1,e:"Nouns ending in '-ief' like 'chief' add '-s' to form the plural ('chiefs')."},
-{q:"What is the plural form of 'phenomenon'?",o:["phenomenons","phenomena","phenomenas","phenom"],a:1,e:"'Phenomenon' comes from Greek and forms its plural as 'phenomena'."},
-{q:"Which word is an adverb in the sentence: 'The green monkey climbed swiftly up the mahogany tree.'?",o:["green","climbed","swiftly","mahogany"],a:2,e:"'Swiftly' describes how the monkey climbed, so it is an adverb of manner."},
-{q:"Which word is a preposition: 'Devon placed his cricket bat behind the classroom door.'?",o:["placed","cricket","behind","classroom"],a:2,e:"'Behind' shows position and is a preposition."},
-{q:"Identify the proper noun in the sentence: 'Every November, Barbadian schools celebrate Independence Day.'",o:["schools","celebrate","November","Every"],a:2,e:"Months of the year like 'November' are proper nouns and begin with capital letters."},
+{q:"Identify the abstract noun: 'The pupils showed great honesty when they returned the wallet.'",o:["pupils","showed","honesty","wallet"],a:2,e:"'Honesty' names a quality you cannot touch."},
+{q:"Identify the collective noun: 'A fleet of fishing boats anchored in Oistins Bay.'",o:["boats","Oistins Bay","fleet","anchored"],a:2,e:"'Fleet' refers to a group of ships or boats."},
+{q:"What is the plural form of 'chief'?",o:["chieves","chiefs","chiefes","chievs"],a:1,e:"Nouns ending in '-ief' add '-s' ('chiefs')."},
+{q:"What is the plural form of 'phenomenon'?",o:["phenomenons","phenomena","phenomenas","phenom"],a:1,e:"'Phenomenon' becomes 'phenomena' in the plural."},
+{q:"Identify the adverb: 'The green monkey climbed swiftly up the mahogany tree.'",o:["green","climbed","swiftly","mahogany"],a:2,e:"'Swiftly' describes how the monkey climbed."},
+{q:"Identify the preposition: 'Devon placed his cricket bat behind the door.'",o:["placed","cricket","behind","door"],a:2,e:"'Behind' shows position."},
+{q:"Identify the proper noun: 'Every November, Barbadian schools celebrate Independence Day.'",o:["schools","celebrate","November","Every"],a:2,e:"Months like 'November' are proper nouns."},
 {q:"What is the feminine form of 'nephew'?",o:["sister","aunt","niece","cousin"],a:2,e:"The feminine counterpart of 'nephew' is 'niece'."},
-{q:"Which word is a conjunction: 'We hurried inside because dark rain clouds were gathering.'?",o:["hurried","inside","because","gathering"],a:2,e:"'Because' joins two clauses and is a subordinating conjunction."},
-{q:"What is the plural form of 'passer-by'?",o:["passer-bys","passers-by","passers-bys","passer-bies"],a:1,e:"In hyphenated compound nouns, pluralise the main noun: 'passers-by'."},
-{q:"Identify the possessive pronoun: 'That blue school bag on the bench is mine.'",o:["That","blue","bench","mine"],a:3,e:"'Mine' stands alone to show ownership without a noun after it."},
-{q:"Which word is an adjective: 'The vendor sold juicy mangoes at Cheapside Market.'?",o:["vendor","sold","juicy","Market"],a:2,e:"'Juicy' describes the noun 'mangoes'."},
-{q:"What is the collective noun for a group of bees?",o:["herd","flock","swarm","pack"],a:2,e:"A group of bees is called a 'swarm'."},
-{q:"Which word is an interjection: 'Hurrah! Our house won the inter-house athletics championship.'?",o:["Hurrah","house","won","championship"],a:0,e:"'Hurrah!' expresses sudden excitement and is an interjection."},
+{q:"Identify the conjunction: 'We hurried inside because dark clouds were gathering.'",o:["hurried","inside","because","gathering"],a:2,e:"'Because' joins two clauses."},
+{q:"What is the plural form of 'passer-by'?",o:["passer-bys","passers-by","passers-bys","passer-bies"],a:1,e:"Pluralise the main noun: 'passers-by'."},
+{q:"Identify the possessive pronoun: 'That blue school bag on the bench is mine.'",o:["That","blue","bench","mine"],a:3,e:"'Mine' stands alone to show ownership."},
+{q:"Identify the adjective: 'The vendor sold juicy mangoes at Cheapside Market.'",o:["vendor","sold","juicy","Market"],a:2,e:"'Juicy' describes the noun 'mangoes'."},
+{q:"What is the collective noun for a group of bees?",o:["herd","flock","swarm","pack"],a:2,e:"A group of bees is a 'swarm'."},
+{q:"Identify the interjection: 'Hurrah! Our house won the athletics championship.'",o:["Hurrah","house","won","championship"],a:0,e:"'Hurrah!' expresses sudden excitement."},
 {q:"Form an abstract noun from the adjective 'brave'.",o:["bravely","bravery","braver","bravest"],a:1,e:"'Bravery' is the abstract noun formed from 'brave'."},
-{q:"Which word is a verb in the sentence: 'The choir rehearses every Thursday afternoon.'?",o:["choir","rehearses","every","afternoon"],a:1,e:"'Rehearses' is the action word (verb) in the sentence."},
+{q:"Identify the verb: 'The choir rehearses every Thursday afternoon.'",o:["choir","rehearses","every","afternoon"],a:1,e:"'Rehearses' is the action word."},
 {q:"What is the plural of 'criterion'?",o:["criterions","criteria","criterias","criterium"],a:1,e:"The plural of 'criterion' is 'criteria'."},
-{q:"Identify the demonstrative adjective: 'Those books on the top shelf belong to the library.'",o:["Those","top","belong","library"],a:0,e:"'Those' points out the noun 'books'."},
-{q:"What is the collective noun for a group of singers?",o:["troupe","choir","crew","gang"],a:1,e:"A group of singers is called a 'choir'."},
+{q:"Identify the demonstrative adjective: 'Those books on the top shelf belong to us.'",o:["Those","top","belong","shelf"],a:0,e:"'Those' points out the noun 'books'."},
+{q:"What is the collective noun for a group of singers?",o:["troupe","choir","crew","gang"],a:1,e:"A group of singers is a 'choir'."},
 {q:"Form a noun from the verb 'decide'.",o:["decisive","decidedly","decision","deciding"],a:2,e:"'Decision' is the noun form of 'decide'."}
 ]},
-
 {title:"Subject-Verb Agreement",qs:[
-{q:"Choose the correct verb: 'Neither the teacher nor the pupils ___ late for morning assembly.'",o:["was","were","is","has been"],a:1,e:"With 'neither...nor', the verb agrees with the nearer plural subject 'pupils' ('were')."},
-{q:"Choose the correct verb: 'Every one of the athletes ___ trained hard for sports day.'",o:["have","are","has","were"],a:2,e:"'Every one' is singular and takes the singular verb 'has'."},
-{q:"Choose the correct verb: 'Mathematics ___ my favourite subject in Class 4.'",o:["are","were","is","have been"],a:2,e:"Subjects ending in '-s' like 'Mathematics' are singular and take 'is'."},
-{q:"Choose the correct verb: 'A bunch of ripe bananas ___ hanging on the tree.'",o:["were","are","was","have been"],a:2,e:"The singular collective noun 'bunch' takes the singular verb 'was'."},
-{q:"Choose the correct verb: 'Either Maya or her brothers ___ going to collect the parcel.'",o:["is","was","are","has been"],a:2,e:"With 'either...or', the verb agrees with the closer plural noun 'brothers' ('are')."},
-{q:"Choose the correct verb: 'Each of the parishes in Barbados ___ its own parish church.'",o:["have","has","are having","were having"],a:1,e:"'Each' is singular and requires the singular verb 'has'."},
-{q:"Choose the correct verb: 'The captain, along with his teammates, ___ arriving at the stadium.'",o:["are","were","is","have been"],a:2,e:"Phrases like 'along with' do not change the singular subject 'captain' ('is')."},
-{q:"Choose the correct verb: 'Ten dollars ___ enough to buy lunch at the canteen.'",o:["are","were","is","have been"],a:2,e:"Amounts of money treated as a single sum take a singular verb ('is')."},
-{q:"Choose the correct verb: 'There ___ several fishing boats anchored near Bridgetown.'",o:["is","was","are","has been"],a:2,e:"The true subject 'several fishing boats' is plural, so use 'are'."},
-{q:"Choose the correct verb: 'Neither of the two answers ___ correct.'",o:["were","are","is","have been"],a:2,e:"'Neither' is singular and takes the singular verb 'is'."},
-{q:"Choose the correct verb: 'The news about the scholarship winners ___ announced on the radio.'",o:["were","are","was","have been"],a:2,e:"'News' is an uncountable singular noun and takes 'was'."},
-{q:"Choose the correct verb: 'Both the principal and the vice-principal ___ attending the meeting.'",o:["is","was","are","has been"],a:2,e:"Subjects joined by 'both...and' are plural and take 'are'."},
-{q:"Choose the correct verb: 'A pair of new school shoes ___ under the bed.'",o:["were","are","was","have been"],a:2,e:"'A pair' is singular, so the correct verb is 'was'."},
-{q:"Choose the correct verb: 'Some of the sugar ___ spilled on the kitchen counter.'",o:["were","are","was","have been"],a:2,e:"'Sugar' is uncountable and singular, so use 'was'."},
-{q:"Choose the correct verb: 'Nobody in the classroom ___ the answer to the riddle.'",o:["know","knows","are knowing","have known"],a:1,e:"Indefinite pronouns like 'nobody' are singular and take 'knows'."},
-{q:"Choose the correct verb: 'The committee ___ divided in their opinions on the new rule.'",o:["is","was","were","has been"],a:2,e:"When members of a collective noun act individually ('their opinions'), use plural 'were'."},
-{q:"Choose the correct verb: 'Rice and stew ___ served at the school fair.'",o:["were","are","was","have been"],a:2,e:"When two foods form a single dish, use the singular verb 'was'."},
-{q:"Choose the correct verb: 'Many a pupil ___ dreamed of winning a top BSSEE award.'",o:["have","are","has","were"],a:2,e:"'Many a' is followed by a singular noun and takes a singular verb ('has')."},
-{q:"Choose the correct verb: 'Here ___ the books that you requested from the library.'",o:["is","was","are","has been"],a:2,e:"The plural subject 'the books' requires 'are'."},
-{q:"Choose the correct verb: 'Measles ___ a contagious childhood illness.'",o:["are","were","is","have been"],a:2,e:"Names of diseases ending in '-s' like 'Measles' take a singular verb ('is')."}
+{q:"Choose the correct verb: 'Neither the teacher nor the pupils ___ late for assembly.'",o:["was","were","is","has been"],a:1,e:"With 'neither...nor', agree with the closer plural noun 'pupils' ('were')."},
+{q:"Choose the correct verb: 'Every one of the athletes ___ trained hard.'",o:["have","are","has","were"],a:2,e:"'Every one' is singular and takes 'has'."},
+{q:"Choose the correct verb: 'Mathematics ___ my favourite subject in Class 4.'",o:["are","were","is","have been"],a:2,e:"Subject names ending in '-s' like 'Mathematics' take 'is'."},
+{q:"Choose the correct verb: 'A bunch of ripe bananas ___ hanging on the tree.'",o:["were","are","was","have been"],a:2,e:"The singular collective noun 'bunch' takes 'was'."},
+{q:"Choose the correct verb: 'Either Maya or her brothers ___ collecting the parcel.'",o:["is","was","are","has been"],a:2,e:"Agree with the closer plural noun 'brothers' ('are')."},
+{q:"Choose the correct verb: 'Each of the parishes ___ its own parish church.'",o:["have","has","are having","were having"],a:1,e:"'Each' is singular and takes 'has'."},
+{q:"Choose the correct verb: 'The captain, along with his teammates, ___ arriving now.'",o:["are","were","is","have been"],a:2,e:"'Along with' does not change the singular subject 'captain' ('is')."},
+{q:"Choose the correct verb: 'Ten dollars ___ enough to buy lunch at the canteen.'",o:["are","were","is","have been"],a:2,e:"Amounts of money treated as one sum take 'is'."},
+{q:"Choose the correct verb: 'There ___ several fishing boats anchored near Bridgetown.'",o:["is","was","are","has been"],a:2,e:"The plural subject 'fishing boats' takes 'are'."},
+{q:"Choose the correct verb: 'Neither of the two answers ___ correct.'",o:["were","are","is","have been"],a:2,e:"'Neither' is singular and takes 'is'."},
+{q:"Choose the correct verb: 'The news about the winners ___ announced on the radio.'",o:["were","are","was","have been"],a:2,e:"'News' is singular and takes 'was'."},
+{q:"Choose the correct verb: 'Both the principal and the vice-principal ___ attending.'",o:["is","was","are","has been"],a:2,e:"Subjects joined by 'both...and' take plural 'are'."},
+{q:"Choose the correct verb: 'A pair of new school shoes ___ under the bed.'",o:["were","are","was","have been"],a:2,e:"'A pair' is singular and takes 'was'."},
+{q:"Choose the correct verb: 'Some of the sugar ___ spilled on the counter.'",o:["were","are","was","have been"],a:2,e:"'Sugar' is uncountable and takes 'was'."},
+{q:"Choose the correct verb: 'Nobody in the classroom ___ the answer.'",o:["know","knows","are knowing","have known"],a:1,e:"'Nobody' is singular and takes 'knows'."},
+{q:"Choose the correct verb: 'The committee ___ divided in their opinions.'",o:["is","was","were","has been"],a:2,e:"Members acting individually ('their opinions') take 'were'."},
+{q:"Choose the correct verb: 'Rice and stew ___ served at the school fair.'",o:["were","are","was","have been"],a:2,e:"One combined dish takes singular 'was'."},
+{q:"Choose the correct verb: 'Many a pupil ___ dreamed of winning a BSSEE award.'",o:["have","are","has","were"],a:2,e:"'Many a' takes a singular verb ('has')."},
+{q:"Choose the correct verb: 'Here ___ the books that you requested.'",o:["is","was","are","has been"],a:2,e:"Plural 'the books' takes 'are'."},
+{q:"Choose the correct verb: 'Measles ___ a contagious childhood illness.'",o:["are","were","is","have been"],a:2,e:"Disease names like 'Measles' take singular 'is'."}
 ]},
-
 {title:"Verb Tenses, Mood & Conditionals",qs:[
-{q:"Choose the correct verb: 'If it rains tomorrow, we ___ the cricket match indoors.'",o:["played","will play","had played","playing"],a:1,e:"First conditional sentences use 'will + base verb' for a likely future outcome."},
-{q:"Choose the correct verb: 'If I ___ you, I would revise my composition carefully.'",o:["was","am","were","be"],a:2,e:"Use the subjunctive 'were' in hypothetical 'If I were...' clauses."},
-{q:"Choose the correct past participle: 'By the time we reached the bus stop, the bus had already ___.'",o:["went","go","gone","going"],a:2,e:"After 'had', use the past participle 'gone'."},
-{q:"Choose the correct verb: 'She has ___ three letters to her pen pal in St. Lucia.'",o:["wrote","write","written","writing"],a:2,e:"After 'has', use the past participle 'written'."},
-{q:"Choose the correct verb: 'Last Saturday, our class ___ Harrison's Cave in St. Thomas.'",o:["visits","visited","will visit","visiting"],a:1,e:"'Last Saturday' signals the simple past tense ('visited')."},
-{q:"Choose the correct verb: 'The bell ___ before all the pupils entered the hall.'",o:["rang","had rung","rings","ringing"],a:1,e:"Use past perfect ('had rung') for the earlier of two past actions."},
-{q:"Choose the correct verb: 'The baby has ___ all the warm milk in her bottle.'",o:["drank","drink","drunk","drinking"],a:2,e:"After 'has', use the past participle 'drunk'."},
-{q:"Choose the correct verb: 'Every morning, the fisherman ___ his boat out to sea.'",o:["row","rows","rowed","rowing"],a:1,e:"'Every morning' indicates a habitual action in simple present ('rows')."},
-{q:"Choose the correct verb: 'When I called him yesterday, he ___ his homework.'",o:["is doing","was doing","will do","does"],a:1,e:"Use past continuous ('was doing') for an ongoing action interrupted in the past."},
-{q:"Choose the correct verb: 'The wind ___ fiercely throughout last night's storm.'",o:["blowed","blew","blown","blowing"],a:1,e:"The simple past tense of 'blow' is 'blew'."},
-{q:"Choose the correct verb: 'Have you ever ___ across Carlisle Bay?'",o:["swam","swim","swum","swimming"],a:2,e:"After 'have', use the past participle 'swum'."},
-{title:"Pronouns, Prepositions & Conjunctions",qs:[
-{q:"Choose the correct pronoun: 'Between you and ___, this mathematics problem is quite challenging.'",o:["I","me","myself","mine"],a:1,e:"Prepositions like 'between' take the object pronoun 'me'."},
-{q:"Choose the correct pronoun: 'The trophy belongs to ___.'",o:["we","us","they","he"],a:1,e:"After the preposition 'to', use the object pronoun 'us'."},
-{q:"Choose the correct relative pronoun: 'The girl ___ won the scholarship lives in St. Michael.'",o:["which","whom","who","whose"],a:2,e:"'Who' is used for people as the subject of the clause ('she won')."},
-{q:"Choose the correct relative pronoun: 'This is the pupil ___ essay was published in the newspaper.'",o:["who","whom","whose","which"],a:2,e:"'Whose' shows possession (the pupil's essay)."},
-{q:"Choose the correct pronoun: 'My brother and ___ went to Bathsheba on Saturday.'",o:["me","I","myself","mine"],a:1,e:"'I' is part of the compound subject ('My brother and I went')."},
-{q:"Choose the correct pronoun: 'The teacher praised Sarah and ___ for neat handwriting.'",o:["I","me","we","they"],a:1,e:"'Me' is the object of the verb 'praised'."},
-{q:"Choose the correct preposition: 'Library books must be returned ___ Friday afternoon.'",o:["in","by","at","into"],a:1,e:"'By' indicates a deadline."},
-{q:"Choose the correct preposition: 'Rianna is very fond ___ reading adventure stories.'",o:["with","for","of","about"],a:2,e:"The standard idiom is 'fond of'."},
-{q:"Choose the correct preposition: 'The school bus arrived ___ Grantley Adams Airport at 9:15 a.m.'",o:["in","at","on","to"],a:1,e:"Use 'at' for specific buildings or points like an airport."},
-{q:"Choose the correct preposition: 'Divide the twenty-four mangoes equally ___ the four children.'",o:["between","among","into","beside"],a:1,e:"Use 'among' when sharing between three or more people."},
-{q:"Choose the correct preposition: 'The swimmer dived gracefully ___ the clear blue water.'",o:["in","into","onto","under"],a:1,e:"'Into' shows movement from outside to inside."},
-{q:"Choose the correct conjunction: 'She studied diligently ___ she wanted to pass the BSSEE.'",o:["although","because","unless","whereas"],a:1,e:"'Because' introduces the reason for studying diligently."},
-{q:"Choose the correct conjunction: '___ it was raining heavily, the fishermen went out to sea.'",o:["Because","Although","Unless","Since"],a:1,e:"'Although' introduces a contrast."},
-{q:"Choose the correct conjunction pair: 'Neither the boys ___ the girls wanted to leave early.'",o:["or","nor","and","but"],a:1,e:"'Neither' always pairs with 'nor'."},
-{q:"Choose the correct conjunction: 'You will miss the bus ___ you hurry.'",o:["if","unless","because","although"],a:1,e:"'Unless' means 'if not'."},
-{q:"Choose the correct reflexive pronoun: 'The young boy tied his shoelaces all by ___.'",o:["hisself","himself","itself","themselves"],a:1,e:"'Himself' is the correct reflexive pronoun."},
-{q:"Choose the correct pronoun: 'To ___ did you give the science project?'",o:["who","whom","whose","which"],a:1,e:"After the preposition 'to', use the object pronoun 'whom'."},
-{q:"Choose the correct preposition: 'My cousin was born ___ November 30.'",o:["in","at","on","by"],a:2,e:"Use 'on' before specific dates."},
-{q:"Choose the correct preposition: 'The pupil was congratulated ___ winning the spelling bee.'",o:["for","on","with","about"],a:1,e:"The standard prepositional phrase is 'congratulated on'."},
-{q:"Choose the correct pronoun: 'Each of the girls brought ___ own lunchbox.'",o:["their","her","its","our"],a:1,e:"'Each' is singular and refers to 'girls', so use singular 'her'."}
-]},
-
-{title:"Punctuation & Capitalisation",qs:[
-{q:"Which sentence uses the apostrophe correctly?",o:["The childrens' bags were lined up neatly.","The children's bags were lined up neatly.","The childrens bag's were lined up neatly.","The children's bag's were lined up neatly."],a:1,e:"'Children' is already plural, so add apostrophe + s ('children's')."},
-{q:"Choose the correctly punctuated direct speech.",o:["'Please open your books,' said Mr. Clarke.","'Please open your books' said Mr. Clarke.","Please open your books, 'said Mr. Clarke.'","'Please open your books,' Said Mr. Clarke."],a:0,e:"Place the comma inside the closing quotation marks before 'said Mr. Clarke.'"},
-{q:"Which sentence uses quotation marks correctly for a question?",o:["'Have you finished your homework?' asked Mother.","'Have you finished your homework'? asked Mother.","Have you finished your homework? 'asked Mother.'","'Have you finished your homework,' asked Mother?"],a:0,e:"The question mark belongs inside the closing quotation marks."},
-{q:"Which word in this sentence must be capitalised: 'My aunt lives in bridgetown near the harbour.'?",o:["aunt","lives","bridgetown","harbour"],a:2,e:"Proper nouns like 'Bridgetown' must begin with a capital letter."},
-{q:"Which sentence uses the comma correctly after an introductory clause?",o:["After the heavy rain stopped, the sun shone brightly.","After, the heavy rain stopped the sun shone brightly.","After the heavy rain stopped the sun, shone brightly.","After the heavy, rain stopped the sun shone brightly."],a:0,e:"Place a comma after an introductory adverbial clause."},
-{q:"Choose the correct possessive form for two boys sharing one room:",o:["The boy's room is tidy.","The boys' room is tidy.","The boys room's is tidy.","The boy's' room is tidy."],a:1,e:"For plural nouns ending in '-s', add only an apostrophe ('boys'')."},
-{q:"Which sentence is punctuated correctly?",o:["We packed sandwiches, bananas, juice and water.","We packed, sandwiches, bananas, juice and water.","We packed sandwiches bananas juice, and water.","We, packed sandwiches, bananas, juice and water."],a:0,e:"Use commas to separate items in a series."},
-{q:"Identify the sentence with the correct contraction:",o:["Its a bright, breezy morning in Barbados.","It's a bright, breezy morning in Barbados.","Its' a bright, breezy morning in Barbados.","It,s a bright, breezy morning in Barbados."],a:1,e:"'It's' is the contraction for 'It is'."},
-{q:"Which word needs a capital letter: 'Last monday, our class visited Harrison's Cave.'?",o:["class","visited","monday","cave"],a:2,e:"Days of the week ('Monday') are proper nouns and must be capitalised."},
-{q:"Choose the correctly punctuated sentence:",o:["What a magnificent view from Cherry Tree Hill!","What a magnificent view from Cherry Tree Hill?","What a magnificent view from Cherry Tree Hill,","what a magnificent view from Cherry Tree Hill!"],a:0,e:"Exclamatory sentences end with an exclamation mark."},
-{q:"Which sentence uses commas correctly for direct address?",o:["Come here Tariq, and help me carry these books.","Come here, Tariq, and help me carry these books.","Come, here Tariq and help me carry these books.","Come here Tariq and help, me carry these books."],a:1,e:"Set off the name of the person spoken to ('Tariq') with commas."},
-{q:"Choose the correct possessive form: 'The ___ tail wagged happily when it saw its owner.'",o:["dog's","dogs'","dogs","dog"],a:0,e:"One dog owns the tail, so use singular possessive 'dog's'."},
-{q:"Which sentence uses a colon correctly?",o:["Bring the following items: a pencil, a ruler, and an eraser.","Bring: the following items a pencil, a ruler, and an eraser.","Bring the following: items, a pencil, a ruler, and an eraser.","Bring the following items a pencil: a ruler, and an eraser."],a:0,e:"A colon introduces a list after a complete clause."},
-{q:"Which title is capitalised properly?",o:["the adventures of tom sawyer","The Adventures Of Tom Sawyer","The Adventures of Tom Sawyer","the Adventures of tom Sawyer"],a:2,e:"Capitalise major words in a book title, keeping short prepositions ('of') lowercase."},
-{q:"Choose the correct contraction for 'will not':",o:["willn't","won't","wont","wo'nt"],a:1,e:"The contraction of 'will not' is 'won't'."},
-{q:"Which sentence uses 'who's' or 'whose' correctly?",o:["Whose coming to cricket practice today?","Who's bicycle is parked outside the gate?","Who's going to represent our school?","Whose ready for the English test?"],a:2,e:"'Who's' means 'Who is'."},
-{q:"Choose the correctly punctuated sentence:",o:["Yes I would love a glass of cold mauby.","Yes, I would love a glass of cold mauby.","Yes I, would love a glass of cold mauby.","Yes I would love, a glass of cold mauby."],a:1,e:"Place a comma after introductory 'Yes' or 'No'."},
-{q:"Which word must be capitalised: 'The atlantic ocean lies on the east coast of Barbados.'?",o:["ocean","east","coast","atlantic"],a:3,e:"'Atlantic' is part of a proper geographic name and must be capitalised."},
-{q:"Choose the correctly punctuated sentence:",o:["'Look out!' shouted the lifeguard.","'Look out'! shouted the lifeguard.","Look out! 'shouted the lifeguard.'","'Look out,' shouted the lifeguard!"],a:0,e:"The exclamation mark belongs inside the closing quotation marks."},
-{q:"Which sentence uses the apostrophe correctly?",o:["The ladies' handbags were placed on the table.","The ladie's handbags were placed on the table.","The ladies handbag's were placed on the table.","The lady's' handbags were placed on the table."],a:0,e:"Plural 'ladies' ends in '-s', so place the apostrophe after the 's' ('ladies'')."}
-]},
-
+{q:"Choose the correct verb: 'If it rains tomorrow, we ___ the match indoors.'",o:["played","will play","had played","playing"],a:1,e:"First conditional uses 'will + base verb'."},
+{q:"Choose the correct verb: 'If I ___ you, I would revise carefully.'",o:["was","am","were","be"],a:2,e:"Use subjunctive 'were' for imaginary 'If I were...' clauses."},
+{q:"Choose the past participle: 'By the time we arrived, the bus had already ___.'",o:["went","go","gone","going"],a:2,e:"After 'had', use 'gone'."},
+{q:"Choose the correct verb: 'She has ___ three letters to her cousin.'",o:["wrote","write","written","writing"],a:2,e:"After 'has', use 'written'."},
+{q:"Choose the correct verb: 'Last Saturday, our class ___ Harrison's Cave.'",o:["visits","visited","will visit","visiting"],a:1,e:"'Last Saturday' signals simple past ('visited')."},
+{q:"Choose the correct verb: 'The bell ___ before the pupils entered the hall.'",o:["rang","had rung","rings","ringing"],a:1,e:"Past perfect ('had rung') marks the earlier past action."},
+{q:"Choose the correct verb: 'The baby has ___ all the warm milk.'",o:["drank","drink","drunk","drinking"],a:2,e:"After 'has', use 'drunk'."},
+{q:"Choose the correct verb: 'Every morning, the fisherman ___ out to sea.'",o:["row","rows","rowed","rowing"],a:1,e:"Habitual action takes simple present ('rows')."},
+{q:"Choose the correct verb: 'When I called him yesterday, he ___ his homework.'",o:["is doing","was doing","will do","does"],a:1,e:"Ongoing past action interrupted takes 'was doing'."},
+{q:"Choose the correct verb: 'The wind ___ fiercely throughout last night.'",o:["blowed","blew","blown","blowing"],a:1,e:"Simple past of 'blow' is 'blew'."},
+{q:"Choose the correct verb: 'Have you ever ___ across Carlisle Bay?'",o:["swam","swim","swum","swimming"],a:2,e:"After 'have', use 'swum'."},
+{q:"Choose the correct verb: 'By next Friday, the builders ___ the new roof.'",o:["finished","will have finished","finishes","finishing"],a:1,e:"'By next Friday' signals future perfect ('will have finished')."},
+{q:"Choose the correct verb: 'The teacher insisted that every pupil ___ punctual.'",o:["is","was","be","were"],a:2,e:"After 'insisted that', use base subjunctive 'be'."},
+{q:"Choose the correct verb: 'She ___ her ankle while running on wet grass.'",o:["sprain","sprained","spraining","have sprained"],a:1,e:"Completed past event takes 'sprained'."},
+{q:"Choose the correct verb: 'The sun had already ___ when farmers started work.'",o:["rose","risen","rise","rising"],a:1,e:"After 'had', use 'risen'."},
+{q:"Choose the correct verb: 'If they had left earlier, they ___ the ferry.'",o:["will catch","would catch","would have caught","caught"],a:2,e:"Third conditional pairs 'had left' with 'would have caught'."},
+{q:"Choose the correct verb: 'The librarian ___ the new books on the shelf.'",o:["laid","lain","lay","lying"],a:0,e:"'Laid' (placed) takes a direct object."},
+{q:"Choose the correct verb: 'Yesterday afternoon, the tired dog ___ in the shade.'",o:["laid","lay","lain","lied"],a:1,e:"'Lay' is the past tense of 'lie' (to recline)."},
 {title:"BSSEE Spelling & Word Structure",qs:[
-{q:"Choose the correctly spelled word.",o:["Occasion","Ocassion","Occassion","Ocasion"],a:0,e:"'Occasion' is spelled with two c's and one s."},
+{q:"Choose the correctly spelled word.",o:["Occasion","Ocassion","Occassion","Ocasion"],a:0,e:"'Occasion' has two c's and one s."},
 {q:"Choose the correctly spelled word.",o:["Disapoint","Disappoint","Dissapoint","Dissappoint"],a:1,e:"'Disappoint' has one s and two p's."},
 {q:"Choose the correctly spelled word.",o:["Febuary","February","Febraury","Feburary"],a:1,e:"'February' contains 'r-u-a-r-y'."},
 {q:"Choose the correctly spelled word.",o:["Accomodate","Accommodate","Acommodate","Accommodatte"],a:1,e:"'Accommodate' has double c and double m."},
@@ -338,31 +197,28 @@ const BATCHES=[
 {q:"Choose the correctly spelled word.",o:["Sincerly","Sincerely","Sincerley","Sinceerly"],a:1,e:"Keep the silent 'e' in 'sincere' before adding '-ly' ('Sincerely')."},
 {q:"Choose the correctly spelled word.",o:["Cemetary","Cemetery","Semetery","Cematery"],a:1,e:"'Cemetery' is spelled with three e's."}
 ]},
-
 {title:"Synonyms & Antonyms",qs:[
-{q:"Choose the word closest in meaning to 'reluctant': 'The puppy was reluctant to enter the cold water.'",o:["Eager","Unwilling","Playful","Excited"],a:1,e:"'Reluctant' means hesitant or unwilling."},
-{q:"Choose the word opposite in meaning to 'scarce': 'Fresh water was scarce during the dry season.'",o:["Rare","Abundant","Costly","Shallow"],a:1,e:"'Abundant' (plentiful) is the antonym of 'scarce'."},
+{q:"Choose the synonym for 'reluctant': 'The puppy was reluctant to enter the cold water.'",o:["Eager","Unwilling","Playful","Excited"],a:1,e:"'Reluctant' means hesitant or unwilling."},
+{q:"Choose the antonym for 'scarce': 'Fresh water was scarce during the dry season.'",o:["Rare","Abundant","Costly","Shallow"],a:1,e:"'Abundant' (plentiful) is the opposite of 'scarce'."},
 {q:"Choose the synonym for 'cautious': 'Motorists must be cautious on wet roads.'",o:["Reckless","Careful","Speedy","Angry"],a:1,e:"'Cautious' means careful to avoid danger."},
 {q:"Choose the antonym for 'generous': 'The generous vendor gave extra fruit to the children.'",o:["Kind","Selfish","Wealthy","Friendly"],a:1,e:"'Selfish' is the opposite of 'generous'."},
 {q:"Choose the synonym for 'enormous': 'An enormous cruise ship docked at Bridgetown Port.'",o:["Tiny","Immense","Narrow","Fragile"],a:1,e:"'Immense' means huge or enormous."},
 {q:"Choose the antonym for 'ancient': 'Tourists admired the ancient stone windmill.'",o:["Historic","Modern","Broken","Tall"],a:1,e:"'Modern' is the opposite of 'ancient'."},
 {q:"Choose the synonym for 'diligent': 'A diligent student revises every evening.'",o:["Lazy","Hardworking","Careless","Forgetful"],a:1,e:"'Diligent' means hardworking and thorough."},
 {q:"Choose the antonym for 'temporary': 'They built a temporary shelter during the storm.'",o:["Brief","Permanent","Weak","Wooden"],a:1,e:"'Permanent' (lasting) is the opposite of 'temporary'."},
-{q:"Choose the synonym for 'conceal': 'The pirate tried to conceal the treasure chest in a cave.'",o:["Reveal","Hide","Polish","Carry"],a:1,e:"'Conceal' means to hide from sight."},
+{q:"Choose the synonym for 'conceal': 'The pirate tried to conceal the treasure chest.'",o:["Reveal","Hide","Polish","Carry"],a:1,e:"'Conceal' means to hide from sight."},
 {q:"Choose the antonym for 'victory': 'The team celebrated their victory in the finals.'",o:["Triumph","Defeat","Practice","Effort"],a:1,e:"'Defeat' is the opposite of 'victory'."},
 {q:"Choose the synonym for 'feeble': 'After the illness, the old dog felt feeble.'",o:["Strong","Weak","Fierce","Hungry"],a:1,e:"'Feeble' means weak or lacking strength."},
 {q:"Choose the antonym for 'expand': 'Metals expand when they are heated.'",o:["Grow","Contract","Melt","Shine"],a:1,e:"'Contract' (shrink) is the opposite of 'expand'."},
 {q:"Choose the synonym for 'arid': 'Cacti grow well in arid regions.'",o:["Damp","Dry","Fertile","Cold"],a:1,e:"'Arid' means extremely dry."},
 {q:"Choose the antonym for 'innocent': 'The judge declared the accused man innocent.'",o:["Honest","Guilty","Quiet","Polite"],a:1,e:"'Guilty' is the opposite of 'innocent'."},
 {q:"Choose the synonym for 'perilous': 'Climbing the steep, slippery cliff was perilous.'",o:["Safe","Dangerous","Boring","Easy"],a:1,e:"'Perilous' means full of danger."},
-{q:"Choose the antonym for 'courteous': 'The courteous shopkeeper greeted every customer warmly.'",o:["Polite","Rude","Helpful","Cheerful"],a:1,e:"'Rude' is the opposite of 'courteous'."},
+{q:"Choose the antonym for 'courteous': 'The courteous shopkeeper greeted everyone warmly.'",o:["Polite","Rude","Helpful","Cheerful"],a:1,e:"'Rude' is the opposite of 'courteous'."},
 {q:"Choose the synonym for 'commence': 'The Independence parade will commence at 8:00 a.m.'",o:["Finish","Begin","Delay","Cancel"],a:1,e:"'Commence' means to begin or start."},
 {q:"Choose the antonym for 'opaque': 'Frosted glass is opaque rather than clear.'",o:["Dark","Transparent","Heavy","Smooth"],a:1,e:"'Transparent' (see-through) is the opposite of 'opaque'."},
 {q:"Choose the synonym for 'fatigued': 'The runners were fatigued after the marathon.'",o:["Energetic","Exhausted","Thirsty","Proud"],a:1,e:"'Fatigued' means very tired or exhausted."},
 {q:"Choose the antonym for 'humble': 'Despite winning the gold medal, she remained humble.'",o:["Modest","Arrogant","Shy","Grateful"],a:1,e:"'Arrogant' (boastful) is the opposite of 'humble'."}
 ]},
-
-
 {title:"Homophones & Word Usage",qs:[
 {q:"Choose the correct word: 'Please ___ my sincere apologies for arriving late.'",o:["except","accept","expect","aspect"],a:1,e:"'Accept' means to receive willingly."},
 {q:"Choose the correct word: 'The strong wind blew a ___ of zinc off the shed roof.'",o:["peace","piece","peice","peas"],a:1,e:"'Piece' means a portion or section of something."},
@@ -373,19 +229,18 @@ const BATCHES=[
 {q:"Choose the correct word: 'The baker kneaded the ___ before putting it into the oven.'",o:["doe","dough","do","due"],a:1,e:"'Dough' is the flour mixture used to bake bread."},
 {q:"Choose the correct word: 'We walked down the ___ of the church during the wedding.'",o:["isle","aisle","I'll","oil"],a:1,e:"An 'aisle' is a passage between rows of seats."},
 {q:"Choose the correct word: 'Make sure the lid on the jam jar is not ___.'",o:["lose","loose","loss","lost"],a:1,e:"'Loose' means not tight."},
-{q:"Choose the correct word: 'The ___ of the school welcomed the parents to Prize-Giving Day.'",o:["Principle","Principal","Principel","Princpal"],a:1,e:"The head of a school is the 'Principal'."},
+{q:"Choose the correct word: 'The ___ of the school welcomed parents to Prize-Giving Day.'",o:["Principle","Principal","Principel","Princpal"],a:1,e:"The head of a school is the 'Principal'."},
 {q:"Choose the correct word: 'It is a good ___ to save a portion of your pocket money.'",o:["principle","principal","principel","princpal"],a:0,e:"A 'principle' is a rule or belief."},
 {q:"Choose the correct word: 'The hikers lost ___ way in the thick gully.'",o:["there","their","they're","thier"],a:1,e:"'Their' shows possession."},
 {q:"Choose the correct word: 'She could not ___ the loud noise from the construction site.'",o:["bare","bear","beer","brae"],a:1,e:"'Bear' means to tolerate or endure."},
 {q:"Choose the correct word: 'The knight rode his horse along the dusty ___.'",o:["rode","road","rowed","rod"],a:1,e:"A 'road' is a path or street for vehicles."},
 {q:"Choose the correct word: 'Do you know ___ it will rain this afternoon?'",o:["weather","whether","wether","whither"],a:1,e:"'Whether' introduces a choice or doubt (if)."},
-{q:"Choose the correct word: 'The ___ forecast predicts sunny skies and light trade winds.'",o:["whether","weather","wether","whither"],a:1,e:"'Weather' refers to atmospheric conditions."},
+{q:"Choose the correct word: 'The ___ forecast predicts sunny skies and light winds.'",o:["whether","weather","wether","whither"],a:1,e:"'Weather' refers to atmospheric conditions."},
 {q:"Choose the correct word: 'The florist arranged a fragrant bouquet on the ___.'",o:["altar","alter","alder","alltar"],a:0,e:"An 'altar' is a table or platform in a church."},
 {q:"Choose the correct word: 'The tailor had to ___ the sleeves of the uniform.'",o:["altar","alter","alder","alltar"],a:1,e:"'Alter' means to change or adjust."},
 {q:"Choose the correct word: 'The horse swished its long ___ to chase away flies.'",o:["tale","tail","tell","tall"],a:1,e:"A 'tail' is the rear part of an animal."},
 {q:"Choose the correct word: 'The choir sang a sweet ___ during the assembly.'",o:["him","hymn","hem","hum"],a:1,e:"A 'hymn' is a religious song."}
 ]},
-
 {title:"Figurative Language & Proverbs",qs:[
 {q:"Identify the figure of speech: 'The palm trees danced gracefully in the trade winds.'",o:["Simile","Metaphor","Personification","Hyperbole"],a:2,e:"Giving human action ('danced') to trees is personification."},
 {q:"Identify the figure of speech: 'During recess, the playground was a noisy zoo.'",o:["Simile","Metaphor","Alliteration","Onomatopoeia"],a:1,e:"Comparing the playground directly to a zoo without 'like' or 'as' is a metaphor."},
@@ -408,7 +263,6 @@ const BATCHES=[
 {q:"What does the proverb 'Don't count your chickens before they hatch' warn against?",o:["Raising poultry","Assuming success before it actually happens","Counting too slowly","Waking up late"],a:1,e:"It warns not to rely on good results until they are certain."},
 {q:"Identify the figure of speech: 'The bees buzzed busily around the hibiscus blossoms.'",o:["Simile","Alliteration","Hyperbole","Irony"],a:1,e:"The repeated 'b' sound ('bees buzzed busily... blossoms') is alliteration."}
 ]},
-
 {title:"Reading Comprehension & BSSEE Usage",qs:[
 {q:"Read: 'At dawn, the fishermen pushed their brightly painted boats across the sand at Oistins, hoping for a calm sea and a good catch of flying fish.' Why did the fishermen set out at dawn?",o:["To clean their boats","To catch flying fish in calm waters","To watch the sunset","To repair their nets"],a:1,e:"The passage states they were hoping for a calm sea and a good catch of flying fish."},
 {q:"Based on the Oistins passage, which word is closest in meaning to 'dawn'?",o:["Midnight","Noon","Daybreak","Dusk"],a:2,e:"Dawn means early morning or daybreak."},
@@ -437,3 +291,4 @@ renderQuiz();
 </script>
 </body>
 </html>
+
